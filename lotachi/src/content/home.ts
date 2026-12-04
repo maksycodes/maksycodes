@@ -6,7 +6,7 @@ export const hero = {
   eyebrow: "London early access",
   headline: "Discounted treatments from supervised students, open to everyone.",
   body: "Hair, beauty, aesthetics, nails and SPMU treatments from students training under supervision, starting in London. No photos are required to join. Any age, look or skin type.",
-  dualSidedNote: "LOTACHI connects Chi Chis with training providers who need suitable, reliable models.",
+  dualSidedNote: "LOTACHI connects Chi Chis — the people getting treatments — with training providers who need suitable, reliable models.",
   ctaModel: { label: "Join London Early Access", href: "/models" },
   ctaProvider: { label: "Become a Founding Provider", href: "/providers" },
   ctaHowItWorks: { label: "How It Works", href: "/how-it-works" },
