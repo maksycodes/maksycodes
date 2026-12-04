@@ -4,9 +4,10 @@ import type { OpportunityListing } from "@/types/opportunity";
 
 export const hero = {
   eyebrow: "London early access",
-  headline: "Discounted treatments from supervised students, open to everyone.",
-  body: "Hair, beauty, aesthetics, nails and SPMU treatments from students training under supervision, starting in London. No photos are required to join. Any age, look or skin type.",
-  dualSidedNote: "LOTACHI connects Chi Chis — the people getting treatments — with training providers who need suitable, reliable models.",
+  headline: "Discounted and free treatments from supervised students and newly qualified practitioners.",
+  chiChiExplainer:
+    "Chi Chis are people who take part in training sessions at a discount or for free. LOTACHI helps you find them in one place, in London.",
+  suitabilityNote: "Open to anyone in London. Providers say who each opportunity suits.",
   ctaModel: { label: "Join London Early Access", href: "/models" },
   ctaProvider: { label: "Become a Founding Provider", href: "/providers" },
   ctaHowItWorks: { label: "How It Works", href: "/how-it-works" },
@@ -120,12 +121,9 @@ export const whereWeAre = {
   heading: "Where we are right now.",
   signupCountTemplate: "{count} Chi Chis have joined early access",
   stat: "One London college advertised 129 model spaces across 36 sessions in November 2026 — a glimpse of the demand Chi Chis can tap into.",
-  quote: {
-    // Placeholder — swap for a real anonymised quote once a pilot provider gives one.
-    isPlaceholder: true,
-    body: "Add a short anonymised quote from a pilot provider here.",
-    attribution: "Anonymised pilot provider",
-  },
+  // No provider quote yet — add one here (with an `attribution`) once a
+  // real, anonymised quote exists, and wire it back into
+  // WhereWeAreSection.tsx. Deliberately not shipping a placeholder card.
 };
 
 export const earlyAccess = {

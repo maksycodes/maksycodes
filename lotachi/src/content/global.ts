@@ -8,7 +8,7 @@ export const siteConfig = {
   tagline: "Free and discounted treatments, open to everyone.",
   // Concise brand descriptor for metadata, social sharing and footer/About
   // copy — not used as a competing second headline in the hero.
-  descriptor: "The marketplace for model opportunities.",
+  descriptor: "Discounted and free treatment opportunities in London. Early access, not yet live.",
   description:
     "Free and discounted hair, beauty, aesthetics, nails and SPMU treatments from students training under supervision in London — no photos required, any age, look or skin type. LOTACHI also connects training providers with the Chi Chis they need. Join early access.",
   emails: {
