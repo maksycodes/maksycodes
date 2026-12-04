@@ -103,6 +103,9 @@ export function ModelForm() {
       });
       trackEvent("model_signup_completed");
       setState("success");
+      // Best-effort — the sign-up itself already succeeded above, so a
+      // failure here shouldn't affect the visitor's experience.
+      fetch("/api/signup-count", { method: "POST" }).catch(() => {});
     } catch {
       setState("error");
     }

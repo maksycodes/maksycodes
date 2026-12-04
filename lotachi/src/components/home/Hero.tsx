@@ -19,7 +19,8 @@ export function Hero() {
         <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight text-ink-900 sm:text-6xl motion-safe:animate-rise-in [animation-delay:80ms]">
           {hero.headline}
         </h1>
-        <p className="mt-6 text-lg text-ink-600 motion-safe:animate-rise-in [animation-delay:160ms]">{hero.body}</p>
+        <p className="mt-6 text-lg text-ink-600 motion-safe:animate-rise-in [animation-delay:160ms]">{hero.chiChiExplainer}</p>
+        <p className="mt-3 text-sm text-ink-500 motion-safe:animate-rise-in [animation-delay:200ms]">{hero.suitabilityNote}</p>
         <div className="mt-10 flex flex-col gap-3 motion-safe:animate-rise-in [animation-delay:240ms] sm:flex-row">
           <LinkButton
             href={hero.ctaModel.href}

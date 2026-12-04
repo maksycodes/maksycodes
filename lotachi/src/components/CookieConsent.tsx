@@ -9,14 +9,6 @@ import { ACCEPT_ALL, REJECT_ALL, ConsentPreferences, applyConsent, getStoredCons
 // their choice at any time after the first visit — see Footer.tsx.
 export const OPEN_COOKIE_SETTINGS_EVENT = "lotachi:open-cookie-settings";
 
-// /models and /providers have a tall single-column info block above the
-// fold on first load — the full-width banner has nowhere to sit without
-// overlapping a real link there. On those two pages only, start as a small
-// corner trigger instead: being narrow rather than full-width, it clears
-// that left-aligned content by construction, and expands to the identical
-// full banner on tap.
-const DENSE_PAGES = ["/models", "/providers"];
-
 export function CookieConsent() {
   const pathname = usePathname();
   const [ready, setReady] = useState(false);
@@ -81,7 +73,10 @@ export function CookieConsent() {
 
   if (!ready || !visible) return null;
 
-  const minimized = DENSE_PAGES.includes(pathname) && !expanded;
+  // Always start as a small corner trigger rather than the full banner —
+  // on a phone, a full-width banner covers a large share of the screen the
+  // instant it appears. Expands to the identical full banner on tap.
+  const minimized = !expanded;
 
   if (minimized) {
     // Icon-only and no wider than the 44px touch-target floor — a text

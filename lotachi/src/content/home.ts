@@ -4,8 +4,10 @@ import type { OpportunityListing } from "@/types/opportunity";
 
 export const hero = {
   eyebrow: "London early access",
-  headline: "Find model opportunities. Find the right models.",
-  body: "LOTACHI connects Chi Chis — the people who take part in model opportunities — with training providers who need suitable, reliable models. We're building our founding community in hair, beauty, aesthetics, nails and SPMU, starting in London.",
+  headline: "Discounted and free treatments from supervised students and newly qualified practitioners.",
+  chiChiExplainer:
+    "Chi Chis are people who take part in training sessions at a discount or for free. LOTACHI helps you find them in one place, in London.",
+  suitabilityNote: "Open to anyone in London. Providers say who each opportunity suits.",
   ctaModel: { label: "Join London Early Access", href: "/models" },
   ctaProvider: { label: "Become a Founding Provider", href: "/providers" },
   ctaHowItWorks: { label: "How It Works", href: "/how-it-works" },
@@ -14,9 +16,9 @@ export const hero = {
 export const chiChiHowItWorks = {
   eyebrow: "For Chi Chis",
   heading: "How it works, as a Chi Chi.",
-  intro: "A Chi Chi is what we call anyone in the LOTACHI community looking for a model opportunity — you're a Chi Chi even before you're matched to a specific one.",
+  intro: "A Chi Chi is what we call anyone in the LOTACHI community looking for a treatment opportunity — you're a Chi Chi even before you're matched to a specific one. No photos are required to join, and there's no particular look, age or skin type needed either.",
   steps: [
-    { number: "01", title: "Discover", body: "Browse the kind of model opportunities available near you — training, assessments, portfolio work and more.", stage: "pilot" as const },
+    { number: "01", title: "Discover", body: "Browse the kind of treatment opportunities available near you — training, assessments, portfolio work and more.", stage: "pilot" as const },
     { number: "02", title: "Check requirements", body: "See who's looking, what's involved, and what's expected before you commit to anything.", stage: "pilot" as const },
     { number: "03", title: "Join or express interest", body: "Full in-platform booking is coming with the LOTACHI marketplace. Today, join early access and we'll be in touch about relevant opportunities.", stage: "future" as const },
     { number: "04", title: "Attend", body: "Turn up, take part, and get the aftercare and contact details the provider has given you.", stage: "pilot" as const },
@@ -25,7 +27,7 @@ export const chiChiHowItWorks = {
 
 export const whyModels = {
   eyebrow: "Why Chi Chis choose LOTACHI",
-  heading: "One place to discover model opportunities.",
+  heading: "One place to discover discounted and free treatments.",
   items: [
     "Discover opportunities in one place",
     "Find discounted and free opportunities",
@@ -67,9 +69,12 @@ export const whyProviders = {
 };
 
 export const founderHome = {
-  eyebrow: "Why LOTACHI exists",
+  eyebrow: "Who we are",
   heading: "Founded by Amaka Ananti.",
   body: "LOTACHI is being built from first-hand experience of the fragmented way model opportunities are currently discovered and managed — after taking part in them herself, and hearing the same story from tutors, academies, clinics and salons.",
+  photo: { src: "/founder-amaka.jpg", alt: "Amaka Ananti, founder of LOTACHI" },
+  linkedinUrl: "https://uk.linkedin.com/in/amaka-ananti",
+  tradingStatus: "LOTACHI is not yet trading — pre-launch.",
   cta: { label: "Read more about LOTACHI", href: "/about" },
 };
 
@@ -90,15 +95,15 @@ export const trust = {
 
 export const transparency = {
   id: "model-transparency",
-  eyebrow: "Model transparency",
-  heading: "Being a model can mean different things at different providers.",
+  eyebrow: "Treatment transparency",
+  heading: "Taking part can mean different things at different providers.",
   message: "Know what you're agreeing to before you book.",
   intro:
-    "What 'being a model' involves varies a lot — who performs the service, how it's priced, whether photos are taken and what they're used for, what aftercare looks like. LOTACHI's goal is to make those differences clear on every listing, before you book, not after.",
+    "What taking part involves varies a lot — who performs the service, how it's priced, whether photos are taken and what they're used for, what aftercare looks like. LOTACHI's goal is to make those differences clear on every listing, before you book, not after.",
   fields: [
-    { label: "Why a model is needed", body: "Training, assessment, demonstration, portfolio, content creation and more — shown plainly, not left for you to guess." },
+    { label: "Why a Chi Chi is needed", body: "Training, assessment, demonstration, portfolio, content creation and more — shown plainly, not left for you to guess." },
     { label: "Who performs it, and supervision", body: "Whether it's a student, newly qualified practitioner or experienced professional, and how they're supervised." },
-    { label: "Pricing", body: "The model price, and a comparable standard price where the provider has given one." },
+    { label: "Pricing", body: "The discounted or free treatment price, and a comparable standard price where the provider has given one." },
     { label: "Duration and eligibility", body: "How long to expect, and any requirements the provider has set." },
     { label: "Photos and video", body: "Whether any will be taken, exactly what they may be used for, and whether your face would be identifiable." },
     { label: "Aftercare and contact", body: "Provider-specific aftercare attached to your booking, and how to reach the provider afterwards." },
@@ -109,6 +114,16 @@ export const transparency = {
   },
   appearanceNote:
     "Providers can state which hair types, skin types or other characteristics they're specifically seeking or equipped to work with. LOTACHI does not infer whether you're suitable for an opportunity from photos or appearance alone — that's for the provider to assess directly.",
+};
+
+export const whereWeAre = {
+  eyebrow: "Where we are",
+  heading: "Where we are right now.",
+  signupCountTemplate: "{count} Chi Chis have joined early access",
+  stat: "One London college advertised 129 model spaces across 36 sessions in November 2026 — a glimpse of the demand Chi Chis can tap into.",
+  // No provider quote yet — add one here (with an `attribution`) once a
+  // real, anonymised quote exists, and wire it back into
+  // WhereWeAreSection.tsx. Deliberately not shipping a placeholder card.
 };
 
 export const earlyAccess = {
