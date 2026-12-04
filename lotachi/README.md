@@ -96,7 +96,7 @@ Visit http://localhost:3000.
 | `NEXT_PUBLIC_CONTACT_EMAIL` | No (defaults to `hello@lotachi.com`) | General contact email shown on site |
 | `NEXT_PUBLIC_PROVIDER_EMAIL` | No (defaults to `providers@lotachi.com`) | Provider contact email shown on site |
 | `NEXT_PUBLIC_GA4_MEASUREMENT_ID` | No (analytics stays fully off without it) | GA4 property Measurement ID, e.g. `G-XXXXXXXXXX` |
-| `FORMSPREE_MODEL_FORM_API_KEY` | No (counter hides without it) | Server-only Formspree Read-only API key, powers the homepage Chi Chi signup counter |
+| `BLOB_READ_WRITE_TOKEN` | No (counter hides without it) | Added automatically by Vercel once a Blob store is connected — powers the homepage Chi Chi signup counter |
 
 **Formspree is already configured** with LOTACHI's live form IDs, set as the defaults in
 `.env.example`:
@@ -122,20 +122,25 @@ send yet.
 
 ### Chi Chi signup counter
 
-The homepage "early access" section shows a live "X Chi Chis have joined early access" line,
-sourced from the model waitlist form's Formspree submission count. The count is fetched
-server-side by `src/app/api/signup-count/route.ts` and only that number is ever sent to the
-browser — no Formspree API key reaches client code.
+The homepage's "Where we are" section shows a live "X Chi Chis have joined early access" line.
+It's powered by a small JSON file in **Vercel Blob storage** (free tier, no Formspree paid plan
+needed) — `src/app/api/signup-count/route.ts` reads it for the homepage, and
+`src/components/forms/ModelForm.tsx` increments it with a `POST` right after a successful
+Chi Chi sign-up. Only the count number is ever sent to the browser.
 
 To turn it on:
 
-1. In Formspree, open the **model waitlist form** (`mwlpobvd` by default) → **Settings** → enable
-   the **"HTTP API"** toggle. This requires a Formspree **Professional or Business** plan.
-2. Copy the form's **Read-only API key** (not the Master key — read-only is all this needs).
-3. Set `FORMSPREE_MODEL_FORM_API_KEY` to that value in `.env.local` (local dev) and in your
-   **Vercel project → Settings → Environment Variables** (production/preview) — never commit it.
-4. Redeploy. No other setup is needed: the route reuses `NEXT_PUBLIC_FORMSPREE_MODEL_FORM_ID` as
-   the form's hashid.
+1. In the Vercel dashboard, open the **lotachi** project → **Storage** tab → **Create Database** →
+   **Blob**. Give it any name and connect it to this project (Vercel prompts you to on creation).
+2. That's it — connecting it adds `BLOB_READ_WRITE_TOKEN` to the project's environment variables
+   automatically. Redeploy and the counter starts working.
+
+The counter starts at 0 and only counts sign-ups from when the Blob store goes live — it has no
+way to know about Chi Chis who joined before that. Until the store is connected, or if a read/write
+ever fails, the counter line just doesn't render (same "hide, never show an error or 0" rule as
+before). It isn't an atomic counter — two sign-ups landing in the exact same instant could in
+theory race and lose one increment — which is an acceptable tradeoff for a waitlist counter at
+this scale, not worth adding compare-and-swap logic for.
 
 If the HTTP API isn't enabled, the plan doesn't support it, the key is missing, or the Formspree
 request fails for any reason, the counter simply doesn't render — never an error message or a

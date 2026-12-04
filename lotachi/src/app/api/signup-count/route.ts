@@ -1,54 +1,65 @@
 import { NextResponse } from "next/server";
+import { head, put } from "@vercel/blob";
 
-// Returns only the total submission count for the Chi Chi (model) early-access
-// form — never the submissions themselves — so the homepage can show a live
-// count without any Formspree API key reaching the browser. Requires
-// FORMSPREE_MODEL_FORM_API_KEY (a Formspree Read-only API key, server-only)
-// and reuses the already-public NEXT_PUBLIC_FORMSPREE_MODEL_FORM_ID as the
-// form's hashid. See .env.example for setup.
+// Powers the homepage's live Chi Chi counter from a small JSON blob in
+// Vercel Blob storage, instead of Formspree's Submissions API (which needs
+// a paid Formspree plan). GET returns the count; POST increments it by one
+// and is called client-side right after a successful Formspree submission
+// (see ModelForm.tsx). Needs a Blob store created in the Vercel dashboard
+// and connected to this project — see .env.example and the README.
+//
+// This is a simple read-modify-write, not an atomic increment: two
+// submissions landing in the same instant could race and one increment
+// could be lost. Formspree's own submission endpoint has no stronger
+// protection against duplicate/spam calls either, so this isn't a
+// regression — just not worth building compare-and-swap logic for a
+// pilot-scale waitlist counter.
 
-export const revalidate = 300; // cache for 5 minutes to limit calls to Formspree
+const BLOB_PATH = "signup-count.json";
 
-const SUBMISSIONS_PAGE_SIZE = 1000;
+async function readCount(): Promise<number> {
+  const blob = await head(BLOB_PATH);
+  const response = await fetch(blob.url, { cache: "no-store" });
+  if (!response.ok) throw new Error(`Blob fetch failed with status ${response.status}`);
+  const data = await response.json();
+  return typeof data.count === "number" ? data.count : 0;
+}
 
-async function countSubmissions(hashid: string, apiKey: string): Promise<number> {
-  const auth = `Basic ${Buffer.from(`:${apiKey}`).toString("base64")}`;
-  let total = 0;
-  let offset = 0;
-
-  while (true) {
-    const response = await fetch(
-      `https://formspree.io/api/0/forms/${hashid}/submissions?limit=${SUBMISSIONS_PAGE_SIZE}&offset=${offset}`,
-      { headers: { Authorization: auth }, next: { revalidate: 300 } },
-    );
-
-    if (!response.ok) {
-      throw new Error(`Formspree submissions request failed with status ${response.status}`);
-    }
-
-    const data = await response.json();
-    const submissions = Array.isArray(data.submissions) ? data.submissions : [];
-    total += submissions.length;
-
-    if (submissions.length < SUBMISSIONS_PAGE_SIZE) break;
-    offset += SUBMISSIONS_PAGE_SIZE;
-  }
-
-  return total;
+async function writeCount(count: number): Promise<void> {
+  await put(BLOB_PATH, JSON.stringify({ count }), {
+    access: "public",
+    contentType: "application/json",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+  });
 }
 
 export async function GET() {
-  const hashid = process.env.NEXT_PUBLIC_FORMSPREE_MODEL_FORM_ID;
-  const apiKey = process.env.FORMSPREE_MODEL_FORM_API_KEY;
-
-  if (!hashid || !apiKey) {
-    return NextResponse.json({ error: "Not configured" }, { status: 503 });
-  }
-
   try {
-    const count = await countSubmissions(hashid, apiKey);
+    const count = await readCount();
+    if (count <= 0) {
+      // Hide rather than show "0" — same rule as when the count can't load.
+      return NextResponse.json({ error: "No signups yet" }, { status: 404 });
+    }
     return NextResponse.json({ count });
   } catch {
+    return NextResponse.json({ error: "Unavailable" }, { status: 502 });
+  }
+}
+
+export async function POST() {
+  try {
+    let current = 0;
+    try {
+      current = await readCount();
+    } catch {
+      current = 0; // first-ever increment — blob doesn't exist yet
+    }
+    const next = current + 1;
+    await writeCount(next);
+    return NextResponse.json({ count: next });
+  } catch {
+    // Non-critical — the sign-up itself already succeeded via Formspree.
     return NextResponse.json({ error: "Unavailable" }, { status: 502 });
   }
 }
