@@ -5,7 +5,7 @@ import type { OpportunityListing } from "@/types/opportunity";
 export const hero = {
   eyebrow: "London early access",
   headline: "Discounted treatments from supervised students, open to everyone.",
-  body: "Hair, beauty, aesthetics, nails and SPMU treatments from students training under supervision, starting in London. Photos are never required. Any age, look or skin type.",
+  body: "Hair, beauty, aesthetics, nails and SPMU treatments from students training under supervision, starting in London. No photos are required to join. Any age, look or skin type.",
   dualSidedNote: "LOTACHI connects Chi Chis with training providers who need suitable, reliable models.",
   ctaModel: { label: "Join London Early Access", href: "/models" },
   ctaProvider: { label: "Become a Founding Provider", href: "/providers" },
@@ -15,7 +15,7 @@ export const hero = {
 export const chiChiHowItWorks = {
   eyebrow: "For Chi Chis",
   heading: "How it works, as a Chi Chi.",
-  intro: "A Chi Chi is what we call anyone in the LOTACHI community looking for a treatment opportunity — you're a Chi Chi even before you're matched to a specific one. No photos required, and there's no particular look, age or skin type needed to join.",
+  intro: "A Chi Chi is what we call anyone in the LOTACHI community looking for a treatment opportunity — you're a Chi Chi even before you're matched to a specific one. No photos are required to join, and there's no particular look, age or skin type needed either.",
   steps: [
     { number: "01", title: "Discover", body: "Browse the kind of treatment opportunities available near you — training, assessments, portfolio work and more.", stage: "pilot" as const },
     { number: "02", title: "Check requirements", body: "See who's looking, what's involved, and what's expected before you commit to anything.", stage: "pilot" as const },

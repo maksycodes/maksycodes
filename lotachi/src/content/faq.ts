@@ -47,7 +47,7 @@ export const faqPage = {
     {
       question: "Do I need to be photographed?",
       answer:
-        "No. Photos are never required to join or take part. Some individual opportunities may ask to take photos or video, but that's always a separate request with its own consent — never assumed, and never a condition of being a Chi Chi.",
+        "No. Photos are never required to join or to be a Chi Chi. Some individual opportunities — portfolio or content work, for example — may involve photos as part of what's offered, but that's always made clear upfront and asked for as its own, separate consent from the treatment itself. You're never assumed to agree, and you don't have to apply for any opportunity that doesn't suit you.",
     },
     {
       question: "Do I need to look a certain way?",

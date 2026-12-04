@@ -4,7 +4,7 @@ export const forModelsPage = {
   eyebrow: "For Chi Chis",
   heading: "What being a Chi Chi means.",
   intro:
-    "A Chi Chi is what we call anyone in the LOTACHI community looking for a discounted or free treatment opportunity — you're a Chi Chi from the moment you join, even before you're matched to anything. Taking part in a specific opportunity means receiving a practical training session, assessment, demonstration or portfolio treatment run by a training provider — sometimes for free, sometimes at a reduced price. No photos are required, and there's no particular look, age or skin type needed. Providers need people like you to make practical learning possible.",
+    "A Chi Chi is what we call anyone in the LOTACHI community looking for a discounted or free treatment opportunity — you're a Chi Chi from the moment you join, even before you're matched to anything. Taking part in a specific opportunity means receiving a practical training session, assessment, demonstration or portfolio treatment run by a training provider — sometimes for free, sometimes at a reduced price. No photos are required to join, and there's no particular look, age or skin type needed. Providers need people like you to make practical learning possible.",
   sections: [
     {
       heading: "Why providers need you",
@@ -48,7 +48,7 @@ export const forModelsPage = {
     {
       question: "Do I need to be photographed?",
       answer:
-        "No. Photos are never required to join or take part. Some individual opportunities may ask to take photos or video, but that's always a separate request with its own consent — never assumed, and never a condition of being a Chi Chi.",
+        "No. Photos are never required to join or to be a Chi Chi. Some individual opportunities — portfolio or content work, for example — may involve photos as part of what's offered, but that's always made clear upfront and asked for as its own, separate consent from the treatment itself. You're never assumed to agree, and you don't have to apply for any opportunity that doesn't suit you.",
     },
     {
       question: "Do I need to look a certain way?",
