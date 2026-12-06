@@ -93,7 +93,7 @@ export function OpportunityDiscoverySection() {
         </h2>
       </Container>
 
-      <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:px-8 md:mx-auto md:grid md:max-w-content md:grid-cols-4 md:overflow-visible">
+      <div className="mt-6 flex items-start snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:px-8 md:mx-auto md:grid md:max-w-content md:grid-cols-4 md:overflow-visible">
         {opportunityDiscovery.items.map((item) => (
           <DiscoveryCard key={item.opportunityId} item={item} />
         ))}
