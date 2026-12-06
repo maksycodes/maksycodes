@@ -8,11 +8,23 @@ import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
 import { Field, TextInput, Textarea, Select, CheckboxGroup, RadioGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
 import { Button } from "../ui/Button";
-import { countries } from "@/content/countries";
+import { CountryCombobox, CityField, CountryValue, CityFieldValue, EMPTY_CITY_VALUE } from "./LocationFields";
 import { isLikelyPilotArea } from "@/lib/location";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = providersPage;
+const MAX_LOCATIONS = 5;
+
+type LocationRow = { country: CountryValue; city: CityFieldValue };
+const EMPTY_LOCATION_ROW: LocationRow = { country: null, city: EMPTY_CITY_VALUE };
+
+function rowHasContent(row: LocationRow): boolean {
+  return Boolean(row.country) || Boolean(row.city.city.trim());
+}
+
+function rowIsComplete(row: LocationRow): boolean {
+  return Boolean(row.country) && Boolean(row.city.city.trim());
+}
 
 export function ProviderForm() {
   const [name, setName] = useState("");
@@ -21,8 +33,8 @@ export function ProviderForm() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [website, setWebsite] = useState("");
-  const [country, setCountry] = useState("");
-  const [locations, setLocations] = useState("");
+  const [locationRows, setLocationRows] = useState<LocationRow[]>([EMPTY_LOCATION_ROW]);
+  const [locationErrors, setLocationErrors] = useState<Record<number, string>>({});
   const [providerType, setProviderType] = useState("");
   const [providerTypeOther, setProviderTypeOther] = useState("");
   const [categories, setCategories] = useState<string[]>([]);
@@ -67,6 +79,22 @@ export function ProviderForm() {
     trackEvent("short_notice_selected", { context: "provider", frequency: next });
   }
 
+  function updateRowCountry(index: number, country: CountryValue) {
+    setLocationRows((rows) => rows.map((row, i) => (i === index ? { country, city: EMPTY_CITY_VALUE } : row)));
+  }
+
+  function updateRowCity(index: number, city: CityFieldValue) {
+    setLocationRows((rows) => rows.map((row, i) => (i === index ? { ...row, city } : row)));
+  }
+
+  function addLocationRow() {
+    setLocationRows((rows) => (rows.length >= MAX_LOCATIONS ? rows : [...rows, EMPTY_LOCATION_ROW]));
+  }
+
+  function removeLocationRow(index: number) {
+    setLocationRows((rows) => rows.filter((_, i) => i !== index));
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
 
@@ -76,8 +104,22 @@ export function ProviderForm() {
     if (!organisation.trim()) nextErrors.organisation = "Please enter your organisation.";
     if (!email.trim()) nextErrors.email = "Please enter your email address.";
     else if (!EMAIL_PATTERN.test(email)) nextErrors.email = "Please enter a valid email address.";
-    if (!country) nextErrors.country = form.countryRequiredError;
-    if (!locations.trim()) nextErrors.locations = "Please enter your location(s).";
+
+    const nextLocationErrors: Record<number, string> = {};
+    const contentRows = locationRows.filter(rowHasContent);
+    if (contentRows.length === 0) {
+      nextLocationErrors[0] = form.locationRequiredError;
+    } else {
+      locationRows.forEach((row, index) => {
+        if (rowHasContent(row) && !rowIsComplete(row)) {
+          nextLocationErrors[index] = !row.country ? form.countryRequiredError : form.cityRequiredError;
+        }
+      });
+    }
+    setLocationErrors(nextLocationErrors);
+    if (Object.keys(nextLocationErrors).length > 0) return;
+
+    const completeRows = locationRows.filter(rowIsComplete);
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
@@ -92,8 +134,17 @@ export function ProviderForm() {
         email,
         phone,
         website,
-        country,
-        locations,
+        locations: completeRows.map((row) => ({
+          country_code: row.country?.code ?? "",
+          country_name: row.country?.name ?? "",
+          city: row.city.city,
+          city_geoname_id: row.city.cityId,
+          region: row.city.region,
+          latitude: row.city.latitude,
+          longitude: row.city.longitude,
+          location_data_source: row.city.selectionMethod === "suggested" ? "geonames" : "user_entered",
+          city_selection_method: row.city.selectionMethod || null,
+        })),
         provider_type: providerType,
         provider_type_other: providerTypeOther,
         categories,
@@ -128,7 +179,15 @@ export function ProviderForm() {
   }
 
   if (state === "success") {
-    const inPilotArea = isLikelyPilotArea(country, locations, "");
+    const firstRow = locationRows.find(rowIsComplete);
+    const inPilotArea = isLikelyPilotArea(
+      firstRow?.country?.code ?? "",
+      firstRow?.city.city ?? "",
+      "",
+      firstRow?.city.latitude != null && firstRow?.city.longitude != null
+        ? { latitude: firstRow.city.latitude, longitude: firstRow.city.longitude }
+        : null,
+    );
     return (
       <FormSuccess
         heading={inPilotArea ? form.successHeadingPilotArea : form.successHeadingElsewhere}
@@ -208,39 +267,71 @@ export function ProviderForm() {
               onChange={(e) => setWebsite(e.target.value)}
             />
           </Field>
-          <Field label="Country" htmlFor="provider-country" required error={errors.country}>
-            <Select
-              id="provider-country"
-              name="country"
-              autoComplete="country"
-              value={country}
-              onChange={(e) => setCountry(e.target.value)}
-            >
-              <option value="">Select a country</option>
-              {countries.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.name}
-                </option>
-              ))}
-            </Select>
-          </Field>
         </div>
 
-        <Field
-          label="Operating or training location(s)"
-          htmlFor="provider-locations"
-          required
-          error={errors.locations}
-        >
-          <TextInput
-            id="provider-locations"
-            name="locations"
-            autoComplete="address-level2"
-            placeholder="e.g. Shoreditch, Manchester, or 'multiple UK cities': separate multiple with a comma"
-            value={locations}
-            onChange={(e) => setLocations(e.target.value)}
-          />
-        </Field>
+        <div className="flex flex-col gap-4">
+          <div>
+            <p className="text-sm font-medium text-ink-900">
+              Operating or training location(s)
+              <span aria-hidden="true" className="text-accent">
+                {" "}
+                *
+              </span>
+            </p>
+            <p className="mt-1 text-sm text-ink-500">{form.locationsIntro}</p>
+          </div>
+
+          {locationRows.map((row, index) => (
+            <div key={index} className="rounded-xl border border-ink-100 p-4">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <Field label="Country" htmlFor={`provider-location-${index}-country`} required={index === 0} error={locationErrors[index] === form.countryRequiredError ? locationErrors[index] : undefined}>
+                  <CountryCombobox
+                    id={`provider-location-${index}-country`}
+                    value={row.country}
+                    onChange={(country) => updateRowCountry(index, country)}
+                    placeholder={form.countryPlaceholder}
+                  />
+                </Field>
+                <Field label="Town or city" htmlFor={`provider-location-${index}-city`} required={index === 0} error={locationErrors[index] === form.cityRequiredError ? locationErrors[index] : undefined}>
+                  <CityField
+                    id={`provider-location-${index}-city`}
+                    countryCode={row.country?.code ?? ""}
+                    value={row.city}
+                    onChange={(city) => updateRowCity(index, city)}
+                    notListedLabel={form.cityNotListedLabel}
+                    manualPlaceholder={form.cityManualPlaceholder}
+                    searchAgainLabel={form.citySearchAgainLabel}
+                  />
+                </Field>
+              </div>
+              {locationRows.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => removeLocationRow(index)}
+                  className="mt-3 text-xs text-ink-500 underline underline-offset-2 hover:text-ink-700"
+                >
+                  {form.removeLocationLabel}
+                </button>
+              )}
+            </div>
+          ))}
+
+          {locationErrors[0] === form.locationRequiredError && (
+            <p role="alert" className="text-sm text-red-700">
+              {form.locationRequiredError}
+            </p>
+          )}
+
+          {locationRows.length < MAX_LOCATIONS && (
+            <button
+              type="button"
+              onClick={addLocationRow}
+              className="self-start text-sm font-medium text-accent underline underline-offset-2"
+            >
+              {form.addLocationLabel}
+            </button>
+          )}
+        </div>
 
         <Field label="Provider type" htmlFor="provider-type" optional>
           <Select id="provider-type" name="providerType" value={providerType} onChange={(e) => setProviderType(e.target.value)}>
