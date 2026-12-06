@@ -37,14 +37,49 @@ export const founderHome = {
   cta: { label: "Read more about LOTACHI", href: "/about" },
 };
 
+// Kept as `whereWeAre` (rather than folded into the two blocks below) only
+// because SignupCounter.tsx imports `whereWeAre.signupCountTemplate`
+// directly and is deliberately left untouched — it's real, live
+// Vercel-Blob-backed functionality, not a mockup.
 export const whereWeAre = {
-  eyebrow: "Where we are",
-  heading: "Where we are right now.",
   signupCountTemplate: "{count} Chi Chis have joined early access",
-  stat: "One London college advertised 129 model spaces across 36 sessions in November 2026: a glimpse of the demand Chi Chis can tap into.",
-  // No provider quote yet — add one here (with an `attribution`) once a
-  // real, anonymised quote exists, and wire it back into
-  // WhereWeAreSection.tsx. Deliberately not shipping a placeholder card.
+};
+
+// "Where we are right now" section, split into two editorial blocks shown
+// side by side on desktop (see WhereWeAreSection.tsx): the existing market
+// evidence, and LOTACHI's own current progress. `stats` is an array (not
+// three hardcoded fields) specifically so swapping in real traction
+// metrics later is a one-line data change.
+export const marketOpportunity = {
+  eyebrow: "The opportunity is already here",
+  heading: "A world of beauty opportunities, waiting to be discovered.",
+  intro:
+    "Model opportunities are currently scattered across provider websites, social media and private communities. LOTACHI is building a single, clearer place to discover them.",
+  stats: [
+    { value: "129", label: "Advertised model spaces" },
+    { value: "36", label: "Sessions" },
+    { value: "8 days", label: "One college's advertising window" },
+  ],
+  sourceNote:
+    "Based on model opportunities advertised by one London training college for 17 to 24 November 2026. These are not LOTACHI listings, bookings or confirmed unfilled spaces.",
+};
+
+export const whereWeAreToday = {
+  eyebrow: "Where we are today",
+  heading: "Building something better, together.",
+  body: "We're bringing together our founding Chi Chis, training providers and professional beauty brands ahead of our London pilot.",
+  checklist: [
+    "Early-access registrations open",
+    "Founding provider enquiries open",
+    "Professional brand partnership enquiries open",
+    "Marketplace in development",
+  ],
+  // Reuses the real hero CTA rather than inventing a new destination.
+  cta: hero.ctaModel,
+  // Deliberately no traction numbers here yet (registered Chi Chis, active
+  // providers, placements, brand partnerships). This block is laid out so
+  // a stats row can be added here once those are real and non-zero — see
+  // WhereWeAreSection.tsx.
 };
 
 // Illustrative only — not live opportunities. Every card using this data
