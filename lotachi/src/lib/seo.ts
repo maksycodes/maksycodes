@@ -23,7 +23,7 @@ export function pageMetadata(path: string, title: string, description: string): 
   // template automatically; openGraph/twitter titles don't, so brand it
   // the same way here (skipping it for the homepage title, which already
   // includes the brand name).
-  const socialTitle = title.includes(siteConfig.name) ? title : `${title} — ${siteConfig.name}`;
+  const socialTitle = title.includes(siteConfig.name) ? title : `${title}: ${siteConfig.name}`;
 
   return {
     title,

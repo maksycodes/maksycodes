@@ -9,7 +9,7 @@ import { siteConfig } from "@/content/global";
 // never depends on an external font fetch — see the next/font Google Fonts
 // flake this codebase already works around in layout.tsx; this file
 // deliberately uses only ImageResponse's built-in font.
-export const alt = `${siteConfig.name} — ${siteConfig.tagline}`;
+export const alt = `${siteConfig.name}: ${siteConfig.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

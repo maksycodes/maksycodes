@@ -13,7 +13,7 @@ import { FounderSection } from "@/components/home/FounderSection";
 import { EarlyAccessSection } from "@/components/home/EarlyAccessSection";
 import { Footer } from "@/components/Footer";
 
-export const metadata = pageMetadata("/", `${siteConfig.name} — ${siteConfig.tagline}`, siteConfig.description);
+export const metadata = pageMetadata("/", `${siteConfig.name}: ${siteConfig.tagline}`, siteConfig.description);
 
 export default function Home() {
   return (

@@ -167,7 +167,7 @@ export function CheckboxGroup({
           className="mt-3"
           name={`${name}Other`}
           placeholder="Please specify"
-          aria-label={`${legend} — please specify "Other"`}
+          aria-label={`${legend}: please specify "Other"`}
           value={otherValue ?? ""}
           onChange={(e) => onOtherChange(e.target.value)}
         />
@@ -254,7 +254,7 @@ export function RadioGroup({
           className="mt-3"
           name={`${name}Other`}
           placeholder="Please specify"
-          aria-label={`${legend} — please specify "Other"`}
+          aria-label={`${legend}: please specify "Other"`}
           value={otherValue ?? ""}
           onChange={(e) => onOtherChange(e.target.value)}
         />

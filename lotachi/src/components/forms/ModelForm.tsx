@@ -175,7 +175,7 @@ export function ModelForm() {
       <FormSection
         step={2}
         title="What you're looking for"
-        description="Helps us match you to opportunities that actually suit you — you can update this later."
+        description="Helps us match you to opportunities that actually suit you. You can update this later."
       >
         <RadioGroup
           legend="How far are you willing to travel?"
@@ -243,7 +243,7 @@ export function ModelForm() {
       <FormSection
         step={3}
         title="Confirm & consent"
-        description="Treatment suitability, consent, supervision and clinical decisions always stay with the provider, not LOTACHI — and any photo/video consent is always asked separately from treatment consent."
+        description="Treatment suitability, consent, supervision and clinical decisions always stay with the provider, not LOTACHI, and any photo/video consent is always asked separately from treatment consent."
       >
         <div className="flex flex-col gap-3">
           <Checkbox id="model-age" checked={ageConfirmed} onChange={setAgeConfirmed} required>

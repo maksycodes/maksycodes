@@ -17,7 +17,7 @@ export function OpportunityCard({ opportunity }: { opportunity: OpportunityListi
         </div>
         <p className="flex items-center gap-1.5 text-xs font-medium text-accent-dark">
           <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-          Illustrative example — not a live listing
+          Illustrative example, not a live listing
         </p>
       </div>
       <h3 className="text-lg font-semibold text-ink-900">{opportunity.title}</h3>
@@ -92,7 +92,7 @@ export function OpportunityCard({ opportunity }: { opportunity: OpportunityListi
                 </p>
                 <p className="mt-1 text-ink-500">
                   {opportunity.media.requiresSeparateConsent
-                    ? "This is asked for as separate media consent — agreeing to the treatment does not mean agreeing to this."
+                    ? "This is asked for as separate media consent. Agreeing to the treatment does not mean agreeing to this."
                     : ""}
                 </p>
               </>

@@ -100,7 +100,7 @@ export const faqPage = {
     },
     {
       question: "Does LOTACHI replace our existing booking software?",
-      answer: "No. LOTACHI is focused on helping you find and reach suitable models — not on replacing your booking or practice-management system.",
+      answer: "No. LOTACHI is focused on helping you find and reach suitable models, not on replacing your booking or practice-management system.",
     },
     {
       question: "Can we use LOTACHI only for difficult-to-fill appointments?",
@@ -130,7 +130,7 @@ export const faqPage = {
     },
     {
       question: "How much will it cost?",
-      answer: "No subscription and no set-up cost. During the pilot you tell us what you need, we recruit and match Chi Chis for you, and a successful-fill fee applies only once a LOTACHI-recruited Chi Chi has attended and you've confirmed it. The fee is set out in a short pilot agreement with you before we start, and may differ for standard and urgent or hard-to-fill requirements. Chi Chis pay you directly for any priced opportunity — LOTACHI doesn't handle treatment payments during the pilot. Pilot places are limited, and pricing for the wider platform will be set separately, based on what we learn.",
+      answer: "No subscription and no set-up cost. During the pilot you tell us what you need, we recruit and match Chi Chis for you, and a successful-fill fee applies only once a LOTACHI-recruited Chi Chi has attended and you've confirmed it. The fee is set out in a short pilot agreement with you before we start, and may differ for standard and urgent or hard-to-fill requirements. Chi Chis pay you directly for any priced opportunity. LOTACHI doesn't handle treatment payments during the pilot. Pilot places are limited, and pricing for the wider platform will be set separately, based on what we learn.",
     },
     {
       question: "Do Chi Chis pay LOTACHI or us?",

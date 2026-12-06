@@ -87,7 +87,7 @@ export function CookieConsent() {
       <button
         type="button"
         onClick={() => setExpanded(true)}
-        aria-label="Cookie choices — tap to accept, reject or manage"
+        aria-label="Cookie choices: tap to accept, reject or manage"
         className="fixed bottom-3 right-3 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-ink-200 bg-white shadow-lg transition-colors hover:border-ink-400 motion-safe:animate-rise-in sm:bottom-4 sm:right-4"
       >
         <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
@@ -104,7 +104,7 @@ export function CookieConsent() {
       {!showPreferences ? (
         <>
           <p className="text-xs text-ink-600 sm:text-sm">
-            We use cookies to run this site and, with your permission, to understand how it&apos;s used — see our{" "}
+            We use cookies to run this site and, with your permission, to understand how it&apos;s used. See our{" "}
             <Link href="/cookies" className="text-accent underline underline-offset-2">
               Cookie Policy
             </Link>
@@ -168,7 +168,7 @@ export function CookieConsent() {
               <span>
                 <span className="block text-sm font-medium text-ink-900">Marketing</span>
                 <span className="block text-sm text-ink-500">
-                  Not currently used on this site — there is nothing to enable yet.
+                  Not currently used on this site; there is nothing to enable yet.
                 </span>
               </span>
               <input
