@@ -14,6 +14,7 @@ export function BeautyMeetsOpportunitySection() {
       <h2 className="font-serif text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
         {beautyMeetsOpportunity.heading}
       </h2>
+      <p className="mt-2 max-w-xl text-ink-600">{beautyMeetsOpportunity.subheading}</p>
 
       <div className="mt-8 flex flex-col gap-4 md:flex-row">
         <div className="flex-1 overflow-hidden rounded-[1.25rem] bg-white shadow-sm">

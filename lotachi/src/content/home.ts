@@ -270,9 +270,14 @@ export const opportunityDiscovery = {
 
 export const beautyMeetsOpportunity = {
   heading: "Beauty meets opportunity",
+  // A friend testing the site flagged that "Chi Chi" means nothing to a
+  // first-time visitor, so this card's own body now defines it inline
+  // rather than assuming the term is already understood by the time
+  // someone reaches this section.
+  subheading: "A Chi Chi is anyone looking for free or discounted treatments. If that's you, keep reading.",
   chiChis: {
     title: "For Chi Chis",
-    body: "Discover more. Spend less.",
+    body: "That's you, if you're looking for free or discounted treatments. Discover more. Spend less.",
     cta: { label: "Become a Chi Chi", href: "/for-models" },
     image: {
       src: "/home/audience-chi-chis.jpg",
