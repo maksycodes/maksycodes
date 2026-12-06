@@ -8,7 +8,15 @@ import { getUtmParams, trackEvent } from "@/lib/analytics";
 import { isLikelyPilotArea } from "@/lib/location";
 import Link from "next/link";
 import { Field, TextInput, CheckboxGroup, RadioGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
-import { CountryCombobox, CityField, CountryValue, CityFieldValue, EMPTY_CITY_VALUE } from "./LocationFields";
+import {
+  CountryCombobox,
+  CityField,
+  MultiCityField,
+  CountryValue,
+  CityFieldValue,
+  PreferredLocation,
+  EMPTY_CITY_VALUE,
+} from "./LocationFields";
 import { Button } from "../ui/Button";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -21,7 +29,7 @@ export function ModelForm() {
   const [country, setCountry] = useState<CountryValue>(null);
   const [cityValue, setCityValue] = useState<CityFieldValue>(EMPTY_CITY_VALUE);
   const [postcode, setPostcode] = useState("");
-  const [preferredLocations, setPreferredLocations] = useState("");
+  const [preferredLocations, setPreferredLocations] = useState<PreferredLocation[]>([]);
   const [travel, setTravel] = useState("");
   const [categories, setCategories] = useState<string[]>([]);
   const [categoriesOther, setCategoriesOther] = useState("");
@@ -112,7 +120,13 @@ export function ModelForm() {
           cityValue.selectionMethod === "suggested" ? "geonames" : cityValue.selectionMethod === "manual" ? "user_entered" : "",
         city_selection_method: cityValue.selectionMethod || null,
         postcode,
-        preferred_locations: preferredLocations,
+        preferred_locations: preferredLocations.map((p) => ({
+          city: p.label,
+          city_geoname_id: p.cityId,
+          region: p.region,
+          latitude: p.latitude,
+          longitude: p.longitude,
+        })),
         travel_distance: travel,
         categories,
         categories_other: categoriesOther,
@@ -229,13 +243,22 @@ export function ModelForm() {
           </Field>
         </div>
 
-        <Field label="Preferred appointment areas — where you'd attend an opportunity" htmlFor="model-preferred-locations" optional>
-          <TextInput
+        <Field
+          label="Preferred appointment areas — where you'd attend an opportunity"
+          htmlFor="model-preferred-locations"
+          optional
+        >
+          <MultiCityField
             id="model-preferred-locations"
-            name="preferredLocations"
-            placeholder="e.g. specific neighbourhoods or towns, if different from where you live"
-            value={preferredLocations}
-            onChange={(e) => setPreferredLocations(e.target.value)}
+            countryCode={country?.code ?? ""}
+            values={preferredLocations}
+            onChange={setPreferredLocations}
+            notListedLabel={form.preferredLocationsNotListedLabel}
+            manualPlaceholder={form.preferredLocationsManualPlaceholder}
+            searchPlaceholder={form.preferredLocationsSearchPlaceholder}
+            searchAgainLabel={form.preferredLocationsSearchAgainLabel}
+            addLabel={form.preferredLocationsAddLabel}
+            removeLabel={form.preferredLocationsRemoveLabel}
           />
         </Field>
       </FormSection>

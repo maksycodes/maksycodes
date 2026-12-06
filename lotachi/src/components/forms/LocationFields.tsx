@@ -241,3 +241,133 @@ export function CityField({
     />
   );
 }
+
+export type PreferredLocation = {
+  label: string;
+  cityId: string | null;
+  region: string | null;
+  latitude: number | null;
+  longitude: number | null;
+};
+
+// A tag-style "add several places" field built on the same city search: each
+// pick (or manual entry) is appended to `values` and the input immediately
+// clears so another can be added, rather than replacing a single selection
+// the way CityField does.
+export function MultiCityField({
+  id,
+  countryCode,
+  values,
+  onChange,
+  notListedLabel,
+  manualPlaceholder,
+  searchPlaceholder,
+  addLabel = "Add",
+  searchAgainLabel,
+  removeLabel = "Remove",
+}: {
+  id: string;
+  countryCode: string;
+  values: PreferredLocation[];
+  onChange: (values: PreferredLocation[]) => void;
+  notListedLabel: string;
+  manualPlaceholder?: string;
+  searchPlaceholder?: string;
+  addLabel?: string;
+  searchAgainLabel: string;
+  removeLabel?: string;
+}) {
+  const [draft, setDraft] = useState<CityFieldValue>(EMPTY_CITY_VALUE);
+
+  function addValue(entry: PreferredLocation) {
+    const alreadyAdded = values.some((v) =>
+      entry.cityId ? v.cityId === entry.cityId : v.label.toLowerCase() === entry.label.toLowerCase(),
+    );
+    if (!alreadyAdded) onChange([...values, entry]);
+    setDraft(EMPTY_CITY_VALUE);
+  }
+
+  function handleManualAdd() {
+    if (!draft.city.trim()) return;
+    addValue({ label: draft.city.trim(), cityId: null, region: null, latitude: null, longitude: null });
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      {values.length > 0 && (
+        <ul className="flex flex-wrap gap-2">
+          {values.map((v, index) => (
+            <li
+              key={`${v.cityId ?? v.label}-${index}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-paper-muted px-3 py-1.5 text-sm text-ink-700"
+            >
+              {v.label}
+              <button
+                type="button"
+                onClick={() => onChange(values.filter((_, i) => i !== index))}
+                aria-label={`${removeLabel}: ${v.label}`}
+                className="text-ink-400 hover:text-ink-700"
+              >
+                ×
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {draft.selectionMethod === "manual" ? (
+        <div className="flex flex-col gap-1.5">
+          <div className="flex gap-2">
+            <input
+              id={id}
+              name={id}
+              placeholder={manualPlaceholder}
+              value={draft.city}
+              onChange={(e) => setDraft({ ...EMPTY_CITY_VALUE, city: e.target.value, selectionMethod: "manual" })}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleManualAdd();
+                }
+              }}
+              className="w-full rounded-lg border border-ink-200 bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            />
+            <button
+              type="button"
+              onClick={handleManualAdd}
+              className="shrink-0 rounded-lg border border-ink-300 px-4 py-2.5 text-sm font-medium text-ink-700 hover:border-ink-500"
+            >
+              {addLabel}
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={() => setDraft(EMPTY_CITY_VALUE)}
+            className="self-start text-xs text-accent underline underline-offset-2"
+          >
+            {searchAgainLabel}
+          </button>
+        </div>
+      ) : (
+        <CityCombobox
+          id={id}
+          countryCode={countryCode}
+          value={null}
+          onSelect={(suggestion) =>
+            suggestion &&
+            addValue({
+              label: suggestion.region ? `${suggestion.name}, ${suggestion.region}` : suggestion.name,
+              cityId: suggestion.id,
+              region: suggestion.region,
+              latitude: suggestion.latitude,
+              longitude: suggestion.longitude,
+            })
+          }
+          onManualSelect={() => setDraft({ ...EMPTY_CITY_VALUE, selectionMethod: "manual" })}
+          manualOptionLabel={notListedLabel}
+          placeholder={searchPlaceholder}
+        />
+      )}
+    </div>
+  );
+}
