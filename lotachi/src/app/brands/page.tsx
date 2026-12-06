@@ -29,12 +29,12 @@ export default function BrandsPage() {
             <div className="overflow-hidden rounded-3xl">
               <Image
                 src="/brands/hero.jpg"
-                alt="A makeup artist demonstrating a lip-color application on a model during a product workshop"
+                alt="An arrangement of unbranded skincare and cosmetic product bottles and jars"
                 width={1600}
-                height={1140}
+                height={2400}
                 priority
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className="h-[280px] w-full object-cover sm:h-[360px] md:h-[420px]"
+                className="h-[280px] w-full object-cover object-bottom sm:h-[360px] md:h-[420px]"
               />
             </div>
           </div>
