@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { aboutPage } from "@/content/about";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { Section } from "@/components/ui/Section";
+import { Section, Eyebrow } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { LinkButton } from "@/components/ui/Button";
 import { TikTokEmbed } from "@/components/about/TikTokEmbed";
@@ -161,16 +161,30 @@ export default function AboutPage() {
           </div>
         </Section>
 
-        {/* Vision and current stage, kept brief and towards the end */}
-        <Section ariaLabel="Vision and current stage" className="border-t border-ink-100 bg-paper-muted">
-          <div className="mx-auto grid max-w-2xl gap-8 sm:grid-cols-2">
+        {/* Vision and current stage, towards the end */}
+        <Section ariaLabel="Vision and current stage" className="!py-14 border-t border-ink-100 bg-paper-muted sm:!py-20">
+          <div className="mx-auto grid max-w-4xl gap-10 sm:grid-cols-2 sm:gap-14">
             <div>
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-400">{aboutPage.vision.heading}</h2>
-              <p className="mt-2 text-sm text-ink-600">{aboutPage.vision.body}</p>
+              <Eyebrow>{aboutPage.vision.eyebrow}</Eyebrow>
+              <h2 className="mt-2 font-serif text-xl font-semibold text-ink-900 sm:text-2xl">
+                {aboutPage.vision.heading}
+              </h2>
+              <div className="mt-4 flex flex-col gap-3 text-sm text-ink-600">
+                {aboutPage.vision.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
             </div>
             <div>
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-400">{aboutPage.stage.heading}</h2>
-              <p className="mt-2 text-sm text-ink-600">{aboutPage.stage.body}</p>
+              <Eyebrow>{aboutPage.stage.eyebrow}</Eyebrow>
+              <h2 className="mt-2 font-serif text-xl font-semibold text-ink-900 sm:text-2xl">
+                {aboutPage.stage.heading}
+              </h2>
+              <div className="mt-4 flex flex-col gap-3 text-sm text-ink-600">
+                {aboutPage.stage.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
             </div>
           </div>
         </Section>

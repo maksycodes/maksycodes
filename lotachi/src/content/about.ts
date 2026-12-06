@@ -118,18 +118,28 @@ export const aboutPage = {
     standardCta: { label: "Read the Model Care Standard", href: "/standards" },
   },
   vision: {
-    heading: "The longer-term vision",
-    body: "To build the infrastructure that connects practical learning opportunities with the people needed to make them possible, starting with hair, beauty and aesthetics, and designed to extend into other areas of practical training over time.",
+    eyebrow: "Our vision",
+    heading: "A more connected beauty industry.",
+    body: [
+      "Our ambition is to become the trusted connection between people seeking beauty opportunities and the professionals, educators and brands that create them.",
+      "Starting with hair, beauty and aesthetics, we envision a more connected industry where discovering opportunities, finding the right people and coordinating practical training becomes simpler for everyone.",
+      "Over time, LOTACHI aims to develop the technology, partnerships and infrastructure to support this ecosystem, with the potential to extend into other areas of practical training.",
+    ],
   },
   stage: {
-    heading: "Where things stand today",
-    body: "LOTACHI is early stage and not yet trading. We're building waitlists of interested Chi Chis and providers, speaking directly with providers about how recruitment works today, and using that to shape the platform before building it further.",
+    eyebrow: "Where we are today",
+    heading: "Building it together.",
+    body: [
+      "We're building LOTACHI with the people it's designed to serve. Through first-hand industry experience, conversations with training providers and research into how recruitment works today, we're shaping the platform around real needs.",
+      "We've written our Model Care Standard and are now welcoming founding Chi Chis, providers and prospective brand partners as we prepare for our London pilot.",
+      "LOTACHI is currently in early access. The marketplace is not yet live.",
+    ],
   },
   closing: {
     body: "Beauty and self-care mean different things to different people. For me, it became part of reconnecting with myself. My hope is that LOTACHI makes it a little easier for others to discover what beauty means to them too.",
     tagline: "Discover treatments. Find your next opportunity. Save on beauty.",
     welcome: "Welcome to LOTACHI.",
-    signoff: "Amaka Ananti, Founder",
+    signoff: "Amaka Ananti — Founder, LOTACHI",
   },
   cta: {
     model: { label: "Join London Early Access", href: "/models" },
