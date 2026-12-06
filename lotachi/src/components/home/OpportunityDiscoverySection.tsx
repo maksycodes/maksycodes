@@ -17,15 +17,17 @@ function DiscoveryCard({
   if (!opportunity) return null;
 
   return (
-    <div className="flex w-[78%] shrink-0 flex-col overflow-hidden rounded-[1.25rem] bg-white shadow-sm snap-start md:w-auto">
-      <Image
-        src={item.image.src}
-        alt={item.image.alt}
-        width={item.image.width}
-        height={item.image.height}
-        sizes="(min-width: 768px) 25vw, 78vw"
-        className="h-52 w-full object-cover sm:h-60"
-      />
+    <div className="flex w-[78%] shrink-0 flex-col rounded-[1.25rem] bg-white shadow-sm snap-start md:w-auto">
+      <div className="overflow-hidden rounded-t-[1.25rem]">
+        <Image
+          src={item.image.src}
+          alt={item.image.alt}
+          width={item.image.width}
+          height={item.image.height}
+          sizes="(min-width: 768px) 25vw, 78vw"
+          className="h-52 w-full object-cover sm:h-60"
+        />
+      </div>
       <div className="flex flex-1 flex-col gap-1 p-5">
         <p className="flex items-center gap-1.5 text-xs font-medium text-accent-dark">
           <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
@@ -37,42 +39,45 @@ function DiscoveryCard({
         </p>
         <div className="mt-3 flex items-center justify-between">
           <span className="text-base font-semibold text-ink-900">{opportunity.modelPrice}</span>
-          <details className="group relative">
-            <summary className="cursor-pointer list-none text-sm font-semibold text-accent-dark [&::-webkit-details-marker]:hidden">
-              View details <span aria-hidden="true">→</span>
-            </summary>
-            <div className="absolute right-0 z-10 mt-3 w-72 max-w-[80vw] rounded-2xl border border-ink-100 bg-white p-5 text-sm text-ink-600 shadow-lg motion-safe:group-open:animate-rise-in">
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-400">Who performs it</h4>
-                <p className="mt-1">{opportunity.performedBy}</p>
-                <p className="mt-1 text-ink-500">{opportunity.supervision}</p>
-              </div>
-              <div className="mt-3">
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-400">Eligibility</h4>
-                <ul className="mt-1 flex flex-col gap-1">
-                  {opportunity.eligibility.map((rule) => (
-                    <li key={rule} className="flex gap-2">
-                      <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-ink-400" />
-                      <span>{rule}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-3">
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-400">Aftercare</h4>
-                <p className="mt-1">
-                  {opportunity.aftercareProvided
-                    ? "Written aftercare from the provider is attached once your booking is complete, along with how to contact them afterwards."
-                    : "No specific aftercare applies to this opportunity."}
-                </p>
-              </div>
-              <div className="mt-3">
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-400">Cancellations</h4>
-                <p className="mt-1">{opportunity.cancellationPolicy}</p>
-              </div>
-            </div>
-          </details>
         </div>
+        <details className="group mt-2">
+          <summary className="cursor-pointer list-none text-sm font-semibold text-accent-dark [&::-webkit-details-marker]:hidden">
+            View details{" "}
+            <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">
+              →
+            </span>
+          </summary>
+          <div className="mt-4 flex flex-col gap-3 border-t border-ink-100 pt-4 text-sm text-ink-600 motion-safe:group-open:animate-rise-in">
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-400">Who performs it</h4>
+              <p className="mt-1">{opportunity.performedBy}</p>
+              <p className="mt-1 text-ink-500">{opportunity.supervision}</p>
+            </div>
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-400">Eligibility</h4>
+              <ul className="mt-1 flex flex-col gap-1">
+                {opportunity.eligibility.map((rule) => (
+                  <li key={rule} className="flex gap-2">
+                    <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-ink-400" />
+                    <span>{rule}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-400">Aftercare</h4>
+              <p className="mt-1">
+                {opportunity.aftercareProvided
+                  ? "Written aftercare from the provider is attached once your booking is complete, along with how to contact them afterwards."
+                  : "No specific aftercare applies to this opportunity."}
+              </p>
+            </div>
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-400">Cancellations</h4>
+              <p className="mt-1">{opportunity.cancellationPolicy}</p>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   );
