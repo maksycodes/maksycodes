@@ -1,6 +1,6 @@
 export const contactPage = {
   metaTitle: "Contact",
-  metaDescription: "Get in touch with LOTACHI — general, provider, model and partnership enquiries.",
+  metaDescription: "Get in touch with LOTACHI: general, provider, model and partnership enquiries.",
   eyebrow: "Contact",
   heading: "Get in touch",
   body: "Use the form below for any enquiry, or email us directly. Provider enquiries go to a dedicated inbox.",
@@ -14,11 +14,11 @@ export const contactPage = {
   partnerships: {
     id: "partnerships",
     heading: "Partnerships",
-    body: "Interested in partnering with LOTACHI — as an organisation, association, publication or platform? Select 'Partnership enquiry' in the form above and tell us a little about what you have in mind.",
+    body: "Interested in partnering with LOTACHI as an organisation, association, publication or platform? Select 'Partnership enquiry' in the form above and tell us a little about what you have in mind.",
   },
   feedback: {
     id: "feedback",
     heading: "Help shape LOTACHI",
-    body: "We're building LOTACHI in the open. If you've got feedback, ideas or things that confused you, we'd like to hear them — select 'Feedback' in the form above.",
+    body: "We're building LOTACHI in the open. If you've got feedback, ideas or things that confused you, we'd like to hear them. Select 'Feedback' in the form above.",
   },
 };

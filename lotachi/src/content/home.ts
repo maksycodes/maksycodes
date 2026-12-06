@@ -16,9 +16,9 @@ export const hero = {
 export const chiChiHowItWorks = {
   eyebrow: "For Chi Chis",
   heading: "How it works, as a Chi Chi.",
-  intro: "A Chi Chi is what we call anyone in the LOTACHI community looking for a treatment opportunity — you're a Chi Chi even before you're matched to a specific one. No photos are required to join, and there's no particular look, age or skin type needed either.",
+  intro: "A Chi Chi is what we call anyone in the LOTACHI community looking for a treatment opportunity. You're a Chi Chi even before you're matched to a specific one. No photos are required to join, and there's no particular look, age or skin type needed either.",
   steps: [
-    { number: "01", title: "Discover", body: "Browse the kind of treatment opportunities available near you — training, assessments, portfolio work and more.", stage: "pilot" as const },
+    { number: "01", title: "Discover", body: "Browse the kind of treatment opportunities available near you: training, assessments, portfolio work and more.", stage: "pilot" as const },
     { number: "02", title: "Check requirements", body: "See who's looking, what's involved, and what's expected before you commit to anything.", stage: "pilot" as const },
     { number: "03", title: "Join or express interest", body: "Full in-platform booking is coming with the LOTACHI marketplace. Today, join early access and we'll be in touch about relevant opportunities.", stage: "future" as const },
     { number: "04", title: "Attend", body: "Turn up, take part, and get the aftercare and contact details the provider has given you.", stage: "pilot" as const },
@@ -42,7 +42,7 @@ export const whyModels = {
 export const providerProblem = {
   eyebrow: "The provider problem",
   heading: "Still finding models through WhatsApp, Instagram, spreadsheets and old databases?",
-  body: "Most providers recruit models the same fragmented way: a post here, a message there, a spreadsheet nobody keeps up to date. It works until it doesn't — an unsuitable enquiry, a specialist requirement nobody in your database fits, a cancellation the night before a session.",
+  body: "Most providers recruit models the same fragmented way: a post here, a message there, a spreadsheet nobody keeps up to date. It works until it doesn't: an unsuitable enquiry, a specialist requirement nobody in your database fits, a cancellation the night before a session.",
   points: [
     { label: "Unsuitable enquiries", body: "Hours spent replying to people who were never going to be a fit." },
     { label: "Difficult-to-fill requirements", body: "Specific hair, skin or treatment needs your usual channels rarely cover." },
@@ -50,7 +50,7 @@ export const providerProblem = {
     { label: "Staff time", body: "Recruiting models manually instead of running your business." },
     { label: "Fragmented communication", body: "Enquiries scattered across DMs, group chats and inboxes with no shared record." },
   ],
-  positioning: "LOTACHI is being built as the model recruitment and workflow layer that sits alongside how you already run training — not another database to maintain, but a way to reach more of the right people, faster.",
+  positioning: "LOTACHI is being built as the model recruitment and workflow layer that sits alongside how you already run training: not another database to maintain, but a way to reach more of the right people, faster.",
 };
 
 export const whyProviders = {
@@ -62,7 +62,7 @@ export const whyProviders = {
     "Being built to match more precisely against your requirements",
     "Support with last-minute or difficult-to-fill appointments during the pilot",
     "Aiming to reduce repetitive admin",
-    "A pool of returning models — planned for later",
+    "A pool of returning models, planned for later",
     "Eventually, more systematic management of model opportunities",
   ],
   cta: { label: "Become a Founding Provider", href: "/providers" },
@@ -71,23 +71,23 @@ export const whyProviders = {
 export const founderHome = {
   eyebrow: "Who we are",
   heading: "Founded by Amaka Ananti.",
-  body: "LOTACHI is being built from first-hand experience of the fragmented way model opportunities are currently discovered and managed — after taking part in them herself, and hearing the same story from tutors, academies, clinics and salons.",
+  body: "LOTACHI is being built from first-hand experience of the fragmented way model opportunities are currently discovered and managed, after taking part in them herself, and hearing the same story from tutors, academies, clinics and salons.",
   photo: { src: "/founder-amaka.jpg", alt: "Amaka Ananti, founder of LOTACHI" },
   linkedinUrl: "https://uk.linkedin.com/in/amaka-ananti",
-  tradingStatus: "LOTACHI is not yet trading — pre-launch.",
+  tradingStatus: "LOTACHI is not yet trading, pre-launch.",
   cta: { label: "Read more about LOTACHI", href: "/about" },
 };
 
 export const trust = {
   eyebrow: "Trust & safety",
-  heading: "What LOTACHI does — and what it doesn't.",
+  heading: "What LOTACHI does, and what it doesn't.",
   statement:
     "LOTACHI helps people discover and connect with opportunities. Treatment suitability, consent, supervision and clinical decisions remain the responsibility of the relevant provider or qualified professional.",
   corePoints: [
-    "LOTACHI is not the treatment or training provider — that responsibility sits with the provider you connect with.",
+    "LOTACHI is not the treatment or training provider; that responsibility sits with the provider you connect with.",
     "LOTACHI does not make clinical suitability decisions, and never infers suitability from photos or appearance.",
     "Providers remain responsible for consultation, consent, supervision, delivery and aftercare.",
-    "Photo/video consent is always requested separately from treatment consent — never combined.",
+    "Photo/video consent is always requested separately from treatment consent, never combined.",
     "Providers will be required to meet LOTACHI's onboarding requirements for their service and location.",
   ],
   moreLink: { label: "Read the full trust & safety detail", href: "/safety" },
@@ -99,9 +99,9 @@ export const transparency = {
   heading: "Taking part can mean different things at different providers.",
   message: "Know what you're agreeing to before you book.",
   intro:
-    "What taking part involves varies a lot — who performs the service, how it's priced, whether photos are taken and what they're used for, what aftercare looks like. LOTACHI's goal is to make those differences clear on every listing, before you book, not after.",
+    "What taking part involves varies a lot: who performs the service, how it's priced, whether photos are taken and what they're used for, what aftercare looks like. LOTACHI's goal is to make those differences clear on every listing, before you book, not after.",
   fields: [
-    { label: "Why a Chi Chi is needed", body: "Training, assessment, demonstration, portfolio, content creation and more — shown plainly, not left for you to guess." },
+    { label: "Why a Chi Chi is needed", body: "Training, assessment, demonstration, portfolio, content creation and more, shown plainly, not left for you to guess." },
     { label: "Who performs it, and supervision", body: "Whether it's a student, newly qualified practitioner or experienced professional, and how they're supervised." },
     { label: "Pricing", body: "The discounted or free treatment price, and a comparable standard price where the provider has given one." },
     { label: "Duration and eligibility", body: "How long to expect, and any requirements the provider has set." },
@@ -110,17 +110,17 @@ export const transparency = {
   ],
   mediaDistinction: {
     heading: "Treatment consent and media consent are not the same thing.",
-    body: "Agreeing to a treatment or training session is separate from agreeing to be photographed or filmed. Where a provider wants to take photos or video, that's always asked for as its own, separate consent — never bundled in with anything else.",
+    body: "Agreeing to a treatment or training session is separate from agreeing to be photographed or filmed. Where a provider wants to take photos or video, that's always asked for as its own, separate consent, never bundled in with anything else.",
   },
   appearanceNote:
-    "Providers can state which hair types, skin types or other characteristics they're specifically seeking or equipped to work with. LOTACHI does not infer whether you're suitable for an opportunity from photos or appearance alone — that's for the provider to assess directly.",
+    "Providers can state which hair types, skin types or other characteristics they're specifically seeking or equipped to work with. LOTACHI does not infer whether you're suitable for an opportunity from photos or appearance alone; that's for the provider to assess directly.",
 };
 
 export const whereWeAre = {
   eyebrow: "Where we are",
   heading: "Where we are right now.",
   signupCountTemplate: "{count} Chi Chis have joined early access",
-  stat: "One London college advertised 129 model spaces across 36 sessions in November 2026 — a glimpse of the demand Chi Chis can tap into.",
+  stat: "One London college advertised 129 model spaces across 36 sessions in November 2026: a glimpse of the demand Chi Chis can tap into.",
   // No provider quote yet — add one here (with an `attribution`) once a
   // real, anonymised quote exists, and wire it back into
   // WhereWeAreSection.tsx. Deliberately not shipping a placeholder card.
@@ -151,7 +151,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     id: "example-hair-urgent-colour",
     category: "Hair",
     subcategory: "Balayage",
-    title: "Urgent training session — balayage colour correction",
+    title: "Urgent training session: balayage colour correction",
     location: "London",
     reason: "Training",
     performedBy: "Final-stage hairdressing student",
@@ -161,17 +161,17 @@ export const exampleOpportunities: OpportunityListing[] = [
     comparablePrice: "£85–£120 at standard salon rate",
     durationMinutes: 180,
     eligibility: ["Hair not chemically coloured within the last 4 weeks"],
-    modelCharacteristicsSought: "Looking for a range of hair types and lengths — ask if you're unsure whether yours fits",
+    modelCharacteristicsSought: "Looking for a range of hair types and lengths, ask if you're unsure whether yours fits",
     media: { photosOrVideoTaken: true, usage: ["Training records", "Portfolio"], faceIdentifiable: false, requiresSeparateConsent: true },
     aftercareProvided: true,
-    cancellationPolicy: "This slot is last-minute — please only apply if you can definitely attend",
+    cancellationPolicy: "This slot is last-minute, please only apply if you can definitely attend",
     notice: "Tomorrow",
   },
   {
     id: "example-beauty-chemical-peel",
     category: "Beauty",
     subcategory: "Chemical peel",
-    title: "Free training session — chemical peel",
+    title: "Free training session: chemical peel",
     location: "London",
     reason: "Training",
     performedBy: "Beauty therapy student",
@@ -191,7 +191,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     id: "example-aesthetics-lip-filler",
     category: "Aesthetics",
     subcategory: "Russian lip filler",
-    title: "Discounted training session — Russian lip filler",
+    title: "Discounted training session: Russian lip filler",
     location: "London",
     reason: "Training",
     performedBy: "Aesthetics practitioner in training",
@@ -211,7 +211,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     id: "example-aesthetics-microneedling",
     category: "Aesthetics",
     subcategory: "Microneedling",
-    title: "Free training session — microneedling",
+    title: "Free training session: microneedling",
     location: "London",
     reason: "Training",
     performedBy: "Aesthetics practitioner in training",
@@ -231,7 +231,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     id: "example-nails-newly-qualified",
     category: "Nails",
     subcategory: "BIAB",
-    title: "Newly qualified practitioner — BIAB application on hands",
+    title: "Newly qualified practitioner: BIAB application on hands",
     location: "London",
     reason: "Newly qualified practitioner",
     performedBy: "Newly qualified nail technician",
@@ -251,7 +251,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     id: "example-spmu-portfolio-brows",
     category: "SPMU",
     subcategory: "Nanoblading",
-    title: "Portfolio session — nanobladed brows",
+    title: "Portfolio session: nanobladed brows",
     location: "London",
     reason: "Portfolio",
     performedBy: "Newly qualified SPMU practitioner",
@@ -264,7 +264,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     modelCharacteristicsSought: "Looking for a range of brow shapes and skin tones for portfolio variety",
     media: { photosOrVideoTaken: true, usage: ["Portfolio", "Social media"], faceIdentifiable: true, requiresSeparateConsent: true },
     aftercareProvided: true,
-    cancellationPolicy: "This slot is last-minute — please only apply if you can definitely attend",
+    cancellationPolicy: "This slot is last-minute, please only apply if you can definitely attend",
     notice: "Last-minute",
   },
 ];
@@ -272,5 +272,5 @@ export const exampleOpportunities: OpportunityListing[] = [
 export const comingSoonFeed = {
   eyebrow: "Coming soon",
   heading: "A preview of what the opportunity feed could look like.",
-  body: "These are example opportunities to illustrate the idea — not opportunities you can currently book. Open “See full details” on any card to see the kind of transparency a real listing is designed to give you.",
+  body: "These are example opportunities to illustrate the idea, not opportunities you can currently book. Open “See full details” on any card to see the kind of transparency a real listing is designed to give you.",
 };

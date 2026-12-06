@@ -1,5 +1,5 @@
 export const faqPage = {
-  metaTitle: "FAQ — Model Opportunities & Becoming a Provider",
+  metaTitle: "FAQ: Model Opportunities & Becoming a Provider",
   metaDescription: "Answers to common questions from Chi Chis and training providers about LOTACHI model opportunities in London.",
   eyebrow: "FAQ",
   heading: "Common questions",
@@ -14,12 +14,12 @@ export const faqPage = {
     {
       question: "What is a Chi Chi?",
       answer:
-        "A Chi Chi is what we call anyone in the LOTACHI community looking for a model opportunity — you're a Chi Chi from the moment you join, even before you're matched to anything. You become the model for a specific opportunity once you're matched or booked.",
+        "A Chi Chi is what we call anyone in the LOTACHI community looking for a model opportunity. You're a Chi Chi from the moment you join, even before you're matched to anything. You become the model for a specific opportunity once you're matched or booked.",
     },
     {
       question: "What is a model opportunity?",
       answer:
-        "A model opportunity is a supervised practical session, assessment, demonstration, portfolio shoot or piece of newly-qualified-practitioner practice run by a training provider — often for free or at a reduced price. Not every opportunity is training-based, so we use \"model opportunity\" as the umbrella term.",
+        "A model opportunity is a supervised practical session, assessment, demonstration, portfolio shoot or piece of newly-qualified-practitioner practice run by a training provider, often for free or at a reduced price. Not every opportunity is training-based, so we use \"model opportunity\" as the umbrella term.",
     },
     {
       question: "Is LOTACHI free to join?",
@@ -47,17 +47,17 @@ export const faqPage = {
     {
       question: "Do I need to be photographed?",
       answer:
-        "No. Photos are never required to join or to be a Chi Chi. Some individual opportunities — portfolio or content work, for example — may involve photos as part of what's offered, but that's always made clear upfront and asked for as its own, separate consent from the treatment itself. You're never assumed to agree, and you don't have to apply for any opportunity that doesn't suit you.",
+        "No. Photos are never required to join or to be a Chi Chi. Some individual opportunities, portfolio or content work, for example, may involve photos as part of what's offered, but that's always made clear upfront and asked for as its own, separate consent from the treatment itself. You're never assumed to agree, and you don't have to apply for any opportunity that doesn't suit you.",
     },
     {
       question: "Do I need to look a certain way?",
       answer:
-        "No — any age, look or skin type can join as a Chi Chi. Individual opportunities may be looking for specific hair or skin types, and the provider decides suitability for their own opportunity, but there's no general appearance requirement to join LOTACHI.",
+        "No. Any age, look or skin type can join as a Chi Chi. Individual opportunities may be looking for specific hair or skin types, and the provider decides suitability for their own opportunity, but there's no general appearance requirement to join LOTACHI.",
     },
     {
       question: "Will photos or video be taken of me?",
       answer:
-        "Only where a listing says so, and only with your separate agreement — that's different from agreeing to the treatment. A listing will say what any photos or video are for and whether your face would be identifiable.",
+        "Only where a listing says so, and only with your separate agreement, which is different from agreeing to the treatment. A listing will say what any photos or video are for and whether your face would be identifiable.",
     },
     {
       question: "What happens with aftercare after my appointment?",
@@ -72,7 +72,7 @@ export const faqPage = {
     {
       question: "Do I pay LOTACHI for an opportunity?",
       answer:
-        "No. During the pilot, if an opportunity has a price, you pay the provider directly — LOTACHI doesn't take payment for treatments.",
+        "No. During the pilot, if an opportunity has a price, you pay the provider directly. LOTACHI doesn't take payment for treatments.",
     },
     {
       question: "Who do I pay?",
@@ -86,7 +86,7 @@ export const faqPage = {
     },
     {
       question: "What happens if I cancel?",
-      answer: "Cancellation policies are set by each provider — check the details of the specific opportunity, and let the provider know as early as you can.",
+      answer: "Cancellation policies are set by each provider. Check the details of the specific opportunity, and let the provider know as early as you can.",
     },
     {
       question: "How will you contact me?",
@@ -112,17 +112,17 @@ export const faqPage = {
     },
     {
       question: "Can we specify eligibility criteria?",
-      answer: "Yes — you'll be able to set requirements for a given opportunity, and LOTACHI will show these where relevant.",
+      answer: "Yes. You'll be able to set requirements for a given opportunity, and LOTACHI will show these where relevant.",
     },
     {
       question: "Can we say what hair or skin type we're looking for?",
       answer:
-        "Yes — you'll be able to state characteristics a session is specifically seeking or equipped to work with, so the right people can see it's a fit before applying.",
+        "Yes. You'll be able to state characteristics a session is specifically seeking or equipped to work with, so the right people can see it's a fit before applying.",
     },
     {
       question: "How do photos, video and aftercare work?",
       answer:
-        "You'll set out what any photos or video are for and ask for that consent separately from the treatment itself. Once bookings exist, you'll attach your own written aftercare and contact details — LOTACHI doesn't generate this content on your behalf.",
+        "You'll set out what any photos or video are for and ask for that consent separately from the treatment itself. Once bookings exist, you'll attach your own written aftercare and contact details. LOTACHI doesn't generate this content on your behalf.",
     },
     {
       question: "Can we invite returning models?",
