@@ -17,6 +17,12 @@ export const aboutPage = {
   ],
   rediscovering: {
     heading: "Rediscovering myself",
+    photo: {
+      src: "/about/rediscovering.jpg",
+      alt: "Amaka today, wearing a no-foundation makeup routine.",
+      width: 687,
+      height: 900,
+    },
     body: [
       "I remember working for a makeup brand when my manager introduced me to one of our lightweight foundations.",
       "“I can't wear that sort of foundation,” I told her.",

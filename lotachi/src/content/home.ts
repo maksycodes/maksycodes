@@ -28,13 +28,15 @@ export const hero = {
 };
 
 export const founderHome = {
-  eyebrow: "Who we are",
-  heading: "Founded by Amaka Ananti.",
-  body: "LOTACHI is being built from first-hand experience of the fragmented way model opportunities are currently discovered and managed, after taking part in them herself, and hearing the same story from tutors, academies, clinics and salons.",
+  eyebrow: "Meet our founder",
+  heading: "Beauty, possibility and a little more choice.",
+  body: [
+    "Founded by Amaka Ananti, a software engineer and former professional makeup artist, LOTACHI grew out of a personal journey with skincare, self-care and discovering more accessible beauty experiences.",
+    "After experiencing first-hand how difficult it could be to find the right opportunities, Amaka set out to build something better, for the people seeking them and the professionals who make them possible.",
+  ],
   photo: { src: "/founder-amaka.jpg", alt: "Amaka Ananti, founder of LOTACHI" },
   linkedinUrl: "https://uk.linkedin.com/in/amaka-ananti",
-  tradingStatus: "LOTACHI is not yet trading, pre-launch.",
-  cta: { label: "Read more about LOTACHI", href: "/about" },
+  cta: { label: "Read my story", href: "/about" },
 };
 
 // Kept as `whereWeAre` (rather than folded into the two blocks below) only
