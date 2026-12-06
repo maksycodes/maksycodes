@@ -6,7 +6,7 @@ import { modelsPage } from "@/content/models";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
 import Link from "next/link";
-import { Field, TextInput, CheckboxGroup, RadioGroup, Checkbox, FormNotice, Honeypot, FormSection } from "./fields";
+import { Field, TextInput, CheckboxGroup, RadioGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
 import { Button } from "../ui/Button";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -112,12 +112,7 @@ export function ModelForm() {
   }
 
   if (state === "success") {
-    return (
-      <FormNotice tone="success">
-        <strong className="block">{form.successHeading}</strong>
-        {form.successBody}
-      </FormNotice>
-    );
+    return <FormSuccess heading={form.successHeading} body={form.successBody} />;
   }
 
   return (

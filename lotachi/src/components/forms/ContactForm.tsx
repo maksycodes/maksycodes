@@ -5,7 +5,7 @@ import { siteConfig } from "@/content/global";
 import { contactPage } from "@/content/contact";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
-import { Field, TextInput, Textarea, Select, FormNotice, Honeypot } from "./fields";
+import { Field, TextInput, Textarea, Select, FormNotice, FormSuccess, Honeypot } from "./fields";
 import { Button } from "../ui/Button";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -50,12 +50,7 @@ export function ContactForm() {
   }
 
   if (state === "success") {
-    return (
-      <FormNotice tone="success">
-        <strong className="block">{form.successHeading}</strong>
-        {form.successBody}
-      </FormNotice>
-    );
+    return <FormSuccess heading={form.successHeading} body={form.successBody} />;
   }
 
   return (
