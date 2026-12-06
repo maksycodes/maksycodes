@@ -17,10 +17,10 @@ export default function ProvidersPage() {
       <Nav />
       <main id="main-content">
         <Section ariaLabel="Join as a provider" watermark>
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
             <div className="lg:sticky lg:top-24 lg:self-start">
               <Badge tone="accent">{providersPage.eyebrow}</Badge>
-              <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
+              <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
                 {providersPage.headline}
               </h1>
               <p className="mt-5 text-ink-600">{providersPage.body}</p>
@@ -30,7 +30,7 @@ export default function ProvidersPage() {
               </p>
 
               <div className="mt-6 rounded-2xl bg-paper-muted p-5 shadow-sm">
-                <h2 className="font-semibold text-ink-900">{providersPage.pilotNote.heading}</h2>
+                <h2 className="font-serif font-semibold text-ink-900">{providersPage.pilotNote.heading}</h2>
                 <p className="mt-2 text-sm text-ink-600">{providersPage.pilotNote.body}</p>
                 <p className="mt-2 text-sm text-ink-500">{providersPage.pilotNote.constraints}</p>
                 <ProviderPilotCta placement="providers_page" className="mt-3" />
