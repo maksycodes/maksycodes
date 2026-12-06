@@ -6,6 +6,8 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
+import { LinkButton } from "@/components/ui/Button";
+import { TikTokEmbed } from "@/components/about/TikTokEmbed";
 
 export const metadata: Metadata = pageMetadata("/about", aboutPage.metaTitle, aboutPage.metaDescription);
 
@@ -14,48 +16,136 @@ export default function AboutPage() {
     <>
       <Nav />
       <main id="main-content">
-        <Section ariaLabel="About LOTACHI" watermark>
-          <div className="max-w-2xl">
-            <Badge tone="accent">{aboutPage.eyebrow}</Badge>
-            <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
-              {aboutPage.heading}
-            </h1>
-            <p className="mt-2 text-sm font-medium text-accent-dark">{aboutPage.descriptor}</p>
-            <p className="mt-5 text-ink-600">{aboutPage.intro}</p>
-          </div>
-
-          <div className="mt-12 grid gap-10 md:grid-cols-2 md:items-center md:gap-14">
+        {/* Hero: the letter's opening, alongside the founder's own portrait */}
+        <Section ariaLabel="Our story" watermark>
+          <div className="grid gap-10 md:grid-cols-2 md:items-center md:gap-14">
             <div className="order-2 md:order-1">
-              <h2 className="font-serif text-xl font-semibold text-ink-900">{aboutPage.founder.heading}</h2>
-              <div className="mt-3 flex flex-col gap-3 text-ink-600">
-                {aboutPage.founder.body.map((paragraph) => (
+              <Badge tone="accent">{aboutPage.eyebrow}</Badge>
+              <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight tracking-tight text-ink-900 sm:text-4xl">
+                {aboutPage.heading}
+              </h1>
+              <p className="mt-2 text-sm italic text-ink-500">{aboutPage.byline}</p>
+              <div className="mt-6 flex flex-col gap-4 text-ink-600">
+                {aboutPage.intro.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
             </div>
             <div className="order-1 overflow-hidden rounded-3xl md:order-2">
               <Image
-                src={aboutPage.founder.photo.src}
-                alt={aboutPage.founder.photo.alt}
-                width={aboutPage.founder.photo.width}
-                height={aboutPage.founder.photo.height}
-                sizes="(min-width: 768px) 40vw, 100vw"
-                className="h-[320px] w-full object-cover sm:h-[420px] md:h-[480px]"
+                src={aboutPage.photo.src}
+                alt={aboutPage.photo.alt}
+                width={aboutPage.photo.width}
+                height={aboutPage.photo.height}
                 priority
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="h-[320px] w-full object-cover sm:h-[420px] md:h-[500px]"
               />
             </div>
           </div>
+        </Section>
 
-          <div className="mt-14 max-w-2xl">
-            <div className="flex flex-col gap-8">
-              <div>
-                <h2 className="font-serif text-lg font-semibold text-ink-900">{aboutPage.vision.heading}</h2>
-                <p className="mt-2 text-ink-600">{aboutPage.vision.body}</p>
+        {/* Rediscovering myself */}
+        <Section ariaLabel={aboutPage.rediscovering.heading} className="border-t border-ink-100 bg-paper-muted">
+          <div className="mx-auto max-w-2xl">
+            <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">
+              {aboutPage.rediscovering.heading}
+            </h2>
+            <div className="mt-5 flex flex-col gap-4 text-ink-600">
+              {aboutPage.rediscovering.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* The treatment that started it all, alongside the original video */}
+        <Section ariaLabel={aboutPage.treatmentStory.heading} className="border-t border-ink-100">
+          <div className="grid gap-10 md:grid-cols-[1.2fr,1fr] md:items-start md:gap-14">
+            <div>
+              <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">
+                {aboutPage.treatmentStory.heading}
+              </h2>
+              <div className="mt-5 flex flex-col gap-4 text-ink-600">
+                {aboutPage.treatmentStory.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
-              <div>
-                <h2 className="font-serif text-lg font-semibold text-ink-900">{aboutPage.stage.heading}</h2>
-                <p className="mt-2 text-ink-600">{aboutPage.stage.body}</p>
-              </div>
+              <p className="mt-5 text-xs text-ink-400">{aboutPage.treatmentStory.disclaimer}</p>
+            </div>
+            <TikTokEmbed video={aboutPage.treatmentStory.video} />
+          </div>
+        </Section>
+
+        {/* Discovering another way */}
+        <Section ariaLabel={aboutPage.discovering.heading} className="border-t border-ink-100 bg-paper-muted">
+          <div className="mx-auto max-w-2xl">
+            <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">
+              {aboutPage.discovering.heading}
+            </h2>
+            <div className="mt-5 flex flex-col gap-4 text-ink-600">
+              {aboutPage.discovering.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* Turning experience into purpose */}
+        <Section ariaLabel={aboutPage.purpose.heading} className="border-t border-ink-100">
+          <div className="mx-auto max-w-2xl">
+            <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">{aboutPage.purpose.heading}</h2>
+            <div className="mt-5 flex flex-col gap-4 text-ink-600">
+              {aboutPage.purpose.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* More than discounted beauty */}
+        <Section ariaLabel={aboutPage.moreThan.heading} className="border-t border-ink-100 bg-paper-muted">
+          <div className="mx-auto max-w-2xl">
+            <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">{aboutPage.moreThan.heading}</h2>
+            <div className="mt-5 flex flex-col gap-4 text-ink-600">
+              {aboutPage.moreThan.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <LinkButton href={aboutPage.moreThan.standardCta.href} variant="outline" className="mt-6">
+              {aboutPage.moreThan.standardCta.label}
+            </LinkButton>
+          </div>
+        </Section>
+
+        {/* Vision and current stage, kept brief and towards the end */}
+        <Section ariaLabel="Vision and current stage" className="border-t border-ink-100">
+          <div className="mx-auto grid max-w-2xl gap-8 sm:grid-cols-2">
+            <div>
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-400">{aboutPage.vision.heading}</h2>
+              <p className="mt-2 text-sm text-ink-600">{aboutPage.vision.body}</p>
+            </div>
+            <div>
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-400">{aboutPage.stage.heading}</h2>
+              <p className="mt-2 text-sm text-ink-600">{aboutPage.stage.body}</p>
+            </div>
+          </div>
+        </Section>
+
+        {/* Closing, dual CTA */}
+        <Section ariaLabel="Welcome" className="border-t border-ink-100 bg-ink-900 text-paper">
+          <div className="mx-auto max-w-xl text-center">
+            <p className="text-ink-200">{aboutPage.closing.body}</p>
+            <p className="mt-6 font-serif text-xl font-semibold">{aboutPage.closing.tagline}</p>
+            <p className="mt-6 text-ink-200">{aboutPage.closing.welcome}</p>
+            <p className="mt-1 text-sm italic text-ink-300">{aboutPage.closing.signoff}</p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <LinkButton href={aboutPage.cta.model.href} variant="inverse">
+                {aboutPage.cta.model.label}
+              </LinkButton>
+              <LinkButton href={aboutPage.cta.provider.href} variant="outline-inverse">
+                {aboutPage.cta.provider.label}
+              </LinkButton>
             </div>
           </div>
         </Section>

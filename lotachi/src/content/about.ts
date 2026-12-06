@@ -1,23 +1,70 @@
 export const aboutPage = {
-  metaTitle: "About",
-  metaDescription: "Why LOTACHI is being built, and the longer-term vision behind it.",
-  eyebrow: "About",
-  heading: "Why we're building LOTACHI.",
-  descriptor: "Discounted and free treatment opportunities in London. Early access, not yet live.",
-  intro:
-    "LOTACHI was created after seeing how fragmented the process of finding model opportunities can be for both providers and the public. Opportunities live in scattered social posts, WhatsApp groups and personal contact lists, hard for the right people to find and time-consuming for providers to manage. We call our community members Chi Chis, the people who take part in model opportunities.",
-  founder: {
-    heading: "Founder",
-    photo: {
-      src: "/about/founder-story.jpg",
-      alt: "Amaka Ananti, founder of LOTACHI",
-      width: 952,
-      height: 1188,
-    },
+  metaTitle: "Our Story",
+  metaDescription: "Why Amaka Ananti founded LOTACHI, in her own words.",
+  eyebrow: "Our story",
+  heading: "Beauty should be more accessible.",
+  byline: "By Amaka Ananti, Founder of LOTACHI",
+  photo: {
+    src: "/about/founder-story.jpg",
+    alt: "Amaka Ananti, founder of LOTACHI",
+    width: 952,
+    height: 1188,
+  },
+  intro: [
+    "I've loved beauty for as long as I can remember. From spending hours watching makeup tutorials on YouTube to eventually becoming a professional makeup artist, beauty has always been a source of creativity, expression and joy for me.",
+    "But my relationship with my own skin was much more complicated.",
+    "I had struggled with acne and post-inflammatory hyperpigmentation since my teenage years. Both of my parents experienced acne well into adulthood, so somewhere along the way, I had accepted that clear skin might simply not be something I would ever have.",
+  ],
+  rediscovering: {
+    heading: "Rediscovering myself",
     body: [
-      "Founded by Amaka Ananti, LOTACHI is being built from first-hand experience of the fragmented way model opportunities are currently discovered and managed.",
-      "Amaka began exploring LOTACHI after using model services herself and speaking with tutors, academies, clinics and training providers about the difficulties involved in finding suitable, reliable models. LOTACHI is being developed around those real-world experiences, with a focus on clearer expectations, better matching and a more transparent model journey.",
+      "I remember working for a makeup brand when my manager introduced me to one of our lightweight foundations.",
+      "“I can't wear that sort of foundation,” I told her.",
+      "“Of course you can,” she replied.",
+      "But I knew, in my heart of hearts, why I felt I couldn't. Having struggled with acne and post-inflammatory hyperpigmentation since my teenage years, I had convinced myself that full-coverage foundation was my only option.",
+      "I remember hearing other women talk about getting ready with just a little concealer and lip gloss. If I'm honest, sometimes I felt a little bitter, not because I didn't want that for them, but because I never believed it could be possible for me too.",
+      "Today, there are days when I don't wear foundation at all. A little concealer, some lip gloss and lightly filled-in brows, and I'm ready to go. It might sound like such a small thing, but for someone who spent years believing that wasn't an option, it means so much.",
+      "That feeling of having a choice, of discovering that something you thought was inaccessible might actually be within reach, is a big part of why I'm building LOTACHI.",
     ],
+  },
+  treatmentStory: {
+    heading: "The treatment that started it all",
+    body: [
+      "When my friend Kara recommended a chemical peel, I saved up and decided to give it a try. I was over the moon with the results. For the first time in a long time, I felt hopeful about my skin.",
+      "But regularly paying full price for professional treatments wasn't financially sustainable for me. I began looking for more accessible alternatives, a search that would eventually lead to LOTACHI.",
+    ],
+    video: {
+      url: "https://www.tiktok.com/@amakalabs/video/7367149339409403169",
+      embedSrc: "https://www.tiktok.com/player/v1/7367149339409403169?embed_from=oembed&description=1&autoplay=0&muted=1",
+      width: 325,
+      height: 578,
+      caption: "From my personal archives, documenting my first chemical peel, before LOTACHI existed.",
+    },
+    disclaimer: "One person's experience, shared as part of Amaka's own story, not a guarantee or claim about any treatment's results.",
+  },
+  discovering: {
+    heading: "Discovering another way",
+    body: [
+      "I was fortunate enough to receive some complimentary aesthetic treatments in exchange for creating content. I was grateful for those opportunities, but I also recognised that this wasn't a solution available to everyone.",
+      "Then I discovered the world of beauty and aesthetics training academies: places offering free or discounted treatments while supporting students completing their practical training, many of them already experienced beauty professionals developing new skills under the supervision of experienced tutors.",
+      "I loved the concept. It created an opportunity for both sides to benefit. But I was nervous too, with questions about supervision, qualifications, pricing and aftercare. And finding these opportunities wasn't easy: they were scattered across Instagram pages, WhatsApp groups, mailing lists and individual websites. You had to know where to look, who to follow and, often, exactly when to look.",
+    ],
+  },
+  purpose: {
+    heading: "Turning experience into purpose",
+    body: [
+      "I spent the following year exploring the industry: attending sessions, speaking with beauty professionals and learning how different providers approached the experience. I had some wonderful treatments and met talented professionals, and I also encountered unclear pricing, booking difficulties and uncertainty around what to expect.",
+      "I began to see an opportunity to create something better, not just for people like me, but also for the professionals and educators who depend on finding the right people to develop their skills and deliver their training. As a software engineer, I started thinking about how technology could bring these two communities together.",
+      "And so, LOTACHI was born.",
+    ],
+  },
+  moreThan: {
+    heading: "More than discounted beauty",
+    body: [
+      "LOTACHI is being built to make beauty opportunities easier to discover, more accessible and more transparent. I want people to spend less time searching across different platforms and more time discovering experiences that suit their interests, circumstances and budgets. And I want providers to spend less time searching for the right people and more time doing what they do best.",
+      "I want everyone taking part to have a clear understanding of what to expect, with transparency and respect at the centre of the experience. That's also why we wrote the LOTACHI Model Care Standard.",
+    ],
+    standardCta: { label: "Read the Model Care Standard", href: "/standards" },
   },
   vision: {
     heading: "The longer-term vision",
@@ -25,6 +72,16 @@ export const aboutPage = {
   },
   stage: {
     heading: "Where things stand today",
-    body: "LOTACHI is early stage. We're building waitlists of interested models and providers, speaking directly with providers about how model recruitment works today, and using that to shape the platform before building it further.",
+    body: "LOTACHI is early stage and not yet trading. We're building waitlists of interested Chi Chis and providers, speaking directly with providers about how recruitment works today, and using that to shape the platform before building it further.",
+  },
+  closing: {
+    body: "Beauty and self-care mean different things to different people. For me, it became part of reconnecting with myself. My hope is that LOTACHI makes it a little easier for others to discover what beauty means to them too.",
+    tagline: "Discover treatments. Find your next opportunity. Save on beauty.",
+    welcome: "Welcome to LOTACHI.",
+    signoff: "Amaka Ananti, Founder",
+  },
+  cta: {
+    model: { label: "Join London Early Access", href: "/models" },
+    provider: { label: "Become a Founding Provider", href: "/providers" },
   },
 };
