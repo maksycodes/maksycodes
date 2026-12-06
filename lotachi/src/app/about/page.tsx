@@ -77,8 +77,36 @@ export default function AboutPage() {
           </div>
         </Section>
 
+        {/* The journey, in photos: a short, curated gallery from Amaka's own camera roll */}
+        <Section ariaLabel={aboutPage.skinJourney.heading} className="border-t border-ink-100 bg-paper-muted">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">
+              {aboutPage.skinJourney.heading}
+            </h2>
+            <p className="mt-4 text-ink-600">{aboutPage.skinJourney.intro}</p>
+          </div>
+          <div className="mt-8 flex gap-4 overflow-x-auto px-6 pb-2 sm:px-8 md:mx-auto md:max-w-content md:justify-center md:overflow-visible">
+            {aboutPage.skinJourney.photos.map((photo) => (
+              <figure key={photo.src} className="w-40 shrink-0 sm:w-48">
+                <div className="overflow-hidden rounded-2xl">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    sizes="(min-width: 640px) 192px, 160px"
+                    className="aspect-[3/4] w-full object-cover"
+                  />
+                </div>
+                <figcaption className="mt-3 text-sm text-ink-500">{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-ink-400">{aboutPage.skinJourney.disclaimer}</p>
+        </Section>
+
         {/* Discovering another way */}
-        <Section ariaLabel={aboutPage.discovering.heading} className="border-t border-ink-100 bg-paper-muted">
+        <Section ariaLabel={aboutPage.discovering.heading} className="border-t border-ink-100">
           <div className="mx-auto max-w-2xl">
             <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">
               {aboutPage.discovering.heading}
@@ -92,7 +120,7 @@ export default function AboutPage() {
         </Section>
 
         {/* Turning experience into purpose */}
-        <Section ariaLabel={aboutPage.purpose.heading} className="border-t border-ink-100">
+        <Section ariaLabel={aboutPage.purpose.heading} className="border-t border-ink-100 bg-paper-muted">
           <div className="mx-auto max-w-2xl">
             <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">{aboutPage.purpose.heading}</h2>
             <div className="mt-5 flex flex-col gap-4 text-ink-600">
@@ -104,7 +132,7 @@ export default function AboutPage() {
         </Section>
 
         {/* More than discounted beauty */}
-        <Section ariaLabel={aboutPage.moreThan.heading} className="border-t border-ink-100 bg-paper-muted">
+        <Section ariaLabel={aboutPage.moreThan.heading} className="border-t border-ink-100">
           <div className="mx-auto max-w-2xl">
             <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">{aboutPage.moreThan.heading}</h2>
             <div className="mt-5 flex flex-col gap-4 text-ink-600">
@@ -119,7 +147,7 @@ export default function AboutPage() {
         </Section>
 
         {/* Vision and current stage, kept brief and towards the end */}
-        <Section ariaLabel="Vision and current stage" className="border-t border-ink-100">
+        <Section ariaLabel="Vision and current stage" className="border-t border-ink-100 bg-paper-muted">
           <div className="mx-auto grid max-w-2xl gap-8 sm:grid-cols-2">
             <div>
               <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-400">{aboutPage.vision.heading}</h2>

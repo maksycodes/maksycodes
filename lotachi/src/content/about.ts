@@ -42,6 +42,50 @@ export const aboutPage = {
     },
     disclaimer: "One person's experience, shared as part of Amaka's own story, not a guarantee or claim about any treatment's results.",
   },
+  skinJourney: {
+    heading: "The journey, in photos",
+    intro:
+      "These are real photos from my own camera roll, not retouched and not taken for a photoshoot. I'm sharing them because if LOTACHI is going to make beauty more honest, that has to start with my own skin.",
+    disclaimer:
+      "My own skin, over several years, in no particular time frame. One person's experience, not a claim about what any single treatment can do.",
+    photos: [
+      {
+        src: "/about/skin-journey-1.jpg",
+        alt: "Amaka on the London Underground, without makeup, during a period of active acne and hyperpigmentation.",
+        caption: "On the Tube, bare-faced. This was an ordinary day for a long time.",
+        width: 675,
+        height: 900,
+      },
+      {
+        src: "/about/skin-journey-2.jpg",
+        alt: "Amaka at a beauty treatment clinic, hyperpigmentation visible on her cheek.",
+        caption: "At one of the clinics I saved up to visit.",
+        width: 675,
+        height: 900,
+      },
+      {
+        src: "/about/skin-journey-3.jpg",
+        alt: "Amaka's skin peeling a few days after her first chemical peel.",
+        caption: "A few days after that first chemical peel, mid-recovery.",
+        width: 675,
+        height: 900,
+      },
+      {
+        src: "/about/skin-journey-4.jpg",
+        alt: "Amaka with calmer, clearer skin on an ordinary day, without makeup.",
+        caption: "A quieter skin day, further along.",
+        width: 675,
+        height: 900,
+      },
+      {
+        src: "/about/skin-journey-5.jpg",
+        alt: "Amaka smiling today, with clearer skin.",
+        caption: "Where I am today.",
+        width: 675,
+        height: 900,
+      },
+    ],
+  },
   discovering: {
     heading: "Discovering another way",
     body: [
