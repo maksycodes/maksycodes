@@ -1,14 +1,14 @@
 export const forModelsPage = {
-  metaTitle: "For Chi Chis — Model Opportunities Explained",
-  metaDescription: "What a Chi Chi is, what being a model for a LOTACHI opportunity means, and what to expect.",
+  metaTitle: "For Chi Chis: Discounted Treatments Explained",
+  metaDescription: "What a Chi Chi is, what taking part in a LOTACHI treatment opportunity means, and what to expect.",
   eyebrow: "For Chi Chis",
   heading: "What being a Chi Chi means.",
   intro:
-    "A Chi Chi is what we call anyone in the LOTACHI community looking for a model opportunity — you're a Chi Chi from the moment you join, even before you're matched to anything. Being the model for a specific opportunity means taking part in a practical training session, assessment, demonstration or portfolio shoot run by a training provider — sometimes for free, sometimes at a reduced price. Providers need people like you to make practical learning possible.",
+    "A Chi Chi is what we call anyone in the LOTACHI community looking for a discounted or free treatment opportunity. You're a Chi Chi from the moment you join, even before you're matched to anything. Taking part in a specific opportunity means receiving a practical training session, assessment, demonstration or portfolio treatment run by a training provider, sometimes for free, sometimes at a reduced price. No photos are required to join, and there's no particular look, age or skin type needed. Providers need people like you to make practical learning possible.",
   sections: [
     {
-      heading: "Why providers need models",
-      body: "Training providers, academies and practitioners need real people to practise on, assess against or build a portfolio with. That's where you come in — and it's often the reason opportunities are offered free or at a reduced price.",
+      heading: "Why providers need you",
+      body: "Training providers, academies and practitioners need real people to practise on, assess against or build a portfolio with. That's where you come in, and it's often the reason opportunities are offered free or at a reduced price.",
     },
     {
       heading: "What 'free', 'discounted' and 'model price' mean",
@@ -16,15 +16,15 @@ export const forModelsPage = {
     },
     {
       heading: "How eligibility works",
-      body: "Each opportunity may come with its own requirements — for example, hair length, skin type or availability. The provider sets and checks these, not LOTACHI. You may be asked for more detail once you express interest in a specific opportunity.",
+      body: "Each opportunity may come with its own requirements, for example hair length, skin type or availability. The provider sets and checks these, not LOTACHI. You may be asked for more detail once you express interest in a specific opportunity.",
     },
     {
       heading: "Photos, video and media consent",
-      body: "Agreeing to a treatment or training session is not the same as agreeing to be photographed or filmed. Where a provider wants to take photos or video, a listing will say what for — clinical notes, training records, assessment, portfolio, website, social media or advertising — and whether your face would be identifiable. This is always asked for as its own, separate consent, never assumed from booking.",
+      body: "Agreeing to a treatment or training session is not the same as agreeing to be photographed or filmed. Where a provider wants to take photos or video, a listing will say what for, such as clinical notes, training records, assessment, portfolio, website, social media or advertising, and whether your face would be identifiable. This is always asked for as its own, separate consent, never assumed from booking.",
     },
     {
       heading: "Cancellations and last-minute opportunities",
-      body: "Cancellation policies are set by each provider. Some opportunities come up at short notice — you can tell us how much notice suits you when you join the waitlist.",
+      body: "Cancellation policies are set by each provider. Some opportunities come up at short notice, so you can tell us how much notice suits you when you join the waitlist.",
     },
     {
       heading: "Provider responsibility",
@@ -32,7 +32,7 @@ export const forModelsPage = {
     },
     {
       heading: "Aftercare and support",
-      body: "Once bookings exist, written aftercare from the provider who delivered your session will be attached to your booking and stay accessible afterwards, along with a clear way to contact that provider if you have a concern. LOTACHI does not write aftercare instructions on a provider's behalf — they always come from the provider.",
+      body: "Once bookings exist, written aftercare from the provider who delivered your session will be attached to your booking and stay accessible afterwards, along with a clear way to contact that provider if you have a concern. LOTACHI does not write aftercare instructions on a provider's behalf; they always come from the provider.",
     },
     {
       heading: "Safety basics",
@@ -43,7 +43,17 @@ export const forModelsPage = {
     {
       question: "Do I get paid?",
       answer:
-        "No. Being a model means receiving a service, often free or discounted, rather than being paid — though this can vary by opportunity, so always check what's on offer.",
+        "No. Being a Chi Chi means receiving a service, often free or discounted, rather than being paid, though this can vary by opportunity, so always check what's on offer.",
+    },
+    {
+      question: "Do I need to be photographed?",
+      answer:
+        "No. Photos are never required to join or to be a Chi Chi. Some individual opportunities, portfolio or content work, for example, may involve photos as part of what's offered, but that's always made clear upfront and asked for as its own, separate consent from the treatment itself. You're never assumed to agree, and you don't have to apply for any opportunity that doesn't suit you.",
+    },
+    {
+      question: "Do I need to look a certain way?",
+      answer:
+        "No. Any age, look or skin type can join as a Chi Chi. Individual opportunities may be looking for specific hair or skin types, and the provider decides suitability for their own opportunity, but there's no general appearance requirement to join LOTACHI.",
     },
     {
       question: "Are treatments free?",
@@ -53,7 +63,7 @@ export const forModelsPage = {
     {
       question: "Who performs the treatment/service?",
       answer:
-        "This varies by opportunity — it may be a student, a newly qualified professional or an experienced practitioner building a portfolio. The listing should make this clear.",
+        "This varies by opportunity. It may be a student, a newly qualified professional or an experienced practitioner building a portfolio. The listing should make this clear.",
     },
     {
       question: "Are trainees supervised?",
@@ -63,7 +73,7 @@ export const forModelsPage = {
     {
       question: "How do I know if I am suitable?",
       answer:
-        "The provider assesses suitability for their specific opportunity — LOTACHI does not make this decision. You may be asked follow-up questions once you express interest.",
+        "The provider assesses suitability for their specific opportunity. LOTACHI does not make this decision. You may be asked follow-up questions once you express interest.",
     },
     {
       question: "Can I book multiple opportunities?",
@@ -73,7 +83,7 @@ export const forModelsPage = {
     {
       question: "What if I need to cancel?",
       answer:
-        "Cancellation policies are set by each provider — check the details of the specific opportunity, and let the provider know as early as you can.",
+        "Cancellation policies are set by each provider. Check the details of the specific opportunity, and let the provider know as early as you can.",
     },
     {
       question: "Can I join if I only want hair appointments?",
@@ -88,7 +98,7 @@ export const forModelsPage = {
     {
       question: "Will providers take photos or video of me during my appointment?",
       answer:
-        "Only where the listing says so, and only with your separate agreement — that's different from agreeing to the treatment itself. A listing will say what any photos or video are for (for example training records, portfolio or social media) and whether your face would be identifiable.",
+        "Only where the listing says so, and only with your separate agreement, which is different from agreeing to the treatment itself. A listing will say what any photos or video are for (for example training records, portfolio or social media) and whether your face would be identifiable.",
     },
     {
       question: "How do I get aftercare or support after my appointment?",
@@ -98,12 +108,12 @@ export const forModelsPage = {
     {
       question: "Can providers say what hair or skin type they're looking for?",
       answer:
-        "Yes. A provider may state characteristics they're specifically seeking or equipped to work with — for example a hair type or skin type — so you can see whether an opportunity is a likely fit before you apply.",
+        "Yes. A provider may state characteristics they're specifically seeking or equipped to work with, for example a hair type or skin type, so you can see whether an opportunity is a likely fit before you apply.",
     },
     {
       question: "Do I pay LOTACHI for an opportunity?",
       answer:
-        "No. During the pilot, if an opportunity has a price, you pay the provider directly — LOTACHI doesn't take payment for treatments.",
+        "No. During the pilot, if an opportunity has a price, you pay the provider directly. LOTACHI doesn't take payment for treatments.",
     },
     {
       question: "Who do I pay?",

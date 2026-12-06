@@ -24,8 +24,8 @@ const config: Config = {
           900: "#2C1D15",
         },
         paper: {
-          DEFAULT: "#EFE7DA",
-          muted: "#DFD7CA",
+          DEFAULT: "#FAF5EC",
+          muted: "#EFE4D4",
         },
         accent: {
           DEFAULT: "#B5532F",
@@ -43,6 +43,7 @@ const config: Config = {
           "Arial",
           "sans-serif",
         ],
+        serif: ["var(--font-fraunces)", "Georgia", "serif"],
       },
       maxWidth: {
         content: "72rem",

@@ -9,14 +9,6 @@ import { ACCEPT_ALL, REJECT_ALL, ConsentPreferences, applyConsent, getStoredCons
 // their choice at any time after the first visit — see Footer.tsx.
 export const OPEN_COOKIE_SETTINGS_EVENT = "lotachi:open-cookie-settings";
 
-// /models and /providers have a tall single-column info block above the
-// fold on first load — the full-width banner has nowhere to sit without
-// overlapping a real link there. On those two pages only, start as a small
-// corner trigger instead: being narrow rather than full-width, it clears
-// that left-aligned content by construction, and expands to the identical
-// full banner on tap.
-const DENSE_PAGES = ["/models", "/providers"];
-
 export function CookieConsent() {
   const pathname = usePathname();
   const [ready, setReady] = useState(false);
@@ -81,7 +73,10 @@ export function CookieConsent() {
 
   if (!ready || !visible) return null;
 
-  const minimized = DENSE_PAGES.includes(pathname) && !expanded;
+  // Always start as a small corner trigger rather than the full banner —
+  // on a phone, a full-width banner covers a large share of the screen the
+  // instant it appears. Expands to the identical full banner on tap.
+  const minimized = !expanded;
 
   if (minimized) {
     // Icon-only and no wider than the 44px touch-target floor — a text
@@ -92,7 +87,7 @@ export function CookieConsent() {
       <button
         type="button"
         onClick={() => setExpanded(true)}
-        aria-label="Cookie choices — tap to accept, reject or manage"
+        aria-label="Cookie choices: tap to accept, reject or manage"
         className="fixed bottom-3 right-3 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-ink-200 bg-white shadow-lg transition-colors hover:border-ink-400 motion-safe:animate-rise-in sm:bottom-4 sm:right-4"
       >
         <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
@@ -109,7 +104,7 @@ export function CookieConsent() {
       {!showPreferences ? (
         <>
           <p className="text-xs text-ink-600 sm:text-sm">
-            We use cookies to run this site and, with your permission, to understand how it&apos;s used — see our{" "}
+            We use cookies to run this site and, with your permission, to understand how it&apos;s used. See our{" "}
             <Link href="/cookies" className="text-accent underline underline-offset-2">
               Cookie Policy
             </Link>
@@ -173,7 +168,7 @@ export function CookieConsent() {
               <span>
                 <span className="block text-sm font-medium text-ink-900">Marketing</span>
                 <span className="block text-sm text-ink-500">
-                  Not currently used on this site — there is nothing to enable yet.
+                  Not currently used on this site; there is nothing to enable yet.
                 </span>
               </span>
               <input

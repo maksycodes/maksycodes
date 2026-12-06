@@ -6,7 +6,7 @@ import { siteConfig } from "@/content/global";
 import { providersPage } from "@/content/providers";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
-import { Field, TextInput, Textarea, Select, CheckboxGroup, RadioGroup, Checkbox, FormNotice, Honeypot, FormSection } from "./fields";
+import { Field, TextInput, Textarea, Select, CheckboxGroup, RadioGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
 import { Button } from "../ui/Button";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -123,12 +123,7 @@ export function ProviderForm() {
   }
 
   if (state === "success") {
-    return (
-      <FormNotice tone="success">
-        <strong className="block">{form.successHeading}</strong>
-        {form.successBody}
-      </FormNotice>
-    );
+    return <FormSuccess heading={form.successHeading} body={form.successBody} />;
   }
 
   return (
@@ -207,7 +202,7 @@ export function ProviderForm() {
               id="provider-locations"
               name="locations"
               autoComplete="address-level2"
-              placeholder="e.g. Shoreditch, Manchester — separate multiple with a comma"
+              placeholder="e.g. Shoreditch, Manchester: separate multiple with a comma"
               value={locations}
               onChange={(e) => setLocations(e.target.value)}
             />
@@ -228,7 +223,7 @@ export function ProviderForm() {
               className="mt-3"
               name="providerTypeOther"
               placeholder="Please specify"
-              aria-label="Provider type — please specify &quot;Other&quot;"
+              aria-label="Provider type: please specify &quot;Other&quot;"
               value={providerTypeOther}
               onChange={(e) => setProviderTypeOther(e.target.value)}
             />
@@ -239,7 +234,7 @@ export function ProviderForm() {
       <FormSection
         step={2}
         title="What you're looking for"
-        description="Helps us match you to suitable models — you can update this later."
+        description="Helps us match you to suitable models. You can update this later."
       >
         <CheckboxGroup
           legend="Categories"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { contactPage } from "@/content/contact";
 import { siteConfig } from "@/content/global";
 import { Nav } from "@/components/Nav";
@@ -7,10 +8,7 @@ import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { ContactForm } from "@/components/forms/ContactForm";
 
-export const metadata: Metadata = {
-  title: contactPage.metaTitle,
-  description: contactPage.metaDescription,
-};
+export const metadata: Metadata = pageMetadata("/contact", contactPage.metaTitle, contactPage.metaDescription);
 
 export default function ContactPage() {
   return (
@@ -18,7 +16,7 @@ export default function ContactPage() {
       <Nav />
       <main id="main-content">
         <Section ariaLabel="Contact" watermark>
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
             <div>
               <Badge tone="accent">{contactPage.eyebrow}</Badge>
               <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">{contactPage.heading}</h1>

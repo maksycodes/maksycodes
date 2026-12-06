@@ -2,65 +2,147 @@ export const howItWorksPage = {
   metaTitle: "How It Works",
   metaDescription: "A clear explanation of how LOTACHI is designed to connect model opportunities with the right people.",
   eyebrow: "How It Works",
-  heading: "From opportunity to appointment.",
+  heading: "From discovery to aftercare.",
   intro:
-    "This is how LOTACHI is designed to work as the platform develops. Each step below is labelled with where it stands today: available now, part of what we're testing during the pilot, or planned for later.",
+    "LOTACHI is designed to take you from finding an opportunity to leaving with clear aftercare in hand, openly and without guesswork. Below is what that looks like once LOTACHI is fully built, alongside exactly what's true today.",
+
+  // The page's status key: a compact three-way legend (not a fourth
+  // "intended experience" card — that's the page's overarching narrative,
+  // carried by this heading/intro instead). Reused in the stage list below.
+  statusLegend: {
+    heading: "Built around you. Evolving with you.",
+    intro:
+      "We're bringing the LOTACHI experience to life in stages. Here's how to understand what's available today, and what's coming next.",
+    disclosure: "Currently in early access in London. The marketplace is not yet live.",
+  },
+
+  // Keep these short: the per-stage detail below carries the nuance
+  // (manual/case-by-case, provider-led suitability, direct payment, etc).
   stageLegend: [
-    { stage: "available", label: "Available now", body: "Live today — you can do this as soon as you join." },
-    { stage: "pilot", label: "Pilot", body: "Happening manually, on a case-by-case basis, while we test the workflow." },
-    { stage: "future", label: "Planned", body: "Not built yet. Described here so you know where things are heading." },
+    { stage: "available", label: "Available now", body: "Ready for you to access today." },
+    { stage: "pilot", label: "Pilot", body: "Being tested with our founding community." },
+    { stage: "future", label: "Planned", body: "Part of the experience we're working towards." },
   ],
-  steps: [
+
+  stages: [
     {
       number: "01",
-      title: "Opportunity created",
-      body: "A provider tells LOTACHI about the session they need models for — category, requirements and timing.",
-      stage: "pilot",
+      id: "discover",
+      title: "Discover",
+      tagline: "Find opportunities that match you.",
+      intendedExperience:
+        "Browse beauty opportunities filtered to your category, location, availability and preferences, free and discounted treatments, training sessions, demonstrations and portfolio work included, so what you see is actually relevant to you.",
+      todayHeading: "How this works today",
+      todayBody:
+        "During early access, you join the waitlist and tell us your category, location, availability and preferences. A provider tells LOTACHI what they need for a session, category, requirements and timing, and during the pilot, we manually introduce matching opportunities to people based on that information. This isn't automated yet.",
+      plannedNote: "",
     },
     {
       number: "02",
-      title: "Model requirements added",
-      body: "The provider sets out requirements for the opportunity — category, eligibility, pricing, duration, and whether photos or video are involved and what they'd be used for.",
-      stage: "pilot",
+      id: "connect",
+      title: "Connect",
+      tagline: "See if you're a potential match, and know who decides.",
+      intendedExperience:
+        "When there's a potential match, you'll be told clearly what's being asked. Where professional or clinical judgement is involved, the provider confirms suitability directly. LOTACHI never makes that decision, and never infers suitability from appearance or photos.",
+      todayHeading: "How this works today",
+      todayBody:
+        "LOTACHI helps surface potentially suitable people based on the information you and the provider have given. During the pilot this is a manual, case-by-case step, not an automated decision. Where it matters, the provider then confirms suitability directly, now and in future, that's never a decision LOTACHI makes.",
+      plannedNote: "",
     },
     {
       number: "03",
-      title: "Relevant models discover the opportunity",
-      body: "During the pilot, we manually introduce opportunities to people who match on category, location and availability, drawing on preferences collected at sign-up.",
-      stage: "pilot",
+      id: "book",
+      title: "Book",
+      tagline: "Confirm the appointment, and know exactly who you pay.",
+      intendedExperience:
+        "Once you and the provider are matched, the appointment is confirmed with clear pricing upfront. If there's a cost, you pay the provider directly. LOTACHI doesn't take payment for treatments, during the pilot or after.",
+      todayHeading: "How this works today",
+      todayBody:
+        "Structured, in-platform booking is planned for later. Right now, during the pilot, LOTACHI introduces you and the provider, and the provider confirms the appointment with you directly. Any payment for the treatment itself goes straight to the provider.",
+      plannedNote: "Planned: structured booking and confirmation inside LOTACHI itself.",
     },
     {
       number: "04",
-      title: "Potential eligibility and match",
-      body: "LOTACHI helps surface potentially suitable people based on the information provided — this is a manual step during the pilot, not an automated decision.",
-      stage: "pilot",
+      id: "experience",
+      title: "Experience",
+      tagline: "Attend with clear expectations, and consent kept separate.",
+      intendedExperience:
+        "Attend your session knowing who's responsible for it and what to expect. Any photo or video consent is always requested separately from treatment consent, the two are never combined.",
+      todayHeading: "How this works today",
+      todayBody:
+        "The provider remains responsible for delivering and supervising the session. Afterwards, they confirm your attendance to LOTACHI.",
+      plannedNote: "",
     },
     {
       number: "05",
-      title: "Provider confirms suitability where required",
-      body: "Where professional or clinical judgement is needed, the provider confirms suitability directly — this is not a decision LOTACHI makes, now or later.",
-      stage: "pilot",
-    },
-    {
-      number: "06",
-      title: "Booking",
-      body: "Structured, in-platform booking is planned. During the pilot, LOTACHI introduces you and the provider confirms the appointment. If the opportunity has a price, you pay the provider directly — LOTACHI doesn't take payment for treatments.",
-      stage: "pilot",
-    },
-    {
-      number: "07",
-      title: "Attendance",
-      body: "The model attends the session with the provider, who remains responsible for delivery. Any photo or video consent is requested separately from treatment consent, never combined with it. The provider then confirms your attendance to LOTACHI.",
-      stage: "pilot",
-    },
-    {
-      number: "08",
-      title: "Aftercare and after-appointment contact",
-      body: "Once booking functionality exists, the provider will attach their own written aftercare to the completed booking, along with a clear way to contact them afterwards if there's a concern. This is planned, not live today.",
-      stage: "future",
+      id: "stay-connected",
+      title: "Stay connected",
+      tagline: "Know what happens after you leave, and what's coming.",
+      intendedExperience:
+        "Leave with clear aftercare and a way to reach your provider if a concern comes up, plus a record of what you've booked to look back on or go again.",
+      todayHeading: "How this works today",
+      todayBody:
+        "Once booking functionality exists, providers will attach their own written aftercare and contact details to each completed booking. That's the provider's responsibility, not LOTACHI's: LOTACHI never writes aftercare content on a provider's behalf. This is planned, not live today.",
+      plannedNote: "Planned: aftercare attached to every booking, plus reminders, favourite providers and reviews, see what's next below.",
     },
   ],
-  note: "Where a step involves professional or clinical judgement, LOTACHI refers to people as 'potentially suitable' or 'potentially eligible' — the final decision sits with the provider. LOTACHI does not infer suitability from appearance, and never writes aftercare content on a provider's behalf.",
+
+  note: "Where a step involves professional or clinical judgement, LOTACHI refers to people as 'potentially suitable' or 'potentially eligible'. The final decision always sits with the provider. LOTACHI does not infer suitability from appearance, and never writes aftercare content on a provider's behalf.",
+
+  whatsNext: {
+    eyebrow: "Looking ahead",
+    heading: "What's next for LOTACHI",
+    intro:
+      "Staying connected is also where a lot of this is heading. These are capabilities we're planning, not features you can use yet. What we build, and in what order, will be shaped by what we learn from the pilot, as LOTACHI develops.",
+    items: [
+      {
+        icon: "bell",
+        title: "Personalised opportunity alerts",
+        body: "Hear about opportunities that match you, as soon as they come up.",
+      },
+      {
+        icon: "pin",
+        title: "Location-based discovery",
+        body: "Find opportunities near you, wherever you are.",
+      },
+      {
+        icon: "bookmark",
+        title: "Treatment wishlists",
+        body: "Save treatments you're interested in, for when the right opportunity comes along.",
+      },
+      {
+        icon: "clock",
+        title: "Last-minute opportunities",
+        body: "Get a heads-up on short-notice slots, if that's something you want.",
+      },
+      {
+        icon: "heart",
+        title: "Favourite providers",
+        body: "Keep track of providers you've had a good experience with.",
+      },
+      {
+        icon: "list",
+        title: "Centralised booking management",
+        body: "See everything you've booked, past and upcoming, in one place.",
+      },
+      {
+        icon: "calendar",
+        title: "Appointment reminders",
+        body: "A reminder so you don't miss a session.",
+      },
+      {
+        icon: "clipboard",
+        title: "Aftercare, attached to every booking",
+        body: "Clear aftercare and a way to reach your provider afterwards, attached to every booking.",
+      },
+      {
+        icon: "star",
+        title: "Reviews and feedback",
+        body: "Share honest feedback, and read what others found before you book.",
+      },
+    ],
+  },
+
   forModels: {
     heading: "For Chi Chis",
     opportunityTypesHeading: "Opportunities may include",
@@ -76,7 +158,7 @@ export const howItWorksPage = {
     caveats: [
       "Availability varies by location, category and provider.",
       "Provider eligibility requirements still apply.",
-      "LOTACHI does not make clinical suitability decisions — that remains with the provider.",
+      "LOTACHI does not make clinical suitability decisions; that remains with the provider.",
     ],
   },
   forProviders: {

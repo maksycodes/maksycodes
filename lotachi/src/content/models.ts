@@ -1,19 +1,19 @@
 // Model sign-up page copy and form field options.
 
 export const modelsPage = {
-  metaTitle: "Join London Early Access — Model Opportunities",
+  metaTitle: "Join London Early Access: Model Opportunities",
   metaDescription:
     "Join London Early Access and hear about free, discounted and other model opportunities in hair, beauty, aesthetics, nails and SPMU.",
   eyebrow: "London early access",
-  headline: "Join London Early Access — find model opportunities near you.",
-  body: "A Chi Chi is what we call anyone in the LOTACHI community looking for a model opportunity — training sessions, assessments, portfolio work and more. Join London Early Access to hear about free, discounted and other opportunities near you.",
+  headline: "Join London Early Access: find model opportunities near you.",
+  body: "A Chi Chi is what we call anyone in the LOTACHI community looking for a model opportunity: training sessions, assessments, portfolio work and more. Join London Early Access to hear about free, discounted and other opportunities near you.",
   pilotFocusNote:
-    "Our first London pilot opportunities are focused on hair and aesthetics. You can register for any of our five categories now — we'll contact you as opportunities open in the ones you choose.",
+    "Our first London pilot opportunities are focused on hair and aesthetics. You can register for any of our five categories now, and we'll contact you as opportunities open in the ones you choose.",
   note: "Additional information may be requested later, only when it's relevant to a specific opportunity.",
   privacyNote:
     "We don't ask detailed suitability or treatment questions at sign-up. If a particular opportunity needs information such as hair characteristics, photos or provider-defined screening, we'll ask only when it's relevant.",
   paymentNote:
-    "Joining is free. During the pilot, if an opportunity has a price, you pay the provider directly — LOTACHI doesn't take payment for treatments.",
+    "Joining is free. During the pilot, if an opportunity has a price, you pay the provider directly. LOTACHI doesn't take payment for treatments.",
   ageNote:
     "LOTACHI is for adults aged 18 and over. You may be asked to verify your age before accessing future booking functionality, and participating providers may require valid photographic ID at your appointment.",
   social: {

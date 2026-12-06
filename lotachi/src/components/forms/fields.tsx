@@ -167,7 +167,7 @@ export function CheckboxGroup({
           className="mt-3"
           name={`${name}Other`}
           placeholder="Please specify"
-          aria-label={`${legend} — please specify "Other"`}
+          aria-label={`${legend}: please specify "Other"`}
           value={otherValue ?? ""}
           onChange={(e) => onOtherChange(e.target.value)}
         />
@@ -254,7 +254,7 @@ export function RadioGroup({
           className="mt-3"
           name={`${name}Other`}
           placeholder="Please specify"
-          aria-label={`${legend} — please specify "Other"`}
+          aria-label={`${legend}: please specify "Other"`}
           value={otherValue ?? ""}
           onChange={(e) => onOtherChange(e.target.value)}
         />
@@ -344,5 +344,25 @@ export function FormNotice({ tone, children }: { tone: "success" | "error"; chil
     >
       {children}
     </p>
+  );
+}
+
+export function FormSuccess({ heading, body }: { heading: string; body: string }) {
+  return (
+    <div
+      role="status"
+      className="flex min-h-[20rem] flex-col items-center justify-center gap-4 py-10 text-center sm:min-h-[24rem]"
+    >
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent-dark">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-7 w-7">
+          <circle cx="12" cy="12" r="10.5" stroke="currentColor" strokeWidth="1.25" />
+          <path d="M7.5 12.3 10.5 15.3 16.5 8.7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+      <div className="max-w-xs">
+        <p className="font-serif text-xl font-semibold text-ink-900">{heading}</p>
+        <p className="mt-2 text-ink-600">{body}</p>
+      </div>
+    </div>
   );
 }

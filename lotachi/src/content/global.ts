@@ -5,12 +5,12 @@
 export const siteConfig = {
   name: "LOTACHI",
   domain: "lotachi.com",
-  tagline: "Find model opportunities. Find the right models.",
+  tagline: "Free and discounted treatments, open to everyone.",
   // Concise brand descriptor for metadata, social sharing and footer/About
   // copy — not used as a competing second headline in the hero.
-  descriptor: "The marketplace for model opportunities.",
+  descriptor: "Discounted and free treatment opportunities in London. Early access, not yet live.",
   description:
-    "The marketplace for model opportunities. Discover hair, beauty, aesthetics, nails and SPMU opportunities in London, and connect training providers with suitable, reliable models. Join the Chi Chi community for early access.",
+    "Free and discounted hair, beauty, aesthetics, nails and SPMU treatments from students training under supervision in London — no photos required, any age, look or skin type. LOTACHI also connects training providers with the Chi Chis they need. Join early access.",
   emails: {
     general: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@lotachi.com",
     providers: process.env.NEXT_PUBLIC_PROVIDER_EMAIL || "providers@lotachi.com",
@@ -25,7 +25,10 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/joinlotachi",
     youtube: "https://www.youtube.com/@joinlotachi",
     linkedin: "https://www.linkedin.com/company/lotachi/",
-    facebook: "https://www.facebook.com/share/1c8qJrQC48/?mibextid=wwXIfr",
+    // Was a share-link redirect (facebook.com/share/...); replaced with the
+    // canonical page URL it resolves to, so the link doesn't depend on that
+    // redirect staying valid.
+    facebook: "https://www.facebook.com/p/Lotachi-61592728337930/",
   },
 };
 
@@ -33,7 +36,9 @@ export const nav = {
   links: [
     { label: "For Chi Chis", href: "/for-models" },
     { label: "For Providers", href: "/for-providers" },
+    { label: "For Brands", href: "/brands" },
     { label: "How It Works", href: "/how-it-works" },
+    { label: "Our Standards", href: "/standards" },
     { label: "About", href: "/about" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
@@ -54,6 +59,7 @@ export const footer = {
       links: [
         { label: "About", href: "/about" },
         { label: "How It Works", href: "/how-it-works" },
+        { label: "Our Standards", href: "/standards" },
         { label: "FAQ", href: "/faq" },
         { label: "Contact", href: "/contact" },
       ],
@@ -63,7 +69,7 @@ export const footer = {
       links: [
         { label: "Join London Early Access", href: "/models" },
         { label: "Become a Founding Provider", href: "/providers" },
-        { label: "Partnerships", href: "/contact#partnerships" },
+        { label: "For Brands", href: "/brands" },
         { label: "Help shape LOTACHI", href: "/contact#feedback" },
       ],
     },

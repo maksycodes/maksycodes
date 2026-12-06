@@ -6,7 +6,7 @@ import { modelsPage } from "@/content/models";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
 import Link from "next/link";
-import { Field, TextInput, CheckboxGroup, RadioGroup, Checkbox, FormNotice, Honeypot, FormSection } from "./fields";
+import { Field, TextInput, CheckboxGroup, RadioGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
 import { Button } from "../ui/Button";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -103,18 +103,16 @@ export function ModelForm() {
       });
       trackEvent("model_signup_completed");
       setState("success");
+      // Best-effort — the sign-up itself already succeeded above, so a
+      // failure here shouldn't affect the visitor's experience.
+      fetch("/api/signup-count", { method: "POST" }).catch(() => {});
     } catch {
       setState("error");
     }
   }
 
   if (state === "success") {
-    return (
-      <FormNotice tone="success">
-        <strong className="block">{form.successHeading}</strong>
-        {form.successBody}
-      </FormNotice>
-    );
+    return <FormSuccess heading={form.successHeading} body={form.successBody} />;
   }
 
   return (
@@ -172,7 +170,7 @@ export function ModelForm() {
       <FormSection
         step={2}
         title="What you're looking for"
-        description="Helps us match you to opportunities that actually suit you — you can update this later."
+        description="Helps us match you to opportunities that actually suit you. You can update this later."
       >
         <RadioGroup
           legend="How far are you willing to travel?"
@@ -240,7 +238,7 @@ export function ModelForm() {
       <FormSection
         step={3}
         title="Confirm & consent"
-        description="Treatment suitability, consent, supervision and clinical decisions always stay with the provider, not LOTACHI — and any photo/video consent is always asked separately from treatment consent."
+        description="Treatment suitability, consent, supervision and clinical decisions always stay with the provider, not LOTACHI, and any photo/video consent is always asked separately from treatment consent."
       >
         <div className="flex flex-col gap-3">
           <Checkbox id="model-age" checked={ageConfirmed} onChange={setAgeConfirmed} required>
