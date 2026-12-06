@@ -131,7 +131,7 @@ export const aboutPage = {
     heading: "Building it together.",
     body: [
       "We're building LOTACHI with the people it's designed to serve. Through first-hand industry experience, conversations with training providers and research into how recruitment works today, we're shaping the platform around real needs.",
-      "We've written our Model Care Standard and are now welcoming founding Chi Chis, providers and prospective brand partners as we prepare for our London pilot.",
+      "We've written our Model Care Standard and are now welcoming founding Chi Chis, providers and prospective brand partners from anywhere in the world, as we prepare for our initial pilot in and around London.",
       "LOTACHI is currently in early access. The marketplace is not yet live.",
     ],
   },
@@ -142,7 +142,7 @@ export const aboutPage = {
     signoff: "Amaka Ananti — Founder, LOTACHI",
   },
   cta: {
-    model: { label: "Join London Early Access", href: "/models" },
+    model: { label: "Join Early Access", href: "/models" },
     provider: { label: "Become a Founding Provider", href: "/providers" },
   },
 };

@@ -1,6 +1,7 @@
 export const faqPage = {
   metaTitle: "FAQ: Model Opportunities & Becoming a Provider",
-  metaDescription: "Answers to common questions from Chi Chis and training providers about LOTACHI model opportunities in London.",
+  metaDescription:
+    "Answers to common questions from Chi Chis and training providers about LOTACHI model opportunities, piloting in London and open worldwide.",
   eyebrow: "FAQ",
   heading: "Common questions",
   modelsHeading: "For Chi Chis",
@@ -10,6 +11,11 @@ export const faqPage = {
       question: "What is LOTACHI?",
       answer:
         "LOTACHI is an early-stage marketplace connecting people who want to become models for training, demonstrations and portfolio work with the providers who need them.",
+    },
+    {
+      question: "Is LOTACHI only for people in London?",
+      answer:
+        "No. LOTACHI is being built as a global marketplace. Our initial operational pilot is in and around London, so that's where we expect the first real opportunities to appear, but early access is open to anyone, anywhere. Registering from outside London helps us understand demand elsewhere and plan where LOTACHI expands next.",
     },
     {
       question: "What is a Chi Chi?",
@@ -97,6 +103,11 @@ export const faqPage = {
     {
       question: "Who can join?",
       answer: "Training academies, colleges, clinics, salons, independent educators and practitioners looking for models for practical training, assessment, demonstration, portfolio or content work.",
+    },
+    {
+      question: "Do you only work with providers in London?",
+      answer:
+        "Our initial pilot is operating with providers in and around London, which is where we expect the first real matches to happen. We're welcoming expressions of interest from providers anywhere in the world, though, as it helps us understand supply and plan where LOTACHI expands next.",
     },
     {
       question: "Does LOTACHI replace our existing booking software?",

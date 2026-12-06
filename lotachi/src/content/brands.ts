@@ -34,9 +34,67 @@ export const brandsPage = {
   },
   pilot: {
     heading: "Explore a pilot partnership",
-    body: "LOTACHI is currently developing its early partnership programme, starting with London and Essex. If you run practical training, demonstrations or workshops and want to talk through your current model recruitment, we'd like to hear from your team.",
-    cta: { label: "Discuss a partnership", href: "/contact#partnerships" },
+    body: "LOTACHI is currently developing its early partnership programme, with an initial pilot starting in and around London and Essex. We're welcoming conversations with brands, manufacturers and distributors anywhere in the world. If you run practical training, demonstrations or workshops and want to talk through your current model recruitment, we'd like to hear from your team.",
+    cta: { label: "Discuss a partnership", href: "#brand-form" },
   },
   disclaimer:
     "LOTACHI does not deliver treatments, prescribe medicines or assess clinical suitability. Providers and brands remain responsible for their own clinical assessment, consent, supervision and regulatory compliance.",
+  formHeading: "Brand Partnership Enquiry",
+  formIntro:
+    "Tell us about your organisation and we'll be in touch. The areas below are to help us understand your model recruitment needs; they're interests to explore, not services LOTACHI is confirming it can already deliver.",
+  form: {
+    organisationTypeOptions: ["Manufacturer", "Distributor", "Professional brand", "Other"],
+    organisationTypeRequiredError: "Please select your organisation type.",
+    roleOptions: [
+      "Business owner / Director",
+      "Brand manager",
+      "Marketing manager",
+      "Partnerships manager",
+      "Education manager",
+      "Administrator",
+      "Other",
+    ],
+    countriesServedLabel: "Countries and markets served",
+    countriesServedIntro: "Which countries or markets do you currently operate or deliver training in?",
+    countriesServedRequiredError: "Please add at least one country or market.",
+    countriesServedPlaceholder: "Start typing a country",
+    trainingLocationsHeading: "Training and event locations",
+    trainingLocationsIntro:
+      "If different from the markets above, add the towns or cities where you actually run training, demonstrations or events. Optional — add as many as apply.",
+    categoryOptions: ["Hair", "Beauty", "Aesthetics", "Nails", "SPMU", "Skincare", "Equipment / devices", "Other"],
+    educationTypeOptions: [
+      "Practical training workshops",
+      "Product demonstrations",
+      "Certification courses",
+      "CPD / ongoing education",
+      "Launch events",
+      "Online or hybrid training",
+      "Other",
+    ],
+    partnershipInterestOptions: [
+      "Model recruitment for training events",
+      "Product demonstrations",
+      "Last-minute model recruitment",
+      "Recurring education partnerships",
+      "Preferred supplier partnerships",
+      "Supporting approved training providers",
+      "Regional or international partnerships",
+      "Exploring other opportunities",
+    ],
+    currentArrangementsLabel: "How do you currently recruit models for training, demonstrations or events?",
+    challengesLabel: "What's the biggest challenge with model recruitment for your training and events?",
+    organisationRequiredError: "Please enter your organisation name.",
+    pilotInterestLabel: "I'd be interested in exploring a pilot partnership with LOTACHI.",
+    submitLabel: "Submit partnership enquiry",
+    errorMessage: "Something went wrong sending your details. Please try again, or email us directly at",
+    // Two variants, same pattern as the model and provider forms: the pilot
+    // area gets told the timing is useful, everyone else gets told their
+    // enquiry is international demand signal. See BrandForm.tsx.
+    successHeadingPilotArea: "Thank you — we've received your partnership enquiry.",
+    successBodyPilotArea:
+      "Our initial pilot is operating in and around London, so this is especially useful timing. We'll be in touch as we develop the partnership programme.",
+    successHeadingElsewhere: "Thank you for your interest from outside our pilot area.",
+    successBodyElsewhere:
+      "Your enquiry helps us understand international demand for the partnership programme and plan where to take it next. We'll be in touch as things develop.",
+  },
 };

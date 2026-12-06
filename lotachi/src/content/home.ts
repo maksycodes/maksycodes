@@ -10,13 +10,13 @@ export const hero = {
     "newly qualified practitioners.",
   ],
   explainer:
-    "Discover hair, beauty and aesthetics treatments in one place in London, with clear pricing and supervision every time.",
+    "Discover hair, beauty and aesthetics treatments in one place, with clear pricing and supervision every time.",
   // Carries forward the inclusion principle that used to live in
   // chiChiHowItWorks.intro / transparency.appearanceNote (both retired from
   // the homepage, see below): joining never requires photos, and there's no
   // particular look, age or skin type needed.
-  note: "Free to join. No photos required, any age, look or skin type. London early access.",
-  ctaModel: { label: "Join London Early Access", href: "/models" },
+  note: "Free to join, from anywhere. No photos required, any age, look or skin type. Initial pilot in and around London.",
+  ctaModel: { label: "Join Early Access", href: "/models" },
   ctaProvider: { label: "Become a Founding Provider", href: "/providers" },
   ctaHowItWorks: { label: "How It Works", href: "/how-it-works" },
   photo: {
@@ -69,13 +69,14 @@ export const marketOpportunity = {
 export const whereWeAreToday = {
   eyebrow: "Where we are today",
   heading: "Building something better, together.",
-  body: "We're bringing together our founding Chi Chis, training providers and professional beauty brands ahead of our London pilot.",
+  body: "We're building a global community connecting people with beauty opportunities. Our journey begins in London and the surrounding areas, but our vision goes much further — wherever you are, join us and help shape where LOTACHI goes next.",
   checklist: [
-    "Early-access registrations open",
-    "Founding provider enquiries open",
-    "Professional brand partnership enquiries open",
-    "Marketplace in development",
+    "Early-access registrations open worldwide",
+    "Founding provider enquiries open worldwide",
+    "Professional brand partnership enquiries open worldwide",
+    "Initial pilot operating in and around London",
   ],
+  disclosure: "Free to join. Open worldwide. Initial pilot in and around London.",
   // Reuses the real hero CTA rather than inventing a new destination.
   cta: hero.ctaModel,
   // Deliberately no traction numbers here yet (registered Chi Chis, active
@@ -334,5 +335,5 @@ export const brandsTeaser = {
 export const finalCta = {
   headline: "Your next beauty opportunity starts here.",
   disclosure:
-    "LOTACHI is in early access and not yet trading. Join now to be part of the founding Chi Chi and provider community in London.",
+    "LOTACHI is in early access and not yet trading. Join now, from anywhere, to be part of the founding Chi Chi and provider community as we pilot in London.",
 };

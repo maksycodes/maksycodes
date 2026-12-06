@@ -121,5 +121,5 @@ export const forModelsPage = {
         "The provider, directly, if the opportunity has a price. LOTACHI doesn't take payment for treatments during the pilot.",
     },
   ],
-  cta: { label: "Join London Early Access", href: "/models" },
+  cta: { label: "Join Early Access", href: "/models" },
 };

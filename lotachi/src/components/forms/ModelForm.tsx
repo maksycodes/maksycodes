@@ -5,8 +5,18 @@ import { siteConfig } from "@/content/global";
 import { modelsPage } from "@/content/models";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
+import { isLikelyPilotArea } from "@/lib/location";
 import Link from "next/link";
 import { Field, TextInput, CheckboxGroup, RadioGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
+import {
+  CountryCombobox,
+  CityField,
+  MultiCityField,
+  CountryValue,
+  CityFieldValue,
+  PreferredLocation,
+  EMPTY_CITY_VALUE,
+} from "./LocationFields";
 import { Button } from "../ui/Button";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,7 +26,10 @@ export function ModelForm() {
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [mobile, setMobile] = useState("");
-  const [location, setLocation] = useState("");
+  const [country, setCountry] = useState<CountryValue>(null);
+  const [cityValue, setCityValue] = useState<CityFieldValue>(EMPTY_CITY_VALUE);
+  const [postcode, setPostcode] = useState("");
+  const [preferredLocations, setPreferredLocations] = useState<PreferredLocation[]>([]);
   const [travel, setTravel] = useState("");
   const [categories, setCategories] = useState<string[]>([]);
   const [categoriesOther, setCategoriesOther] = useState("");
@@ -32,7 +45,7 @@ export function ModelForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<SubmitState>("idle");
   const hasStarted = useRef(false);
-  const hasCapturedPostcode = useRef(false);
+  const hasCapturedLocation = useRef(false);
 
   function markStarted() {
     if (hasStarted.current) return;
@@ -50,13 +63,22 @@ export function ModelForm() {
     trackEvent("short_notice_selected", { context: "model", minimum_notice: next });
   }
 
-  function handleLocationBlur() {
-    // Only records that a postcode/area was entered — never the value
-    // itself, which isn't needed for analytics and shouldn't be collected
-    // purely to track form progress.
-    if (hasCapturedPostcode.current || !location.trim()) return;
-    hasCapturedPostcode.current = true;
-    trackEvent("postcode_captured", { context: "model" });
+  function handleCityChange(next: CityFieldValue) {
+    setCityValue(next);
+    // Only records that a location was entered — never the value itself,
+    // which isn't needed for analytics and shouldn't be collected purely
+    // to track form progress.
+    if (!hasCapturedLocation.current && next.city.trim()) {
+      hasCapturedLocation.current = true;
+      trackEvent("location_captured", { context: "model" });
+    }
+  }
+
+  function handleCountryChange(next: CountryValue) {
+    setCountry(next);
+    // A city (and any region/coordinates that came with it) only makes
+    // sense for the country it was found in.
+    setCityValue(EMPTY_CITY_VALUE);
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -66,7 +88,8 @@ export function ModelForm() {
     if (!firstName.trim()) nextErrors.firstName = "Please enter your first name.";
     if (!email.trim()) nextErrors.email = "Please enter your email address.";
     else if (!EMAIL_PATTERN.test(email)) nextErrors.email = "Please enter a valid email address.";
-    if (!location.trim()) nextErrors.location = "Please enter your postcode.";
+    if (!country) nextErrors.country = form.countryRequiredError;
+    if (!cityValue.city.trim()) nextErrors.city = form.cityRequiredError;
     if (!travel) nextErrors.travel = form.travelRequiredError;
     if (categories.length === 0) nextErrors.categories = form.categoriesRequiredError;
     if (availability.length === 0) nextErrors.availability = form.availabilityRequiredError;
@@ -86,7 +109,24 @@ export function ModelForm() {
         first_name: firstName,
         email,
         mobile,
-        location,
+        country_code: country?.code ?? "",
+        country_name: country?.name ?? "",
+        city: cityValue.city,
+        city_geoname_id: cityValue.cityId,
+        region: cityValue.region,
+        latitude: cityValue.latitude,
+        longitude: cityValue.longitude,
+        location_data_source:
+          cityValue.selectionMethod === "suggested" ? "geonames" : cityValue.selectionMethod === "manual" ? "user_entered" : "",
+        city_selection_method: cityValue.selectionMethod || null,
+        postcode,
+        preferred_locations: preferredLocations.map((p) => ({
+          city: p.label,
+          city_geoname_id: p.cityId,
+          region: p.region,
+          latitude: p.latitude,
+          longitude: p.longitude,
+        })),
         travel_distance: travel,
         categories,
         categories_other: categoriesOther,
@@ -112,7 +152,20 @@ export function ModelForm() {
   }
 
   if (state === "success") {
-    return <FormSuccess heading={form.successHeading} body={form.successBody} />;
+    const inPilotArea = isLikelyPilotArea(
+      country?.code ?? "",
+      cityValue.city,
+      postcode,
+      cityValue.latitude !== null && cityValue.longitude !== null
+        ? { latitude: cityValue.latitude, longitude: cityValue.longitude }
+        : null,
+    );
+    return (
+      <FormSuccess
+        heading={inPilotArea ? form.successHeadingPilotArea : form.successHeadingElsewhere}
+        body={inPilotArea ? form.successBodyPilotArea : form.successBodyElsewhere}
+      />
+    );
   }
 
   return (
@@ -150,21 +203,64 @@ export function ModelForm() {
               name="mobile"
               type="tel"
               autoComplete="tel"
+              placeholder="e.g. +44 7700 900000"
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
             />
           </Field>
-          <Field label="Postcode" htmlFor="model-location" required error={errors.location}>
-            <TextInput
-              id="model-location"
-              name="location"
-              autoComplete="postal-code"
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
-              onBlur={handleLocationBlur}
+          <Field label="Country" htmlFor="model-country" required error={errors.country}>
+            <CountryCombobox
+              id="model-country"
+              value={country}
+              onChange={handleCountryChange}
+              error={errors.country}
+              placeholder={form.countryPlaceholder}
             />
           </Field>
         </div>
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="Town or city — where you live" htmlFor="model-city" required error={errors.city}>
+            <CityField
+              id="model-city"
+              countryCode={country?.code ?? ""}
+              value={cityValue}
+              onChange={handleCityChange}
+              notListedLabel={form.cityNotListedLabel}
+              manualPlaceholder={form.cityManualPlaceholder}
+              searchAgainLabel={form.citySearchAgainLabel}
+              error={errors.city}
+            />
+          </Field>
+          <Field label="Postcode / ZIP code" htmlFor="model-postcode" optional>
+            <TextInput
+              id="model-postcode"
+              name="postcode"
+              autoComplete="postal-code"
+              value={postcode}
+              onChange={(e) => setPostcode(e.target.value)}
+            />
+          </Field>
+        </div>
+
+        <Field
+          label="Preferred appointment areas — where you'd attend an opportunity"
+          htmlFor="model-preferred-locations"
+          optional
+        >
+          <MultiCityField
+            id="model-preferred-locations"
+            countryCode={country?.code ?? ""}
+            values={preferredLocations}
+            onChange={setPreferredLocations}
+            notListedLabel={form.preferredLocationsNotListedLabel}
+            manualPlaceholder={form.preferredLocationsManualPlaceholder}
+            searchPlaceholder={form.preferredLocationsSearchPlaceholder}
+            searchAgainLabel={form.preferredLocationsSearchAgainLabel}
+            addLabel={form.preferredLocationsAddLabel}
+            removeLabel={form.preferredLocationsRemoveLabel}
+          />
+        </Field>
       </FormSection>
 
       <FormSection

@@ -51,9 +51,17 @@ export default function ProvidersPage() {
               <p className="mt-1 text-sm text-ink-400">
                 Looking for model opportunities instead?{" "}
                 <Link href="/models" className="text-accent underline underline-offset-2">
-                  Join London Early Access
+                  Join Early Access
                 </Link>
                 .
+              </p>
+
+              <p className="mt-1 text-sm text-ink-400">
+                Manufacturer, distributor or professional brand?{" "}
+                <Link href="/brands#brand-form" className="text-accent underline underline-offset-2">
+                  Explore a partnership
+                </Link>{" "}
+                instead.
               </p>
             </div>
 

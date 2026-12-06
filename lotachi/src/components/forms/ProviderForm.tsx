@@ -4,22 +4,33 @@ import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/content/global";
 import { providersPage } from "@/content/providers";
+import { locationFieldsCopy } from "@/content/locationFieldsCopy";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
 import { Field, TextInput, Textarea, Select, CheckboxGroup, RadioGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
 import { Button } from "../ui/Button";
+import { LocationRowsField, LocationRow, EMPTY_LOCATION_ROW, rowIsComplete, validateLocationRows } from "./LocationFields";
+import {
+  StakeholderFields,
+  StakeholderValue,
+  EMPTY_STAKEHOLDER_VALUE,
+  validateStakeholder,
+  buildStakeholderPayload,
+} from "./StakeholderFields";
+import { isLikelyPilotArea } from "@/lib/location";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = providersPage;
 
 export function ProviderForm() {
   const [name, setName] = useState("");
-  const [jobTitle, setJobTitle] = useState("");
+  const [stakeholder, setStakeholder] = useState<StakeholderValue>(EMPTY_STAKEHOLDER_VALUE);
   const [organisation, setOrganisation] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [website, setWebsite] = useState("");
-  const [locations, setLocations] = useState("");
+  const [locationRows, setLocationRows] = useState<LocationRow[]>([EMPTY_LOCATION_ROW]);
+  const [locationErrors, setLocationErrors] = useState<Record<number, string>>({});
   const [providerType, setProviderType] = useState("");
   const [providerTypeOther, setProviderTypeOther] = useState("");
   const [categories, setCategories] = useState<string[]>([]);
@@ -69,11 +80,20 @@ export function ProviderForm() {
 
     const nextErrors: Record<string, string> = {};
     if (!name.trim()) nextErrors.name = "Please enter your name.";
-    if (!jobTitle.trim()) nextErrors.jobTitle = "Please enter your job title.";
     if (!organisation.trim()) nextErrors.organisation = "Please enter your organisation.";
     if (!email.trim()) nextErrors.email = "Please enter your email address.";
     else if (!EMAIL_PATTERN.test(email)) nextErrors.email = "Please enter a valid email address.";
-    if (!locations.trim()) nextErrors.locations = "Please enter your location(s).";
+    Object.assign(nextErrors, validateStakeholder(stakeholder));
+
+    const nextLocationErrors = validateLocationRows(locationRows, {
+      locationRequiredError: form.locationRequiredError,
+      countryRequiredError: locationFieldsCopy.countryRequiredError,
+      cityRequiredError: locationFieldsCopy.cityRequiredError,
+    });
+    setLocationErrors(nextLocationErrors);
+    if (Object.keys(nextLocationErrors).length > 0) return;
+
+    const completeRows = locationRows.filter(rowIsComplete);
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
@@ -83,12 +103,22 @@ export function ProviderForm() {
       await submitToFormspree(siteConfig.formspree.providerFormId, {
         user_type: "provider",
         name,
-        job_title: jobTitle,
         organisation,
         email,
         phone,
         website,
-        locations,
+        ...buildStakeholderPayload(stakeholder),
+        locations: completeRows.map((row) => ({
+          country_code: row.country?.code ?? "",
+          country_name: row.country?.name ?? "",
+          city: row.city.city,
+          city_geoname_id: row.city.cityId,
+          region: row.city.region,
+          latitude: row.city.latitude,
+          longitude: row.city.longitude,
+          location_data_source: row.city.selectionMethod === "suggested" ? "geonames" : "user_entered",
+          city_selection_method: row.city.selectionMethod || null,
+        })),
         provider_type: providerType,
         provider_type_other: providerTypeOther,
         categories,
@@ -123,7 +153,21 @@ export function ProviderForm() {
   }
 
   if (state === "success") {
-    return <FormSuccess heading={form.successHeading} body={form.successBody} />;
+    const firstRow = locationRows.find(rowIsComplete);
+    const inPilotArea = isLikelyPilotArea(
+      firstRow?.country?.code ?? "",
+      firstRow?.city.city ?? "",
+      "",
+      firstRow?.city.latitude != null && firstRow?.city.longitude != null
+        ? { latitude: firstRow.city.latitude, longitude: firstRow.city.longitude }
+        : null,
+    );
+    return (
+      <FormSuccess
+        heading={inPilotArea ? form.successHeadingPilotArea : form.successHeadingElsewhere}
+        body={inPilotArea ? form.successBodyPilotArea : form.successBodyElsewhere}
+      />
+    );
   }
 
   return (
@@ -142,15 +186,6 @@ export function ProviderForm() {
               onChange={(e) => setName(e.target.value)}
             />
           </Field>
-          <Field label="Job title" htmlFor="provider-job-title" required error={errors.jobTitle}>
-            <TextInput
-              id="provider-job-title"
-              name="jobTitle"
-              autoComplete="organization-title"
-              value={jobTitle}
-              onChange={(e) => setJobTitle(e.target.value)}
-            />
-          </Field>
         </div>
 
         <Field label="Organisation / provider name" htmlFor="provider-org" required error={errors.organisation}>
@@ -164,7 +199,7 @@ export function ProviderForm() {
         </Field>
 
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Email" htmlFor="provider-email" required error={errors.email}>
+          <Field label="Professional email address" htmlFor="provider-email" required error={errors.email}>
             <TextInput
               id="provider-email"
               name="email"
@@ -197,17 +232,25 @@ export function ProviderForm() {
               onChange={(e) => setWebsite(e.target.value)}
             />
           </Field>
-          <Field label="Location(s)" htmlFor="provider-locations" required error={errors.locations}>
-            <TextInput
-              id="provider-locations"
-              name="locations"
-              autoComplete="address-level2"
-              placeholder="e.g. Shoreditch, Manchester: separate multiple with a comma"
-              value={locations}
-              onChange={(e) => setLocations(e.target.value)}
-            />
-          </Field>
         </div>
+
+        <LocationRowsField
+          idPrefix="provider-location"
+          rows={locationRows}
+          onChange={setLocationRows}
+          errors={locationErrors}
+          heading="Operating or training location(s)"
+          intro={form.locationsIntro}
+          countryPlaceholder={locationFieldsCopy.countryPlaceholder}
+          cityNotListedLabel={locationFieldsCopy.cityNotListedLabel}
+          cityManualPlaceholder={locationFieldsCopy.cityManualPlaceholder}
+          citySearchAgainLabel={locationFieldsCopy.citySearchAgainLabel}
+          countryRequiredError={locationFieldsCopy.countryRequiredError}
+          cityRequiredError={locationFieldsCopy.cityRequiredError}
+          locationRequiredError={form.locationRequiredError}
+          addLabel={locationFieldsCopy.addLocationLabel}
+          removeLabel={locationFieldsCopy.removeLocationLabel}
+        />
 
         <Field label="Provider type" htmlFor="provider-type" optional>
           <Select id="provider-type" name="providerType" value={providerType} onChange={(e) => setProviderType(e.target.value)}>
@@ -229,6 +272,14 @@ export function ProviderForm() {
             />
           )}
         </Field>
+
+        <StakeholderFields
+          idPrefix="provider"
+          roleOptions={form.roleOptions}
+          value={stakeholder}
+          onChange={setStakeholder}
+          errors={{ role: errors.role, decisionAuthority: errors.decisionAuthority }}
+        />
       </FormSection>
 
       <FormSection
