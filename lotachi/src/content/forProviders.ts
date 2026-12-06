@@ -54,4 +54,40 @@ export const forProvidersPage = {
     heading: "Built with real conversations, not guesswork",
     body: "Built with input from tutors, academies, clinics, salons and real model users. We don't name individuals or organisations we speak with without their permission, but LOTACHI's direction is shaped directly by them.",
   },
+  vision: {
+    eyebrow: "The wider direction",
+    heading: "Where LOTACHI is heading",
+    intro:
+      "LOTACHI is designed to complement the booking and practice-management systems you already use, not to require adopting another platform. The themes below are potential capabilities we're exploring, subject to commercial validation. They're not available software today.",
+    themes: [
+      {
+        heading: "Find models",
+        body: "Reach the right models faster, including at short notice, without extra manual outreach.",
+        tags: ["Targeted recruitment", "Last-minute replacements", "Local model discovery", "Recruitment coordination"],
+      },
+      {
+        heading: "Manage opportunities",
+        body: "Keep sessions organised from interest through to attendance, alongside the tools you already use.",
+        tags: [
+          "Optional booking management",
+          "Waiting lists",
+          "Automated reminders",
+          "Attendance tracking",
+          "Cancellation management",
+          "Reporting",
+        ],
+      },
+      {
+        heading: "Grow your reach",
+        body: "Extend how, and where, your opportunities reach potential models.",
+        tags: [
+          "Opportunity distribution",
+          "Booking handoffs",
+          "Complementary integrations",
+          "Multi-location recruitment",
+          "Professional brand and practitioner networks",
+        ],
+      },
+    ],
+  },
 };

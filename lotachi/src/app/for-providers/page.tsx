@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { forProvidersPage } from "@/content/forProviders";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { Section } from "@/components/ui/Section";
+import { Section, Eyebrow } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { ProviderPilotCta } from "@/components/ProviderPilotCta";
 
@@ -69,6 +69,30 @@ export default function ForProvidersPage() {
               className="mt-6"
               variant="inverse"
             />
+          </div>
+        </Section>
+
+        <Section ariaLabel="Where LOTACHI is heading" className="border-t border-ink-100">
+          <Eyebrow>{forProvidersPage.vision.eyebrow}</Eyebrow>
+          <h2 className="mt-2 max-w-xl font-serif text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
+            {forProvidersPage.vision.heading}
+          </h2>
+          <p className="mt-3 max-w-2xl text-ink-600">{forProvidersPage.vision.intro}</p>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+            {forProvidersPage.vision.themes.map((theme) => (
+              <div key={theme.heading} className="rounded-2xl border border-ink-100 bg-white p-6 shadow-sm">
+                <h3 className="font-serif text-lg font-semibold text-ink-900">{theme.heading}</h3>
+                <p className="mt-2 text-sm text-ink-600">{theme.body}</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {theme.tags.map((tag) => (
+                    <li key={tag} className="rounded-full border border-ink-200 px-3 py-1 text-sm text-ink-600">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </Section>
 
