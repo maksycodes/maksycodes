@@ -13,9 +13,9 @@ export function FounderSection() {
         <Image
           src={founderHome.photo.src}
           alt={founderHome.photo.alt}
-          width={112}
-          height={112}
-          className="h-28 w-28 shrink-0 rounded-full object-cover"
+          width={176}
+          height={176}
+          className="h-36 w-36 shrink-0 rounded-full object-cover sm:h-44 sm:w-44"
         />
         <div className="flex flex-col items-start gap-4">
           <Eyebrow>{founderHome.eyebrow}</Eyebrow>
