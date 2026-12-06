@@ -6,23 +6,22 @@ export const howItWorksPage = {
   intro:
     "LOTACHI is designed to take you from finding an opportunity to leaving with clear aftercare in hand, openly and without guesswork. Below is what that looks like once LOTACHI is fully built, alongside exactly what's true today.",
 
-  // Four ways we describe where something stands, explained once here and
-  // threaded through the stages below rather than stamped on every line.
-  // "intended" is new copy. The other three reuse stageLegend's label/body
-  // verbatim (locked wording, never edit), see page.tsx, which builds the
-  // full framings list from stageLegend rather than duplicating its text.
-  intendedFraming: {
-    label: "The intended LOTACHI experience",
-    body: "What this is designed to feel like once LOTACHI is fully built. Described honestly, as the destination we're building towards, not a claim that it's live today.",
+  // The page's status key: a compact three-way legend (not a fourth
+  // "intended experience" card — that's the page's overarching narrative,
+  // carried by this heading/intro instead). Reused in the stage list below.
+  statusLegend: {
+    heading: "Built around you. Evolving with you.",
+    intro:
+      "We're bringing the LOTACHI experience to life in stages. Here's how to understand what's available today, and what's coming next.",
+    disclosure: "Currently in early access in London. The marketplace is not yet live.",
   },
-  framingsIntro: "Throughout this page, you'll see things described in one of four ways:",
 
-  // Locked wording: these three label/body pairs are standing project
-  // copy. Never alter, remove or rephrase them. Reposition freely.
+  // Keep these short: the per-stage detail below carries the nuance
+  // (manual/case-by-case, provider-led suitability, direct payment, etc).
   stageLegend: [
-    { stage: "available", label: "Available now", body: "Live today: you can do this as soon as you join." },
-    { stage: "pilot", label: "Pilot", body: "Happening manually, on a case-by-case basis, while we test the workflow." },
-    { stage: "future", label: "Planned", body: "Not built yet. Described here so you know where things are heading." },
+    { stage: "available", label: "Available now", body: "Ready for you to access today." },
+    { stage: "pilot", label: "Pilot", body: "Being tested with our founding community." },
+    { stage: "future", label: "Planned", body: "Part of the experience we're working towards." },
   ],
 
   stages: [

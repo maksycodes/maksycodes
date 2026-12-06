@@ -15,30 +15,32 @@ export const metadata: Metadata = pageMetadata(
   howItWorksPage.metaDescription,
 );
 
-// The three locked labels ("Available now" / "Pilot" / "Planned") plus the
-// new, unlocked "intended experience" framing, built from stageLegend
-// rather than duplicating its wording. See howItWorksPage.ts.
-const framings = [
-  { stage: "intended", ...howItWorksPage.intendedFraming },
-  ...howItWorksPage.stageLegend.map((item) => ({ stage: item.stage, label: item.label, body: item.body })),
-];
-
-const pillStyles: Record<string, string> = {
-  available: "border-accent text-accent-dark",
-  pilot: "border-ink-300 text-ink-700",
-  future: "border-ink-200 text-ink-400",
+// Small, understated icons for the three-way status legend, matching the
+// line-icon style used elsewhere on the site (thin stroke, no fill).
+const legendIcons: Record<string, ReactNode> = {
+  available: (
+    <>
+      <circle cx="8" cy="8" r="6.8" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M5.2 8.1 7.1 10 10.9 6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </>
+  ),
+  pilot: (
+    <path
+      d="M6.8 2.5h2.4M7.3 2.5v3.9L4.6 11a1.3 1.3 0 0 0 1.1 2h4.6a1.3 1.3 0 0 0 1.1-2L8.7 6.4V2.5M5.6 9.5h4.8"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      fill="none"
+    />
+  ),
+  future: (
+    <>
+      <circle cx="8" cy="8" r="6.8" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M8 4.8V8l2 1.3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </>
+  ),
 };
-
-function StagePill({ stage }: { stage: "available" | "pilot" | "future" }) {
-  const label = howItWorksPage.stageLegend.find((item) => item.stage === stage)?.label ?? stage;
-  return (
-    <span
-      className={`inline-flex w-fit shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[0.65rem] font-medium uppercase tracking-wide ${pillStyles[stage]}`}
-    >
-      {label}
-    </span>
-  );
-}
 
 const icons: Record<string, ReactNode> = {
   bell: (
@@ -153,57 +155,65 @@ export default function HowItWorksPage() {
           </div>
         </Section>
 
-        <Section ariaLabel="How we describe progress" className="border-t border-ink-100 bg-paper-muted">
-          <p className="max-w-2xl text-sm font-medium text-ink-700">{howItWorksPage.framingsIntro}</p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {framings.map((item) => (
-              <div key={item.stage} className="rounded-2xl border border-ink-100 bg-white p-5 shadow-sm">
-                <p className="text-xs font-semibold uppercase tracking-wide text-accent-dark">{item.label}</p>
-                <p className="mt-2 text-sm text-ink-600">{item.body}</p>
+        <Section ariaLabel="How we describe progress" className="!py-14 border-t border-ink-100 bg-paper-muted sm:!py-20">
+          <div className="max-w-2xl">
+            <h2 className="font-serif text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
+              {howItWorksPage.statusLegend.heading}
+            </h2>
+            <p className="mt-3 text-ink-600">{howItWorksPage.statusLegend.intro}</p>
+          </div>
+
+          <div className="mt-8 divide-y divide-ink-100 overflow-hidden rounded-2xl border border-ink-100 bg-white sm:grid sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {howItWorksPage.stageLegend.map((item) => (
+              <div key={item.stage} className="flex items-start gap-3 p-5">
+                <span
+                  aria-hidden="true"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper-muted text-ink-500"
+                >
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    {legendIcons[item.stage]}
+                  </svg>
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-ink-900">{item.label}</p>
+                  <p className="mt-1 text-sm text-ink-500">{item.body}</p>
+                </div>
               </div>
             ))}
           </div>
+
+          <p className="mt-5 text-sm text-ink-400">{howItWorksPage.statusLegend.disclosure}</p>
         </Section>
 
         <Section ariaLabel="The five stages" className="border-t border-ink-100">
-          <ol className="flex flex-col gap-10">
+          <ol className="flex flex-col gap-14">
             {howItWorksPage.stages.map((stage) => (
-              <li key={stage.id} id={stage.id} className="flex gap-5 border-t border-ink-100 pt-10 first:border-t-0 first:pt-0 sm:gap-6">
-                <span aria-hidden="true" className="shrink-0 text-sm font-medium text-accent">
-                  {stage.number}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h2 className="font-serif text-xl font-semibold text-ink-900 sm:text-2xl">{stage.title}</h2>
-                  <p className="mt-1 text-sm font-medium text-ink-500">{stage.tagline}</p>
-                  <p className="mt-3 max-w-2xl text-ink-700">{stage.intendedExperience}</p>
+              <li key={stage.id} id={stage.id} className="border-t border-ink-100 pt-14 first:border-t-0 first:pt-0">
+                <div className="max-w-2xl">
+                  <p aria-hidden="true" className="font-serif text-sm font-medium text-accent">
+                    {stage.number}
+                  </p>
+                  <h2 className="mt-1 font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">{stage.title}</h2>
+                  <p className="mt-2 text-base font-medium text-ink-500">{stage.tagline}</p>
+                  <p className="mt-5 text-ink-700">{stage.intendedExperience}</p>
+
+                  <div className="mt-6 border-l-2 border-accent/30 pl-4">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-accent-dark">Right now</p>
+                    <p className="mt-1 text-sm text-ink-600">{stage.todayBody}</p>
+                  </div>
 
                   {stage.plannedNote && (
-                    <p className="mt-3 flex flex-wrap items-start gap-2 text-sm text-ink-500">
-                      <StagePill stage="future" />
-                      <span>{stage.plannedNote}</span>
-                    </p>
+                    <div className="mt-4 border-l-2 border-ink-200 pl-4">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Planned</p>
+                      <p className="mt-1 text-sm text-ink-500">{stage.plannedNote}</p>
+                    </div>
                   )}
-
-                  <details className="group mt-4">
-                    <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-accent-dark [&::-webkit-details-marker]:hidden">
-                      <StagePill stage="pilot" />
-                      <span>{stage.todayHeading}</span>
-                      <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">
-                        →
-                      </span>
-                    </summary>
-                    <p className="mt-3 max-w-2xl rounded-xl border border-ink-100 bg-paper-muted p-4 text-sm text-ink-600 motion-safe:group-open:animate-rise-in">
-                      {stage.todayBody}
-                    </p>
-                  </details>
                 </div>
               </li>
             ))}
           </ol>
 
-          <p className="mt-12 max-w-2xl rounded-xl border border-ink-200 bg-paper-muted p-5 text-sm text-ink-600 shadow-sm">
-            {howItWorksPage.note}
-          </p>
+          <p className="mt-14 max-w-2xl text-sm text-ink-500">{howItWorksPage.note}</p>
         </Section>
 
         <Section ariaLabel="What's next for LOTACHI" className="border-t border-ink-100 bg-ink-900 text-paper">
