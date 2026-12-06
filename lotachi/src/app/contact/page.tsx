@@ -16,7 +16,7 @@ export default function ContactPage() {
       <Nav />
       <main id="main-content">
         <Section ariaLabel="Contact" watermark>
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
             <div>
               <Badge tone="accent">{contactPage.eyebrow}</Badge>
               <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">{contactPage.heading}</h1>
