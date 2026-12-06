@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { pageMetadata } from "@/lib/seo";
 import { brandsPage } from "@/content/brands";
 import { Nav } from "@/components/Nav";
@@ -15,12 +16,26 @@ export default function BrandsPage() {
       <Nav />
       <main id="main-content">
         <Section ariaLabel="For brands" watermark>
-          <div className="max-w-2xl">
-            <Badge tone="accent">{brandsPage.eyebrow}</Badge>
-            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
-              {brandsPage.heading}
-            </h1>
-            <p className="mt-5 text-ink-600">{brandsPage.intro}</p>
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+            <div>
+              <Badge tone="accent">{brandsPage.eyebrow}</Badge>
+              <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
+                {brandsPage.heading}
+              </h1>
+              <p className="mt-5 text-ink-600">{brandsPage.intro}</p>
+            </div>
+
+            <div className="overflow-hidden rounded-3xl">
+              <Image
+                src="/brands/hero.jpg"
+                alt="A makeup artist demonstrating a lip-color application on a model during a product workshop"
+                width={1600}
+                height={1140}
+                priority
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="h-[280px] w-full object-cover sm:h-[360px] md:h-[420px]"
+              />
+            </div>
           </div>
 
           <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
