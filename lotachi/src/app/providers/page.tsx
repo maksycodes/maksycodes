@@ -55,6 +55,14 @@ export default function ProvidersPage() {
                 </Link>
                 .
               </p>
+
+              <p className="mt-1 text-sm text-ink-400">
+                Manufacturer, distributor or professional brand?{" "}
+                <Link href="/brands#brand-form" className="text-accent underline underline-offset-2">
+                  Explore a partnership
+                </Link>{" "}
+                instead.
+              </p>
             </div>
 
             <div id="provider-form" className="scroll-mt-24 rounded-2xl border border-ink-100 bg-white p-6 shadow-sm sm:p-8">

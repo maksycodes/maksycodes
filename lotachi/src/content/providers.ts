@@ -18,6 +18,18 @@ export const providersPage = {
   },
   form: {
     providerTypeOptions: ["Academy", "College", "Clinic", "Salon", "Independent educator", "Practitioner", "Other"],
+    // Shown for "Your role" — see the shared stakeholderFields content
+    // (src/content/stakeholder.ts) for the rest of this block's copy,
+    // reused identically by the brand partnership form.
+    roleOptions: [
+      "Business owner / Director",
+      "Education manager",
+      "Tutor / Trainer",
+      "Model coordinator",
+      "Administrator",
+      "Marketing manager",
+      "Other",
+    ],
     categoryOptions: ["Hair", "Beauty", "Aesthetics", "Nails", "SPMU", "Other"],
     trainingDaysOptions: ["1 day/month", "2–4 days/month", "5–10 days/month", "More than 10 days/month", "Varies a lot"],
     traineesPerSessionOptions: ["1–5", "6–15", "16–30", "30+"],
@@ -63,17 +75,10 @@ export const providersPage = {
     nextTrainingDatesLabel: "Any training dates in the next 3–6 months you can share?",
     pilotLabel: "I'd be interested in participating in an early LOTACHI pilot.",
     hasAppointmentsLabel: "I have real model opportunities LOTACHI could help fill during the pilot.",
-    countryRequiredError: "Please select where you're based.",
-    cityRequiredError: "Please tell us the town or city.",
+    // Generic location-field copy (placeholders, button labels) lives in
+    // the shared locationFieldsCopy content, reused by BrandForm too.
     locationRequiredError: "Please add at least one operating or training location.",
     locationsIntro: "Add one or more places you operate or train from. Multi-location or international organisations can add several.",
-    addLocationLabel: "+ Add another location",
-    removeLocationLabel: "Remove",
-    countryPlaceholder: "Start typing a country",
-    cityPlaceholder: "Start typing a town or city",
-    cityNotListedLabel: "This location isn't listed",
-    cityManualPlaceholder: "Type the town or city",
-    citySearchAgainLabel: "Search for it instead",
     submitLabel: "Become a Founding Provider",
     successHeadingPilotArea: "Thank you, we've received your details.",
     successBodyPilotArea: "LOTACHI may contact you regarding early pilot opportunities as the platform develops.",

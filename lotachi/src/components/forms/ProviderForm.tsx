@@ -4,31 +4,27 @@ import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/content/global";
 import { providersPage } from "@/content/providers";
+import { locationFieldsCopy } from "@/content/locationFieldsCopy";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
 import { Field, TextInput, Textarea, Select, CheckboxGroup, RadioGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
 import { Button } from "../ui/Button";
-import { CountryCombobox, CityField, CountryValue, CityFieldValue, EMPTY_CITY_VALUE } from "./LocationFields";
+import { LocationRowsField, LocationRow, EMPTY_LOCATION_ROW, rowIsComplete, validateLocationRows } from "./LocationFields";
+import {
+  StakeholderFields,
+  StakeholderValue,
+  EMPTY_STAKEHOLDER_VALUE,
+  validateStakeholder,
+  buildStakeholderPayload,
+} from "./StakeholderFields";
 import { isLikelyPilotArea } from "@/lib/location";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = providersPage;
-const MAX_LOCATIONS = 5;
-
-type LocationRow = { country: CountryValue; city: CityFieldValue };
-const EMPTY_LOCATION_ROW: LocationRow = { country: null, city: EMPTY_CITY_VALUE };
-
-function rowHasContent(row: LocationRow): boolean {
-  return Boolean(row.country) || Boolean(row.city.city.trim());
-}
-
-function rowIsComplete(row: LocationRow): boolean {
-  return Boolean(row.country) && Boolean(row.city.city.trim());
-}
 
 export function ProviderForm() {
   const [name, setName] = useState("");
-  const [jobTitle, setJobTitle] = useState("");
+  const [stakeholder, setStakeholder] = useState<StakeholderValue>(EMPTY_STAKEHOLDER_VALUE);
   const [organisation, setOrganisation] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -79,43 +75,21 @@ export function ProviderForm() {
     trackEvent("short_notice_selected", { context: "provider", frequency: next });
   }
 
-  function updateRowCountry(index: number, country: CountryValue) {
-    setLocationRows((rows) => rows.map((row, i) => (i === index ? { country, city: EMPTY_CITY_VALUE } : row)));
-  }
-
-  function updateRowCity(index: number, city: CityFieldValue) {
-    setLocationRows((rows) => rows.map((row, i) => (i === index ? { ...row, city } : row)));
-  }
-
-  function addLocationRow() {
-    setLocationRows((rows) => (rows.length >= MAX_LOCATIONS ? rows : [...rows, EMPTY_LOCATION_ROW]));
-  }
-
-  function removeLocationRow(index: number) {
-    setLocationRows((rows) => rows.filter((_, i) => i !== index));
-  }
-
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
 
     const nextErrors: Record<string, string> = {};
     if (!name.trim()) nextErrors.name = "Please enter your name.";
-    if (!jobTitle.trim()) nextErrors.jobTitle = "Please enter your job title.";
     if (!organisation.trim()) nextErrors.organisation = "Please enter your organisation.";
     if (!email.trim()) nextErrors.email = "Please enter your email address.";
     else if (!EMAIL_PATTERN.test(email)) nextErrors.email = "Please enter a valid email address.";
+    Object.assign(nextErrors, validateStakeholder(stakeholder));
 
-    const nextLocationErrors: Record<number, string> = {};
-    const contentRows = locationRows.filter(rowHasContent);
-    if (contentRows.length === 0) {
-      nextLocationErrors[0] = form.locationRequiredError;
-    } else {
-      locationRows.forEach((row, index) => {
-        if (rowHasContent(row) && !rowIsComplete(row)) {
-          nextLocationErrors[index] = !row.country ? form.countryRequiredError : form.cityRequiredError;
-        }
-      });
-    }
+    const nextLocationErrors = validateLocationRows(locationRows, {
+      locationRequiredError: form.locationRequiredError,
+      countryRequiredError: locationFieldsCopy.countryRequiredError,
+      cityRequiredError: locationFieldsCopy.cityRequiredError,
+    });
     setLocationErrors(nextLocationErrors);
     if (Object.keys(nextLocationErrors).length > 0) return;
 
@@ -129,11 +103,11 @@ export function ProviderForm() {
       await submitToFormspree(siteConfig.formspree.providerFormId, {
         user_type: "provider",
         name,
-        job_title: jobTitle,
         organisation,
         email,
         phone,
         website,
+        ...buildStakeholderPayload(stakeholder),
         locations: completeRows.map((row) => ({
           country_code: row.country?.code ?? "",
           country_name: row.country?.name ?? "",
@@ -212,15 +186,6 @@ export function ProviderForm() {
               onChange={(e) => setName(e.target.value)}
             />
           </Field>
-          <Field label="Job title" htmlFor="provider-job-title" required error={errors.jobTitle}>
-            <TextInput
-              id="provider-job-title"
-              name="jobTitle"
-              autoComplete="organization-title"
-              value={jobTitle}
-              onChange={(e) => setJobTitle(e.target.value)}
-            />
-          </Field>
         </div>
 
         <Field label="Organisation / provider name" htmlFor="provider-org" required error={errors.organisation}>
@@ -234,7 +199,7 @@ export function ProviderForm() {
         </Field>
 
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Email" htmlFor="provider-email" required error={errors.email}>
+          <Field label="Professional email address" htmlFor="provider-email" required error={errors.email}>
             <TextInput
               id="provider-email"
               name="email"
@@ -269,69 +234,23 @@ export function ProviderForm() {
           </Field>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <div>
-            <p className="text-sm font-medium text-ink-900">
-              Operating or training location(s)
-              <span aria-hidden="true" className="text-accent">
-                {" "}
-                *
-              </span>
-            </p>
-            <p className="mt-1 text-sm text-ink-500">{form.locationsIntro}</p>
-          </div>
-
-          {locationRows.map((row, index) => (
-            <div key={index} className="rounded-xl border border-ink-100 p-4">
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field label="Country" htmlFor={`provider-location-${index}-country`} required={index === 0} error={locationErrors[index] === form.countryRequiredError ? locationErrors[index] : undefined}>
-                  <CountryCombobox
-                    id={`provider-location-${index}-country`}
-                    value={row.country}
-                    onChange={(country) => updateRowCountry(index, country)}
-                    placeholder={form.countryPlaceholder}
-                  />
-                </Field>
-                <Field label="Town or city" htmlFor={`provider-location-${index}-city`} required={index === 0} error={locationErrors[index] === form.cityRequiredError ? locationErrors[index] : undefined}>
-                  <CityField
-                    id={`provider-location-${index}-city`}
-                    countryCode={row.country?.code ?? ""}
-                    value={row.city}
-                    onChange={(city) => updateRowCity(index, city)}
-                    notListedLabel={form.cityNotListedLabel}
-                    manualPlaceholder={form.cityManualPlaceholder}
-                    searchAgainLabel={form.citySearchAgainLabel}
-                  />
-                </Field>
-              </div>
-              {locationRows.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => removeLocationRow(index)}
-                  className="mt-3 text-xs text-ink-500 underline underline-offset-2 hover:text-ink-700"
-                >
-                  {form.removeLocationLabel}
-                </button>
-              )}
-            </div>
-          ))}
-
-          {locationErrors[0] === form.locationRequiredError && (
-            <p role="alert" className="text-sm text-red-700">
-              {form.locationRequiredError}
-            </p>
-          )}
-
-          {locationRows.length < MAX_LOCATIONS && (
-            <button
-              type="button"
-              onClick={addLocationRow}
-              className="self-start text-sm font-medium text-accent underline underline-offset-2"
-            >
-              {form.addLocationLabel}
-            </button>
-          )}
-        </div>
+        <LocationRowsField
+          idPrefix="provider-location"
+          rows={locationRows}
+          onChange={setLocationRows}
+          errors={locationErrors}
+          heading="Operating or training location(s)"
+          intro={form.locationsIntro}
+          countryPlaceholder={locationFieldsCopy.countryPlaceholder}
+          cityNotListedLabel={locationFieldsCopy.cityNotListedLabel}
+          cityManualPlaceholder={locationFieldsCopy.cityManualPlaceholder}
+          citySearchAgainLabel={locationFieldsCopy.citySearchAgainLabel}
+          countryRequiredError={locationFieldsCopy.countryRequiredError}
+          cityRequiredError={locationFieldsCopy.cityRequiredError}
+          locationRequiredError={form.locationRequiredError}
+          addLabel={locationFieldsCopy.addLocationLabel}
+          removeLabel={locationFieldsCopy.removeLocationLabel}
+        />
 
         <Field label="Provider type" htmlFor="provider-type" optional>
           <Select id="provider-type" name="providerType" value={providerType} onChange={(e) => setProviderType(e.target.value)}>
@@ -353,6 +272,14 @@ export function ProviderForm() {
             />
           )}
         </Field>
+
+        <StakeholderFields
+          idPrefix="provider"
+          roleOptions={form.roleOptions}
+          value={stakeholder}
+          onChange={setStakeholder}
+          errors={{ role: errors.role, decisionAuthority: errors.decisionAuthority }}
+        />
       </FormSection>
 
       <FormSection

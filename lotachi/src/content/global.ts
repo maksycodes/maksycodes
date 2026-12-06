@@ -18,6 +18,7 @@ export const siteConfig = {
   formspree: {
     modelFormId: process.env.NEXT_PUBLIC_FORMSPREE_MODEL_FORM_ID || "",
     providerFormId: process.env.NEXT_PUBLIC_FORMSPREE_PROVIDER_FORM_ID || "",
+    brandFormId: process.env.NEXT_PUBLIC_FORMSPREE_BRAND_FORM_ID || "",
     contactFormId: process.env.NEXT_PUBLIC_FORMSPREE_CONTACT_FORM_ID || "",
   },
   social: {

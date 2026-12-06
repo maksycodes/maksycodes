@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { LinkButton } from "@/components/ui/Button";
+import { BrandForm } from "@/components/forms/BrandForm";
 
 export const metadata: Metadata = pageMetadata("/brands", brandsPage.metaTitle, brandsPage.metaDescription);
 
@@ -62,6 +63,20 @@ export default function BrandsPage() {
             <LinkButton href={brandsPage.pilot.cta.href} variant="inverse" className="mt-6">
               {brandsPage.pilot.cta.label}
             </LinkButton>
+          </div>
+        </Section>
+
+        <Section ariaLabel="Brand partnership enquiry" className="border-t border-ink-100" watermark>
+          <div className="mx-auto max-w-2xl">
+            <Badge tone="accent">{brandsPage.eyebrow}</Badge>
+            <h2 className="mt-4 font-serif text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
+              {brandsPage.formHeading}
+            </h2>
+            <p className="mt-3 text-ink-600">{brandsPage.formIntro}</p>
+
+            <div id="brand-form" className="mt-8 scroll-mt-24 rounded-2xl border border-ink-100 bg-white p-6 shadow-sm sm:p-8">
+              <BrandForm />
+            </div>
           </div>
         </Section>
 

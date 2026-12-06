@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Combobox, ComboboxOption } from "./Combobox";
+import { Field } from "./fields";
 import { countries } from "@/content/countries";
 
 export type CountryValue = { code: string; name: string } | null;
@@ -350,6 +351,13 @@ export function MultiCityField({
         </div>
       ) : (
         <CityCombobox
+          // Remounts the search box after every pick, which is what actually
+          // clears its displayed text for the next entry — the combobox
+          // itself has no "selected value" to fall back to here (`value` is
+          // always null, since picks are appended to `values` instead), so
+          // without a fresh instance its text field would keep showing
+          // whatever was last chosen.
+          key={values.length}
           id={id}
           countryCode={countryCode}
           value={null}
@@ -367,6 +375,256 @@ export function MultiCityField({
           manualOptionLabel={notListedLabel}
           placeholder={searchPlaceholder}
         />
+      )}
+    </div>
+  );
+}
+
+export type CountryTag = { code: string; name: string };
+
+// A tag-style "add several countries" field, for things like a brand's
+// markets served — no server round trip needed since the whole country list
+// is already bundled, so this just filters it client-side like
+// CountryCombobox does, but appends each pick to a list instead of replacing
+// a single selection.
+export function MultiCountryField({
+  id,
+  values,
+  onChange,
+  placeholder,
+  removeLabel = "Remove",
+}: {
+  id: string;
+  values: CountryTag[];
+  onChange: (values: CountryTag[]) => void;
+  placeholder?: string;
+  removeLabel?: string;
+}) {
+  const [options, setOptions] = useState<ComboboxOption[]>(() => toCountryOptions(countries).slice(0, 12));
+
+  function handleQueryChange(query: string) {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      setOptions(toCountryOptions(countries).slice(0, 12));
+      return;
+    }
+    setOptions(toCountryOptions(countries.filter((c) => c.name.toLowerCase().includes(q))).slice(0, 20));
+  }
+
+  function handleSelect(option: ComboboxOption | null) {
+    if (!option) return;
+    if (values.some((v) => v.code === option.id)) return;
+    onChange([...values, { code: option.id, name: option.label }]);
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      {values.length > 0 && (
+        <ul className="flex flex-wrap gap-2">
+          {values.map((v, index) => (
+            <li
+              key={v.code}
+              className="inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-paper-muted px-3 py-1.5 text-sm text-ink-700"
+            >
+              {v.name}
+              <button
+                type="button"
+                onClick={() => onChange(values.filter((_, i) => i !== index))}
+                aria-label={`${removeLabel}: ${v.name}`}
+                className="text-ink-400 hover:text-ink-700"
+              >
+                ×
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Combobox
+        // Same remount-on-add trick as MultiCityField: `value` is always
+        // null here (picks go into `values`, not a single selection), so
+        // without a fresh instance the box would keep showing the last pick.
+        key={values.length}
+        id={id}
+        ariaLabel="Country"
+        placeholder={placeholder ?? "Start typing a country"}
+        value={null}
+        onChange={handleSelect}
+        onQueryChange={handleQueryChange}
+        options={options}
+        autoComplete="off"
+      />
+    </div>
+  );
+}
+
+export type LocationRow = { country: CountryValue; city: CityFieldValue };
+export const EMPTY_LOCATION_ROW: LocationRow = { country: null, city: EMPTY_CITY_VALUE };
+
+export function rowHasContent(row: LocationRow): boolean {
+  return Boolean(row.country) || Boolean(row.city.city.trim());
+}
+
+export function rowIsComplete(row: LocationRow): boolean {
+  return Boolean(row.country) && Boolean(row.city.city.trim());
+}
+
+// Validates a set of location rows: when `requireFirst` is true (the
+// organisation must give at least one full location), an empty set reports
+// one error on row 0; either way, any row that's been partly filled in
+// (a country with no city, or vice versa) reports its own error, so nothing
+// half-finished is silently dropped from the submission.
+export function validateLocationRows(
+  rows: LocationRow[],
+  copy: { locationRequiredError: string; countryRequiredError: string; cityRequiredError: string },
+  requireFirst = true,
+): Record<number, string> {
+  const errors: Record<number, string> = {};
+  const contentRows = rows.filter(rowHasContent);
+  if (requireFirst && contentRows.length === 0) {
+    errors[0] = copy.locationRequiredError;
+    return errors;
+  }
+  rows.forEach((row, index) => {
+    if (rowHasContent(row) && !rowIsComplete(row)) {
+      errors[index] = !row.country ? copy.countryRequiredError : copy.cityRequiredError;
+    }
+  });
+  return errors;
+}
+
+// Repeatable "country + city" rows — an organisation operating from several
+// places (a provider's training sites, a brand's event locations) adds one
+// row per location, each with its own independent country, so locations
+// scattered across different countries are captured as separate, fully
+// structured entries rather than forced into a single country for the whole
+// form. Shared by ProviderForm and BrandForm rather than each rebuilding it.
+export function LocationRowsField({
+  idPrefix,
+  rows,
+  onChange,
+  errors = {},
+  maxRows = 5,
+  requireFirst = true,
+  heading,
+  intro,
+  countryPlaceholder,
+  cityNotListedLabel,
+  cityManualPlaceholder,
+  citySearchAgainLabel,
+  countryRequiredError,
+  cityRequiredError,
+  locationRequiredError,
+  addLabel,
+  removeLabel,
+}: {
+  idPrefix: string;
+  rows: LocationRow[];
+  onChange: (rows: LocationRow[]) => void;
+  // Owned by the consuming form, same as any other field's errors: computed
+  // by validateLocationRows() in handleSubmit and only passed in once a
+  // submit has actually been attempted, so nothing appears "required" before
+  // the person has tried to submit.
+  errors?: Record<number, string>;
+  maxRows?: number;
+  requireFirst?: boolean;
+  heading: string;
+  intro: string;
+  countryPlaceholder?: string;
+  cityNotListedLabel: string;
+  cityManualPlaceholder?: string;
+  citySearchAgainLabel: string;
+  countryRequiredError: string;
+  cityRequiredError: string;
+  locationRequiredError: string;
+  addLabel: string;
+  removeLabel: string;
+}) {
+  function updateRowCountry(index: number, country: CountryValue) {
+    onChange(rows.map((row, i) => (i === index ? { country, city: EMPTY_CITY_VALUE } : row)));
+  }
+
+  function updateRowCity(index: number, city: CityFieldValue) {
+    onChange(rows.map((row, i) => (i === index ? { ...row, city } : row)));
+  }
+
+  function addRow() {
+    if (rows.length < maxRows) onChange([...rows, EMPTY_LOCATION_ROW]);
+  }
+
+  function removeRow(index: number) {
+    onChange(rows.filter((_, i) => i !== index));
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div>
+        <p className="text-sm font-medium text-ink-900">
+          {heading}
+          {requireFirst && (
+            <span aria-hidden="true" className="text-accent">
+              {" "}
+              *
+            </span>
+          )}
+        </p>
+        <p className="mt-1 text-sm text-ink-500">{intro}</p>
+      </div>
+
+      {rows.map((row, index) => (
+        <div key={index} className="rounded-xl border border-ink-100 p-4">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field
+              label="Country"
+              htmlFor={`${idPrefix}-${index}-country`}
+              required={requireFirst && index === 0}
+              error={errors[index] === countryRequiredError ? errors[index] : undefined}
+            >
+              <CountryCombobox
+                id={`${idPrefix}-${index}-country`}
+                value={row.country}
+                onChange={(country) => updateRowCountry(index, country)}
+                placeholder={countryPlaceholder}
+              />
+            </Field>
+            <Field
+              label="Town or city"
+              htmlFor={`${idPrefix}-${index}-city`}
+              required={requireFirst && index === 0}
+              error={errors[index] === cityRequiredError ? errors[index] : undefined}
+            >
+              <CityField
+                id={`${idPrefix}-${index}-city`}
+                countryCode={row.country?.code ?? ""}
+                value={row.city}
+                onChange={(city) => updateRowCity(index, city)}
+                notListedLabel={cityNotListedLabel}
+                manualPlaceholder={cityManualPlaceholder}
+                searchAgainLabel={citySearchAgainLabel}
+              />
+            </Field>
+          </div>
+          {rows.length > 1 && (
+            <button
+              type="button"
+              onClick={() => removeRow(index)}
+              className="mt-3 text-xs text-ink-500 underline underline-offset-2 hover:text-ink-700"
+            >
+              {removeLabel}
+            </button>
+          )}
+        </div>
+      ))}
+
+      {errors[0] === locationRequiredError && (
+        <p role="alert" className="text-sm text-red-700">
+          {locationRequiredError}
+        </p>
+      )}
+
+      {rows.length < maxRows && (
+        <button type="button" onClick={addRow} className="self-start text-sm font-medium text-accent underline underline-offset-2">
+          {addLabel}
+        </button>
       )}
     </div>
   );
