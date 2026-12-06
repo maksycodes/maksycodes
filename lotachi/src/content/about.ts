@@ -79,7 +79,7 @@ export const aboutPage = {
       },
       {
         src: "/about/skin-journey-5.jpg",
-        alt: "Amaka today, make-up free, with clearer skin.",
+        alt: "Amaka laughing today, make-up free, with clearer skin.",
         caption: "Where I am today.",
         width: 675,
         height: 900,
