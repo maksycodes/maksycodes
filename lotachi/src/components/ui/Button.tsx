@@ -14,6 +14,9 @@ const variants = {
   // For a solid button placed on an ink-900 (dark) surface, e.g. a dark
   // card — "primary"/"accent" would be invisible against that background.
   inverse: "bg-paper text-ink-900 shadow-sm hover:bg-paper-muted hover:shadow-md",
+  // A secondary (non-filled) button for a dark surface — "outline" above
+  // uses ink-coloured borders/text, which is invisible on an ink background.
+  "outline-inverse": "border border-paper text-paper hover:bg-paper hover:text-ink-900",
 };
 
 type Variant = keyof typeof variants;

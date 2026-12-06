@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { brandsTeaser } from "@/content/home";
 import { trackEvent } from "@/lib/analytics";
 import { Container } from "../ui/Container";
+import { LinkButton } from "../ui/Button";
 
 export function BrandsPartnershipSection() {
   return (
@@ -15,13 +15,14 @@ export function BrandsPartnershipSection() {
             <h2 className="mt-2 font-serif text-2xl font-semibold text-paper sm:text-3xl">{brandsTeaser.heading}</h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-100">{brandsTeaser.body}</p>
           </div>
-          <Link
+          <LinkButton
             href={brandsTeaser.cta.href}
+            variant="outline-inverse"
+            className="w-fit shrink-0"
             onClick={() => trackEvent("provider_cta_clicked", { label: brandsTeaser.cta.label, placement: "brands_teaser" })}
-            className="inline-flex min-h-[44px] w-fit shrink-0 items-center justify-center rounded-full border border-paper px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-paper hover:text-ink-900"
           >
             {brandsTeaser.cta.label} →
-          </Link>
+          </LinkButton>
         </div>
       </Container>
     </section>

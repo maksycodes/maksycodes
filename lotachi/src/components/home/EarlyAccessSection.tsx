@@ -22,13 +22,13 @@ export function EarlyAccessSection() {
             >
               {hero.ctaModel.label}
             </LinkButton>
-            <a
+            <LinkButton
               href={hero.ctaProvider.href}
+              variant="outline-inverse"
               onClick={() => trackEvent("provider_cta_clicked", { label: hero.ctaProvider.label, placement: "final_cta" })}
-              className="inline-flex min-h-[44px] items-center justify-center text-sm font-medium text-paper underline-offset-4 hover:underline"
             >
               {hero.ctaProvider.label}
-            </a>
+            </LinkButton>
           </div>
         </div>
       </Container>
