@@ -15,7 +15,7 @@ export const aboutPage = {
   },
   vision: {
     heading: "The longer-term vision",
-    body: "To build the infrastructure that connects practical learning opportunities with the people needed to make them possible — starting with hair, beauty and aesthetics, and designed to extend into other areas of practical training over time.",
+    body: "To build the infrastructure that connects practical learning opportunities with the people needed to make them possible, starting with hair, beauty and aesthetics, and designed to extend into other areas of practical training over time.",
   },
   stage: {
     heading: "Where things stand today",

@@ -36,7 +36,9 @@ export const nav = {
   links: [
     { label: "For Chi Chis", href: "/for-models" },
     { label: "For Providers", href: "/for-providers" },
+    { label: "For Brands", href: "/brands" },
     { label: "How It Works", href: "/how-it-works" },
+    { label: "Our Standards", href: "/standards" },
     { label: "About", href: "/about" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
@@ -57,6 +59,7 @@ export const footer = {
       links: [
         { label: "About", href: "/about" },
         { label: "How It Works", href: "/how-it-works" },
+        { label: "Our Standards", href: "/standards" },
         { label: "FAQ", href: "/faq" },
         { label: "Contact", href: "/contact" },
       ],
@@ -66,7 +69,7 @@ export const footer = {
       links: [
         { label: "Join London Early Access", href: "/models" },
         { label: "Become a Founding Provider", href: "/providers" },
-        { label: "Partnerships", href: "/contact#partnerships" },
+        { label: "For Brands", href: "/brands" },
         { label: "Help shape LOTACHI", href: "/contact#feedback" },
       ],
     },
