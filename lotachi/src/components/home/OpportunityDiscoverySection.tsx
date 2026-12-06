@@ -29,14 +29,18 @@ function DiscoveryCard({
         />
       </div>
       <div className="flex flex-1 flex-col gap-1 p-5">
-        <p className="flex items-center gap-1.5 text-xs font-medium text-accent-dark">
-          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-          Illustrative example, not a live listing
-        </p>
-        <h3 className="font-serif text-lg font-semibold leading-snug text-ink-900">{opportunity.title}</h3>
-        <p className="text-sm text-ink-500">
-          {opportunity.category} · {opportunity.location} · Supervised
-        </p>
+        <div className="flex min-h-[7.5rem] flex-col gap-1">
+          <p className="flex items-center gap-1.5 text-xs font-medium text-accent-dark">
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+            Illustrative example, not a live listing
+          </p>
+          <h3 className="line-clamp-2 font-serif text-lg font-semibold leading-snug text-ink-900">
+            {opportunity.title}
+          </h3>
+          <p className="text-sm text-ink-500">
+            {opportunity.category} · {opportunity.location} · Supervised
+          </p>
+        </div>
         <div className="mt-3 flex items-center justify-between">
           <span className="text-base font-semibold text-ink-900">{opportunity.modelPrice}</span>
         </div>
