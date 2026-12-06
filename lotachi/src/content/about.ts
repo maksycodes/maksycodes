@@ -20,6 +20,7 @@ export const aboutPage = {
     photo: {
       src: "/about/rediscovering.jpg",
       alt: "Amaka today, wearing a no-foundation makeup routine.",
+      caption: "A no-foundation makeup routine, today.",
       width: 687,
       height: 900,
     },

@@ -48,16 +48,19 @@ export default function AboutPage() {
         {/* Rediscovering myself, alongside a recent no-foundation photo */}
         <Section ariaLabel={aboutPage.rediscovering.heading} className="border-t border-ink-100 bg-paper-muted">
           <div className="grid gap-10 md:grid-cols-[1fr,1.2fr] md:items-center md:gap-14">
-            <div className="overflow-hidden rounded-3xl">
-              <Image
-                src={aboutPage.rediscovering.photo.src}
-                alt={aboutPage.rediscovering.photo.alt}
-                width={aboutPage.rediscovering.photo.width}
-                height={aboutPage.rediscovering.photo.height}
-                sizes="(min-width: 768px) 40vw, 100vw"
-                className="h-[320px] w-full object-cover sm:h-[400px] md:h-[460px]"
-              />
-            </div>
+            <figure>
+              <div className="overflow-hidden rounded-3xl">
+                <Image
+                  src={aboutPage.rediscovering.photo.src}
+                  alt={aboutPage.rediscovering.photo.alt}
+                  width={aboutPage.rediscovering.photo.width}
+                  height={aboutPage.rediscovering.photo.height}
+                  sizes="(min-width: 768px) 40vw, 100vw"
+                  className="h-[320px] w-full object-cover sm:h-[400px] md:h-[460px]"
+                />
+              </div>
+              <figcaption className="mt-3 text-sm text-ink-500">{aboutPage.rediscovering.photo.caption}</figcaption>
+            </figure>
             <div>
               <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">
                 {aboutPage.rediscovering.heading}
