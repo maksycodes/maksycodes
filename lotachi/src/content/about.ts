@@ -5,7 +5,7 @@ export const aboutPage = {
   heading: "Why we're building LOTACHI.",
   descriptor: "Discounted and free treatment opportunities in London. Early access, not yet live.",
   intro:
-    "LOTACHI was created after seeing how fragmented the process of finding model opportunities can be for both providers and the public. Opportunities live in scattered social posts, WhatsApp groups and personal contact lists — hard for the right people to find, and time-consuming for providers to manage. We call our community members Chi Chis — the people who take part in model opportunities.",
+    "LOTACHI was created after seeing how fragmented the process of finding model opportunities can be for both providers and the public. Opportunities live in scattered social posts, WhatsApp groups and personal contact lists, hard for the right people to find and time-consuming for providers to manage. We call our community members Chi Chis, the people who take part in model opportunities.",
   founder: {
     heading: "Founder",
     body: [
