@@ -243,13 +243,16 @@ export const beautyMeetsOpportunity = {
       height: 800,
     },
   },
-  // No real photo of a training/provider-education scene was found after
-  // several search passes, so this panel uses a textured ink treatment
-  // instead of a stock substitute: see BeautyMeetsOpportunitySection.tsx.
   providers: {
     title: "For providers",
     body: "Find models. Focus on your craft.",
     cta: { label: "Partner with LOTACHI", href: "/providers" },
+    image: {
+      src: "/home/audience-providers.jpg",
+      alt: "A beauty practitioner in professional working attire, holding treatment tools",
+      width: 1200,
+      height: 1801,
+    },
   },
 };
 
