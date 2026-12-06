@@ -8,9 +8,9 @@ export const siteConfig = {
   tagline: "Free and discounted treatments, open to everyone.",
   // Concise brand descriptor for metadata, social sharing and footer/About
   // copy — not used as a competing second headline in the hero.
-  descriptor: "Discounted and free treatment opportunities in London. Early access, not yet live.",
+  descriptor: "A global beauty opportunity marketplace, piloting in London. Early access, open worldwide.",
   description:
-    "Free and discounted hair, beauty, aesthetics, nails and SPMU treatments from students training under supervision in London — no photos required, any age, look or skin type. LOTACHI also connects training providers with the Chi Chis they need. Join early access.",
+    "Free and discounted hair, beauty, aesthetics, nails and SPMU treatments from students training under supervision, piloting in and around London — no photos required, any age, look or skin type. LOTACHI also connects training providers with the Chi Chis they need. Early access is open worldwide.",
   emails: {
     general: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@lotachi.com",
     providers: process.env.NEXT_PUBLIC_PROVIDER_EMAIL || "providers@lotachi.com",
@@ -43,7 +43,7 @@ export const nav = {
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
   ],
-  ctaModel: { label: "Join London Early Access", href: "/models" },
+  ctaModel: { label: "Join Early Access", href: "/models" },
   ctaProvider: { label: "Become a Founding Provider", href: "/providers" },
   // The desktop pill nav has limited width — these shorter forms keep both
   // buttons on one line. The mobile menu (full-width, stacked) uses the
@@ -67,7 +67,7 @@ export const footer = {
     {
       heading: "Get involved",
       links: [
-        { label: "Join London Early Access", href: "/models" },
+        { label: "Join Early Access", href: "/models" },
         { label: "Become a Founding Provider", href: "/providers" },
         { label: "For Brands", href: "/brands" },
         { label: "Help shape LOTACHI", href: "/contact#feedback" },
@@ -93,5 +93,5 @@ export const footer = {
     successMessage: "Thanks — you're subscribed.",
   },
   copyright: `© ${new Date().getFullYear()} LOTACHI. All rights reserved.`,
-  status: "LOTACHI is in early access in London. The marketplace is not yet live.",
+  status: "LOTACHI is in early access, piloting in London. The marketplace is not yet live.",
 };

@@ -62,10 +62,11 @@ export function WhereWeAreSection() {
 
           <SignupCounter />
 
-          <div className="mt-2">
+          <div className="mt-2 flex flex-col items-start gap-2">
             <LinkButton href={whereWeAreToday.cta.href} variant="accent">
               {whereWeAreToday.cta.label}
             </LinkButton>
+            <p className="text-xs text-ink-400">{whereWeAreToday.disclosure}</p>
           </div>
         </div>
       </div>

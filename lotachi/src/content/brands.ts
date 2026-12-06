@@ -34,7 +34,7 @@ export const brandsPage = {
   },
   pilot: {
     heading: "Explore a pilot partnership",
-    body: "LOTACHI is currently developing its early partnership programme, starting with London and Essex. If you run practical training, demonstrations or workshops and want to talk through your current model recruitment, we'd like to hear from your team.",
+    body: "LOTACHI is currently developing its early partnership programme, with an initial pilot starting in and around London and Essex. We're welcoming conversations with brands, manufacturers and distributors anywhere in the world. If you run practical training, demonstrations or workshops and want to talk through your current model recruitment, we'd like to hear from your team.",
     cta: { label: "Discuss a partnership", href: "/contact#partnerships" },
   },
   disclaimer:

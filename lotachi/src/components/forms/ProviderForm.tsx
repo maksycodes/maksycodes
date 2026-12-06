@@ -8,6 +8,8 @@ import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
 import { Field, TextInput, Textarea, Select, CheckboxGroup, RadioGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
 import { Button } from "../ui/Button";
+import { countries } from "@/content/countries";
+import { isLikelyPilotArea } from "@/lib/location";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = providersPage;
@@ -19,6 +21,7 @@ export function ProviderForm() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [website, setWebsite] = useState("");
+  const [country, setCountry] = useState("");
   const [locations, setLocations] = useState("");
   const [providerType, setProviderType] = useState("");
   const [providerTypeOther, setProviderTypeOther] = useState("");
@@ -73,6 +76,7 @@ export function ProviderForm() {
     if (!organisation.trim()) nextErrors.organisation = "Please enter your organisation.";
     if (!email.trim()) nextErrors.email = "Please enter your email address.";
     else if (!EMAIL_PATTERN.test(email)) nextErrors.email = "Please enter a valid email address.";
+    if (!country) nextErrors.country = form.countryRequiredError;
     if (!locations.trim()) nextErrors.locations = "Please enter your location(s).";
 
     setErrors(nextErrors);
@@ -88,6 +92,7 @@ export function ProviderForm() {
         email,
         phone,
         website,
+        country,
         locations,
         provider_type: providerType,
         provider_type_other: providerTypeOther,
@@ -123,7 +128,13 @@ export function ProviderForm() {
   }
 
   if (state === "success") {
-    return <FormSuccess heading={form.successHeading} body={form.successBody} />;
+    const inPilotArea = isLikelyPilotArea(country, locations, "");
+    return (
+      <FormSuccess
+        heading={inPilotArea ? form.successHeadingPilotArea : form.successHeadingElsewhere}
+        body={inPilotArea ? form.successBodyPilotArea : form.successBodyElsewhere}
+      />
+    );
   }
 
   return (
@@ -197,17 +208,39 @@ export function ProviderForm() {
               onChange={(e) => setWebsite(e.target.value)}
             />
           </Field>
-          <Field label="Location(s)" htmlFor="provider-locations" required error={errors.locations}>
-            <TextInput
-              id="provider-locations"
-              name="locations"
-              autoComplete="address-level2"
-              placeholder="e.g. Shoreditch, Manchester: separate multiple with a comma"
-              value={locations}
-              onChange={(e) => setLocations(e.target.value)}
-            />
+          <Field label="Country" htmlFor="provider-country" required error={errors.country}>
+            <Select
+              id="provider-country"
+              name="country"
+              autoComplete="country"
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+            >
+              <option value="">Select a country</option>
+              {countries.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.name}
+                </option>
+              ))}
+            </Select>
           </Field>
         </div>
+
+        <Field
+          label="Operating or training location(s)"
+          htmlFor="provider-locations"
+          required
+          error={errors.locations}
+        >
+          <TextInput
+            id="provider-locations"
+            name="locations"
+            autoComplete="address-level2"
+            placeholder="e.g. Shoreditch, Manchester, or 'multiple UK cities': separate multiple with a comma"
+            value={locations}
+            onChange={(e) => setLocations(e.target.value)}
+          />
+        </Field>
 
         <Field label="Provider type" htmlFor="provider-type" optional>
           <Select id="provider-type" name="providerType" value={providerType} onChange={(e) => setProviderType(e.target.value)}>

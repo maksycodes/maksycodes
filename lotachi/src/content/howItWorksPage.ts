@@ -13,7 +13,7 @@ export const howItWorksPage = {
     heading: "Built around you. Evolving with you.",
     intro:
       "We're bringing the LOTACHI experience to life in stages. Here's how to understand what's available today, and what's coming next.",
-    disclosure: "Currently in early access in London. The marketplace is not yet live.",
+    disclosure: "Early access is open worldwide. Our initial pilot is operating in and around London. The marketplace is not yet live.",
   },
 
   // Keep these short: the per-stage detail below carries the nuance
