@@ -276,7 +276,11 @@ export const beautyMeetsOpportunity = {
   // someone reaches this section.
   subheading: "A Chi Chi is anyone looking for free or discounted treatments. If that's you, keep reading.",
   chiChis: {
-    title: "For Chi Chis",
+    // Plain-language title: at this point on the page "Chi Chi" hasn't
+    // been introduced yet, so the card leads with something self-evident
+    // and lets the subheading/body/CTA bring in the LOTACHI term
+    // progressively instead of gating the card behind jargon.
+    title: "For beauty explorers",
     body: "That's you, if you're looking for free or discounted treatments. Discover more. Spend less.",
     cta: { label: "Become a Chi Chi", href: "/for-models" },
     image: {
