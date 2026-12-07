@@ -308,7 +308,7 @@ export const howItWorksTeaser = {
   heading: "Beauty discovery, made simple",
   steps: [
     { number: "1", title: "Discover", body: "Find opportunities that match your interests, location and availability." },
-    { number: "2", title: "Connect", body: "Apply for an opportunity that interests you and join the early access list." },
+    { number: "2", title: "Book", body: "Book the treatments you want after confirming you're happy and meet the requirements." },
     { number: "3", title: "Experience", body: "Attend with a clear understanding of pricing, expectations and supervision." },
   ],
   // The full stage-labelled (Available now / Pilot / Planned) breakdown
