@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { hero } from "@/content/home";
 import { trackEvent } from "@/lib/analytics";
-import { Badge } from "../ui/Badge";
 import { LinkButton } from "../ui/Button";
 import { Container } from "../ui/Container";
 
@@ -13,11 +12,7 @@ export function Hero() {
       <Container>
         <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
           <div className="motion-safe:animate-rise-in">
-            <div className="flex items-center gap-2">
-              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-accent motion-safe:animate-dot-settle" />
-              <Badge tone="accent">{hero.eyebrow}</Badge>
-            </div>
-            <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-ink-900 sm:text-5xl lg:text-[3.25rem]">
+            <h1 className="font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-ink-900 sm:text-5xl lg:text-[3.25rem]">
               {hero.headlineLines.map((line) => (
                 <span key={line} className="block">
                   {line}

@@ -47,9 +47,9 @@ export const whereWeAre = {
   signupCountTemplate: "{count} Chi Chis have joined early access",
 };
 
-// "Where we are right now" section, split into two editorial blocks shown
-// side by side on desktop (see WhereWeAreSection.tsx): the existing market
-// evidence, and LOTACHI's own current progress. `stats` is an array (not
+// "Where we are right now" content: the existing market evidence
+// (MarketOpportunitySection.tsx) and LOTACHI's own current progress
+// (StatusAudienceSection.tsx). `stats` is an array (not
 // three hardcoded fields) specifically so swapping in real traction
 // metrics later is a one-line data change.
 export const marketOpportunity = {
@@ -82,7 +82,7 @@ export const whereWeAreToday = {
   // Deliberately no traction numbers here yet (registered Chi Chis, active
   // providers, placements, brand partnerships). This block is laid out so
   // a stats row can be added here once those are real and non-zero — see
-  // WhereWeAreSection.tsx.
+  // StatusAudienceSection.tsx.
 };
 
 // Illustrative only — not live opportunities. Every card using this data
