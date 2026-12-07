@@ -39,8 +39,7 @@ function AudiencePanel({
         sizes="(min-width: 768px) 50vw, 100vw"
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
       />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-900/80 via-ink-900/10 to-transparent" />
-      <div className="relative p-6 text-paper sm:p-8">
+      <div className="relative bg-ink-900/85 p-6 text-paper backdrop-blur-[2px] sm:p-8">
         <h3 className="font-serif text-2xl font-semibold sm:text-3xl">{audience.title}</h3>
         <p className="mt-1 max-w-[32ch] text-sm text-ink-100">{audience.body}</p>
         <span className="mt-3 inline-block text-sm font-semibold underline-offset-4 group-hover:underline">
