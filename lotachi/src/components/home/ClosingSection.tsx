@@ -8,8 +8,8 @@ import { LinkButton } from "../ui/Button";
 
 export function ClosingSection() {
   return (
-    <section aria-label="Who we are, and join early access" className="py-14 sm:py-20">
-      <Container>
+    <section aria-label="Who we are, and join early access">
+      <Container className="py-14 sm:py-20">
         <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
           <Image
             src={founderHome.photo.src}
@@ -19,7 +19,7 @@ export function ClosingSection() {
             className="h-32 w-32 shrink-0 rounded-full object-cover sm:h-40 sm:w-40"
           />
           <div className="flex flex-col items-start gap-3">
-            <h2 className="font-serif text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">{founderHome.heading}</h2>
+            <h2 className="font-serif text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">{founderHome.heading}</h2>
             <div className="flex flex-col gap-3 text-ink-600">
               {founderHome.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -45,10 +45,14 @@ export function ClosingSection() {
             </div>
           </div>
         </div>
+      </Container>
 
-        <div className="mt-12 flex flex-col gap-6 rounded-[1.75rem] bg-ink-900 p-8 text-paper sm:p-10 md:flex-row md:items-center md:justify-between md:gap-10">
+      {/* Full-bleed, square-edged — matches the other colour blocks on the
+          page rather than floating as a rounded card. */}
+      <div className="bg-ink-900 py-12 text-paper sm:py-16">
+        <Container className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
           <div className="max-w-[36ch]">
-            <h2 className="font-serif text-3xl font-semibold leading-tight text-paper sm:text-4xl">{finalCta.headline}</h2>
+            <h2 className="font-serif text-3xl font-medium leading-tight text-paper sm:text-4xl">{finalCta.headline}</h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-100">{finalCta.disclosure}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
@@ -67,8 +71,8 @@ export function ClosingSection() {
               {hero.ctaProvider.label}
             </LinkButton>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </div>
     </section>
   );
 }

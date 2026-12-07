@@ -95,24 +95,27 @@ export function Nav() {
       </Container>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-ink-100 bg-paper xl:hidden">
-          <Container className="flex flex-col gap-4 py-6">
-            <nav aria-label="Mobile" className="flex flex-col">
+        // Full panel in ink-900 (the same colour-block treatment used
+        // across the page) with large serif links — mobile navigation gets
+        // the same visual care as the homepage, not a plain dropdown list.
+        <div id="mobile-menu" className="max-h-[calc(100vh-4rem)] overflow-y-auto bg-ink-900 text-paper xl:hidden">
+          <Container className="flex flex-col gap-8 py-8">
+            <nav aria-label="Mobile" className="flex flex-col gap-1">
               {nav.links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-[44px] items-center text-base font-medium text-ink-700 hover:text-ink-900"
+                  className="flex min-h-[44px] items-center font-serif text-2xl font-medium text-paper hover:text-sky"
                 >
                   {link.label}
                 </Link>
               ))}
             </nav>
-            <div className="flex flex-col gap-3 pt-2">
+            <div className="flex flex-col gap-3 border-t border-ink-700 pt-6">
               <LinkButton
                 href={nav.ctaModel.href}
-                variant="outline"
+                variant="inverse"
                 onClick={() => {
                   setOpen(false);
                   trackEvent("model_cta_clicked", { label: nav.ctaModel.label, placement: "nav_mobile" });
@@ -122,7 +125,7 @@ export function Nav() {
               </LinkButton>
               <LinkButton
                 href={nav.ctaProvider.href}
-                variant="accent"
+                variant="outline-inverse"
                 onClick={() => {
                   setOpen(false);
                   trackEvent("provider_cta_clicked", { label: nav.ctaProvider.label, placement: "nav_mobile" });

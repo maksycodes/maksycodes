@@ -1,42 +1,38 @@
 import Image from "next/image";
+import Link from "next/link";
 import { marketOpportunity, opportunityDiscovery, exampleOpportunities } from "@/content/home";
 import { Container } from "../ui/Container";
 
 // A photo-led preview card: leads with the photo and a short meta line, and
 // discloses the same real transparency fields on demand via a native
 // <details>/<summary> so nothing here is decorative or a dead end.
+// Borderless and unshadowed, per the editorial direction — the grid itself
+// does the organising, not card chrome.
 function ListingCard({ item }: { item: (typeof opportunityDiscovery.items)[number] }) {
   const opportunity = exampleOpportunities.find((entry) => entry.id === item.opportunityId);
   if (!opportunity) return null;
 
   return (
-    <div className="flex flex-col rounded-[1.25rem] bg-white shadow-sm">
-      <div className="overflow-hidden rounded-t-[1.25rem]">
-        <Image
-          src={item.image.src}
-          alt={item.image.alt}
-          width={item.image.width}
-          height={item.image.height}
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-          className="h-56 w-full object-cover sm:h-64"
-        />
-      </div>
-      <div className="flex flex-1 flex-col gap-1 p-5">
-        <div className="flex min-h-[7.5rem] flex-col gap-1">
-          <p className="flex items-center gap-1.5 text-xs font-medium text-accent-dark">
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-            Illustrative example, not a live listing
-          </p>
-          <h3 className="line-clamp-2 font-serif text-lg font-semibold leading-snug text-ink-900">{opportunity.title}</h3>
-          <p className="text-sm text-ink-500">
-            {opportunity.category} · {opportunity.location} · Supervised
+    <div className="flex flex-col">
+      <Image
+        src={item.image.src}
+        alt={item.image.alt}
+        width={item.image.width}
+        height={item.image.height}
+        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+        className="h-56 w-full object-cover sm:h-64"
+      />
+      <div className="flex flex-1 flex-col gap-1 pt-3">
+        <div className="flex min-h-[6.5rem] flex-col gap-1">
+          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.04em] text-accent-dark">Illustrative</p>
+          <h3 className="line-clamp-2 font-serif text-base font-medium leading-snug text-ink-900">{opportunity.title}</h3>
+          <p className="text-xs text-ink-500">
+            {opportunity.category} · {opportunity.location}
           </p>
         </div>
-        <div className="mt-3 flex items-center justify-between">
-          <span className="text-base font-semibold text-ink-900">{opportunity.modelPrice}</span>
-        </div>
+        <span className="mt-1 font-serif text-lg font-semibold text-ink-900">{opportunity.modelPrice}</span>
         <details className="group mt-2">
-          <summary className="cursor-pointer list-none text-sm font-semibold text-accent-dark [&::-webkit-details-marker]:hidden">
+          <summary className="cursor-pointer list-none text-xs font-semibold text-ink-700 [&::-webkit-details-marker]:hidden">
             View details{" "}
             <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">
               →
@@ -78,39 +74,42 @@ function ListingCard({ item }: { item: (typeof opportunityDiscovery.items)[numbe
   );
 }
 
-// The page's centrepiece: a large-type statement of real market demand,
-// directly followed by a dense grid of what that demand actually looks like
-// — leading with specifics (who performs it, supervision, eligibility,
-// aftercare, cancellation terms) that a generic opportunity list doesn't
-// show, rather than illustration-only cards.
+// Examples lead, then the supply statement — showing what people could find
+// sooner, with the "we found 129 spaces in 8 days" evidence following as
+// context for why LOTACHI exists, rather than gating the examples behind it.
 export function MarketOpportunitySection() {
   return (
-    <section aria-label="Market opportunity and example listings" className="border-b border-ink-100 py-14 sm:py-20">
-      <Container>
-        <h2 className="max-w-[26ch] font-serif text-3xl font-semibold leading-tight tracking-tight text-ink-900 sm:text-4xl">
-          {marketOpportunity.heading}
-        </h2>
-        <p className="mt-4 max-w-[52ch] text-lg text-ink-600">{marketOpportunity.intro}</p>
-
-        <dl className="mt-8 flex flex-wrap items-start gap-x-10 gap-y-6">
-          {marketOpportunity.stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col">
-              <dd className="font-serif text-4xl font-semibold tracking-tight text-ink-900 sm:text-5xl">{stat.value}</dd>
-              <dt className="mt-1 max-w-[14ch] text-xs text-ink-500">{stat.label}</dt>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-3 max-w-[60ch] text-xs text-ink-400">{marketOpportunity.sourceNote}</p>
-
-        <h3 className="mt-14 font-serif text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
-          {opportunityDiscovery.heading}
-        </h3>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-label="Example opportunities, and the market behind them">
+      <Container className="py-14 sm:py-20">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-serif text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">{opportunityDiscovery.heading}</h2>
+          <Link href={opportunityDiscovery.moreLink.href} className="shrink-0 whitespace-nowrap text-sm font-semibold text-ink-900 underline-offset-4 hover:underline">
+            {opportunityDiscovery.moreLink.label} →
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {opportunityDiscovery.items.map((item) => (
             <ListingCard key={item.opportunityId} item={item} />
           ))}
         </div>
+        <Link
+          href={opportunityDiscovery.standardsLink.href}
+          className="mt-6 inline-block text-sm font-semibold text-ink-900 underline-offset-4 hover:underline"
+        >
+          {opportunityDiscovery.standardsLink.label} →
+        </Link>
       </Container>
+
+      <div className="bg-ink-900 py-12 text-paper sm:py-16">
+        <Container className="flex flex-col gap-5">
+          <h2 className="max-w-[22ch] font-serif text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
+            {marketOpportunity.heading}
+          </h2>
+          <p className="max-w-[52ch] text-sm leading-relaxed text-ink-100 sm:text-base">{marketOpportunity.intro}</p>
+          <p className="max-w-[38ch] font-serif text-lg italic leading-snug text-paper sm:text-xl">{marketOpportunity.statement}</p>
+          <p className="max-w-[60ch] text-xs text-ink-400">{marketOpportunity.sourceNote}</p>
+        </Container>
+      </div>
     </section>
   );
 }

@@ -3,22 +3,17 @@
 import type { OpportunityListing } from "@/types/opportunity";
 
 export const hero = {
-  eyebrow: "A new way to discover beauty",
-  headlineLines: [
-    "Free and discounted treatments",
-    "from supervised students and",
-    "newly qualified practitioners.",
-  ],
+  eyebrow: "Early access",
+  headlineLines: ["Free and discounted treatments."],
   explainer:
-    "Discover hair, beauty and aesthetics treatments in one place, with clear pricing and supervision every time.",
+    "Discover hair, beauty and aesthetics opportunities as a treatment model, with clear pricing and details on who'll perform your treatment.",
   // Carries forward the inclusion principle that used to live in
   // chiChiHowItWorks.intro / transparency.appearanceNote (both retired from
   // the homepage, see below): joining never requires photos, and there's no
   // particular look, age or skin type needed.
-  note: "Free to join, from anywhere. No photos required, any age, look or skin type. Initial pilot in and around London.",
-  ctaModel: { label: "Join Early Access", href: "/models" },
-  ctaProvider: { label: "Become a Founding Provider", href: "/providers" },
-  ctaHowItWorks: { label: "How It Works", href: "/how-it-works" },
+  note: "Free to join, from anywhere. No photos required, any age, look or skin type. Our pilot starts in London — join from anywhere to hear when LOTACHI comes to your area.",
+  ctaModel: { label: "Join the early access list", href: "/models" },
+  ctaProvider: { label: "Become a founding provider", href: "/providers" },
   photo: {
     src: "/home/hero-editorial.jpg",
     alt: "An aspirational editorial beauty portrait of a woman in natural light",
@@ -52,18 +47,17 @@ export const whereWeAre = {
 // (StatusAudienceSection.tsx). `stats` is an array (not
 // three hardcoded fields) specifically so swapping in real traction
 // metrics later is a one-line data change.
+// Condensed to a single statement rather than a three-number stat row: the
+// figures tell a useful story about supply, but "one London training
+// college advertised 129 model spaces across 36 sessions in eight days" is
+// easier to read as one sentence than as three disconnected numbers.
 export const marketOpportunity = {
   eyebrow: "The opportunity is already here",
-  heading: "A world of beauty opportunities, waiting to be discovered.",
+  heading: "A world of opportunities, waiting to be discovered.",
   intro:
-    "Model opportunities are currently scattered across provider websites, social media and private communities. LOTACHI is building a single, clearer place to discover them.",
-  stats: [
-    { value: "129", label: "Advertised model spaces" },
-    { value: "36", label: "Sessions" },
-    { value: "8 days", label: "One college's advertising window" },
-  ],
-  sourceNote:
-    "Based on model opportunities advertised by one London training college for 17 to 24 November 2026. These are not LOTACHI listings, bookings or confirmed unfilled spaces.",
+    "Model opportunities are scattered across provider websites, social media and private communities. LOTACHI is building one clearer place to discover them.",
+  statement: "One London training college advertised 129 model spaces across 36 sessions in eight days.",
+  sourceNote: "17 to 24 November 2026. Not LOTACHI listings, bookings or confirmed unfilled spaces.",
 };
 
 export const whereWeAreToday = {
@@ -224,7 +218,16 @@ export const exampleOpportunities: OpportunityListing[] = [
 // photography before public launch if the founder wants original imagery.
 export const opportunityDiscovery = {
   eyebrow: "A preview of the LOTACHI experience",
-  heading: "Your next treatment discovery",
+  // Deliberately not "Your next discovery" or "Browse" — these are
+  // illustrative examples, not a bookable listings feed.
+  heading: "Example opportunities",
+  moreLink: { label: "See more examples", href: "/how-it-works" },
+  // Sits directly beneath the examples, right where a visitor would be
+  // asking exactly this about a £40 treatment: who performs it and what
+  // supervision applies. Links to the full standard rather than repeating
+  // it, since supervision level varies by listing (student vs newly
+  // qualified practitioner) and can't be guaranteed as a blanket claim.
+  standardsLink: { label: "See who'll perform your treatment and what supervision applies", href: "/standards" },
   // Four of the six exampleOpportunities above, matched to the four photos
   // sourced for this section. Deliberately not all free (one is £40): an
   // all-free preview read as unrealistic in review.
@@ -269,20 +272,18 @@ export const opportunityDiscovery = {
 };
 
 export const beautyMeetsOpportunity = {
-  heading: "Beauty meets opportunity",
-  // A friend testing the site flagged that "Chi Chi" means nothing to a
-  // first-time visitor, so this card's own body now defines it inline
-  // rather than assuming the term is already understood by the time
-  // someone reaches this section.
-  subheading: "A Chi Chi is anyone looking for free or discounted treatments. If that's you, keep reading.",
+  heading: "For beauty explorers. For providers.",
+  // "Chi Chi" isn't introduced until visitors already understand the role
+  // (the hero already says "as a treatment model"), so this intro and both
+  // card titles below describe the role in plain terms first — the
+  // community name can still appear further down the page once it has a
+  // clear meaning attached to it.
+  subheading:
+    "If you're looking for free or discounted treatments, this is for you — and if you run training or clinical sessions, we're building this for you too.",
   chiChis: {
-    // Plain-language title: at this point on the page "Chi Chi" hasn't
-    // been introduced yet, so the card leads with something self-evident
-    // and lets the subheading/body/CTA bring in the LOTACHI term
-    // progressively instead of gating the card behind jargon.
-    title: "For beauty explorers",
-    body: "That's you, if you're looking for free or discounted treatments. Discover more. Spend less.",
-    cta: { label: "Become a Chi Chi", href: "/for-models" },
+    title: "Become a treatment model",
+    body: "Discover more. Spend less.",
+    cta: { label: "Join free", href: "/for-models" },
     image: {
       src: "/home/audience-chi-chis.jpg",
       alt: "A Chi Chi having her hair styled in a salon",
@@ -291,9 +292,9 @@ export const beautyMeetsOpportunity = {
     },
   },
   providers: {
-    title: "For providers",
-    body: "Find models. Focus on your craft.",
-    cta: { label: "Partner with LOTACHI", href: "/providers" },
+    title: "Find models for your sessions",
+    body: "Focus on your craft.",
+    cta: { label: "Get started", href: "/providers" },
     image: {
       src: "/home/audience-providers.jpg",
       alt: "A beauty practitioner in professional working attire, holding treatment tools",
