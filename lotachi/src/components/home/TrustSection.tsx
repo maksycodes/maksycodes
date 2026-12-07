@@ -13,7 +13,10 @@ export function TrustSection() {
     .filter((principle): principle is (typeof standardsPage.principles)[number] => Boolean(principle));
 
   return (
-    <section aria-label="How it works, and what we promise" className="border-b border-ink-100 py-14 sm:py-20">
+    // Hidden on mobile: this is the full "how it works" / "our standards"
+    // detail, already reachable from the mobile nav (How It Works, Our
+    // Standards) — keeps the mobile homepage to hero + examples + footer.
+    <section aria-label="How it works, and what we promise" className="hidden border-b border-ink-100 py-14 sm:block sm:py-20">
       <Container>
         <div className="grid gap-12 md:grid-cols-2 md:gap-16">
           <div>

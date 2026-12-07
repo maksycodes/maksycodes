@@ -100,7 +100,10 @@ export function MarketOpportunitySection() {
         </Link>
       </Container>
 
-      <div className="bg-ink-900 py-12 text-paper sm:py-16">
+      {/* Hidden on mobile: the supply-statement context stays on desktop
+          only — the mobile homepage goes straight from examples to the
+          footer, with the rest reachable via the mobile nav. */}
+      <div className="hidden bg-ink-900 py-12 text-paper sm:block sm:py-16">
         <Container className="flex flex-col gap-5">
           <h2 className="max-w-[22ch] font-serif text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
             {marketOpportunity.heading}

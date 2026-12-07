@@ -44,7 +44,11 @@ function AudiencePanel({
 
 export function StatusAudienceSection() {
   return (
-    <section aria-label="Where we are, and who LOTACHI is for">
+    // Hidden on mobile: the worldwide checklist/counter and the audience
+    // split are reachable from the mobile nav (For Chi Chis, For
+    // Providers) — the mobile homepage goes straight from examples to
+    // the footer.
+    <section aria-label="Where we are, and who LOTACHI is for" className="hidden sm:block">
       <Container className="py-14 sm:py-20">
         <div className="max-w-[60ch]">
           <h2 className="font-serif text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">{whereWeAreToday.heading}</h2>

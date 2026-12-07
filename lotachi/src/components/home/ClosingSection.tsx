@@ -8,7 +8,11 @@ import { LinkButton } from "../ui/Button";
 
 export function ClosingSection() {
   return (
-    <section aria-label="Who we are, and join early access">
+    // Hidden on mobile: founder story (About) and the final CTA are
+    // reachable from the mobile nav — the hero already carries the
+    // primary CTAs, so nothing is lost, just not repeated on a short
+    // mobile homepage.
+    <section aria-label="Who we are, and join early access" className="hidden sm:block">
       <Container className="py-14 sm:py-20">
         <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
           <Image
