@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { marketOpportunity, opportunityDiscovery, exampleOpportunities } from "@/content/home";
 import { Container } from "../ui/Container";
+import { SwipeableOpportunities } from "./SwipeableOpportunities";
 
 // A photo-led preview card: leads with the photo and a short meta line, and
 // discloses the same real transparency fields on demand via a native
@@ -87,7 +88,11 @@ export function MarketOpportunitySection() {
             {opportunityDiscovery.moreLink.label} →
           </Link>
         </div>
-        <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Mobile: a swipeable card deck. sm and up: the borderless grid. */}
+        <div className="mt-6 sm:hidden">
+          <SwipeableOpportunities />
+        </div>
+        <div className="mt-6 hidden sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
           {opportunityDiscovery.items.map((item) => (
             <ListingCard key={item.opportunityId} item={item} />
           ))}
