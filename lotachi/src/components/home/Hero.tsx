@@ -15,7 +15,7 @@ export function Hero() {
     <section aria-label="Introduction">
       <Container className="pb-6 pt-10 sm:pt-14">
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent-dark">
-          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky" />
+          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
           {hero.eyebrow}
         </p>
         <h1 className="mt-3 max-w-[18ch] font-serif text-[2.75rem] font-medium leading-[1.04] tracking-tight text-ink-900 sm:text-6xl lg:text-7xl">
