@@ -91,7 +91,7 @@ export function OpportunityCarousel() {
       <div
         role="group"
         aria-label="Example opportunities"
-        className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-6 flex snap-x snap-mandatory items-start gap-4 overflow-x-auto px-6 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item) => {
           const opportunity = exampleOpportunities.find((entry) => entry.id === item.opportunityId);
