@@ -3,7 +3,6 @@ import Link from "next/link";
 import { marketOpportunity, opportunityDiscovery, exampleOpportunities } from "@/content/home";
 import { Container } from "../ui/Container";
 import { SwipeableOpportunities } from "./SwipeableOpportunities";
-import { ScrollRevealText } from "./ScrollRevealText";
 
 // A photo-led preview card: leads with the photo and a short meta line, and
 // discloses the same real transparency fields on demand via a native
@@ -109,16 +108,13 @@ export function MarketOpportunitySection() {
       {/* Hidden on mobile: the supply-statement context stays on desktop
           only — the mobile homepage goes straight from examples to the
           footer, with the rest reachable via the mobile nav. */}
-      <div className="hidden bg-ink-900 py-14 text-paper sm:block sm:py-20">
-        <Container className="flex flex-col gap-6">
+      <div className="hidden bg-ink-900 py-12 text-paper sm:block sm:py-16">
+        <Container className="flex flex-col gap-5">
           <h2 className="max-w-[22ch] font-serif text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
             {marketOpportunity.heading}
           </h2>
           <p className="max-w-[52ch] text-sm leading-relaxed text-ink-100 sm:text-base">{marketOpportunity.intro}</p>
-          <ScrollRevealText
-            text={marketOpportunity.statement}
-            className="my-4 max-w-[22ch] font-serif text-3xl font-medium italic leading-[1.15] text-paper sm:text-5xl lg:text-6xl"
-          />
+          <p className="max-w-[38ch] font-serif text-lg italic leading-snug text-paper sm:text-xl">{marketOpportunity.statement}</p>
           <p className="max-w-[60ch] text-xs text-ink-400">{marketOpportunity.sourceNote}</p>
         </Container>
       </div>

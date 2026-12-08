@@ -106,7 +106,7 @@ export function Nav() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-[44px] items-center font-serif text-2xl font-medium text-paper hover:text-accent-light"
+                  className="flex min-h-[44px] items-center font-serif text-2xl font-medium text-paper hover:text-sky"
                 >
                   {link.label}
                 </Link>
