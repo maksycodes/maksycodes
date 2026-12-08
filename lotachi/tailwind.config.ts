@@ -32,13 +32,6 @@ const config: Config = {
           light: "#E08A62",
           dark: "#894227",
         },
-        // Editorial colour-blocking palette, added for the homepage
-        // redesign: baby blue as an intentional accent block, alongside the
-        // existing ink-900 (chocolate) and paper (cream) tokens above.
-        sky: {
-          DEFAULT: "#AED4EE",
-          ink: "#1D2E3A",
-        },
       },
       fontFamily: {
         sans: [

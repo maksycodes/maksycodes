@@ -14,11 +14,21 @@ export const hero = {
   note: "Free to join, from anywhere. No photos required, any age, look or skin type. Our pilot starts in London — join from anywhere to hear when LOTACHI comes to your area.",
   ctaModel: { label: "Join the early access list", href: "/models" },
   ctaProvider: { label: "Become a founding provider", href: "/providers" },
-  photo: {
-    src: "/home/hero-editorial.jpg",
-    alt: "An aspirational editorial beauty portrait of a woman in natural light",
+  // Two derived layers from the same original photograph (hero-editorial.jpg,
+  // real stock photography — not generated): a blurred, darkened backdrop,
+  // and the subject isolated onto a transparent background (produced with
+  // the Apache-2.0-licensed U^2-Net model, not a proprietary/non-commercial
+  // one), so the two can move at different speeds for the parallax effect.
+  backgroundPhoto: {
+    src: "/home/hero-background.jpg",
     width: 1067,
     height: 1600,
+  },
+  subjectPhoto: {
+    src: "/home/hero-subject-cutout.png",
+    alt: "An aspirational editorial beauty portrait of a woman in natural light",
+    width: 594,
+    height: 860,
   },
 };
 
