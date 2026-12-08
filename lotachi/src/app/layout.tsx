@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Fraunces } from "next/font/google";
+import { Hanken_Grotesk, Newsreader } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/content/global";
 import { UtmCapture } from "@/components/UtmCapture";
 import { GA4Loader } from "@/components/GA4Loader";
 import { CookieConsent } from "@/components/CookieConsent";
 
-// LOTACHI's supporting typeface, per the brand guidelines.
-const instrumentSans = Instrument_Sans({
+// Body/UI typeface: a humanist grotesk with more character than a default
+// system sans (distinctive single-storey "a", open apertures) while
+// staying highly legible at small sizes. Kept in the same CSS variable as
+// before so every existing font-sans usage sitewide picks it up unchanged.
+const instrumentSans = Hanken_Grotesk({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-instrument-sans",
   display: "swap",
 });
 
-// The new homepage's display serif, per the approved editorial redesign.
-const fraunces = Fraunces({
+// Display serif: a literary, slightly warm serif designed for clarity at
+// both display and text sizes, with a genuine italic — more legible than
+// Fraunces' ink-trap detailing at small sizes, while still reading as
+// distinctive rather than a generic book serif. Same CSS variable as
+// before, so every existing font-serif usage sitewide picks it up.
+const fraunces = Newsreader({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   style: ["normal", "italic"],
