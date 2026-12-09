@@ -70,10 +70,13 @@ export async function POST() {
 const RESET_TOKEN = "C76w_NA3rb01aBfLn0cFP_U0CTk2jR5i";
 
 export async function DELETE(request: Request) {
-  const token = new URL(request.url).searchParams.get("token");
+  const params = new URL(request.url).searchParams;
+  const token = params.get("token");
   if (token !== RESET_TOKEN) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
-  await writeCount(0);
-  return NextResponse.json({ count: 0 });
+  const requested = Number(params.get("count"));
+  const count = Number.isFinite(requested) && requested >= 0 ? Math.floor(requested) : 0;
+  await writeCount(count);
+  return NextResponse.json({ count });
 }
