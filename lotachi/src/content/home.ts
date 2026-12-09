@@ -17,8 +17,8 @@ export const hero = {
   photo: {
     src: "/home/hero-editorial.jpg",
     alt: "An aspirational editorial beauty portrait of a woman in natural light",
-    width: 1067,
-    height: 1600,
+    width: 2000,
+    height: 3000,
   },
 };
 
@@ -237,35 +237,35 @@ export const opportunityDiscovery = {
       image: {
         src: "/home/opportunity-chemical-peel.jpg",
         alt: "A Chi Chi receiving a supervised chemical peel treatment",
-        width: 667,
-        height: 1000,
+        width: 1200,
+        height: 1800,
       },
     },
     {
       opportunityId: "example-hair-urgent-colour",
       image: {
         src: "/home/opportunity-balayage.jpg",
-        alt: "A Chi Chi receiving a supervised balayage colour correction",
-        width: 1120,
-        height: 1400,
+        alt: "A Chi Chi receiving a supervised balayage colour application",
+        width: 1800,
+        height: 1200,
       },
     },
     {
       opportunityId: "example-aesthetics-microneedling",
       image: {
         src: "/home/opportunity-microneedling.jpg",
-        alt: "Gloved hands holding a microneedling pen device used in a supervised treatment",
-        width: 1067,
-        height: 1600,
+        alt: "A Chi Chi receiving a supervised microneedling treatment with a professional pen device",
+        width: 1200,
+        height: 1800,
       },
     },
     {
       opportunityId: "example-aesthetics-lip-filler",
       image: {
         src: "/home/opportunity-lip-filler.jpg",
-        alt: "A practitioner's gloved hand administering a supervised Russian lip filler treatment",
-        width: 900,
-        height: 1600,
+        alt: "A Chi Chi receiving a supervised Russian lip filler treatment from a gloved practitioner",
+        width: 1323,
+        height: 1800,
       },
     },
   ],
