@@ -221,7 +221,7 @@ export const opportunityDiscovery = {
   // Deliberately not "Your next discovery" or "Browse" — these are
   // illustrative examples, not a bookable listings feed.
   heading: "Example opportunities",
-  moreLink: { label: "See more examples", href: "/how-it-works" },
+  moreLink: { label: "Find out more", href: "/how-it-works" },
   // Sits directly beneath the examples, right where a visitor would be
   // asking exactly this about a £40 treatment: who performs it and what
   // supervision applies. Links to the full standard rather than repeating
