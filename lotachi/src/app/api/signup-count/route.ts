@@ -63,3 +63,17 @@ export async function POST() {
     return NextResponse.json({ error: "Unavailable" }, { status: 502 });
   }
 }
+
+// One-off admin reset, added to clear out test submissions made while
+// building the forms. Gated by a throwaway token (not a real secret store)
+// since this handler is removed again in the very next commit once used.
+const RESET_TOKEN = "C76w_NA3rb01aBfLn0cFP_U0CTk2jR5i";
+
+export async function DELETE(request: Request) {
+  const token = new URL(request.url).searchParams.get("token");
+  if (token !== RESET_TOKEN) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+  await writeCount(0);
+  return NextResponse.json({ count: 0 });
+}
