@@ -3,15 +3,12 @@
 import type { OpportunityListing } from "@/types/opportunity";
 
 export const hero = {
-  eyebrow: "Early access",
   headlineLines: ["Free and discounted treatments."],
-  explainer:
-    "Discover hair, beauty and aesthetics opportunities as a treatment model, with clear pricing and details on who'll perform your treatment.",
-  // Carries forward the inclusion principle that used to live in
-  // chiChiHowItWorks.intro / transparency.appearanceNote (both retired from
-  // the homepage, see below): joining never requires photos, and there's no
-  // particular look, age or skin type needed.
-  note: "Free to join, from anywhere. No photos required, any age, look or skin type. Our pilot starts in London — join from anywhere to hear when LOTACHI comes to your area.",
+  explainer: "Hair, beauty and aesthetics treatments, with clear pricing and who's treating you always disclosed.",
+  // Shortened from a longer version that repeated "join"/"anywhere" twice.
+  // The fuller inclusion message (no photos, any age/look/skin type) stays
+  // live on /models and the FAQ; this just needs to not block the fold.
+  note: "Free to join, from anywhere. Piloting first in London.",
   ctaModel: { label: "Join the early access list", href: "/models" },
   ctaProvider: { label: "Become a founding provider", href: "/providers" },
   photo: {
