@@ -1,31 +1,29 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Quicksand, Fredoka } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/content/global";
 import { UtmCapture } from "@/components/UtmCapture";
 import { GA4Loader } from "@/components/GA4Loader";
 import { CookieConsent } from "@/components/CookieConsent";
 
-// Body/UI typeface: a humanist grotesk with more character than a default
-// system sans (distinctive single-storey "a", open apertures) while
-// staying highly legible at small sizes. Kept in the same CSS variable as
-// before so every existing font-sans usage sitewide picks it up unchanged.
-const instrumentSans = Hanken_Grotesk({
+// Body/UI typeface: a soft, rounded sans with friendly, approachable
+// letterforms (rounded terminals, no sharp corners) instead of a geometric
+// SaaS-style grotesk. Kept in the same CSS variable as before so every
+// existing font-sans usage sitewide picks it up unchanged.
+const instrumentSans = Quicksand({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-instrument-sans",
   display: "swap",
 });
 
-// Display serif: a literary, slightly warm serif designed for clarity at
-// both display and text sizes, with a genuine italic — more legible than
-// Fraunces' ink-trap detailing at small sizes, while still reading as
-// distinctive rather than a generic book serif. Same CSS variable as
-// before, so every existing font-serif usage sitewide picks it up.
-const fraunces = Newsreader({
+// Display face: a rounded, friendly display typeface for headlines —
+// softer and cuter than a literary serif, matching the warmer logo
+// direction. Same CSS variable as before, so every existing font-serif
+// usage sitewide picks it up.
+const fraunces = Fredoka({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
   variable: "--font-fraunces",
   display: "swap",
 });
