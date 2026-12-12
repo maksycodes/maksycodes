@@ -50,7 +50,7 @@ const config: Config = {
           "Arial",
           "sans-serif",
         ],
-        serif: ["var(--font-fraunces)", "Georgia", "serif"],
+        serif: ["var(--font-fraunces)", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
       },
       maxWidth: {
         content: "72rem",
