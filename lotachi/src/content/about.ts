@@ -5,10 +5,10 @@ export const aboutPage = {
   heading: "Beauty should be more accessible.",
   byline: "By Amaka Ananti, Founder of LOTACHI",
   photo: {
-    src: "/founder-amaka.jpg",
-    alt: "Amaka Ananti, founder of LOTACHI, speaking on stage",
-    width: 420,
-    height: 420,
+    src: "/about/founder-stage.jpg",
+    alt: "Amaka Ananti, founder of LOTACHI, speaking on a panel on stage",
+    width: 1080,
+    height: 720,
   },
   intro: [
     "I've loved beauty for as long as I can remember — from hours of makeup tutorials on YouTube to becoming a professional makeup artist. It's always been a source of creativity, expression and joy for me.",
