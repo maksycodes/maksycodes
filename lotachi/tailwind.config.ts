@@ -27,10 +27,16 @@ const config: Config = {
           DEFAULT: "#FAF5EC",
           muted: "#EFE4D4",
         },
+        // DEFAULT is a deeper, dustier blush than the logo's pastel dot —
+        // the palest true blush pink fails 4.5:1 text contrast on the cream
+        // background, and `accent` is used directly as link/text color
+        // sitewide, so this is the darkest shade that still reads as blush.
+        // `light` is for decorative-only uses (dot fills, tinted icon
+        // backgrounds) where text contrast doesn't apply.
         accent: {
-          DEFAULT: "#B5532F",
-          light: "#E08A62",
-          dark: "#894227",
+          DEFAULT: "#B14F66",
+          light: "#F0C2C6",
+          dark: "#8F3C52",
         },
         // Editorial colour-blocking palette, added for the homepage
         // redesign: baby blue as an intentional accent block, alongside the
