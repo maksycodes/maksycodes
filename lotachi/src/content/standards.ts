@@ -4,7 +4,7 @@ export const standardsPage = {
   eyebrow: "Our standards",
   heading: "The LOTACHI Model Care Standard",
   intro:
-    "LOTACHI isn't just a list of discounted opportunities. We've written a standard for what we expect from providers who recruit through us, to make the experience clearer and fairer for the people taking part. It's a statement of our expectations, not a certification scheme, and it's still being reviewed as LOTACHI develops.",
+    "LOTACHI isn't just a list of discounted opportunities. We've written a standard for what we expect from providers who recruit through us, to make the experience clearer and fairer for everyone taking part. It's a statement of our expectations, not a certification scheme, and it's still under review as LOTACHI develops.",
   principles: [
     {
       heading: "Transparent pricing",
@@ -41,7 +41,7 @@ export const standardsPage = {
   ],
   status: {
     heading: "Where this stands today",
-    body: "The Model Care Standard exists as a written set of expectations. It hasn't yet been through full legal review, and we don't yet have a way to independently verify that every provider meets every point above. Our Safety & Marketplace Disclaimer sets out how responsibility currently works while LOTACHI is pre-launch.",
+    body: "The Model Care Standard exists as a written set of expectations. It hasn't yet been through full legal review, and we can't yet independently verify that every provider meets every point above. Our Safety & Marketplace Disclaimer sets out how responsibility currently works while LOTACHI is pre-launch.",
     cta: { label: "Read the Marketplace Disclaimer", href: "/safety" },
   },
 };

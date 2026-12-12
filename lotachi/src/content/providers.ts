@@ -3,17 +3,17 @@
 export const providersPage = {
   metaTitle: "Become a Founding Provider: Find Models for Training",
   metaDescription:
-    "Become a LOTACHI Founding Provider, from anywhere in the world. No subscription: a successful-fill fee applies only after a LOTACHI-recruited Chi Chi has attended and you've confirmed it.",
+    "Become a LOTACHI Founding Provider. No subscription — a successful-fill fee applies only after a recruited Chi Chi has attended and you've confirmed it.",
   eyebrow: "Founding provider pilot",
   headline: "Become a Founding Provider.",
-  body: "Chi Chis are LOTACHI community members looking for model opportunities. LOTACHI's initial pilot is operating with providers in and around London, and we're welcoming expressions of interest from providers anywhere in the world as we plan where to expand next. Tell us about your organisation and how you currently recruit, and we'll be in touch as things develop.",
+  body: "Chi Chis are LOTACHI community members looking for model opportunities. Our pilot operates in and around London, and we welcome expressions of interest from providers anywhere as we plan where to expand next. Tell us about your organisation and how you currently recruit, and we'll be in touch as things develop.",
   pilotFocusNote:
-    "Our initial pilot is operating in and around London, prioritising hair and aesthetics providers. If you work in beauty, nails or SPMU, or you're based outside our pilot area, register now — we'll contact you as the pilot extends to your category or area.",
+    "Our pilot operates in and around London, prioritising hair and aesthetics providers. In beauty, nails or SPMU, or based outside our pilot area? Register now — we'll contact you as the pilot extends to your category or area.",
   pilotNote: {
     heading: "Founding Provider Pilot: no subscription, fee only after verified attendance.",
-    body: "No subscription and no set-up cost. During the pilot you tell us what you need, we recruit and match Chi Chis for you, and a successful-fill fee applies only once a LOTACHI-recruited Chi Chi has attended and you've confirmed it. The fee is set out in a short pilot agreement with you before we start, and may differ for standard and urgent or hard-to-fill requirements.",
+    body: "No subscription, no set-up cost. Tell us what you need during the pilot; we recruit and match Chi Chis for you. A successful-fill fee applies only once a recruited Chi Chi has attended and you've confirmed it, set out in a short pilot agreement beforehand, and may differ for urgent or hard-to-fill requirements.",
     constraints:
-      "Chi Chis pay you directly for any priced opportunity. LOTACHI doesn't handle treatment payments during the pilot. Pilot places are limited, and pricing for the wider platform will be set separately, based on what we learn.",
+      "Chi Chis pay you directly for any priced opportunity — LOTACHI doesn't handle payments during the pilot. Pilot places are limited, and platform-wide pricing will be set separately, based on what we learn.",
     cta: { label: "Join the Founding Provider Pilot", href: "#provider-form" },
   },
   form: {
@@ -84,7 +84,7 @@ export const providersPage = {
     successBodyPilotArea: "LOTACHI may contact you regarding early pilot opportunities as the platform develops.",
     successHeadingElsewhere: "Thank you for your interest from outside our pilot area.",
     successBodyElsewhere:
-      "Your details help us understand provider supply beyond London and plan where LOTACHI expands next. We'll be in touch as relevant opportunities or expansion plans develop.",
+      "Your details help us plan where LOTACHI expands next. We'll be in touch as relevant opportunities develop.",
     errorMessage: "Something went wrong sending your details. Please try again, or email us directly at",
   },
 };

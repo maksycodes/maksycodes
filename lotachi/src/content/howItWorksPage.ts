@@ -4,15 +4,14 @@ export const howItWorksPage = {
   eyebrow: "How It Works",
   heading: "From discovery to aftercare.",
   intro:
-    "LOTACHI is designed to take you from finding an opportunity to leaving with clear aftercare in hand, openly and without guesswork. Below is what that looks like once LOTACHI is fully built, alongside exactly what's true today.",
+    "From finding an opportunity to leaving with clear aftercare in hand, openly and without guesswork. Below: what that looks like once LOTACHI is fully built, and exactly what's true today.",
 
   // The page's status key: a compact three-way legend (not a fourth
   // "intended experience" card — that's the page's overarching narrative,
   // carried by this heading/intro instead). Reused in the stage list below.
   statusLegend: {
     heading: "Built around you. Evolving with you.",
-    intro:
-      "We're bringing the LOTACHI experience to life in stages. Here's how to understand what's available today, and what's coming next.",
+    intro: "We're bringing LOTACHI to life in stages. Here's what's available today, and what's coming next.",
     disclosure: "Early access is open worldwide. Our initial pilot is operating in and around London. The marketplace is not yet live.",
   },
 
@@ -31,10 +30,10 @@ export const howItWorksPage = {
       title: "Discover",
       tagline: "Find opportunities that match you.",
       intendedExperience:
-        "Browse beauty opportunities filtered to your category, location, availability and preferences, free and discounted treatments, training sessions, demonstrations and portfolio work included, so what you see is actually relevant to you.",
+        "Browse opportunities filtered to your category, location, availability and preferences, free and discounted treatments, training, demonstrations and portfolio work included, so what you see is actually relevant.",
       todayHeading: "How this works today",
       todayBody:
-        "During early access, you join the waitlist and tell us your category, location, availability and preferences. A provider tells LOTACHI what they need for a session, category, requirements and timing, and during the pilot, we manually introduce matching opportunities to people based on that information. This isn't automated yet.",
+        "You join the waitlist and tell us your category, location, availability and preferences. A provider tells us what they need, category, requirements and timing, and during the pilot we manually match the two. This isn't automated yet.",
       plannedNote: "",
     },
     {
@@ -43,10 +42,10 @@ export const howItWorksPage = {
       title: "Connect",
       tagline: "See if you're a potential match, and know who decides.",
       intendedExperience:
-        "When there's a potential match, you'll be told clearly what's being asked. Where professional or clinical judgement is involved, the provider confirms suitability directly. LOTACHI never makes that decision, and never infers suitability from appearance or photos.",
+        "When there's a potential match, you'll be told clearly what's being asked. Where professional or clinical judgement is involved, the provider confirms suitability directly, never LOTACHI, and never from appearance or photos.",
       todayHeading: "How this works today",
       todayBody:
-        "LOTACHI helps surface potentially suitable people based on the information you and the provider have given. During the pilot this is a manual, case-by-case step, not an automated decision. Where it matters, the provider then confirms suitability directly, now and in future, that's never a decision LOTACHI makes.",
+        "LOTACHI surfaces potentially suitable people from the information you and the provider gave. During the pilot this is manual, case-by-case, not automated. The provider then confirms suitability directly, now and always, that decision is never LOTACHI's.",
       plannedNote: "",
     },
     {
@@ -55,10 +54,10 @@ export const howItWorksPage = {
       title: "Book",
       tagline: "Confirm the appointment, and know exactly who you pay.",
       intendedExperience:
-        "Once you and the provider are matched, the appointment is confirmed with clear pricing upfront. If there's a cost, you pay the provider directly. LOTACHI doesn't take payment for treatments, during the pilot or after.",
+        "Once matched, the appointment is confirmed with clear pricing upfront. If there's a cost, you pay the provider directly, LOTACHI never takes payment for treatments.",
       todayHeading: "How this works today",
       todayBody:
-        "Structured, in-platform booking is planned for later. Right now, during the pilot, LOTACHI introduces you and the provider, and the provider confirms the appointment with you directly. Any payment for the treatment itself goes straight to the provider.",
+        "In-platform booking is planned for later. For now, LOTACHI introduces you and the provider, who confirms the appointment with you directly. Payment for the treatment goes straight to them.",
       plannedNote: "Planned: structured booking and confirmation inside LOTACHI itself.",
     },
     {
@@ -67,10 +66,9 @@ export const howItWorksPage = {
       title: "Experience",
       tagline: "Attend with clear expectations, and consent kept separate.",
       intendedExperience:
-        "Attend your session knowing who's responsible for it and what to expect. Any photo or video consent is always requested separately from treatment consent, the two are never combined.",
+        "Attend knowing who's responsible and what to expect. Photo or video consent is always requested separately from treatment consent, never combined.",
       todayHeading: "How this works today",
-      todayBody:
-        "The provider remains responsible for delivering and supervising the session. Afterwards, they confirm your attendance to LOTACHI.",
+      todayBody: "The provider delivers and supervises the session, then confirms your attendance to LOTACHI.",
       plannedNote: "",
     },
     {
@@ -79,21 +77,21 @@ export const howItWorksPage = {
       title: "Stay connected",
       tagline: "Know what happens after you leave, and what's coming.",
       intendedExperience:
-        "Leave with clear aftercare and a way to reach your provider if a concern comes up, plus a record of what you've booked to look back on or go again.",
+        "Leave with clear aftercare, a way to reach your provider if a concern comes up, and a record of what you've booked.",
       todayHeading: "How this works today",
       todayBody:
-        "Once booking functionality exists, providers will attach their own written aftercare and contact details to each completed booking. That's the provider's responsibility, not LOTACHI's: LOTACHI never writes aftercare content on a provider's behalf. This is planned, not live today.",
+        "Planned, not live today: providers will attach their own written aftercare and contact details to each completed booking. That's the provider's responsibility, LOTACHI never writes it on their behalf.",
       plannedNote: "Planned: aftercare attached to every booking, plus reminders, favourite providers and reviews, see what's next below.",
     },
   ],
 
-  note: "Where a step involves professional or clinical judgement, LOTACHI refers to people as 'potentially suitable' or 'potentially eligible'. The final decision always sits with the provider. LOTACHI does not infer suitability from appearance, and never writes aftercare content on a provider's behalf.",
+  note: "Where a step involves professional or clinical judgement, LOTACHI refers to people as 'potentially suitable' or 'potentially eligible'. The final decision always sits with the provider, never inferred from appearance.",
 
   whatsNext: {
     eyebrow: "Looking ahead",
     heading: "What's next for LOTACHI",
     intro:
-      "Staying connected is also where a lot of this is heading. These are capabilities we're planning, not features you can use yet. What we build, and in what order, will be shaped by what we learn from the pilot, as LOTACHI develops.",
+      "Capabilities we're planning, not features you can use yet. What we build, and in what order, will be shaped by what we learn from the pilot.",
     items: [
       {
         icon: "bell",
