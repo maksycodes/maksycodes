@@ -6,16 +6,16 @@ export const modelsPage = {
     "Join Early Access from anywhere in the world and hear about free, discounted and other model opportunities in hair, beauty, aesthetics, nails and SPMU.",
   eyebrow: "Early access, open worldwide",
   headline: "Join Early Access: find model opportunities near you.",
-  body: "A Chi Chi is what we call anyone in the LOTACHI community looking for a model opportunity: training sessions, assessments, portfolio work and more. Join Early Access, wherever you are, to hear about free, discounted and other opportunities near you.",
+  body: "A Chi Chi is anyone in our community looking for a model opportunity — training sessions, assessments, portfolio work and more. Join Early Access, wherever you are, to hear about opportunities near you.",
   pilotFocusNote:
-    "Our initial pilot is operating in and around London, focused on hair and aesthetics. You can register from anywhere in the world for any of our five categories now — if you're in the pilot area, we'll contact you as opportunities open in the ones you choose; if you're elsewhere, your registration helps us understand demand and plan where LOTACHI goes next.",
-  note: "Additional information may be requested later, only when it's relevant to a specific opportunity.",
+    "Our initial pilot runs in and around London, focused on hair and aesthetics. Register from anywhere for any of our five categories — if you're in the pilot area, we'll contact you as matching opportunities open; elsewhere, your registration helps us plan where LOTACHI goes next.",
+  note: "We may ask for more details later, only when relevant to a specific opportunity.",
   privacyNote:
-    "We don't ask detailed suitability or treatment questions at sign-up. If a particular opportunity needs information such as hair characteristics, photos or provider-defined screening, we'll ask only when it's relevant.",
+    "We don't ask detailed suitability questions at sign-up. If an opportunity needs more — hair details, photos, provider screening — we'll ask only then.",
   paymentNote:
-    "Joining is free. During the pilot, if an opportunity has a price, you pay the provider directly. LOTACHI doesn't take payment for treatments.",
+    "Joining is free. During the pilot, if an opportunity has a price, you pay the provider directly — LOTACHI never takes payment for treatments.",
   ageNote:
-    "LOTACHI is for adults aged 18 and over. You may be asked to verify your age before accessing future booking functionality, and participating providers may require valid photographic ID at your appointment.",
+    "LOTACHI is for adults 18+. You may need to verify your age before booking opens, and providers may require valid photo ID at your appointment.",
   social: {
     heading: "Want opportunities sooner?",
     body: "Follow LOTACHI for new opportunities as they're announced.",

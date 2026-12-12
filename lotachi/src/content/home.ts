@@ -23,8 +23,8 @@ export const founderHome = {
   eyebrow: "Meet our founder",
   heading: "Beauty, possibility and a little more choice.",
   body: [
-    "Founded by Amaka Ananti, a software engineer and former professional makeup artist, LOTACHI grew out of a personal journey with skincare, self-care and discovering more accessible beauty experiences.",
-    "After experiencing first-hand how difficult it could be to find the right opportunities, Amaka set out to build something better, for the people seeking them and the professionals who make them possible.",
+    "Founded by Amaka Ananti, a software engineer and former makeup artist, LOTACHI grew out of her own journey with skincare and self-care.",
+    "After experiencing first-hand how hard it was to find the right opportunities, Amaka set out to build something better for both sides.",
   ],
   photo: { src: "/founder-amaka.jpg", alt: "Amaka Ananti, founder of LOTACHI" },
   linkedinUrl: "https://uk.linkedin.com/in/amaka-ananti",
@@ -50,9 +50,8 @@ export const whereWeAre = {
 // easier to read as one sentence than as three disconnected numbers.
 export const marketOpportunity = {
   eyebrow: "The opportunity is already here",
-  heading: "A world of opportunities, waiting to be discovered.",
-  intro:
-    "Model opportunities are scattered across provider websites, social media and private communities. LOTACHI is building one clearer place to discover them.",
+  heading: "A world of opportunities, already out there.",
+  intro: "Model opportunities are scattered across websites, social media and private groups. LOTACHI brings them into one place.",
   statement: "One London training college advertised 129 model spaces across 36 sessions in eight days.",
   sourceNote: "17 to 24 November 2026. Not LOTACHI listings, bookings or confirmed unfilled spaces.",
 };
@@ -60,7 +59,7 @@ export const marketOpportunity = {
 export const whereWeAreToday = {
   eyebrow: "Where we are today",
   heading: "Building something better, together.",
-  body: "We're building a global community connecting people with beauty opportunities. Our journey begins in London and the surrounding areas, but our vision goes much further — wherever you are, join us and help shape where LOTACHI goes next.",
+  body: "We're building a global community around beauty opportunities. Our journey starts in and around London, but wherever you are, join us and help shape what's next.",
   checklist: [
     "Early-access registrations open worldwide",
     "Founding provider enquiries open worldwide",
@@ -275,8 +274,7 @@ export const beautyMeetsOpportunity = {
   // card titles below describe the role in plain terms first — the
   // community name can still appear further down the page once it has a
   // clear meaning attached to it.
-  subheading:
-    "If you're looking for free or discounted treatments, this is for you — and if you run training or clinical sessions, we're building this for you too.",
+  subheading: "If you want free or discounted treatments, this is for you. If you run training or clinical sessions, it's for you too.",
   chiChis: {
     title: "Become a treatment model",
     body: "Discover more. Spend less.",
@@ -304,9 +302,9 @@ export const beautyMeetsOpportunity = {
 export const howItWorksTeaser = {
   heading: "Beauty discovery, made simple",
   steps: [
-    { number: "1", title: "Discover", body: "Find opportunities that match your interests, location and availability." },
-    { number: "2", title: "Book", body: "Book the treatments you want after confirming you're happy and meet the requirements." },
-    { number: "3", title: "Experience", body: "Attend with a clear understanding of pricing, expectations and supervision." },
+    { number: "1", title: "Discover", body: "Find opportunities matching your interests, location and availability." },
+    { number: "2", title: "Book", body: "Book treatments once you're happy with the details and meet the requirements." },
+    { number: "3", title: "Experience", body: "Attend with clear pricing, expectations and supervision upfront." },
   ],
   // The full stage-labelled (Available now / Pilot / Planned) breakdown
   // lives at /how-it-works (src/content/howItWorksPage.ts) and is
@@ -321,8 +319,7 @@ export const howItWorksTeaser = {
 export const modelCareStandardTeaser = {
   eyebrow: "Our standards",
   heading: "Beauty opportunities. Without the guesswork.",
-  intro:
-    "Our own written standard for how every provider we recruit for should treat Chi Chis, not an independent certification scheme.",
+  intro: "Our own written standard for how providers we recruit should treat Chi Chis, not an independent certification.",
   principleHeadings: ["Transparent pricing", "Clear disclosure", "Informed, separate consent", "A way to complain"],
   moreLink: { label: "Read the full standard", href: "/standards" },
 };
@@ -333,7 +330,7 @@ export const modelCareStandardTeaser = {
 export const brandsTeaser = {
   eyebrow: "Professional brand partnerships",
   heading: "Your expertise. Our model network.",
-  body: "We're inviting a small number of professional beauty brands and manufacturers to help shape LOTACHI's first model recruitment partnerships. Early-stage: no live service yet.",
+  body: "We're inviting a small number of beauty brands and manufacturers to shape our first model recruitment partnerships. Early-stage: no live service yet.",
   cta: { label: "Explore partnerships", href: "/brands" },
 };
 
@@ -341,6 +338,5 @@ export const brandsTeaser = {
 // hero.ctaProvider rather than duplicating the same href/label pair.
 export const finalCta = {
   headline: "Your next beauty opportunity starts here.",
-  disclosure:
-    "LOTACHI is in early access and not yet trading. Join now, from anywhere, to be part of the founding Chi Chi and provider community as we pilot in London.",
+  disclosure: "LOTACHI is in early access and not yet trading. Join now, from anywhere, as we pilot in London.",
 };

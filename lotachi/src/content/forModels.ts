@@ -4,39 +4,39 @@ export const forModelsPage = {
   eyebrow: "For Chi Chis",
   heading: "What being a Chi Chi means.",
   intro:
-    "A Chi Chi is what we call anyone in the LOTACHI community looking for a discounted or free treatment opportunity. You're a Chi Chi from the moment you join, even before you're matched to anything. Taking part in a specific opportunity means receiving a practical training session, assessment, demonstration or portfolio treatment run by a training provider, sometimes for free, sometimes at a reduced price. No photos are required to join, and there's no particular look, age or skin type needed. Providers need people like you to make practical learning possible.",
+    "A Chi Chi is anyone in our community looking for a discounted or free treatment opportunity — you're one from the moment you join, even before you're matched to anything. Taking part means a practical training session, assessment, demonstration or portfolio treatment, run by a provider, sometimes free, sometimes at a reduced price. No photos are required, and there's no particular look, age or skin type needed — providers need people like you to make practical learning possible.",
   sections: [
     {
       heading: "Why providers need you",
-      body: "Training providers, academies and practitioners need real people to practise on, assess against or build a portfolio with. That's where you come in, and it's often the reason opportunities are offered free or at a reduced price.",
+      body: "Training providers need real people to practise on, assess against, or build a portfolio with — that's where you come in, and often why opportunities are free or discounted.",
     },
     {
       heading: "What 'free', 'discounted' and 'model price' mean",
-      body: "These terms are set by each individual provider, not LOTACHI. 'Free' usually means no charge for a training session. 'Discounted' or 'model price' usually means a reduced rate compared to a standard appointment, because the session forms part of someone's training or assessment.",
+      body: "These terms are set by the provider, not LOTACHI. 'Free' means no charge. 'Discounted' or 'model price' means a reduced rate versus a standard appointment, because the session is part of someone's training or assessment.",
     },
     {
       heading: "How eligibility works",
-      body: "Each opportunity may come with its own requirements, for example hair length, skin type or availability. The provider sets and checks these, not LOTACHI. You may be asked for more detail once you express interest in a specific opportunity.",
+      body: "Each opportunity may have its own requirements — hair length, skin type or availability, for example. The provider sets and checks these, not LOTACHI. You may be asked for more detail once you express interest.",
     },
     {
       heading: "Photos, video and media consent",
-      body: "Agreeing to a treatment or training session is not the same as agreeing to be photographed or filmed. Where a provider wants to take photos or video, a listing will say what for, such as clinical notes, training records, assessment, portfolio, website, social media or advertising, and whether your face would be identifiable. This is always asked for as its own, separate consent, never assumed from booking.",
+      body: "Agreeing to a treatment isn't the same as agreeing to be photographed or filmed. If a provider wants photos or video, the listing says what for — clinical notes, training records, assessment, portfolio, website, social media or advertising — and whether your face would be identifiable. This is always its own separate consent, never assumed from booking.",
     },
     {
       heading: "Cancellations and last-minute opportunities",
-      body: "Cancellation policies are set by each provider. Some opportunities come up at short notice, so you can tell us how much notice suits you when you join the waitlist.",
+      body: "Cancellation policies are set by each provider. Some opportunities come up at short notice, so tell us how much notice suits you when you join the waitlist.",
     },
     {
       heading: "Provider responsibility",
-      body: "The provider you attend is responsible for consultation, consent, suitability and delivery of the service. LOTACHI's role is to help you discover and connect with opportunities.",
+      body: "The provider you attend is responsible for consultation, consent, suitability and delivering the service. LOTACHI's role is to help you discover and connect with opportunities.",
     },
     {
       heading: "Aftercare and support",
-      body: "Once bookings exist, written aftercare from the provider who delivered your session will be attached to your booking and stay accessible afterwards, along with a clear way to contact that provider if you have a concern. LOTACHI does not write aftercare instructions on a provider's behalf; they always come from the provider.",
+      body: "Once bookings exist, written aftercare from your provider will be attached to your booking and stay accessible afterwards, along with a clear way to contact them with any concern. LOTACHI never writes aftercare on a provider's behalf — it always comes from them.",
     },
     {
       heading: "Safety basics",
-      body: "Always attend appointments in person at a provider's stated location, ask questions if anything is unclear, and raise concerns with the provider directly. If something feels wrong, you're not obliged to go ahead.",
+      body: "Always attend appointments in person at the provider's stated location, ask if anything is unclear, and raise concerns directly. If something feels wrong, you're not obliged to go ahead.",
     },
   ],
   faqs: [
@@ -48,12 +48,12 @@ export const forModelsPage = {
     {
       question: "Do I need to be photographed?",
       answer:
-        "No. Photos are never required to join or to be a Chi Chi. Some individual opportunities, portfolio or content work, for example, may involve photos as part of what's offered, but that's always made clear upfront and asked for as its own, separate consent from the treatment itself. You're never assumed to agree, and you don't have to apply for any opportunity that doesn't suit you.",
+        "No. Photos are never required to join or to be a Chi Chi. Some opportunities — portfolio or content work, for example — may involve photos, but that's always made clear upfront and asked for as its own separate consent from the treatment itself. You're never assumed to agree, and you don't have to apply for anything that doesn't suit you.",
     },
     {
       question: "Do I need to look a certain way?",
       answer:
-        "No. Any age, look or skin type can join as a Chi Chi. Individual opportunities may be looking for specific hair or skin types, and the provider decides suitability for their own opportunity, but there's no general appearance requirement to join LOTACHI.",
+        "No. Any age, look or skin type can join as a Chi Chi. Individual opportunities may look for specific hair or skin types — the provider decides suitability for their own listing — but there's no general appearance requirement to join.",
     },
     {
       question: "Are treatments free?",

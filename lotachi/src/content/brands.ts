@@ -1,47 +1,47 @@
 export const brandsPage = {
   metaTitle: "For Brands: Model Recruitment for Professional Education",
   metaDescription:
-    "How LOTACHI is developing a model recruitment service for manufacturers, distributors and professional brands delivering practitioner training.",
+    "LOTACHI's model recruitment service for manufacturers, distributors and professional brands delivering practitioner training.",
   eyebrow: "Professional brand partnerships",
   heading: "Your expertise. Our model network.",
   intro:
-    "LOTACHI is developing a dedicated model recruitment service for professional beauty and aesthetics brands, manufacturers and distributors delivering practitioner education, product demonstrations and workshops. This is an early-stage partnership programme, not a live service yet, and we're not naming any brand we've spoken with without their permission.",
+    "LOTACHI is building a model recruitment service for beauty and aesthetics brands, manufacturers and distributors running practitioner education, product demos and workshops. Early-stage, not a live service yet, and we never name a brand we've spoken with without their permission.",
   sections: [
     {
       heading: "Training model recruitment",
-      body: "Finding suitable models for product-specific training, so your education team can focus on teaching rather than recruiting.",
+      body: "Suitable models for product-specific training, so your education team can focus on teaching, not recruiting.",
     },
     {
       heading: "Workshop and event support",
-      body: "Models for demonstrations, masterclasses and launch events, sourced to suit what you're showing and who you're training.",
+      body: "Models for demonstrations, masterclasses and launch events, matched to what you're showing and teaching.",
     },
     {
       heading: "Last-minute replacement recruitment",
-      body: "Support when a model cancels close to a session, so a training event doesn't have to be rescheduled.",
+      body: "Support when a model cancels close to a session, so the event doesn't have to be rescheduled.",
     },
     {
       heading: "Multi-location recruitment",
-      body: "Recruiting across more than one training location, as your education programme reaches more cities.",
+      body: "Recruiting across more than one training location, as your programme reaches more cities.",
     },
     {
       heading: "Practitioner network support",
-      body: "Helping practitioners who've completed your training continue to access suitable models afterwards.",
+      body: "Helping practitioners who've completed your training keep access to suitable models afterwards.",
     },
   ],
   builtAround: {
     heading: "Built around your existing operations",
-    body: "LOTACHI is designed to sit alongside the recruitment, booking and training processes you already run, not replace them. We're asking you to try the recruiting, not adopt new software before we've shown that part works.",
+    body: "LOTACHI sits alongside the recruitment, booking and training processes you already run, not in place of them. We're asking you to try the recruiting, not adopt new software, before we've shown that part works.",
   },
   pilot: {
     heading: "Explore a pilot partnership",
-    body: "LOTACHI is currently developing its early partnership programme, with an initial pilot starting in and around London and Essex. We're welcoming conversations with brands, manufacturers and distributors anywhere in the world. If you run practical training, demonstrations or workshops and want to talk through your current model recruitment, we'd like to hear from your team.",
+    body: "LOTACHI's early partnership programme is starting its pilot in and around London and Essex, with conversations welcome from brands, manufacturers and distributors anywhere in the world. If you run practical training, demonstrations or workshops, we'd like to hear from your team.",
     cta: { label: "Discuss a partnership", href: "#brand-form" },
   },
   disclaimer:
     "LOTACHI does not deliver treatments, prescribe medicines or assess clinical suitability. Providers and brands remain responsible for their own clinical assessment, consent, supervision and regulatory compliance.",
   formHeading: "Brand Partnership Enquiry",
   formIntro:
-    "Tell us about your organisation and we'll be in touch. The areas below are to help us understand your model recruitment needs; they're interests to explore, not services LOTACHI is confirming it can already deliver.",
+    "Tell us about your organisation and we'll be in touch. The fields below help us understand your needs; they're interests to explore, not services we're confirming we can already deliver.",
   form: {
     organisationTypeOptions: ["Manufacturer", "Distributor", "Professional brand", "Other"],
     organisationTypeRequiredError: "Please select your organisation type.",
@@ -91,10 +91,8 @@ export const brandsPage = {
     // area gets told the timing is useful, everyone else gets told their
     // enquiry is international demand signal. See BrandForm.tsx.
     successHeadingPilotArea: "Thank you — we've received your partnership enquiry.",
-    successBodyPilotArea:
-      "Our initial pilot is operating in and around London, so this is especially useful timing. We'll be in touch as we develop the partnership programme.",
+    successBodyPilotArea: "Our pilot operates in and around London, so the timing is especially useful. We'll be in touch as the programme develops.",
     successHeadingElsewhere: "Thank you for your interest from outside our pilot area.",
-    successBodyElsewhere:
-      "Your enquiry helps us understand international demand for the partnership programme and plan where to take it next. We'll be in touch as things develop.",
+    successBodyElsewhere: "Your enquiry helps us understand international demand and plan where to take the programme next. We'll be in touch as things develop.",
   },
 };
