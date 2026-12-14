@@ -381,22 +381,46 @@ export const modelCareStandardPanel = {
     "The standard is set by LOTACHI. It is not an independent accreditation or certification, and it does not guarantee clinical outcomes. All treatments carry some risk, and providers remain responsible for the care they give.",
 };
 
-// "For partners" — two visually distinct columns, so a visitor landing on
-// the consumer-first homepage can still immediately tell the provider and
-// brand paths apart, without either competing with the Chi Chi content
-// above it for attention.
+// "For partners" — a four-tile photo grid so a visitor landing on the
+// consumer-first homepage can immediately see the full range of partners
+// LOTACHI works with (not just "academies" or "brands" as two abstract
+// categories), then one shared provider CTA plus a separate brand CTA,
+// since brands go through their own /brands enquiry flow rather than the
+// provider sign-up form. Category labels match the providerTypeOptions in
+// src/content/providers.ts (Training academy or college → "Educators &
+// academies"; Salon or clinic → "Salons & clinics"; Independent
+// hairdresser/barber/beauty professional and Independent educator or
+// trainer → "Independent professionals"), so a visitor who recognises
+// themselves in a tile lands on a form that actually names their role.
 export const partnersSection = {
   eyebrow: "For partners",
-  academies: {
-    heading: "Training academies & clinics",
-    body: "Fill model spaces with Chi Chis who know what to expect.",
-    cta: { label: "Become a founding provider", href: "/providers" },
-  },
-  brands: {
-    heading: "Beauty brands",
-    body: "Talk to us about early partnerships with a growing beauty community.",
-    cta: { label: "Partner with us", href: "/brands" },
-  },
+  heading: "Your talent. Your next model.",
+  body: "Whether you're an independent hairdresser, a salon or clinic, a training academy, or a beauty brand, LOTACHI helps you connect with Chi Chis looking for model opportunities.",
+  categories: [
+    {
+      slug: "independent-professionals",
+      label: "Independent professionals",
+      image: { src: "/home/partner-independent.jpg", alt: "An independent beauty professional working one-on-one with a client", width: 1600, height: 1200 },
+    },
+    {
+      slug: "salons-clinics",
+      label: "Salons & clinics",
+      image: { src: "/home/partner-salon.jpg", alt: "A busy salon floor with several stylists and clients", width: 1600, height: 1200 },
+    },
+    {
+      slug: "educators-academies",
+      label: "Educators & academies",
+      image: { src: "/home/partner-academy.jpg", alt: "A trainer demonstrating a technique to students in a training session", width: 1600, height: 1200 },
+    },
+    {
+      slug: "brands-distributors",
+      label: "Brands & distributors",
+      image: { src: "/home/partner-brand.jpg", alt: "Beauty brand products arranged on a counter", width: 1600, height: 1200 },
+    },
+  ],
+  providerCta: { label: "Become a founding provider", href: "/providers" },
+  providerCtaNote: "Independent or established. One chair or multiple locations.",
+  brandCta: { label: "Partner with us", href: "/brands" },
 };
 
 // Closing CTA: progressive by design — email is the only required field,
