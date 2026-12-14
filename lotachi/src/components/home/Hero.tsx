@@ -5,6 +5,7 @@ import { hero } from "@/content/home";
 import { trackEvent } from "@/lib/analytics";
 import { EmailCaptureForm } from "../EmailCaptureForm";
 import { Container } from "../ui/Container";
+import { LinkButton } from "../ui/Button";
 
 // Mobile-first: text (badge, headline, value prop, email capture) comes
 // BEFORE the photo in document order, and the photo is capped at a modest
@@ -43,13 +44,14 @@ export function Hero() {
           </div>
           <p className="mt-4 max-w-[42ch] text-sm text-ink-500">{hero.note}</p>
 
-          <a
+          <LinkButton
             href={hero.ctaProvider.href}
+            variant="outline"
             onClick={() => trackEvent("provider_cta_clicked", { label: hero.ctaProvider.label, placement: "hero" })}
-            className="mt-5 inline-block text-sm font-semibold text-ink-900 underline-offset-4 hover:underline"
+            className="mt-5"
           >
             {hero.ctaProvider.label} →
-          </a>
+          </LinkButton>
         </div>
 
         <div className="relative overflow-hidden rounded-sm motion-safe:animate-rise-in [animation-delay:120ms]">
