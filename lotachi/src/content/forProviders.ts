@@ -1,11 +1,11 @@
 export const forProvidersPage = {
-  metaTitle: "For Providers: Find Models for Training Academy Sessions",
+  metaTitle: "For Providers: Find Models for Beauty & Training Opportunities",
   metaDescription:
-    "How LOTACHI is being built to help training providers, piloting in London and welcoming interest worldwide, find and manage suitable models.",
+    "How LOTACHI is being built to help training academies, salons, clinics and independent beauty professionals, piloting in London and welcoming interest worldwide, find and manage suitable models.",
   eyebrow: "For providers",
   heading: "Built around how providers actually work.",
   intro:
-    "LOTACHI is an early-stage, global marketplace helping training providers reach Chi Chis (LOTACHI members seeking model opportunities) for training, assessments, demonstrations and portfolio work. Our pilot runs with providers in and around London, shaped by conversations with tutors, academies and clinics about how model recruitment and practical-session logistics work today.",
+    "LOTACHI is an early-stage, global marketplace helping providers reach Chi Chis (LOTACHI members seeking model opportunities) for training, assessments, demonstrations, content creation and portfolio work. LOTACHI isn't only for training academies — independent hairdressers, barbers, makeup artists, nail technicians, and brow and lash technicians are just as welcome. Our pilot runs with providers in and around London, shaped by conversations with tutors, academies, clinics and independent professionals about how model recruitment and session logistics work today.",
   sections: [
     {
       heading: "Fill difficult, specialist and last-minute requirements",
@@ -53,7 +53,7 @@ export const forProvidersPage = {
   },
   builtWith: {
     heading: "Built with real conversations, not guesswork",
-    body: "Built with input from tutors, academies, clinics, salons and real models. We don't name individuals or organisations without their permission, but LOTACHI's direction is shaped directly by them.",
+    body: "Built with input from tutors, academies, clinics, salons, independent hairdressers and beauty professionals, and real models. We don't name individuals or organisations without their permission, but LOTACHI's direction is shaped directly by them.",
   },
   vision: {
     eyebrow: "The wider direction",

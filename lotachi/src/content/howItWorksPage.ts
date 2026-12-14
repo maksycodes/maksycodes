@@ -166,6 +166,7 @@ export const howItWorksPage = {
       "Colleges",
       "Salons",
       "Clinics",
+      "Independent hairdressers, barbers & beauty professionals",
       "Educators",
       "Newly qualified professionals",
       "Practitioners building portfolios",

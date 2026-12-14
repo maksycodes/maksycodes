@@ -1,12 +1,12 @@
 // Provider sign-up page copy and form field options.
 
 export const providersPage = {
-  metaTitle: "Become a Founding Provider: Find Models for Training",
+  metaTitle: "Become a Founding Provider: Find Models for Your Opportunities",
   metaDescription:
     "Become a LOTACHI Founding Provider. No subscription — a successful-fill fee applies only after a recruited Chi Chi has attended and you've confirmed it.",
   eyebrow: "Founding provider pilot",
   headline: "Become a Founding Provider.",
-  body: "Chi Chis are LOTACHI members looking for model opportunities. Our pilot runs in and around London; we welcome interest from providers anywhere as we plan where to expand. Tell us about your organisation and how you currently recruit, and we'll be in touch.",
+  body: "Chi Chis are LOTACHI members looking for model opportunities. Whether you're a training academy, a salon or clinic, or an independent hairdresser, barber or beauty professional, our pilot runs in and around London and we welcome interest from providers anywhere as we plan where to expand. Tell us about yourself and how you currently recruit, and we'll be in touch.",
   pilotFocusNote:
     "Our pilot runs in and around London, prioritising hair and aesthetics providers. In beauty, nails or SPMU, or outside our pilot area? Register now; we'll contact you as the pilot extends to your category or area.",
   pilotNote: {
@@ -17,7 +17,17 @@ export const providersPage = {
     cta: { label: "Join the Founding Provider Pilot", href: "#provider-form" },
   },
   form: {
-    providerTypeOptions: ["Academy", "College", "Clinic", "Salon", "Independent educator", "Practitioner", "Other"],
+    // Drives ProviderForm.tsx's conditional onboarding: academy-style class
+    // questions (training days, trainees per session, next training dates)
+    // only show for the first option, so independent professionals aren't
+    // asked for irrelevant class-size or course-schedule information.
+    providerTypeOptions: [
+      "Training academy or college",
+      "Salon or clinic",
+      "Independent hairdresser, barber or beauty professional",
+      "Independent educator or trainer",
+      "Other",
+    ],
     // Shown for "Your role" — see the shared stakeholderFields content
     // (src/content/stakeholder.ts) for the rest of this block's copy,
     // reused identically by the brand partnership form.

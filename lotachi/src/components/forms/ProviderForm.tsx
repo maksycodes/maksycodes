@@ -21,6 +21,11 @@ import { isLikelyPilotArea } from "@/lib/location";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = providersPage;
+// Only the academy/college type runs scheduled classes with cohorts, so
+// only that type is asked class-size and training-schedule questions —
+// independent professionals aren't asked for irrelevant course-schedule
+// or class-size information that doesn't apply to how they work.
+const ACADEMY_PROVIDER_TYPE = "Training academy or college";
 
 export function ProviderForm() {
   const [name, setName] = useState("");
@@ -58,6 +63,7 @@ export function ProviderForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<SubmitState>("idle");
   const hasStarted = useRef(false);
+  const isAcademyType = providerType === ACADEMY_PROVIDER_TYPE;
 
   function markStarted() {
     if (hasStarted.current) return;
@@ -91,12 +97,10 @@ export function ProviderForm() {
       cityRequiredError: locationFieldsCopy.cityRequiredError,
     });
     setLocationErrors(nextLocationErrors);
-    if (Object.keys(nextLocationErrors).length > 0) return;
+    setErrors(nextErrors);
+    if (Object.keys(nextLocationErrors).length > 0 || Object.keys(nextErrors).length > 0) return;
 
     const completeRows = locationRows.filter(rowIsComplete);
-
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
 
     setState("submitting");
     try {
@@ -297,21 +301,25 @@ export function ProviderForm() {
           onOtherChange={setCategoriesOther}
         />
 
-        <RadioGroup
-          legend="How many training days do you run per month?"
-          name="trainingDays"
-          options={form.trainingDaysOptions}
-          value={trainingDays}
-          onChange={setTrainingDays}
-        />
+        {isAcademyType && (
+          <>
+            <RadioGroup
+              legend="How many training days do you run per month?"
+              name="trainingDays"
+              options={form.trainingDaysOptions}
+              value={trainingDays}
+              onChange={setTrainingDays}
+            />
 
-        <RadioGroup
-          legend="Roughly how many trainees per session?"
-          name="traineesPerSession"
-          options={form.traineesPerSessionOptions}
-          value={traineesPerSession}
-          onChange={setTraineesPerSession}
-        />
+            <RadioGroup
+              legend="Roughly how many trainees per session?"
+              name="traineesPerSession"
+              options={form.traineesPerSessionOptions}
+              value={traineesPerSession}
+              onChange={setTraineesPerSession}
+            />
+          </>
+        )}
 
         <RadioGroup
           legend="Approximately how many models do you need per month?"
@@ -353,15 +361,17 @@ export function ProviderForm() {
           onChange={setSuccessfulFillFeeRange}
         />
 
-        <Field label={form.nextTrainingDatesLabel} htmlFor="provider-next-training-dates" optional>
-          <TextInput
-            id="provider-next-training-dates"
-            name="nextTrainingDates"
-            placeholder="e.g. every Tuesday, or specific dates if you have them"
-            value={nextTrainingDates}
-            onChange={(e) => setNextTrainingDates(e.target.value)}
-          />
-        </Field>
+        {isAcademyType && (
+          <Field label={form.nextTrainingDatesLabel} htmlFor="provider-next-training-dates" optional>
+            <TextInput
+              id="provider-next-training-dates"
+              name="nextTrainingDates"
+              placeholder="e.g. every Tuesday, or specific dates if you have them"
+              value={nextTrainingDates}
+              onChange={(e) => setNextTrainingDates(e.target.value)}
+            />
+          </Field>
+        )}
 
         <CheckboxGroup
           legend="What do you usually need models for?"

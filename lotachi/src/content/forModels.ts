@@ -8,7 +8,7 @@ export const forModelsPage = {
   sections: [
     {
       heading: "Why providers need you",
-      body: "Training providers need real people to practise on, assess against, or build a portfolio with — that's why opportunities are often free or discounted.",
+      body: "Training academies, independent hairdressers, and other beauty professionals all need real people to practise on, assess against, build a portfolio with, or create content with — that's why opportunities are often free or discounted.",
     },
     {
       heading: "What 'free', 'discounted' and 'model price' mean",
