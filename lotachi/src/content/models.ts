@@ -13,9 +13,9 @@ export const modelsPage = {
   privacyNote:
     "We don't ask detailed suitability questions at sign-up — if an opportunity needs more (hair details, photos, provider screening) we'll ask then.",
   paymentNote:
-    "Joining is free. During the pilot, if an opportunity has a price, you pay the provider directly — LOTACHI never takes payment for treatments.",
+    "Joining is free. During the pilot, if an opportunity has a price, you pay the provider directly — LOTACHI never takes payment for opportunities.",
   ageNote:
-    "LOTACHI is for adults 18+. You may need to verify your age before booking, and providers may require photo ID at your appointment.",
+    "LOTACHI is for adults 18+. You may need to verify your age before booking, and providers may require photo ID when you attend.",
   social: {
     heading: "Want opportunities sooner?",
     body: "Follow LOTACHI for new opportunities as they're announced.",

@@ -137,7 +137,7 @@ export const aboutPage = {
   },
   closing: {
     body: "Beauty and self-care mean different things to different people. For me, it became part of reconnecting with myself — and my hope is that LOTACHI makes that a little easier for others too.",
-    tagline: "Discover treatments. Find your next opportunity. Save on beauty.",
+    tagline: "Discover model opportunities. Find your next one. Save on beauty.",
     welcome: "Welcome to LOTACHI.",
     signoff: "Amaka Ananti — Founder, LOTACHI",
   },

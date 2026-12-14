@@ -394,7 +394,7 @@ export function ProviderForm() {
         </Field>
 
         <RadioGroup
-          legend="Do you ever struggle to fill appointments?"
+          legend="Do you ever struggle to fill model opportunities?"
           name="fillDifficulty"
           options={form.fillDifficultyOptions}
           value={fillDifficulty}

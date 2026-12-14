@@ -244,7 +244,7 @@ export function ModelForm() {
         </div>
 
         <Field
-          label="Preferred appointment areas — where you'd attend an opportunity"
+          label="Preferred areas — where you'd attend an opportunity"
           htmlFor="model-preferred-locations"
           optional
         >

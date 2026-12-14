@@ -30,7 +30,7 @@ export const howItWorksPage = {
       title: "Discover",
       tagline: "Find opportunities that match you.",
       intendedExperience:
-        "Browse opportunities filtered to your category, location, availability and preferences — free and discounted treatments, training, demonstrations and portfolio work included.",
+        "Browse opportunities filtered to your category, location, availability and preferences — free and discounted, training, demonstrations and portfolio work included.",
       todayHeading: "How this works today",
       todayBody:
         "You tell us your category, location, availability and preferences; providers tell us what they need. During the pilot we match the two manually, not yet automated.",
@@ -52,9 +52,9 @@ export const howItWorksPage = {
       number: "03",
       id: "book",
       title: "Book",
-      tagline: "Confirm the appointment, and know exactly who you pay.",
+      tagline: "Confirm the opportunity, and know exactly who you pay.",
       intendedExperience:
-        "Once matched, pricing is confirmed upfront. Any cost goes straight to the provider — LOTACHI never takes payment for treatments.",
+        "Once matched, pricing is confirmed upfront. Any cost goes straight to the provider — LOTACHI never takes payment for opportunities.",
       todayHeading: "How this works today",
       todayBody:
         "In-platform booking is planned for later. For now, LOTACHI introduces you and the provider, who confirms directly with you, and payment goes straight to them.",
@@ -124,7 +124,7 @@ export const howItWorksPage = {
       },
       {
         icon: "calendar",
-        title: "Appointment reminders",
+        title: "Opportunity reminders",
         body: "A reminder so you don't miss a session.",
       },
       {

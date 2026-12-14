@@ -154,7 +154,7 @@ export const termsOfUse = {
     },
     {
       heading: "Eligibility",
-      body: "LOTACHI is for adults aged 18 and over. You may be asked to verify your age before accessing future booking functionality, and participating providers may require valid photographic ID at your appointment. Today, joining the model waitlist requires you to self-declare that you're 18 or over — LOTACHI does not collect or store any identity document for this.",
+      body: "LOTACHI is for adults aged 18 and over. You may be asked to verify your age before accessing future booking functionality, and participating providers may require valid photographic ID when you attend. Today, joining the model waitlist requires you to self-declare that you're 18 or over — LOTACHI does not collect or store any identity document for this.",
       flag: "This reflects a phased approach: self-declaration only today; platform-level age verification (ideally via a privacy-preserving third-party provider returning only an \"18+/not 18+\" result) before booking functionality launches; and both platform- and provider-level checks for higher-risk categories. A solicitor should confirm this phasing, and any parental/guardian consent or safeguarding process if under-18s are ever permitted, before booking functionality launches.",
     },
     {
@@ -354,7 +354,7 @@ export const safetyDisclaimer = {
     },
     {
       heading: "If something feels wrong",
-      body: "You're never obliged to go ahead with an appointment. If something feels unclear or wrong, raise it with the provider directly, or contact LOTACHI.",
+      body: "You're never obliged to go ahead with an opportunity. If something feels unclear or wrong, raise it with the provider directly, or contact LOTACHI.",
     },
   ],
 };

@@ -5,12 +5,12 @@
 export const siteConfig = {
   name: "LOTACHI",
   domain: "lotachi.com",
-  tagline: "Free and discounted treatments, open to everyone.",
+  tagline: "Free and discounted model opportunities, open to everyone.",
   // Concise brand descriptor for metadata, social sharing and footer/About
   // copy — not used as a competing second headline in the hero.
   descriptor: "A global beauty opportunity marketplace, piloting in London. Early access, open worldwide.",
   description:
-    "Free and discounted hair, beauty, aesthetics, nails and SPMU treatments from supervised students, piloting in and around London. No photos required, any age, look or skin type. LOTACHI connects providers with the Chi Chis they need. Early access open worldwide.",
+    "Free and discounted hair, beauty, aesthetics, nails and SPMU model opportunities with supervised students, piloting in and around London. No photos required, any age, look or skin type. LOTACHI connects providers with the Chi Chis they need. Early access open worldwide.",
   emails: {
     general: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@lotachi.com",
     providers: process.env.NEXT_PUBLIC_PROVIDER_EMAIL || "providers@lotachi.com",

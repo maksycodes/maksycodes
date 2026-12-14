@@ -1,10 +1,10 @@
 export const forModelsPage = {
-  metaTitle: "For Chi Chis: Discounted Treatments Explained",
-  metaDescription: "What a Chi Chi is, what taking part in a LOTACHI treatment opportunity means, and what to expect.",
+  metaTitle: "For Chi Chis: Discounted Model Opportunities Explained",
+  metaDescription: "What a Chi Chi is, what taking part in a LOTACHI model opportunity means, and what to expect.",
   eyebrow: "For Chi Chis",
   heading: "What being a Chi Chi means.",
   intro:
-    "A Chi Chi is anyone looking for a discounted or free treatment opportunity — you're one from the moment you join. Taking part means a practical training session, assessment, demonstration or portfolio treatment, run by a provider, sometimes free, sometimes at a reduced price. No photos are required, and there's no particular look, age or skin type needed.",
+    "A Chi Chi is anyone looking for a discounted or free model opportunity — you're one from the moment you join. Taking part means a practical training session, assessment, demonstration or portfolio treatment, run by a provider, sometimes free, sometimes at a reduced price. No photos are required, and there's no particular look, age or skin type needed.",
   sections: [
     {
       heading: "Why providers need you",
@@ -36,7 +36,7 @@ export const forModelsPage = {
     },
     {
       heading: "Safety basics",
-      body: "Always attend appointments in person at the provider's stated location, ask if anything is unclear, and raise concerns directly. If something feels wrong, you're not obliged to go ahead.",
+      body: "Always attend opportunities in person at the provider's stated location, ask if anything is unclear, and raise concerns directly. If something feels wrong, you're not obliged to go ahead.",
     },
   ],
   faqs: [
@@ -56,7 +56,7 @@ export const forModelsPage = {
         "No. Any age, look or skin type can join. Individual opportunities may look for specific hair or skin types — the provider decides suitability for their own listing — but there's no general appearance requirement to join.",
     },
     {
-      question: "Are treatments free?",
+      question: "Are opportunities free?",
       answer:
         "Not always. Some opportunities are free, others are discounted or priced at a 'model rate'. Pricing is set by the individual provider.",
     },
@@ -86,7 +86,7 @@ export const forModelsPage = {
         "Cancellation policies are set by each provider. Check the details of the specific opportunity, and let the provider know as early as you can.",
     },
     {
-      question: "Can I join if I only want hair appointments?",
+      question: "Can I join if I only want hair opportunities?",
       answer:
         "Yes. You can select just the categories you're interested in, and we'll aim to only send you relevant opportunities where possible.",
     },
@@ -96,12 +96,12 @@ export const forModelsPage = {
         "Not at this early-access stage. Some individual opportunities may ask for photos later, only where relevant to that specific opportunity.",
     },
     {
-      question: "Will providers take photos or video of me during my appointment?",
+      question: "Will providers take photos or video of me during my opportunity?",
       answer:
         "Only where the listing says so, with your separate agreement — different from agreeing to the treatment itself. The listing states what any photos are for (training records, portfolio, social media) and whether your face would be identifiable.",
     },
     {
-      question: "How do I get aftercare or support after my appointment?",
+      question: "How do I get aftercare or support after my opportunity?",
       answer:
         "Once bookings exist, the provider's written aftercare instructions will be attached to your booking, with a way to contact them about any concern — always from the provider, never LOTACHI.",
     },
@@ -113,7 +113,7 @@ export const forModelsPage = {
     {
       question: "Do I pay LOTACHI for an opportunity?",
       answer:
-        "No. During the pilot, if an opportunity has a price, you pay the provider directly. LOTACHI doesn't take payment for treatments.",
+        "No. During the pilot, if an opportunity has a price, you pay the provider directly. LOTACHI doesn't take payment for opportunities.",
     },
     {
       question: "Who do I pay?",

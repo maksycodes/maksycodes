@@ -6,7 +6,7 @@ export const hero = {
   badge: "Early access · London pilot",
   // The middle line ("discounted") is rendered in italic as the one
   // emphasis word per the approved concept's type system.
-  headlineLines: ["Free and", "discounted", "beauty treatments."],
+  headlineLines: ["Free and", "discounted", "model opportunities."],
   headlineEmphasisIndex: 1,
   explainer:
     "Model treatments for practitioners in training. See the price, who'll treat you and how they're supervised, before you go.",

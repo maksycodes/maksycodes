@@ -28,7 +28,7 @@ export const faqPage = {
       answer: "Yes.",
     },
     {
-      question: "Are all appointments free?",
+      question: "Are all opportunities free?",
       answer: "No. Some are free, others discounted or priced at a 'model rate' set by the provider.",
     },
     {
@@ -53,7 +53,7 @@ export const faqPage = {
       answer: "No. Any age, look or skin type can join. An individual opportunity may seek a specific hair or skin type, but there's no general appearance requirement to join.",
     },
     {
-      question: "What happens with aftercare after my appointment?",
+      question: "What happens with aftercare after my opportunity?",
       answer: "Once bookings exist, the provider's written aftercare is attached and stays accessible, with a clear way to contact them if you have a concern.",
     },
     {
@@ -91,7 +91,7 @@ export const faqPage = {
       answer: "No. LOTACHI helps you find and reach suitable models, not replace your booking or practice-management system.",
     },
     {
-      question: "Can we use LOTACHI only for difficult-to-fill or last-minute appointments?",
+      question: "Can we use LOTACHI only for difficult-to-fill or last-minute opportunities?",
       answer: "Yes — many providers find it most useful for the sessions hardest to fill through existing channels. Tell us how often you need last-minute models on the sign-up form.",
     },
     {

@@ -12,10 +12,10 @@ export const usPage = {
   eyebrow: "United States",
   heading: "Bringing LOTACHI to the US starts with a conversation.",
   intro:
-    "LOTACHI's first pilot is in and around London. We're now exploring whether — and where — that same idea fits the US: people finding free or discounted hair, beauty and aesthetics treatments, and the cosmetology schools, student salons and med spas that need reliable people to practice on. Nothing is live here yet, and early access is open from anywhere in the US today.",
+    "LOTACHI's first pilot is in and around London. We're now exploring whether — and where — that same idea fits the US: people finding free or discounted hair, beauty and aesthetics model opportunities, and the cosmetology schools, student salons and med spas that need reliable people to practice on. Nothing is live here yet, and early access is open from anywhere in the US today.",
 
   consumer: {
-    heading: "Looking for free or discounted treatments?",
+    heading: "Looking for free or discounted model opportunities?",
     body: "Early access is already open to Chi Chis anywhere in the US. Tell us your state, city and ZIP code, what you're interested in, and how you'd like to be contacted — we'll use it to understand US demand and reach out as opportunities take shape near you.",
     cta: { label: "Join early access", href: "/models" },
   },
