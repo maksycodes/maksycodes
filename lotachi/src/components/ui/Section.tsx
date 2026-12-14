@@ -31,8 +31,22 @@ export function Section({
   );
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
+export function Eyebrow({
+  children,
+  variant = "default",
+}: {
+  children: ReactNode;
+  // "inverse" for an eyebrow on a dark (bg-ink-900) section — berry fails
+  // contrast there, so it switches to blush, same rule as Button.tsx.
+  variant?: "default" | "inverse";
+}) {
   return (
-    <p className="text-sm font-medium uppercase tracking-[0.14em] text-accent">{children}</p>
+    <p
+      className={`text-sm font-medium uppercase tracking-[0.14em] ${
+        variant === "inverse" ? "text-blush" : "text-accent"
+      }`}
+    >
+      {children}
+    </p>
   );
 }

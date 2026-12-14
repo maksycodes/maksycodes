@@ -217,7 +217,7 @@ export default function HowItWorksPage() {
         </Section>
 
         <Section ariaLabel="What's next for LOTACHI" className="border-t border-ink-100 bg-ink-900 text-paper">
-          <Eyebrow>{howItWorksPage.whatsNext.eyebrow}</Eyebrow>
+          <Eyebrow variant="inverse">{howItWorksPage.whatsNext.eyebrow}</Eyebrow>
           <h2 className="mt-2 max-w-xl font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
             {howItWorksPage.whatsNext.heading}
           </h2>

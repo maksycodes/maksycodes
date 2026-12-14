@@ -1,44 +1,48 @@
 import type { Config } from "tailwindcss";
 
-// LOTACHI brand tokens, from the brand guidelines: Espresso (ink), Soft
-// Cream (paper) and Terracotta (accent). Per the guidelines' pairing rule,
-// Terracotta is reserved for small accents (links, focus rings, the logo's
-// own dot) and must never be used as a full background or button fill —
-// solid buttons use ink (Espresso) instead. See src/components/ui/Button.tsx.
+// LOTACHI brand tokens: the approved "editorial, warm, clear" system —
+// warm ivory ground, black cherry for type/menu/CTA band, berry as the
+// single action colour (never used as body text), blush reserved only
+// for the Chi·Chi community section. Contrast on ivory: black cherry
+// 15.2:1, cherry soft 8.5:1, berry 5.7:1; white on berry 6.2:1. On black
+// cherry, accents switch to blush (10.6:1) — berry is never used for
+// text there. See src/components/ui/Button.tsx for the pairing rule.
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "#2C1D15",
-          50: "#E7DFD2",
-          100: "#D8CFC2",
-          200: "#BCB2A7",
-          300: "#9D9287",
-          400: "#7A6E64",
-          500: "#63564C",
-          600: "#4F4138",
-          700: "#403129",
-          800: "#34251D",
-          900: "#2C1D15",
+          DEFAULT: "#2E1A22",
+          50: "#F3EAE0",
+          100: "#DFD5CD",
+          200: "#C0B4AF",
+          300: "#A09390",
+          // Darkened from the straight interpolation (#857676) so this
+          // step — used site-wide for muted/secondary text on paper and
+          // paper-muted backgrounds — clears WCAG AA 4.5:1 (was ~3.6–4.0:1,
+          // caught by an axe-core audit). Darker text on ink-900 is never
+          // the right fix for a dark surface — see MarketOpportunitySection
+          // and EmailCaptureForm's dark variant, which use ink-300 instead.
+          400: "#756667",
+          500: "#6D5D5F",
+          600: "#5A4148",
+          700: "#4D3A3F",
+          800: "#3E2B31",
+          900: "#2E1A22",
         },
         paper: {
-          DEFAULT: "#FAF5EC",
-          muted: "#EFE4D4",
+          DEFAULT: "#FBF6EF",
+          muted: "#F3EAE0",
         },
         accent: {
-          DEFAULT: "#B5532F",
-          light: "#E08A62",
-          dark: "#894227",
+          DEFAULT: "#A8395A",
+          light: "#C45E7B",
+          dark: "#8E2D4B",
         },
-        // Editorial colour-blocking palette, added for the homepage
-        // redesign: baby blue as an intentional accent block, alongside the
-        // existing ink-900 (chocolate) and paper (cream) tokens above.
-        sky: {
-          DEFAULT: "#AED4EE",
-          ink: "#1D2E3A",
-        },
+        // Reserved only for the Chi·Chi community moment — never a
+        // general-purpose light tint. See the design-system note above.
+        blush: "#EBC9C6",
       },
       fontFamily: {
         sans: [

@@ -1,28 +1,25 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Instrument_Sans, Bodoni_Moda } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/content/global";
 import { UtmCapture } from "@/components/UtmCapture";
 import { GA4Loader } from "@/components/GA4Loader";
 import { CookieConsent } from "@/components/CookieConsent";
 
-// Body/UI typeface: a humanist grotesk with more character than a default
-// system sans (distinctive single-storey "a", open apertures) while
-// staying highly legible at small sizes. Kept in the same CSS variable as
-// before so every existing font-sans usage sitewide picks it up unchanged.
-const instrumentSans = Hanken_Grotesk({
+// Body/UI typeface, per the approved editorial concept's design system.
+// Kept in the same CSS variable as before so every existing font-sans
+// usage sitewide picks it up unchanged.
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-instrument-sans",
   display: "swap",
 });
 
-// Display serif: a literary, slightly warm serif designed for clarity at
-// both display and text sizes, with a genuine italic — more legible than
-// Fraunces' ink-trap detailing at small sizes, while still reading as
-// distinctive rather than a generic book serif. Same CSS variable as
-// before, so every existing font-serif usage sitewide picks it up.
-const fraunces = Newsreader({
+// Display serif: Bodoni Moda, with a genuine italic used for one emphasis
+// word per headline. Same CSS variable as before, so every existing
+// font-serif usage sitewide picks it up.
+const fraunces = Bodoni_Moda({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   style: ["normal", "italic"],

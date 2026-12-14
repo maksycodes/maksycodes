@@ -3,12 +3,17 @@
 import type { OpportunityListing } from "@/types/opportunity";
 
 export const hero = {
-  headlineLines: ["Free and discounted treatments."],
-  explainer: "Hair, beauty and aesthetics treatments, with clear pricing and who's treating you always disclosed.",
-  // Shortened from a longer version that repeated "join"/"anywhere" twice.
-  // The fuller inclusion message (no photos, any age/look/skin type) stays
-  // live on /models and the FAQ; this just needs to not block the fold.
-  note: "Free to join, from anywhere. Piloting first in London.",
+  badge: "Early access · London pilot",
+  // The middle line ("discounted") is rendered in italic as the one
+  // emphasis word per the approved concept's type system.
+  headlineLines: ["Free and", "discounted", "beauty treatments."],
+  headlineEmphasisIndex: 1,
+  explainer:
+    "Model treatments for practitioners in training. See the price, who'll treat you and how they're supervised, before you go.",
+  note: "Free to join, from anywhere. We'll email you as opportunities open.",
+  emailLabel: "Email address",
+  emailPlaceholder: "you@example.com",
+  ctaJoin: { label: "Join free" },
   ctaModel: { label: "Join the early access list", href: "/models" },
   ctaProvider: { label: "Become a founding provider", href: "/providers" },
   photo: {
@@ -17,6 +22,23 @@ export const hero = {
     width: 2000,
     height: 3000,
   },
+};
+
+// "Explore by treatment" category grid — a browsing entry point, not a
+// filtered live search (nothing is bookable yet). Six categories, matching
+// the full set ModelForm already asks Chi Chis to choose from in
+// categoryOptions (src/content/models.ts), so this grid never promises a
+// category the sign-up form doesn't actually capture.
+export const categoryGrid = {
+  heading: "Explore by treatment",
+  items: [
+    { slug: "hair", label: "Hair", image: { src: "/home/opportunity-balayage.jpg", alt: "A stylist applying balayage colour to a client's hair", width: 1800, height: 1200 } },
+    { slug: "skin", label: "Skin", image: { src: "/home/opportunity-chemical-peel.jpg", alt: "A client receiving a sheet-mask skin treatment", width: 1200, height: 1800 } },
+    { slug: "nails", label: "Nails", image: { src: "/home/category-nails.jpg", alt: "A nail technician filing a client's nails at a salon station", width: 1200, height: 800 } },
+    { slug: "makeup", label: "Makeup", image: { src: "/home/category-makeup.jpg", alt: "A makeup artist applying eye makeup to a seated client", width: 675, height: 1200 } },
+    { slug: "lashes-brows", label: "Lashes & brows", image: { src: "/home/category-lashes-brows.jpg", alt: "A technician applying lash extensions with tweezers", width: 797, height: 1200 } },
+    { slug: "aesthetics", label: "Aesthetics", image: { src: "/home/category-aesthetics.jpg", alt: "A client reclined receiving a supervised facial treatment", width: 1200, height: 800 } },
+  ],
 };
 
 export const founderHome = {
@@ -188,6 +210,26 @@ export const exampleOpportunities: OpportunityListing[] = [
     notice: "Next 2 weeks",
   },
   {
+    id: "example-hair-independent-portfolio",
+    category: "Hair",
+    subcategory: "Creative colour",
+    title: "Portfolio session: creative colour from an independent hairdresser",
+    location: "London",
+    reason: "Portfolio",
+    performedBy: "Independent, self-employed hairdresser",
+    supervision: "Independently delivered; no academy, clinic or employer oversight",
+    priceType: "Discounted",
+    modelPrice: "£20",
+    comparablePrice: "£90 standard salon rate",
+    durationMinutes: 90,
+    eligibility: ["Hair not chemically treated within the last 2 weeks"],
+    modelCharacteristicsSought: "Looking for a range of hair lengths and textures for portfolio variety",
+    media: { photosOrVideoTaken: true, usage: ["Portfolio", "Social media"], faceIdentifiable: true, requiresSeparateConsent: true },
+    aftercareProvided: true,
+    cancellationPolicy: "At least 24 hours' notice requested",
+    notice: "Flexible dates",
+  },
+  {
     id: "example-spmu-portfolio-brows",
     category: "SPMU",
     subcategory: "Nanoblading",
@@ -216,7 +258,11 @@ export const opportunityDiscovery = {
   eyebrow: "A preview of the LOTACHI experience",
   // Deliberately not "Your next discovery" or "Browse" — these are
   // illustrative examples, not a bookable listings feed.
-  heading: "Example opportunities",
+  heading: "What an opportunity looks like",
+  subheading: "Illustrative examples, not live listings.",
+  subheadingRest: "Nothing here can be booked yet.",
+  cardBadge: "Example · not bookable",
+  priceLabel: "Model price",
   moreLink: { label: "Find out more", href: "/how-it-works" },
   // Sits directly beneath the examples, right where a visitor would be
   // asking exactly this about a £40 treatment: who performs it and what
@@ -224,9 +270,12 @@ export const opportunityDiscovery = {
   // it, since supervision level varies by listing (student vs newly
   // qualified practitioner) and can't be guaranteed as a blanket claim.
   standardsLink: { label: "See who'll perform your treatment and what supervision applies", href: "/standards" },
-  // Four of the six exampleOpportunities above, matched to the four photos
+  // Five of the seven exampleOpportunities above, matched to the photos
   // sourced for this section. Deliberately not all free (one is £40): an
-  // all-free preview read as unrealistic in review.
+  // all-free preview read as unrealistic in review. Includes one
+  // independently-delivered opportunity alongside the academy-based
+  // examples, so an independent professional sees themselves represented,
+  // not only training academies and clinics.
   items: [
     {
       opportunityId: "example-beauty-chemical-peel",
@@ -264,7 +313,93 @@ export const opportunityDiscovery = {
         height: 1800,
       },
     },
+    {
+      opportunityId: "example-hair-independent-portfolio",
+      image: {
+        src: "/home/opportunity-independent-hairdresser.jpg",
+        alt: "An independent hairdresser cutting a client's hair in a cosy, independent salon setting",
+        width: 1333,
+        height: 2000,
+      },
+    },
   ],
+};
+
+// "Meet the Chi Chis" dictionary-style section. Kept aspirational and
+// inclusive rather than clinical: the two definitions describe a role
+// (someone who models treatments) and a disposition (curious, and expects
+// transparency), not an appearance, age or look — consistent with the
+// site-wide rule that joining never implies any particular appearance.
+export const chiChiDictionary = {
+  eyebrow: "Meet the Chi Chis",
+  word: "Chi·Chi",
+  ipa: "/ˈtʃiː tʃiː/",
+  partOfSpeech: "noun",
+  pluralNote: "plural Chi Chis",
+  definitions: [
+    "A member of the LOTACHI community who models treatments for practitioners in training.",
+    "Someone curious about beauty who expects to be told the price, the practitioner and the plan, before anyone begins.",
+  ],
+  quote: "Ask a Chi Chi. She'll know who's doing the treatment, and who's checking it.",
+  cta: { label: "Become a founding Chi Chi", href: "/models" },
+  ctaNote: "Founding Chi Chis hear first about London pilot opportunities and help shape the Model Care Standard.",
+};
+
+export const howLotachiWorks = {
+  heading: "How LOTACHI works",
+  intro: "Opportunities open in London first. Join now from anywhere.",
+  steps: [
+    { number: "01", title: "Join free", body: "Sign up with your email and tell us which treatments you're curious about." },
+    { number: "02", title: "Discover", body: "As the pilot opens, see each opportunity with its price, practitioner and supervision shown upfront." },
+    { number: "03", title: "Attend", body: "Go knowing what to expect, who's treating you and how to raise a concern." },
+  ],
+};
+
+// The Model Care Standard panel shown on the homepage. Principle text
+// itself still comes from standards.ts (modelCareStandardTeaser below) so
+// this never drifts from the full standard — this object only carries the
+// emblem/panel-specific copy.
+export const modelCareStandardPanel = {
+  emblemInitials: "MCS",
+  emblemRingText: "Model Care Standard · LOTACHI ·",
+  heading: "The Model Care Standard",
+  body: "LOTACHI's own written commitments for how the providers we recruit should treat Chi Chis.",
+  cta: { label: "Read the full standard", href: "/standards" },
+  disclaimer:
+    "The standard is set by LOTACHI. It is not an independent accreditation or certification, and it does not guarantee clinical outcomes. All treatments carry some risk, and providers remain responsible for the care they give.",
+};
+
+// "For partners" — two visually distinct columns, so a visitor landing on
+// the consumer-first homepage can still immediately tell the provider and
+// brand paths apart, without either competing with the Chi Chi content
+// above it for attention.
+export const partnersSection = {
+  eyebrow: "For partners",
+  academies: {
+    heading: "Training academies & clinics",
+    body: "Fill model spaces with Chi Chis who know what to expect.",
+    cta: { label: "Become a founding provider", href: "/providers" },
+  },
+  brands: {
+    heading: "Beauty brands",
+    body: "Talk to us about early partnerships with a growing beauty community.",
+    cta: { label: "Partner with us", href: "/brands" },
+  },
+};
+
+// Closing CTA: progressive by design — email is the only required field,
+// city is optional and framed as helping us plan the next pilot area, not
+// as a gate. Full treatment preferences stay on the dedicated /models form
+// rather than being crammed in here.
+export const closingCta = {
+  headlineLines: ["Join the founding Chi Chis, ", "wherever you are."],
+  headlineEmphasisIndex: 1,
+  body: "We're piloting in London first. Registration is free and open worldwide, so we know where to go next.",
+  emailLabel: "Email address",
+  emailPlaceholder: "you@example.com",
+  cityLabel: "Your city (optional)",
+  cityPlaceholder: "e.g. Manchester, Lagos",
+  ctaLabel: "Join free",
 };
 
 export const beautyMeetsOpportunity = {
