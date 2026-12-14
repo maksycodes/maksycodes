@@ -79,10 +79,8 @@ export function BrandForm() {
       false,
     );
     setTrainingLocationErrors(nextTrainingLocationErrors);
-    if (Object.keys(nextTrainingLocationErrors).length > 0) return;
-
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    if (Object.keys(nextTrainingLocationErrors).length > 0 || Object.keys(nextErrors).length > 0) return;
 
     setState("submitting");
     try {
