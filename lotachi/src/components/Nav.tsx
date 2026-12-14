@@ -42,7 +42,7 @@ export function Nav() {
           />
         </Link>
 
-        <nav aria-label="Primary" className="hidden shrink-0 items-center gap-5 xl:flex">
+        <nav aria-label="Primary" className="hidden shrink-0 items-center gap-6 lg:flex">
           {nav.links.map((link) => (
             <Link
               key={link.href}
@@ -55,22 +55,14 @@ export function Nav() {
           ))}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-2.5 xl:flex">
+        <div className="hidden shrink-0 lg:flex">
           <LinkButton
-            href={nav.ctaModelShort.href}
-            variant="outline"
-            className="whitespace-nowrap px-4 py-2.5"
-            onClick={() => trackEvent("model_cta_clicked", { label: nav.ctaModelShort.label, placement: "nav" })}
-          >
-            {nav.ctaModelShort.label}
-          </LinkButton>
-          <LinkButton
-            href={nav.ctaProviderShort.href}
+            href={nav.ctaJoin.href}
             variant="accent"
             className="whitespace-nowrap px-4 py-2.5"
-            onClick={() => trackEvent("provider_cta_clicked", { label: nav.ctaProviderShort.label, placement: "nav" })}
+            onClick={() => trackEvent("model_cta_clicked", { label: nav.ctaJoin.label, placement: "nav" })}
           >
-            {nav.ctaProviderShort.label}
+            {nav.ctaJoin.label}
           </LinkButton>
         </div>
 
@@ -79,7 +71,7 @@ export function Nav() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-900 xl:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-900 lg:hidden"
         >
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
           {open ? (
@@ -98,7 +90,7 @@ export function Nav() {
         // Full panel in ink-900 (the same colour-block treatment used
         // across the page) with large serif links — mobile navigation gets
         // the same visual care as the homepage, not a plain dropdown list.
-        <div id="mobile-menu" className="max-h-[calc(100vh-4rem)] overflow-y-auto bg-ink-900 text-paper xl:hidden">
+        <div id="mobile-menu" className="max-h-[calc(100vh-4rem)] overflow-y-auto bg-ink-900 text-paper lg:hidden">
           <Container className="flex flex-col gap-8 py-8">
             <nav aria-label="Mobile" className="flex flex-col gap-1">
               {nav.links.map((link) => (
@@ -114,24 +106,14 @@ export function Nav() {
             </nav>
             <div className="flex flex-col gap-3 border-t border-ink-700 pt-6">
               <LinkButton
-                href={nav.ctaModel.href}
+                href={nav.ctaJoin.href}
                 variant="inverse"
                 onClick={() => {
                   setOpen(false);
-                  trackEvent("model_cta_clicked", { label: nav.ctaModel.label, placement: "nav_mobile" });
+                  trackEvent("model_cta_clicked", { label: nav.ctaJoin.label, placement: "nav_mobile" });
                 }}
               >
-                {nav.ctaModel.label}
-              </LinkButton>
-              <LinkButton
-                href={nav.ctaProvider.href}
-                variant="outline-inverse"
-                onClick={() => {
-                  setOpen(false);
-                  trackEvent("provider_cta_clicked", { label: nav.ctaProvider.label, placement: "nav_mobile" });
-                }}
-              >
-                {nav.ctaProvider.label}
+                {nav.ctaJoin.label}
               </LinkButton>
             </div>
           </Container>

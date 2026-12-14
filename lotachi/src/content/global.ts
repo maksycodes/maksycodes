@@ -34,23 +34,24 @@ export const siteConfig = {
 };
 
 export const nav = {
+  // Simplified to the approved concept's five-link nav + single CTA.
+  // "Discover" and "The Chi Chis" point at homepage sections; the other
+  // three keep their existing dedicated pages (just relabelled). Pages not
+  // linked here any more (About, FAQ, Contact, For Brands) still exist and
+  // are reachable from the footer.
   links: [
-    { label: "For Chi Chis", href: "/for-models" },
-    { label: "For Providers", href: "/for-providers" },
-    { label: "For Brands", href: "/brands" },
-    { label: "How It Works", href: "/how-it-works" },
-    { label: "Our Standards", href: "/standards" },
-    { label: "About", href: "/about" },
-    { label: "FAQ", href: "/faq" },
-    { label: "Contact", href: "/contact" },
+    { label: "Discover", href: "/#explore" },
+    { label: "How it works", href: "/how-it-works" },
+    { label: "The Chi Chis", href: "/for-models" },
+    { label: "Model Care Standard", href: "/standards" },
+    { label: "For partners", href: "/for-providers" },
   ],
+  // The header's one CTA (the approved concept's "Join free" button).
+  ctaJoin: { label: "Join free", href: "/models" },
+  // Reused as generic CTA copy elsewhere on the site (e.g. the How It Works
+  // page), independent of what the header itself renders.
   ctaModel: { label: "Join Early Access", href: "/models" },
   ctaProvider: { label: "Become a Founding Provider", href: "/providers" },
-  // The desktop pill nav has limited width — these shorter forms keep both
-  // buttons on one line. The mobile menu (full-width, stacked) uses the
-  // full ctaModel/ctaProvider labels above.
-  ctaModelShort: { label: "Join Early Access", href: "/models" },
-  ctaProviderShort: { label: "Founding Provider", href: "/providers" },
 };
 
 export const footer = {

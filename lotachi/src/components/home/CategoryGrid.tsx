@@ -7,7 +7,7 @@ import { Container } from "../ui/Container";
 // results page that doesn't exist.
 export function CategoryGrid() {
   return (
-    <section aria-label="Explore by treatment">
+    <section id="explore" aria-label="Explore by treatment" className="scroll-mt-20">
       <Container className="py-10 sm:py-14">
         <h2 className="font-serif text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">{categoryGrid.heading}</h2>
         <div className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-6 sm:gap-4">

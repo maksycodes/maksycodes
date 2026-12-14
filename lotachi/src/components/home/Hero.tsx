@@ -54,17 +54,33 @@ export function Hero() {
           </LinkButton>
         </div>
 
-        <div className="relative overflow-hidden rounded-sm motion-safe:animate-rise-in [animation-delay:120ms]">
-          <Image
-            src={hero.photo.src}
-            alt={hero.photo.alt}
-            width={hero.photo.width}
-            height={hero.photo.height}
-            priority
-            sizes="(min-width: 640px) 50vw, 100vw"
-            className="h-[280px] w-full object-cover sm:h-[460px] lg:h-[620px]"
-          />
-          <p className="absolute bottom-4 left-4 hidden rounded-sm bg-paper px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink-900 sm:inline-flex sm:items-center">
+        <div className="relative overflow-visible rounded-sm motion-safe:animate-rise-in [animation-delay:120ms]">
+          <div className="relative h-[280px] w-full overflow-hidden rounded-sm sm:h-[460px] lg:h-[620px]">
+            <Image
+              src={hero.photo.src}
+              alt={hero.photo.alt}
+              width={hero.photo.width}
+              height={hero.photo.height}
+              priority
+              sizes="(min-width: 640px) 50vw, 100vw"
+              className="h-full w-full object-cover"
+            />
+          </div>
+
+          {/* The smaller portrait inset + badge, layered over the main
+              photo's bottom-left corner — desktop only; the compact mobile
+              hero has no room for a second photo. */}
+          <div className="absolute -bottom-6 left-4 hidden w-28 overflow-hidden rounded-sm border-4 border-paper shadow-sm sm:block lg:w-36">
+            <Image
+              src={hero.insetPhoto.src}
+              alt={hero.insetPhoto.alt}
+              width={hero.insetPhoto.width}
+              height={hero.insetPhoto.height}
+              sizes="140px"
+              className="aspect-square w-full object-cover"
+            />
+          </div>
+          <p className="absolute -bottom-6 left-[8.5rem] hidden max-w-[9rem] rounded-sm bg-ink-900 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-paper sm:inline-flex sm:items-center lg:left-[10.5rem]">
             {hero.badge}
           </p>
         </div>

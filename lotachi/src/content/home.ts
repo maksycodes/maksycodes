@@ -22,6 +22,15 @@ export const hero = {
     width: 2000,
     height: 3000,
   },
+  // A smaller portrait inset over the main photo's bottom edge, with the
+  // badge sitting just beneath it — the layered photo treatment from the
+  // approved concept.
+  insetPhoto: {
+    src: "/home/opportunity-balayage.jpg",
+    alt: "A Chi Chi smiling during her colour treatment",
+    width: 1800,
+    height: 1800,
+  },
 };
 
 // "Explore by treatment" category grid — a browsing entry point, not a
@@ -344,13 +353,14 @@ export const opportunityDiscovery = {
 // site-wide rule that joining never implies any particular appearance.
 export const chiChiDictionary = {
   eyebrow: "Meet the Chi Chis",
+  dictionaryLabel: "The LOTACHI dictionary",
   word: "Chi·Chi",
   ipa: "/ˈtʃiː tʃiː/",
   partOfSpeech: "noun",
   pluralNote: "plural Chi Chis",
   definitions: [
     "A member of the LOTACHI community who models treatments for practitioners in training.",
-    "Someone curious about beauty who expects to be told the price, the practitioner and the plan, before anyone begins.",
+    "Someone curious about beauty who expects to know the price, the practitioner, and the plan before anyone begins.",
   ],
   quote: "Ask a Chi Chi. She'll know who's doing the treatment, and who's checking it.",
   cta: { label: "Become a founding Chi Chi", href: "/models" },
@@ -436,6 +446,12 @@ export const closingCta = {
   cityLabel: "Your city (optional)",
   cityPlaceholder: "e.g. Manchester, Lagos",
   ctaLabel: "Join free",
+  photo: {
+    src: "/home/audience-chi-chis.jpg",
+    alt: "A group of Chi Chis laughing together",
+    width: 1600,
+    height: 1200,
+  },
 };
 
 export const beautyMeetsOpportunity = {
