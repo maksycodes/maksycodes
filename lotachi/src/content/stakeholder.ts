@@ -16,10 +16,10 @@ export const stakeholderFields = {
   decisionAuthorityRequiredError: "Please let us know your role in approving partnerships.",
   additionalContactHeading: "Who else should be involved?",
   additionalContactIntro:
-    "LOTACHI is built to complement your team, not go around them. If helpful, you can share a contact for whoever's involved in approving partnerships — entirely optional.",
+    "LOTACHI complements your team rather than going around it. Optionally, share a contact for whoever approves partnerships.",
   additionalContactCheckboxLabel: "I'd like to provide an additional business contact",
   additionalContactAlternativeNote:
-    "Prefer to introduce us yourself? That's completely fine — just mention LOTACHI to them, or get in touch whenever suits you.",
+    "Prefer to introduce us yourself? Just mention LOTACHI to them, or get in touch whenever suits you.",
   additionalContactNameLabel: "Their name",
   additionalContactRoleLabel: "Their role",
   additionalContactEmailLabel: "Their professional email",
