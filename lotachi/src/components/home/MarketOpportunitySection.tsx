@@ -74,7 +74,7 @@ export function MarketOpportunitySection() {
         <div className="mt-6 sm:hidden">
           <OpportunityCarousel />
         </div>
-        <div className="mt-6 hidden sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
+        <div className="mt-6 hidden sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
           {opportunityDiscovery.items.map((item) => (
             <ListingCard key={item.opportunityId} item={item} />
           ))}

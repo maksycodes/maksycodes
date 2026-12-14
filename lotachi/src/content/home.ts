@@ -32,10 +32,10 @@ export const hero = {
 export const categoryGrid = {
   heading: "Explore by treatment",
   items: [
-    { slug: "hair", label: "Hair", image: { src: "/home/opportunity-balayage.jpg", alt: "A stylist applying balayage colour to a client's hair", width: 1800, height: 1200 } },
-    { slug: "skin", label: "Skin", image: { src: "/home/opportunity-chemical-peel.jpg", alt: "A client receiving a sheet-mask skin treatment", width: 1200, height: 1800 } },
-    { slug: "nails", label: "Nails", image: { src: "/home/category-nails.jpg", alt: "A nail technician filing a client's nails at a salon station", width: 1200, height: 800 } },
-    { slug: "makeup", label: "Makeup", image: { src: "/home/category-makeup.jpg", alt: "A makeup artist applying eye makeup to a seated client", width: 675, height: 1200 } },
+    { slug: "hair", label: "Hair", image: { src: "/home/category-hair.jpg", alt: "A stylist blow-drying a client's curly hair against a pink backdrop", width: 463, height: 463 } },
+    { slug: "skin", label: "Skin", image: { src: "/home/category-skin.jpg", alt: "A client reclined wearing a sheet face mask during a skin treatment", width: 450, height: 450 } },
+    { slug: "nails", label: "Nails", image: { src: "/home/category-nails.jpg", alt: "A nail technician's gloved hands resting over a client's freshly polished red nails", width: 450, height: 450 } },
+    { slug: "makeup", label: "Makeup", image: { src: "/home/category-makeup.jpg", alt: "A makeup artist applying lip colour to a seated client in profile", width: 455, height: 455 } },
     { slug: "lashes-brows", label: "Lashes & brows", image: { src: "/home/category-lashes-brows.jpg", alt: "A technician applying lash extensions with tweezers", width: 797, height: 1200 } },
     { slug: "aesthetics", label: "Aesthetics", image: { src: "/home/category-aesthetics.jpg", alt: "A client reclined receiving a supervised facial treatment", width: 1200, height: 800 } },
   ],
@@ -270,12 +270,15 @@ export const opportunityDiscovery = {
   // it, since supervision level varies by listing (student vs newly
   // qualified practitioner) and can't be guaranteed as a blanket claim.
   standardsLink: { label: "See who'll perform your treatment and what supervision applies", href: "/standards" },
-  // Five of the seven exampleOpportunities above, matched to the photos
-  // sourced for this section. Deliberately not all free (one is £40): an
-  // all-free preview read as unrealistic in review. Includes one
-  // independently-delivered opportunity alongside the academy-based
-  // examples, so an independent professional sees themselves represented,
-  // not only training academies and clinics.
+  // Six of the seven exampleOpportunities above, matched to the photos
+  // sourced for this section — filling two full rows in the sm/lg grid
+  // (3 columns at lg) rather than leaving a dangling single-card row.
+  // Deliberately not all free (one is £40): an all-free preview read as
+  // unrealistic in review. Includes one independently-delivered
+  // opportunity alongside the academy-based examples, so an independent
+  // professional sees themselves represented, not only training academies
+  // and clinics. Covers all five launch categories at least once (one
+  // extra Hair example for the independent-professional representation).
   items: [
     {
       opportunityId: "example-beauty-chemical-peel",
@@ -296,15 +299,6 @@ export const opportunityDiscovery = {
       },
     },
     {
-      opportunityId: "example-aesthetics-microneedling",
-      image: {
-        src: "/home/opportunity-microneedling.jpg",
-        alt: "A Chi Chi receiving a supervised microneedling treatment with a professional pen device",
-        width: 1200,
-        height: 1800,
-      },
-    },
-    {
       opportunityId: "example-aesthetics-lip-filler",
       image: {
         src: "/home/opportunity-lip-filler.jpg",
@@ -314,12 +308,30 @@ export const opportunityDiscovery = {
       },
     },
     {
+      opportunityId: "example-nails-newly-qualified",
+      image: {
+        src: "/home/opportunity-biab.jpg",
+        alt: "A nail technician applying BIAB gel polish to a client's nails",
+        width: 1120,
+        height: 1400,
+      },
+    },
+    {
       opportunityId: "example-hair-independent-portfolio",
       image: {
         src: "/home/opportunity-independent-hairdresser.jpg",
         alt: "An independent hairdresser cutting a client's hair in a cosy, independent salon setting",
         width: 1333,
         height: 2000,
+      },
+    },
+    {
+      opportunityId: "example-spmu-portfolio-brows",
+      image: {
+        src: "/home/opportunity-nanoblading.jpg",
+        alt: "A supervised SPMU practitioner nanoblading a client's eyebrows",
+        width: 1120,
+        height: 1400,
       },
     },
   ],
