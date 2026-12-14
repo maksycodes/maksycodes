@@ -1,23 +1,22 @@
 export const brandsPage = {
   metaTitle: "For Brands: Model Recruitment for Professional Education",
-  metaDescription:
-    "LOTACHI's model recruitment service for manufacturers, distributors and professional brands delivering practitioner training.",
+  metaDescription: "LOTACHI's model recruitment service for brands delivering practitioner training.",
   eyebrow: "Professional brand partnerships",
   heading: "Your expertise. Our model network.",
   intro:
-    "LOTACHI is building a model recruitment service for beauty and aesthetics brands, manufacturers and distributors running practitioner education, product demos and workshops. Early-stage, not a live service yet, and we never name a brand we've spoken with without their permission.",
+    "LOTACHI is building model recruitment for beauty brands running practitioner education, product demos and workshops. Early-stage, not live yet — and we never name a brand without their permission.",
   sections: [
     {
       heading: "Training model recruitment",
-      body: "Suitable models for product-specific training, so your education team can focus on teaching, not recruiting.",
+      body: "Suitable models for product-specific training, so your team can focus on teaching, not recruiting.",
     },
     {
       heading: "Workshop and event support",
-      body: "Models for demonstrations, masterclasses and launch events, matched to what you're showing and teaching.",
+      body: "Models for demonstrations, masterclasses and launch events, matched to what you're teaching.",
     },
     {
       heading: "Last-minute replacement recruitment",
-      body: "Support when a model cancels close to a session, so the event doesn't have to be rescheduled.",
+      body: "Support when a model cancels close to a session, so you don't have to reschedule.",
     },
     {
       heading: "Multi-location recruitment",
@@ -30,18 +29,18 @@ export const brandsPage = {
   ],
   builtAround: {
     heading: "Built around your existing operations",
-    body: "LOTACHI sits alongside the recruitment, booking and training processes you already run, not in place of them. We're asking you to try the recruiting, not adopt new software, before we've shown that part works.",
+    body: "LOTACHI sits alongside the recruitment, booking and training processes you already run — we're asking you to try the recruiting, not adopt new software, before we've shown it works.",
   },
   pilot: {
     heading: "Explore a pilot partnership",
-    body: "LOTACHI's early partnership programme is starting its pilot in and around London and Essex, with conversations welcome from brands, manufacturers and distributors anywhere in the world. If you run practical training, demonstrations or workshops, we'd like to hear from your team.",
+    body: "LOTACHI's partnership pilot is starting in and around London and Essex, with conversations welcome from anywhere in the world. If you run practical training, demonstrations or workshops, we'd like to hear from your team.",
     cta: { label: "Discuss a partnership", href: "#brand-form" },
   },
   disclaimer:
     "LOTACHI does not deliver treatments, prescribe medicines or assess clinical suitability. Providers and brands remain responsible for their own clinical assessment, consent, supervision and regulatory compliance.",
   formHeading: "Brand Partnership Enquiry",
   formIntro:
-    "Tell us about your organisation and we'll be in touch. The fields below help us understand your needs; they're interests to explore, not services we're confirming we can already deliver.",
+    "Tell us about your organisation and we'll be in touch. These are interests to explore, not services we're confirming we can deliver.",
   form: {
     organisationTypeOptions: ["Manufacturer", "Distributor", "Professional brand", "Other"],
     organisationTypeRequiredError: "Please select your organisation type.",
@@ -91,8 +90,8 @@ export const brandsPage = {
     // area gets told the timing is useful, everyone else gets told their
     // enquiry is international demand signal. See BrandForm.tsx.
     successHeadingPilotArea: "Thank you — we've received your partnership enquiry.",
-    successBodyPilotArea: "Our pilot operates in and around London, so the timing is especially useful. We'll be in touch as the programme develops.",
+    successBodyPilotArea: "Our pilot operates in and around London, so the timing helps. We'll be in touch as the programme develops.",
     successHeadingElsewhere: "Thank you for your interest from outside our pilot area.",
-    successBodyElsewhere: "Your enquiry helps us understand international demand and plan where to take the programme next. We'll be in touch as things develop.",
+    successBodyElsewhere: "Your enquiry helps us understand international demand and where to take the programme next. We'll be in touch.",
   },
 };
