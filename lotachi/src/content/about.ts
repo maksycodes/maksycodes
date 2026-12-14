@@ -11,9 +11,9 @@ export const aboutPage = {
     height: 720,
   },
   intro: [
-    "I've loved beauty for as long as I can remember — from hours of makeup tutorials on YouTube to becoming a professional makeup artist. It's always been a source of creativity, expression and joy for me.",
+    "I've loved beauty for as long as I can remember — from makeup tutorials on YouTube to becoming a professional makeup artist, always a source of creativity and joy.",
     "But my relationship with my own skin was much more complicated.",
-    "I'd struggled with acne and post-inflammatory hyperpigmentation since my teenage years. Both of my parents had acne well into adulthood, so somewhere along the way I'd accepted that clear skin might never be mine.",
+    "I'd struggled with acne and post-inflammatory hyperpigmentation since my teenage years. Both of my parents had acne well into adulthood, so I'd accepted that clear skin might never be mine.",
   ],
   rediscovering: {
     heading: "Rediscovering myself",
@@ -28,10 +28,10 @@ export const aboutPage = {
       "I remember working for a makeup brand when my manager introduced me to one of our lightweight foundations.",
       "“I can't wear that sort of foundation,” I told her.",
       "“Of course you can,” she replied.",
-      "But I knew why I couldn't, in my heart of hearts. I'd convinced myself that full-coverage foundation was my only option.",
-      "I remember hearing other women talk about getting ready with just concealer and lip gloss. If I'm honest, I sometimes felt a little bitter — not because I didn't want that for them, but because I never believed it was possible for me too.",
-      "Today, there are days I don't wear foundation at all — just concealer, lip gloss and lightly filled-in brows. It sounds like a small thing, but for someone who spent years believing it wasn't an option, it means so much.",
-      "That feeling of having a choice, of discovering that something you thought was inaccessible might actually be within reach, is a big part of why I'm building LOTACHI.",
+      "But I knew why I couldn't. I'd convinced myself full-coverage foundation was my only option.",
+      "I remember hearing other women talk about getting ready with just concealer and lip gloss, and sometimes felt a little bitter — not because I didn't want that for them, but because I never believed it was possible for me too.",
+      "Today, there are days I don't wear foundation at all — just concealer, lip gloss and lightly filled-in brows. It sounds small, but after years of believing it wasn't an option, it means a lot.",
+      "That feeling — that something inaccessible might actually be within reach — is a big part of why I'm building LOTACHI.",
     ],
   },
   treatmentStory: {
@@ -97,8 +97,8 @@ export const aboutPage = {
     heading: "Discovering another way",
     body: [
       "I was fortunate enough to receive some complimentary aesthetic treatments in exchange for creating content. I was grateful, but I knew it wasn't a solution available to everyone.",
-      "Then I discovered beauty and aesthetics training academies: places offering free or discounted treatments while supporting students completing their practical training, many already experienced professionals developing new skills under supervision.",
-      "I loved the concept — an opportunity for both sides to benefit. But I was nervous too, with questions about supervision, qualifications, pricing and aftercare. And finding these opportunities wasn't easy: they were scattered across Instagram pages, WhatsApp groups, mailing lists and individual websites. You had to know where to look, who to follow, and often exactly when.",
+      "Then I discovered beauty and aesthetics training academies: places offering free or discounted treatments while supporting students in practical training, many of them already experienced professionals building new skills.",
+      "I loved the concept — an opportunity for both sides to benefit. But I was nervous too, with questions about supervision, qualifications, pricing and aftercare. And finding these opportunities wasn't easy — scattered across Instagram pages, WhatsApp groups, mailing lists and individual websites, with no single place to look.",
     ],
   },
   purpose: {
@@ -112,7 +112,7 @@ export const aboutPage = {
   moreThan: {
     heading: "More than discounted beauty",
     body: [
-      "LOTACHI is being built to make beauty opportunities easier to discover, more accessible and more transparent. I want people to spend less time searching across platforms and more time finding experiences that suit their interests and budget — and providers to spend less time searching for the right people, and more time doing what they do best.",
+      "LOTACHI is being built to make beauty opportunities easier to discover and more transparent. I want people to spend less time searching across platforms and more time finding experiences that suit their interests and budget — and providers to spend less time searching for the right people, and more time doing what they do best.",
       "I want everyone taking part to know exactly what to expect, with transparency and respect at the centre. That's also why we wrote the LOTACHI Model Care Standard.",
     ],
     standardCta: { label: "Read the Model Care Standard", href: "/standards" },

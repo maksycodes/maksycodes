@@ -23,7 +23,7 @@ export const founderHome = {
   eyebrow: "Meet our founder",
   heading: "Beauty, possibility and a little more choice.",
   body: [
-    "Founded by Amaka Ananti, a software engineer and former makeup artist, LOTACHI grew out of her own journey with skincare and self-care.",
+    "Founded by Amaka Ananti, a software engineer and former makeup artist, LOTACHI grew out of her own journey with skincare.",
     "After experiencing first-hand how hard it was to find the right opportunities, Amaka set out to build something better for both sides.",
   ],
   photo: { src: "/founder-amaka.jpg", alt: "Amaka Ananti, founder of LOTACHI" },
@@ -50,8 +50,8 @@ export const whereWeAre = {
 // easier to read as one sentence than as three disconnected numbers.
 export const marketOpportunity = {
   eyebrow: "The opportunity is already here",
-  heading: "A world of opportunities, already out there.",
-  intro: "Model opportunities are scattered across websites, social media and private groups. LOTACHI brings them into one place.",
+  heading: "Scattered. Not for long.",
+  intro: "Model opportunities live across websites, social media and private groups. LOTACHI brings them into one place.",
   statement: "One London training college advertised 129 model spaces across 36 sessions in eight days.",
   sourceNote: "17 to 24 November 2026. Not LOTACHI listings, bookings or confirmed unfilled spaces.",
 };
@@ -59,12 +59,12 @@ export const marketOpportunity = {
 export const whereWeAreToday = {
   eyebrow: "Where we are today",
   heading: "Building something better, together.",
-  body: "We're building a global community around beauty opportunities. Our journey starts in and around London, but wherever you are, join us and help shape what's next.",
+  body: "We're building a global community around beauty opportunities — join us and help shape what's next.",
   checklist: [
-    "Early-access registrations open worldwide",
-    "Founding provider enquiries open worldwide",
-    "Professional brand partnership enquiries open worldwide",
-    "Initial pilot operating in and around London",
+    "Early-access registrations — worldwide",
+    "Founding provider enquiries — worldwide",
+    "Brand partnership enquiries — worldwide",
+    "Initial pilot — in and around London",
   ],
   disclosure: "Free to join. Open worldwide. Initial pilot in and around London.",
   // Reuses the real hero CTA rather than inventing a new destination.
@@ -274,7 +274,7 @@ export const beautyMeetsOpportunity = {
   // card titles below describe the role in plain terms first — the
   // community name can still appear further down the page once it has a
   // clear meaning attached to it.
-  subheading: "If you want free or discounted treatments, this is for you. If you run training or clinical sessions, it's for you too.",
+  subheading: "Want free or discounted treatments? Run training or clinical sessions? This is for you.",
   chiChis: {
     title: "Become a treatment model",
     body: "Discover more. Spend less.",
@@ -303,7 +303,7 @@ export const howItWorksTeaser = {
   heading: "Beauty discovery, made simple",
   steps: [
     { number: "1", title: "Discover", body: "Find opportunities matching your interests, location and availability." },
-    { number: "2", title: "Book", body: "Book treatments once you're happy with the details and meet the requirements." },
+    { number: "2", title: "Book", body: "Book once you're happy with the details and meet the requirements." },
     { number: "3", title: "Experience", body: "Attend with clear pricing, expectations and supervision upfront." },
   ],
   // The full stage-labelled (Available now / Pilot / Planned) breakdown
@@ -319,7 +319,7 @@ export const howItWorksTeaser = {
 export const modelCareStandardTeaser = {
   eyebrow: "Our standards",
   heading: "Beauty opportunities. Without the guesswork.",
-  intro: "Our own written standard for how providers we recruit should treat Chi Chis, not an independent certification.",
+  intro: "Our own standard for how providers we recruit should treat Chi Chis — not an independent certification.",
   principleHeadings: ["Transparent pricing", "Clear disclosure", "Informed, separate consent", "A way to complain"],
   moreLink: { label: "Read the full standard", href: "/standards" },
 };
@@ -330,7 +330,7 @@ export const modelCareStandardTeaser = {
 export const brandsTeaser = {
   eyebrow: "Professional brand partnerships",
   heading: "Your expertise. Our model network.",
-  body: "We're inviting a small number of beauty brands and manufacturers to shape our first model recruitment partnerships. Early-stage: no live service yet.",
+  body: "Inviting a small number of beauty brands and manufacturers to shape our first recruitment partnerships — early-stage, no live service yet.",
   cta: { label: "Explore partnerships", href: "/brands" },
 };
 
@@ -338,5 +338,5 @@ export const brandsTeaser = {
 // hero.ctaProvider rather than duplicating the same href/label pair.
 export const finalCta = {
   headline: "Your next beauty opportunity starts here.",
-  disclosure: "LOTACHI is in early access and not yet trading. Join now, from anywhere, as we pilot in London.",
+  disclosure: "LOTACHI is in early access and not yet trading. Join from anywhere as we pilot in London.",
 };
