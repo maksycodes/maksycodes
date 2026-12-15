@@ -333,8 +333,8 @@ export function ModelForm() {
 
       <FormSection
         step={3}
-        title="Confirm and consent"
-        description="Treatment suitability, consent, supervision and clinical decisions always stay with the provider, not LOTACHI, and any photo or video consent is always asked separately from treatment consent."
+        title="Confirm & consent"
+        description="Treatment suitability, consent, supervision and clinical decisions always stay with the provider, not LOTACHI, and any photo/video consent is always asked separately from treatment consent."
       >
         <div className="flex flex-col gap-3">
           <Checkbox id="model-age" checked={ageConfirmed} onChange={setAgeConfirmed} required>

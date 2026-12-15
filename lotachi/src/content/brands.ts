@@ -1,54 +1,38 @@
 export const brandsPage = {
   metaTitle: "For Brands: Model Recruitment for Professional Education",
   metaDescription: "LOTACHI's model recruitment service for brands delivering practitioner training.",
-  eyebrow: "For brands · Partnership pilot",
-  heading: "Models for your product training, found for you.",
+  eyebrow: "Professional brand partnerships",
+  heading: "Your expertise. Our model network.",
   intro:
-    "LOTACHI is building model recruitment for beauty brands running practitioner education, product demos and workshops.",
-  introNote: "Early-stage and not live yet. We never name a brand without their permission.",
-  heroCta: { label: "Discuss a partnership", href: "#brand-form" },
-  heroCtaSecondary: { label: "What we're building", href: "#building" },
-  buildingHeading: "What we're building for brands",
-  buildingIntro:
-    "Recruitment support for the sessions your education team already runs. These are in development as part of the partnership pilot.",
-  sectionGroups: [
+    "LOTACHI is building model recruitment for beauty brands running practitioner education, product demos and workshops. Early-stage, not live yet — and we never name a brand without their permission.",
+  sections: [
     {
-      heading: "For your sessions",
-      items: [
-        {
-          heading: "Training model recruitment",
-          body: "Suitable models for product-specific training, so your trainers can spend their time teaching.",
-        },
-        {
-          heading: "Workshop and event support",
-          body: "Models for demonstrations, masterclasses and launch events, matched to what you're teaching.",
-        },
-        {
-          heading: "Last-minute replacements",
-          body: "Support when a model cancels close to a session, so you don't have to reschedule.",
-        },
-      ],
+      heading: "Training model recruitment",
+      body: "Suitable models for product-specific training, so your team can focus on teaching, not recruiting.",
     },
     {
-      heading: "As your programme grows",
-      items: [
-        {
-          heading: "Multi-location recruitment",
-          body: "Recruiting across more than one training location, as your programme reaches more cities.",
-        },
-        {
-          heading: "Practitioner network support",
-          body: "Helping practitioners who've completed your training keep access to suitable models afterwards.",
-        },
-      ],
+      heading: "Workshop and event support",
+      body: "Models for demonstrations, masterclasses and launch events, matched to what you're teaching.",
+    },
+    {
+      heading: "Last-minute replacement recruitment",
+      body: "Support when a model cancels close to a session, so you don't have to reschedule.",
+    },
+    {
+      heading: "Multi-location recruitment",
+      body: "Recruiting across more than one training location, as your programme reaches more cities.",
+    },
+    {
+      heading: "Practitioner network support",
+      body: "Helping practitioners who've completed your training keep access to suitable models afterwards.",
     },
   ],
   builtAround: {
-    heading: "It fits how you already train.",
-    body: "LOTACHI sits alongside the recruitment, booking and training processes you already run. All we're asking is that you try the recruiting. There's no new software to adopt.",
+    heading: "Built around your existing operations",
+    body: "LOTACHI sits alongside the recruitment, booking and training processes you already run — we're asking you to try the recruiting, not adopt new software, before we've shown it works.",
   },
   pilot: {
-    heading: "Explore a pilot partnership.",
+    heading: "Explore a pilot partnership",
     body: "LOTACHI's partnership pilot is starting in and around London and Essex, with conversations welcome from anywhere in the world. If you run practical training, demonstrations or workshops, we'd like to hear from your team.",
     cta: { label: "Discuss a partnership", href: "#brand-form" },
   },
