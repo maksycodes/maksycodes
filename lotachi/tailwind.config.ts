@@ -42,7 +42,11 @@ const config: Config = {
         },
         // Reserved only for the Chi·Chi community moment — never a
         // general-purpose light tint. See the design-system note above.
-        blush: "#EBC9C6",
+        blush: {
+          DEFAULT: "#EBC9C6",
+          light: "#F7E6E3",
+        },
+        rule: "#E3D6CC",
       },
       fontFamily: {
         sans: [

@@ -2,7 +2,8 @@ export const aboutPage = {
   metaTitle: "Our Story",
   metaDescription: "Why Amaka Ananti founded LOTACHI, in her own words.",
   eyebrow: "Our story",
-  heading: "Beauty should be more accessible.",
+  headingBefore: "Beauty should be more ",
+  headingEmphasis: "accessible.",
   byline: "By Amaka Ananti, Founder of LOTACHI",
   photo: {
     src: "/about/founder-stage.jpg",

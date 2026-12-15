@@ -23,11 +23,14 @@ export default function StandardsPage() {
             <p className="mt-5 text-ink-600">{standardsPage.intro}</p>
           </div>
 
-          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {standardsPage.principles.map((principle) => (
-              <div key={principle.heading} className="rounded-2xl border border-ink-100 bg-white p-6 shadow-sm">
-                <h2 className="font-semibold text-ink-900">{principle.heading}</h2>
-                <p className="mt-2 text-sm text-ink-600">{principle.body}</p>
+          <div className="mt-16 divide-y divide-rule border-t border-rule">
+            {standardsPage.principles.map((principle, index) => (
+              <div key={principle.heading} className="grid gap-2 py-7 sm:grid-cols-[4rem_1fr] sm:gap-8">
+                <p className="font-serif text-4xl italic text-accent">{String(index + 1).padStart(2, "0")}</p>
+                <div>
+                  <h2 className="font-serif text-xl font-medium text-ink-900">{principle.heading}</h2>
+                  <p className="mt-2 max-w-[60ch] text-ink-600">{principle.body}</p>
+                </div>
               </div>
             ))}
           </div>

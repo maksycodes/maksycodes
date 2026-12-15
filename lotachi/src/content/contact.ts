@@ -2,7 +2,7 @@ export const contactPage = {
   metaTitle: "Contact",
   metaDescription: "Get in touch with LOTACHI: general, provider, model and partnership enquiries.",
   eyebrow: "Contact",
-  heading: "Get in touch",
+  heading: "Say hello",
   body: "Use the form for any enquiry, or email us directly. Provider enquiries go to a dedicated inbox.",
   reasonOptions: ["General enquiry", "Model enquiry", "Provider enquiry", "Partnership enquiry", "Feedback"],
   form: {

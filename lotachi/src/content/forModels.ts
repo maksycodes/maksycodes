@@ -2,7 +2,9 @@ export const forModelsPage = {
   metaTitle: "For Chi Chis: Discounted Model Opportunities Explained",
   metaDescription: "What a Chi Chi is, what taking part in a LOTACHI model opportunity means, and what to expect.",
   eyebrow: "For Chi Chis",
-  heading: "What being a Chi Chi means.",
+  headingBefore: "What it means to be a ",
+  headingEmphasis: "Chi Chi",
+  headingAfter: ".",
   intro:
     "A Chi Chi is anyone looking for a discounted or free model opportunity — you're one from the moment you join. Taking part means a practical training session, assessment, demonstration or portfolio treatment, run by a provider, sometimes free, sometimes at a reduced price. No photos are required, and there's no particular look, age or skin type needed.",
   sections: [

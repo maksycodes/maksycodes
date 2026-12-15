@@ -3,7 +3,7 @@ export const forProvidersPage = {
   metaDescription:
     "How LOTACHI is being built to help training academies, salons, clinics and independent beauty professionals, piloting in London and welcoming interest worldwide, find and manage suitable models.",
   eyebrow: "For providers",
-  heading: "Built around how providers actually work.",
+  heading: "Find the right models without the chase.",
   intro:
     "LOTACHI is an early-stage, global marketplace helping providers reach Chi Chis (LOTACHI members seeking model opportunities) for training, assessments, demonstrations, content creation and portfolio work. LOTACHI isn't only for training academies — independent hairdressers, barbers, makeup artists, nail technicians, and brow and lash technicians are just as welcome. Our pilot runs with providers in and around London, shaped by conversations with tutors, academies, clinics and independent professionals about how model recruitment and session logistics work today.",
   sections: [
@@ -13,7 +13,7 @@ export const forProvidersPage = {
     },
     {
       heading: "Reach a wider pool, without replacing your booking system",
-      body: "Reach a wider pool of suitable models without replacing your existing booking system; LOTACHI sits alongside it, not instead of it.",
+      body: "Reach a wider pool of suitable models without replacing your existing booking system. Keep your booking system; LOTACHI works next to it.",
     },
     {
       heading: "Be specific about who you're looking for",
@@ -45,21 +45,21 @@ export const forProvidersPage = {
     },
   ],
   pilot: {
-    heading: "Founding Provider Pilot: no subscription, fee only after verified attendance.",
+    heading: "Founding Provider Pilot: you pay only when a Chi Chi attends.",
     body: "No subscription, no set-up cost. Tell us what you need; we recruit and match Chi Chis for you. A successful-fill fee applies only once a recruited Chi Chi has attended and you've confirmed it, set out in a short pilot agreement beforehand, and may differ for urgent or hard-to-fill requirements.",
     constraints:
       "Chi Chis pay you directly for any priced opportunity; LOTACHI doesn't handle payments during the pilot. Pilot places are limited, and platform-wide pricing will be set later, based on what we learn.",
     cta: { label: "Join the Founding Provider Pilot", href: "/providers#provider-form" },
   },
   builtWith: {
-    heading: "Built with real conversations, not guesswork",
+    heading: "Shaped by the providers we've spoken to",
     body: "Built with input from tutors, academies, clinics, salons, independent hairdressers and beauty professionals, and real models. We don't name individuals or organisations without their permission, but LOTACHI's direction is shaped directly by them.",
   },
   vision: {
     eyebrow: "The wider direction",
     heading: "Where LOTACHI is heading",
     intro:
-      "LOTACHI is designed to complement the booking and practice-management systems you already use, not replace them. The themes below are potential capabilities we're exploring, subject to commercial validation, not available software today.",
+      "LOTACHI works with the booking and practice-management systems you already use. The themes below are potential capabilities we're exploring, subject to commercial validation, not available software today.",
     themes: [
       {
         heading: "Find models",

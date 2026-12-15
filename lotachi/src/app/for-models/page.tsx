@@ -21,7 +21,9 @@ export default function ForModelsPage() {
             <div className="motion-safe:animate-rise-in">
               <Badge tone="accent">{forModelsPage.eyebrow}</Badge>
               <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
-                {forModelsPage.heading}
+                {forModelsPage.headingBefore}
+                <em className="italic text-accent">{forModelsPage.headingEmphasis}</em>
+                {forModelsPage.headingAfter}
               </h1>
               <p className="mt-5 max-w-[46ch] text-ink-600 motion-safe:animate-rise-in [animation-delay:80ms]">
                 {forModelsPage.intro}

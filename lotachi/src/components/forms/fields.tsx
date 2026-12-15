@@ -142,10 +142,10 @@ export function CheckboxGroup({
             <label
               key={option}
               htmlFor={id}
-              className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-full border px-4 py-2 text-sm transition-all duration-150 motion-safe:active:scale-95 ${
+              className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border px-4 py-2 text-sm transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent has-[:focus-visible]:ring-offset-2 ${
                 checked
                   ? "border-ink-900 bg-ink-900 text-paper"
-                  : "border-ink-200 text-ink-700 hover:border-ink-400"
+                  : "border-[#CDBDB3] bg-paper text-ink-700 hover:border-ink-400"
               }`}
             >
               <input
@@ -229,10 +229,10 @@ export function RadioGroup({
             <label
               key={option}
               htmlFor={id}
-              className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-full border px-4 py-2 text-sm transition-all duration-150 motion-safe:active:scale-95 ${
+              className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border px-4 py-2 text-sm transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent has-[:focus-visible]:ring-offset-2 ${
                 checked
                   ? "border-ink-900 bg-ink-900 text-paper"
-                  : "border-ink-200 text-ink-700 hover:border-ink-400"
+                  : "border-[#CDBDB3] bg-paper text-ink-700 hover:border-ink-400"
               }`}
             >
               <input

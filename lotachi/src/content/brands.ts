@@ -2,13 +2,13 @@ export const brandsPage = {
   metaTitle: "For Brands: Model Recruitment for Professional Education",
   metaDescription: "LOTACHI's model recruitment service for brands delivering practitioner training.",
   eyebrow: "Professional brand partnerships",
-  heading: "Your expertise. Our model network.",
+  heading: "Models for your product training, found for you.",
   intro:
     "LOTACHI is building model recruitment for beauty brands running practitioner education, product demos and workshops. Early-stage, not live yet — and we never name a brand without their permission.",
   sections: [
     {
       heading: "Training model recruitment",
-      body: "Suitable models for product-specific training, so your team can focus on teaching, not recruiting.",
+      body: "Suitable models for product-specific training, so your trainers can spend their time teaching.",
     },
     {
       heading: "Workshop and event support",
@@ -28,8 +28,8 @@ export const brandsPage = {
     },
   ],
   builtAround: {
-    heading: "Built around your existing operations",
-    body: "LOTACHI sits alongside the recruitment, booking and training processes you already run — we're asking you to try the recruiting, not adopt new software, before we've shown it works.",
+    heading: "It fits how you already train",
+    body: "LOTACHI sits alongside the recruitment, booking and training processes you already run. All we're asking is that you try the recruiting. There's no new software to adopt.",
   },
   pilot: {
     heading: "Explore a pilot partnership",

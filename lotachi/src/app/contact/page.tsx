@@ -5,7 +5,6 @@ import { siteConfig } from "@/content/global";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Section } from "@/components/ui/Section";
-import { Badge } from "@/components/ui/Badge";
 import { ContactForm } from "@/components/forms/ContactForm";
 
 export const metadata: Metadata = pageMetadata("/contact", contactPage.metaTitle, contactPage.metaDescription);
@@ -18,8 +17,7 @@ export default function ContactPage() {
         <Section ariaLabel="Contact" watermark>
           <div className="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
             <div>
-              <Badge tone="accent">{contactPage.eyebrow}</Badge>
-              <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">{contactPage.heading}</h1>
+              <h1 className="text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">{contactPage.heading}</h1>
               <p className="mt-5 text-ink-600">{contactPage.body}</p>
 
               <dl className="mt-8 flex flex-col gap-4 sm:flex-row sm:gap-12">

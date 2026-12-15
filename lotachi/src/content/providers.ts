@@ -10,7 +10,7 @@ export const providersPage = {
   pilotFocusNote:
     "Our pilot runs in and around London, prioritising hair and aesthetics providers. In beauty, nails or SPMU, or outside our pilot area? Register now; we'll contact you as the pilot extends to your category or area.",
   pilotNote: {
-    heading: "Founding Provider Pilot: no subscription, fee only after verified attendance.",
+    heading: "Founding Provider Pilot: you pay only when a Chi Chi attends.",
     body: "No subscription, no set-up cost. Tell us what you need; we recruit and match Chi Chis for you. A successful-fill fee applies only once a recruited Chi Chi has attended and you've confirmed it, set out in a short pilot agreement beforehand, and may differ for urgent or hard-to-fill requirements.",
     constraints:
       "Chi Chis pay you directly for any priced opportunity; LOTACHI doesn't handle payments during the pilot. Pilot places are limited, and platform-wide pricing will be set later, based on what we learn.",

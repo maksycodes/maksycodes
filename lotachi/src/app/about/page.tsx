@@ -22,7 +22,8 @@ export default function AboutPage() {
             <div className="order-2 md:order-1">
               <Badge tone="accent">{aboutPage.eyebrow}</Badge>
               <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight tracking-tight text-ink-900 sm:text-4xl">
-                {aboutPage.heading}
+                {aboutPage.headingBefore}
+                <em className="italic">{aboutPage.headingEmphasis}</em>
               </h1>
               <p className="mt-2 text-sm italic text-ink-500">{aboutPage.byline}</p>
               <div className="mt-6 flex flex-col gap-4 text-ink-600">
@@ -62,7 +63,7 @@ export default function AboutPage() {
               <figcaption className="mt-3 text-sm text-ink-500">{aboutPage.rediscovering.photo.caption}</figcaption>
             </figure>
             <div>
-              <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">
+              <h2 className="font-serif text-2xl font-semibold italic text-ink-900 sm:text-3xl">
                 {aboutPage.rediscovering.heading}
               </h2>
               <div className="mt-5 flex flex-col gap-4 text-ink-600">
@@ -78,7 +79,7 @@ export default function AboutPage() {
         <Section ariaLabel={aboutPage.treatmentStory.heading} className="border-t border-ink-100">
           <div className="grid gap-10 md:grid-cols-[1.2fr,1fr] md:items-start md:gap-14">
             <div>
-              <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">
+              <h2 className="font-serif text-2xl font-semibold italic text-ink-900 sm:text-3xl">
                 {aboutPage.treatmentStory.heading}
               </h2>
               <div className="mt-5 flex flex-col gap-4 text-ink-600">
@@ -95,7 +96,7 @@ export default function AboutPage() {
         {/* The journey, in photos: a short, curated gallery from Amaka's own camera roll */}
         <Section ariaLabel={aboutPage.skinJourney.heading} className="border-t border-ink-100 bg-paper-muted">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">
+            <h2 className="font-serif text-2xl font-semibold italic text-ink-900 sm:text-3xl">
               {aboutPage.skinJourney.heading}
             </h2>
             <p className="mt-4 text-ink-600">{aboutPage.skinJourney.intro}</p>
@@ -123,7 +124,7 @@ export default function AboutPage() {
         {/* Discovering another way */}
         <Section ariaLabel={aboutPage.discovering.heading} className="border-t border-ink-100">
           <div className="mx-auto max-w-2xl">
-            <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">
+            <h2 className="font-serif text-2xl font-semibold italic text-ink-900 sm:text-3xl">
               {aboutPage.discovering.heading}
             </h2>
             <div className="mt-5 flex flex-col gap-4 text-ink-600">
@@ -137,7 +138,7 @@ export default function AboutPage() {
         {/* Turning experience into purpose */}
         <Section ariaLabel={aboutPage.purpose.heading} className="border-t border-ink-100 bg-paper-muted">
           <div className="mx-auto max-w-2xl">
-            <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">{aboutPage.purpose.heading}</h2>
+            <h2 className="font-serif text-2xl font-semibold italic text-ink-900 sm:text-3xl">{aboutPage.purpose.heading}</h2>
             <div className="mt-5 flex flex-col gap-4 text-ink-600">
               {aboutPage.purpose.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -149,7 +150,7 @@ export default function AboutPage() {
         {/* More than discounted beauty */}
         <Section ariaLabel={aboutPage.moreThan.heading} className="border-t border-ink-100">
           <div className="mx-auto max-w-2xl">
-            <h2 className="font-serif text-2xl font-semibold text-ink-900 sm:text-3xl">{aboutPage.moreThan.heading}</h2>
+            <h2 className="font-serif text-2xl font-semibold italic text-ink-900 sm:text-3xl">{aboutPage.moreThan.heading}</h2>
             <div className="mt-5 flex flex-col gap-4 text-ink-600">
               {aboutPage.moreThan.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>

@@ -2,7 +2,7 @@ export const howItWorksPage = {
   metaTitle: "How It Works",
   metaDescription: "How LOTACHI connects model opportunities with the right people.",
   eyebrow: "How It Works",
-  heading: "From discovery to aftercare.",
+  heading: "From finding a session to aftercare.",
   intro:
     "From finding an opportunity to leaving with clear aftercare, openly and without guesswork. Below: what's true today, and what we're building toward.",
 
@@ -10,7 +10,7 @@ export const howItWorksPage = {
   // "intended experience" card — that's the page's overarching narrative,
   // carried by this heading/intro instead). Reused in the stage list below.
   statusLegend: {
-    heading: "Built around you. Evolving with you.",
+    heading: "What you can do today, and what comes later.",
     intro: "We're building LOTACHI in stages. Here's what's available now, and what's next.",
     disclosure: "Early access is open worldwide. Our initial pilot is operating in and around London. The marketplace is not yet live.",
   },
@@ -66,7 +66,7 @@ export const howItWorksPage = {
       title: "Experience",
       tagline: "Attend with clear expectations, and consent kept separate.",
       intendedExperience:
-        "Attend knowing who's responsible and what to expect. Photo or video consent is always asked separately from treatment consent, never combined.",
+        "Attend knowing who's responsible and what to expect. Photo or video consent is always asked separately from treatment consent.",
       todayHeading: "How this works today",
       todayBody: "The provider delivers and supervises the session, then confirms your attendance to LOTACHI.",
       plannedNote: "",
@@ -90,7 +90,7 @@ export const howItWorksPage = {
   whatsNext: {
     eyebrow: "Looking ahead",
     heading: "What's next for LOTACHI",
-    intro: "Capabilities we're planning, not features you can use yet — what we build next depends on what the pilot teaches us.",
+    intro: "Things we're planning. None of them are available yet — what we build next depends on what the pilot teaches us.",
     items: [
       {
         icon: "bell",

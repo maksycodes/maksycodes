@@ -3,7 +3,7 @@ export const faqPage = {
   metaDescription:
     "Answers to common questions from Chi Chis and training providers about LOTACHI model opportunities, piloting in London and open worldwide.",
   eyebrow: "FAQ",
-  heading: "Common questions",
+  heading: "Questions we get asked",
   modelsHeading: "For Chi Chis",
   providersHeading: "For providers",
   models: [
@@ -88,7 +88,7 @@ export const faqPage = {
     },
     {
       question: "Does LOTACHI replace our existing booking software?",
-      answer: "No. LOTACHI helps you find and reach suitable models, not replace your booking or practice-management system.",
+      answer: "No. Keep the booking system you already use; LOTACHI works next to it.",
     },
     {
       question: "Can we use LOTACHI only for difficult-to-fill or last-minute opportunities?",
