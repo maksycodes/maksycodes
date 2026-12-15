@@ -5,6 +5,7 @@ import { siteConfig } from "@/content/global";
 import { UtmCapture } from "@/components/UtmCapture";
 import { GA4Loader } from "@/components/GA4Loader";
 import { CookieConsent } from "@/components/CookieConsent";
+import { ViewTransitions } from "@/components/ViewTransitions";
 
 // Body/UI typeface, per the approved editorial concept's design system.
 // Kept in the same CSS variable as before so every existing font-sans
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <UtmCapture />
+        <ViewTransitions />
 
         {/*
           GA4Loader only injects the GA4 script once analytics consent is

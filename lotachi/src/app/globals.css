@@ -38,3 +38,47 @@
   mix-blend-mode: multiply;
   opacity: 0.4;
 }
+
+/* Route transitions (see components/ViewTransitions.tsx): the default
+   cross-fade stays, with a slight upward shift added as the new page
+   settles into place. The header isn't singled out — it renders
+   identically across routes, so its "before"/"after" snapshots overlap
+   and the cross-fade is invisible on it; only the content that actually
+   changed appears to move. */
+@keyframes view-transition-settle-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-new(root) {
+  animation-name: view-transition-settle-in;
+}
+
+/* The header (see components/Nav.tsx) is given its own named transition
+   group precisely so it's excluded from the cross-fade above: it swaps
+   instantly rather than animating, so it reads as staying put even though
+   it technically remounts on every route change. */
+::view-transition-group(site-header),
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

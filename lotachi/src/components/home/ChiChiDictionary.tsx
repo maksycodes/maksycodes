@@ -2,6 +2,7 @@ import Image from "next/image";
 import { chiChiDictionary } from "@/content/home";
 import { LinkButton } from "../ui/Button";
 import { Container } from "../ui/Container";
+import { ChiChiWordReveal } from "./ChiChiWordReveal";
 
 // A dictionary-entry treatment for the community name — blush is reserved
 // for exactly this section (see tailwind.config.ts), nowhere else.
@@ -19,7 +20,7 @@ export function ChiChiDictionary() {
             a dictionary headword and starts crowding the definitions
             below it. */}
         <p className="mt-6 font-serif text-7xl italic leading-none text-ink-900 sm:text-[160px] lg:text-[250px]">
-          {chiChiDictionary.word}
+          <ChiChiWordReveal word={chiChiDictionary.word} />
         </p>
         <p className="mt-3 text-sm text-ink-600">
           <span className="italic">{chiChiDictionary.ipa}</span> <span className="italic">{chiChiDictionary.partOfSpeech}</span>{" "}

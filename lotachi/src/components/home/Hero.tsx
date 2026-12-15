@@ -1,9 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { hero } from "@/content/home";
 import { EmailCaptureForm } from "../EmailCaptureForm";
 import { Container } from "../ui/Container";
+
+const INSET_PHOTO_PARALLAX_MAX_PX = 24;
 
 // Mobile-first: text (badge, headline, value prop, email capture) comes
 // BEFORE the photo in document order, and the photo is capped at a modest
@@ -13,6 +16,43 @@ import { Container } from "../ui/Container";
 // hero photo first. On desktop (sm+), the two sit side by side instead,
 // with the badge overlaid on the photo.
 export function Hero() {
+  const insetPhotoRef = useRef<HTMLDivElement>(null);
+  const figureRef = useRef<HTMLDivElement>(null);
+
+  // Desktop-only parallax: the inset photo lags slightly behind the main
+  // photo as the hero scrolls past, transform-only (no layout reads other
+  // than the figure's own bounding rect) and capped at the brief's ~24px.
+  useEffect(() => {
+    const isDesktop = window.matchMedia("(min-width: 640px)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isDesktop || prefersReducedMotion) return;
+
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      const figure = figureRef.current;
+      const insetPhoto = insetPhotoRef.current;
+      if (!figure || !insetPhoto) return;
+
+      const rect = figure.getBoundingClientRect();
+      const viewportCenter = window.innerHeight / 2;
+      const figureCenter = rect.top + rect.height / 2;
+      const progress = Math.max(-1, Math.min(1, (viewportCenter - figureCenter) / window.innerHeight));
+      insetPhoto.style.transform = `translateY(${(progress * INSET_PHOTO_PARALLAX_MAX_PX).toFixed(1)}px)`;
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <section aria-label="Introduction">
       <Container className="grid gap-8 pb-6 pt-8 sm:grid-cols-2 sm:items-center sm:gap-10 sm:pt-12 lg:gap-16">
@@ -44,7 +84,10 @@ export function Hero() {
           <p className="mt-4 max-w-[42ch] text-sm text-ink-500">{hero.note}</p>
         </div>
 
-        <div className="relative overflow-visible rounded-sm motion-safe:animate-rise-in [animation-delay:120ms]">
+        <div
+          ref={figureRef}
+          className="relative overflow-visible rounded-sm motion-safe:animate-rise-in [animation-delay:120ms]"
+        >
           <div className="relative h-[280px] w-full overflow-hidden rounded-sm sm:h-[460px] lg:h-[620px]">
             <Image
               src={hero.photo.src}
@@ -61,7 +104,10 @@ export function Hero() {
               bottom-left corner and overflowing slightly past its edge —
               desktop only; the compact mobile hero has no room for a second
               photo. */}
-          <div className="absolute -bottom-6 -left-6 hidden w-28 overflow-hidden rounded-sm border-4 border-paper shadow-sm sm:block lg:w-36">
+          <div
+            ref={insetPhotoRef}
+            className="absolute -bottom-6 -left-6 hidden w-28 overflow-hidden rounded-sm border-4 border-paper shadow-sm will-change-transform sm:block lg:w-36"
+          >
             <Image
               src={hero.insetPhoto.src}
               alt={hero.insetPhoto.alt}
