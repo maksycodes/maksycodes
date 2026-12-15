@@ -7,8 +7,22 @@ export const providersPage = {
   eyebrow: "Founding provider pilot",
   headline: "Become a Founding Provider.",
   body: "Chi Chis are LOTACHI members looking for model opportunities. Whether you're a training academy, a salon or clinic, or an independent hairdresser, barber or beauty professional, our pilot runs in and around London and we welcome interest from providers anywhere as we plan where to expand. Tell us about yourself and how you currently recruit, and we'll be in touch.",
+  photo: {
+    src: "/home/opportunity-independent-hairdresser.jpg",
+    alt: "An independent hairdresser cutting a client's hair in her salon",
+    width: 1333,
+    height: 2000,
+  },
   pilotFocusNote:
     "Our pilot runs in and around London, prioritising hair and aesthetics providers. In beauty, nails or SPMU, or outside our pilot area? Register now; we'll contact you as the pilot extends to your category or area.",
+  terms: [
+    { value: "£0", label: "Subscription or set-up cost" },
+    { value: "Per fill", label: "A successful-fill fee, only once a recruited Chi Chi has attended and you've confirmed it" },
+  ],
+  formIntro: {
+    heading: "Founding provider application",
+    subcopy: "About five minutes. Nothing is binding until you sign a pilot agreement.",
+  },
   pilotNote: {
     heading: "Founding Provider Pilot: no subscription, fee only after verified attendance.",
     body: "No subscription, no set-up cost. Tell us what you need; we recruit and match Chi Chis for you. A successful-fill fee applies only once a recruited Chi Chi has attended and you've confirmed it, set out in a short pilot agreement beforehand, and may differ for urgent or hard-to-fill requirements.",

@@ -3,11 +3,27 @@
 import { trackEvent } from "@/lib/analytics";
 
 type FaqItem = { question: string; answer: string };
+type FaqGroup = { label: string; items: FaqItem[] };
 
-export function FAQAccordion({ items }: { items: FaqItem[] }) {
+export function FAQAccordion({ items, groups }: { items?: FaqItem[]; groups?: FaqGroup[] }) {
+  if (groups) {
+    return (
+      <div className="flex flex-col gap-8">
+        {groups.map((group) => (
+          <div key={group.label}>
+            <p className="font-serif text-lg italic text-ink-700">{group.label}</p>
+            <div className="mt-3">
+              <FAQAccordion items={group.items} />
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col divide-y divide-ink-200 border-t border-b border-ink-200">
-      {items.map((item) => (
+      {items?.map((item) => (
         <details
           key={item.question}
           className="group py-5"

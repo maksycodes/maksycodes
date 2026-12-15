@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { providersPage } from "@/content/providers";
@@ -25,11 +26,30 @@ export default function ProvidersPage() {
               </h1>
               <p className="mt-5 text-ink-600">{providersPage.body}</p>
 
-              <p className="mt-4 rounded-xl border border-ink-200 bg-paper-muted p-4 text-sm text-ink-700">
+              <div className="relative mt-6 aspect-[4/3] w-full overflow-hidden rounded-[2px]">
+                <Image
+                  src={providersPage.photo.src}
+                  alt={providersPage.photo.alt}
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+
+              <p className="mt-6 rounded-[2px] border border-ink-200 bg-paper-muted p-4 text-sm text-ink-700">
                 {providersPage.pilotFocusNote}
               </p>
 
-              <div className="mt-6 rounded-2xl bg-paper-muted p-5 shadow-sm">
+              <dl className="mt-6 grid grid-cols-2 gap-5 border-y border-ink-100 py-5">
+                {providersPage.terms.map((term) => (
+                  <div key={term.label}>
+                    <dt className="font-serif text-3xl font-medium text-ink-900 sm:text-4xl">{term.value}</dt>
+                    <dd className="mt-1 text-sm text-ink-500">{term.label}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-6 rounded-[2px] bg-paper-muted p-5">
                 <h2 className="font-serif font-semibold text-ink-900">{providersPage.pilotNote.heading}</h2>
                 <p className="mt-2 text-sm text-ink-600">{providersPage.pilotNote.body}</p>
                 <p className="mt-2 text-sm text-ink-500">{providersPage.pilotNote.constraints}</p>
@@ -65,8 +85,12 @@ export default function ProvidersPage() {
               </p>
             </div>
 
-            <div id="provider-form" className="scroll-mt-24 rounded-2xl border border-ink-100 bg-white p-6 shadow-sm sm:p-8">
-              <ProviderForm />
+            <div id="provider-form" className="scroll-mt-24 rounded-[2px] border border-ink-100 border-t-4 border-t-ink-900 bg-white p-6 sm:p-8">
+              <h2 className="font-serif text-xl font-medium text-ink-900 sm:text-2xl">{providersPage.formIntro.heading}</h2>
+              <p className="mt-2 text-sm text-ink-600">{providersPage.formIntro.subcopy}</p>
+              <div className="mt-6">
+                <ProviderForm />
+              </div>
             </div>
           </div>
         </Section>

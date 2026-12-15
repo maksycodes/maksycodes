@@ -410,22 +410,22 @@ export const partnersSection = {
     {
       slug: "independent-professionals",
       label: "Independent professionals",
-      image: { src: "/home/partner-independent.jpg", alt: "An independent beauty professional working one-on-one with a client", width: 1600, height: 1200 },
+      image: { src: "/home/partner-independent.jpg", alt: "An independent hairdresser trimming a client's hair in a home studio", width: 4000, height: 6000 },
     },
     {
       slug: "salons-clinics",
       label: "Salons & clinics",
-      image: { src: "/home/partner-salon.jpg", alt: "A busy salon floor with several stylists and clients", width: 1600, height: 1200 },
+      image: { src: "/home/partner-salon.jpg", alt: "A stylist washing a client's hair at a salon basin", width: 1600, height: 1068 },
     },
     {
       slug: "educators-academies",
       label: "Educators & academies",
-      image: { src: "/home/partner-academy.jpg", alt: "A trainer demonstrating a technique to students in a training session", width: 1600, height: 1200 },
+      image: { src: "/home/partner-academy.jpg", alt: "A trainer demonstrating a technique to two trainees in a studio", width: 1600, height: 2844 },
     },
     {
       slug: "brands-distributors",
       label: "Brands & distributors",
-      image: { src: "/home/partner-brand.jpg", alt: "Beauty brand products arranged on a counter", width: 1600, height: 1200 },
+      image: { src: "/home/partner-brand.jpg", alt: "Unlabelled skincare bottles beside a folded towel", width: 1600, height: 2399 },
     },
   ],
   providerCta: { label: "Become a founding provider", href: "/providers" },

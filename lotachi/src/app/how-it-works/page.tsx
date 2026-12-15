@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { pageMetadata } from "@/lib/seo";
 import { howItWorksPage } from "@/content/howItWorksPage";
 import { Nav } from "@/components/Nav";
@@ -141,17 +142,31 @@ export default function HowItWorksPage() {
       <Nav />
       <main id="main-content">
         <Section ariaLabel="How it works" watermark>
-          <div className="max-w-2xl">
-            <Badge tone="accent">{howItWorksPage.eyebrow}</Badge>
-            <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">{howItWorksPage.heading}</h1>
-            <p className="mt-5 text-ink-600">{howItWorksPage.intro}</p>
-            <LinkButton
-              href={nav.ctaModel.href}
-              variant="accent"
-              className="mt-7"
-            >
-              {nav.ctaModel.label}
-            </LinkButton>
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+            <div>
+              <Badge tone="accent">{howItWorksPage.eyebrow}</Badge>
+              <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">{howItWorksPage.heading}</h1>
+              <p className="mt-5 max-w-[46ch] text-ink-600">{howItWorksPage.intro}</p>
+              <LinkButton
+                href={nav.ctaJoin.href}
+                variant="accent"
+                className="mt-7"
+              >
+                {nav.ctaJoin.label}
+              </LinkButton>
+            </div>
+
+            <div className="overflow-hidden rounded-[2px]">
+              <Image
+                src={howItWorksPage.heroPhoto.src}
+                alt={howItWorksPage.heroPhoto.alt}
+                width={howItWorksPage.heroPhoto.width}
+                height={howItWorksPage.heroPhoto.height}
+                priority
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="h-[280px] w-full object-cover sm:h-[360px] md:h-[420px]"
+              />
+            </div>
           </div>
         </Section>
 
@@ -197,14 +212,22 @@ export default function HowItWorksPage() {
                   <p className="mt-2 text-base font-medium text-ink-500">{stage.tagline}</p>
                   <p className="mt-5 text-ink-700">{stage.intendedExperience}</p>
 
-                  <div className="mt-6 border-l-2 border-accent/30 pl-4">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-accent-dark">Right now</p>
-                    <p className="mt-1 text-sm text-ink-600">{stage.todayBody}</p>
-                  </div>
+                  {stage.todayBody && (
+                    <div className="mt-6 border-l-2 border-accent/30 pl-4">
+                      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-accent-dark">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        During the pilot
+                      </p>
+                      <p className="mt-1 text-sm text-ink-600">{stage.todayBody}</p>
+                    </div>
+                  )}
 
                   {stage.plannedNote && (
                     <div className="mt-4 border-l-2 border-ink-200 pl-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Planned</p>
+                      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-400">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full border border-ink-400" />
+                        Planned
+                      </p>
                       <p className="mt-1 text-sm text-ink-500">{stage.plannedNote}</p>
                     </div>
                   )}
@@ -244,22 +267,22 @@ export default function HowItWorksPage() {
         </Section>
 
         <Section ariaLabel="Who this is for" className="border-t border-ink-100">
-          <div className="grid gap-8 sm:grid-cols-2">
-            <div className="rounded-2xl border border-ink-100 bg-paper-muted p-6 shadow-sm sm:p-8">
-              <h2 className="font-serif text-sm font-semibold text-ink-900">{howItWorksPage.forModels.heading}</h2>
-              <h3 className="mt-4 text-xs font-semibold uppercase tracking-wide text-ink-400">
+          <h2 className="max-w-[18ch] font-serif text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
+            {howItWorksPage.forHeading}
+          </h2>
+
+          <div className="mt-8 grid gap-10 sm:grid-cols-2 sm:gap-12">
+            <div className="border-t border-ink-900 pt-5">
+              <h3 className="font-serif text-2xl font-semibold text-ink-900">{howItWorksPage.forModels.heading}</h3>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-ink-400">
                 {howItWorksPage.forModels.opportunityTypesHeading}
-              </h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {howItWorksPage.forModels.opportunityTypes.map((item) => (
-                  <li key={item} className="rounded-full border border-ink-200 px-3 py-1 text-sm text-ink-600">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <h3 className="mt-6 text-xs font-semibold uppercase tracking-wide text-ink-400">
+              </p>
+              <p className="mt-1 font-serif text-lg text-ink-700">
+                {howItWorksPage.forModels.opportunityTypes.join(" · ")}
+              </p>
+              <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-ink-400">
                 {howItWorksPage.forModels.caveatsHeading}
-              </h3>
+              </p>
               <ul className="mt-3 flex flex-col gap-2">
                 {howItWorksPage.forModels.caveats.map((item) => (
                   <li key={item} className="flex gap-2 text-sm text-ink-600">
@@ -269,24 +292,20 @@ export default function HowItWorksPage() {
                 ))}
               </ul>
               <LinkButton href={nav.ctaModel.href} variant="outline" className="mt-6">
-                {nav.ctaModel.label}
+                {howItWorksPage.forModels.ctaLabel}
               </LinkButton>
             </div>
 
-            <div className="rounded-2xl border border-ink-100 bg-paper-muted p-6 shadow-sm sm:p-8">
-              <h2 className="font-serif text-sm font-semibold text-ink-900">{howItWorksPage.forProviders.heading}</h2>
-              <h3 className="mt-4 text-xs font-semibold uppercase tracking-wide text-ink-400">
+            <div className="border-t border-ink-900 pt-5">
+              <h3 className="font-serif text-2xl font-semibold text-ink-900">{howItWorksPage.forProviders.heading}</h3>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-ink-400">
                 {howItWorksPage.forProviders.audiencesHeading}
-              </h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {howItWorksPage.forProviders.audiences.map((item) => (
-                  <li key={item} className="rounded-full border border-ink-200 px-3 py-1 text-sm text-ink-600">
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              </p>
+              <p className="mt-1 font-serif text-lg text-ink-700">
+                {howItWorksPage.forProviders.audiences.join(" · ")}
+              </p>
               <LinkButton href={nav.ctaProvider.href} variant="outline" className="mt-6">
-                {nav.ctaProvider.label}
+                {howItWorksPage.forProviders.ctaLabel}
               </LinkButton>
             </div>
           </div>

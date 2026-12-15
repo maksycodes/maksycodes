@@ -4,15 +4,17 @@ export const standardsPage = {
   eyebrow: "Our standards",
   heading: "The LOTACHI Model Care Standard",
   intro:
-    "LOTACHI isn't just a list of discounted opportunities. We've written a standard for what we expect from providers, to make the experience clearer and fairer for everyone. It's a statement of expectations, not a certification scheme, and still under review as LOTACHI develops.",
+    "Before anyone books through LOTACHI, we want them to know what to expect. So we wrote down what we ask of every provider.",
+  introNote:
+    "These are expectations we set ourselves. It isn't a certification, and we're still reviewing it as the pilot runs.",
   principles: [
     {
       heading: "Transparent pricing",
-      body: "Any cost, including add-ons, is stated upfront, never introduced partway through a session.",
+      body: "Every cost, add-ons included, is listed before you book. Nothing gets added halfway through.",
     },
     {
       heading: "Clear disclosure",
-      body: "Who performs a treatment and who supervises is always stated plainly, not left for a Chi Chi to guess.",
+      body: "You'll know who is doing your treatment, and who is supervising them, before you arrive.",
     },
     {
       heading: "Credentials and insurance",
@@ -20,15 +22,15 @@ export const standardsPage = {
     },
     {
       heading: "Informed, separate consent",
-      body: "Treatment consent and photo or video consent are always asked separately, never bundled or assumed.",
+      body: "Agreeing to a treatment and agreeing to be photographed are two separate questions, asked separately.",
     },
     {
       heading: "Fair cancellation terms",
-      body: "Lateness, no-shows and cancellations, either side, follow a clear, fair process, not ad hoc handling.",
+      body: "Lateness, no-shows and cancellations follow the same fair process, whichever side they come from.",
     },
     {
       heading: "Aftercare, clearly set out",
-      body: "Any follow-up, including corrective treatment, is explained rather than left open.",
+      body: "What happens after the session, corrective work included, is explained before it starts.",
     },
     {
       heading: "A way to complain",
@@ -36,12 +38,13 @@ export const standardsPage = {
     },
     {
       heading: "Fair, respectful treatment",
-      body: "Chi Chis give their time to support training, not a resource, and deserve the same respect as a paying client.",
+      body: "Chi Chis give up their time to help someone train. They're treated with the same respect as a paying client.",
     },
   ],
   status: {
-    heading: "Where this stands today",
-    body: "The Model Care Standard is a written set of expectations, not yet through full legal review, and we can't yet independently verify every provider meets every point. Our Safety & Marketplace Disclaimer sets out how responsibility works while LOTACHI is pre-launch.",
+    eyebrow: "Where this stands today",
+    heading: "Still a draft, and we'll say so.",
+    body: "The Model Care Standard is a written set of expectations, not yet through full legal review, and we can't yet independently verify that every provider meets every point. Our Safety & Marketplace Disclaimer sets out how responsibility works while LOTACHI is pre-launch.",
     cta: { label: "Read the Marketplace Disclaimer", href: "/safety" },
   },
 };
