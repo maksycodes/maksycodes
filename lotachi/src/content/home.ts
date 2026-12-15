@@ -18,18 +18,17 @@ export const hero = {
   ctaProvider: { label: "Become a founding provider", href: "/providers" },
   photo: {
     src: "/home/hero-editorial.jpg",
-    alt: "An aspirational editorial beauty portrait of a woman in natural light",
-    width: 2000,
-    height: 3000,
+    alt: "Close-up portrait of a woman with deep brown skin and natural coily hair in soft light",
+    width: 949,
+    height: 1400,
   },
-  // A smaller portrait inset over the main photo's bottom edge, with the
-  // badge sitting just beneath it — the layered photo treatment from the
-  // approved concept.
+  // Layered inset over the main photo's bottom-left corner, desktop only —
+  // the exact pairing from the approved brand-design concept.
   insetPhoto: {
-    src: "/home/opportunity-balayage.jpg",
-    alt: "A Chi Chi smiling during her colour treatment",
-    width: 1800,
-    height: 1800,
+    src: "/home/hero-inset-silver-bob.jpg",
+    alt: "A woman with a sleek silver-blonde bob against a deep red backdrop",
+    width: 394,
+    height: 517,
   },
 };
 
@@ -272,13 +271,9 @@ export const opportunityDiscovery = {
   subheadingRest: "Nothing here can be booked yet.",
   cardBadge: "Example · not bookable",
   priceLabel: "Model price",
+  // Sits directly beneath the examples now, rather than in the section
+  // header — a lower-key, secondary link once you've seen the examples.
   moreLink: { label: "Find out more", href: "/how-it-works" },
-  // Sits directly beneath the examples, right where a visitor would be
-  // asking exactly this about a £40 treatment: who performs it and what
-  // supervision applies. Links to the full standard rather than repeating
-  // it, since supervision level varies by listing (student vs newly
-  // qualified practitioner) and can't be guaranteed as a blanket claim.
-  standardsLink: { label: "See who'll perform your treatment and what supervision applies", href: "/standards" },
   // Six of the seven exampleOpportunities above, matched to the photos
   // sourced for this section — filling two full rows in the sm/lg grid
   // (3 columns at lg) rather than leaving a dangling single-card row.

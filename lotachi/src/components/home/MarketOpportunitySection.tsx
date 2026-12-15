@@ -58,14 +58,9 @@ export function MarketOpportunitySection() {
   return (
     <section aria-label="Example opportunities, and the market behind them" className="border-t border-ink-100">
       <Container className="py-10 sm:py-14">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-serif text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">
-            {opportunityDiscovery.heading}
-          </h2>
-          <Link href={opportunityDiscovery.moreLink.href} className="shrink-0 whitespace-nowrap text-sm font-semibold text-ink-900 underline-offset-4 hover:underline">
-            {opportunityDiscovery.moreLink.label} →
-          </Link>
-        </div>
+        <h2 className="font-serif text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">
+          {opportunityDiscovery.heading}
+        </h2>
         <p className="mt-2 text-sm text-ink-600">
           <span className="font-semibold text-ink-900">{opportunityDiscovery.subheading}</span> {opportunityDiscovery.subheadingRest}
         </p>
@@ -80,10 +75,10 @@ export function MarketOpportunitySection() {
           ))}
         </div>
         <Link
-          href={opportunityDiscovery.standardsLink.href}
+          href={opportunityDiscovery.moreLink.href}
           className="mt-6 inline-block text-sm font-semibold text-ink-900 underline-offset-4 hover:underline"
         >
-          {opportunityDiscovery.standardsLink.label} →
+          {opportunityDiscovery.moreLink.label} →
         </Link>
       </Container>
 

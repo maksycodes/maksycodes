@@ -67,20 +67,25 @@ export function Hero() {
             />
           </div>
 
-          {/* The smaller portrait inset + badge, layered over the main
-              photo's bottom-left corner — desktop only; the compact mobile
-              hero has no room for a second photo. */}
-          <div className="absolute -bottom-6 left-4 hidden w-28 overflow-hidden rounded-sm border-4 border-paper shadow-sm sm:block lg:w-36">
+          {/* The smaller portrait inset, layered over the main photo's
+              bottom-left corner and overflowing slightly past its edge —
+              desktop only; the compact mobile hero has no room for a second
+              photo. */}
+          <div className="absolute -bottom-6 -left-6 hidden w-28 overflow-hidden rounded-sm border-4 border-paper shadow-sm sm:block lg:w-36">
             <Image
               src={hero.insetPhoto.src}
               alt={hero.insetPhoto.alt}
               width={hero.insetPhoto.width}
               height={hero.insetPhoto.height}
               sizes="140px"
-              className="aspect-square w-full object-cover"
+              className="aspect-[3/4] w-full object-cover"
             />
           </div>
-          <p className="absolute -bottom-6 left-[8.5rem] hidden max-w-[9rem] rounded-sm bg-ink-900 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-paper sm:inline-flex sm:items-center lg:left-[10.5rem]">
+
+          {/* Desktop-only badge, overlaid on the main photo's bottom-right
+              corner — the compact mobile hero already shows the badge
+              inline above the headline. */}
+          <p className="absolute bottom-4 right-4 hidden rounded-sm bg-paper px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-ink-900 sm:inline-flex sm:items-center">
             {hero.badge}
           </p>
         </div>
