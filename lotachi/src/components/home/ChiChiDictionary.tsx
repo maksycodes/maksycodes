@@ -32,19 +32,21 @@ export function ChiChiDictionary() {
           </div>
         </div>
 
-        {/* A single-row, 4-column masonry: each column holds one photo at
+        {/* A single-row, 3-column masonry: each column holds one photo at
             its own aspect ratio, staggered downward with a fixed margin-top
             (align-items: start) rather than spanning grid rows — a
             row-span-based layout here produces irregular auto-placement
             gaps once columns have mixed spans, so a plain staggered single
-            row is the robust way to get the editorial "falling" look. */}
-        <div className="mt-10 grid grid-cols-2 items-start gap-2 sm:grid-cols-[5fr_3fr_4fr_3fr] sm:gap-3 lg:gap-4">
+            row is the robust way to get the editorial "falling" look.
+            Interim 3-photo layout — Part 2 of the homepage rebuild replaces
+            this with four equal-size portrait photos. */}
+        <div className="mt-10 grid grid-cols-3 items-start gap-2 sm:grid-cols-[5fr_3fr_4fr] sm:gap-3 lg:gap-4">
           <div className="relative aspect-[3/4] overflow-hidden sm:aspect-[4/5]">
             <Image
               src="/home/audience-chi-chis.jpg"
               alt="A group of Chi Chis laughing together"
               fill
-              sizes="(min-width: 640px) 25vw, 50vw"
+              sizes="(min-width: 640px) 25vw, 33vw"
               className="object-cover"
             />
           </div>
@@ -53,25 +55,16 @@ export function ChiChiDictionary() {
               src="/home/opportunity-balayage.jpg"
               alt="A Chi Chi smiling during her treatment"
               fill
-              sizes="(min-width: 640px) 15vw, 50vw"
+              sizes="(min-width: 640px) 15vw, 33vw"
               className="object-cover"
             />
           </div>
           <div className="relative aspect-[3/4] overflow-hidden sm:aspect-square sm:mt-9">
             <Image
-              src="/home/opportunity-chemical-peel.jpg"
+              src="/home/opportunity-microneedling.jpg"
               alt="A Chi Chi receiving a facial treatment"
               fill
-              sizes="(min-width: 640px) 20vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="relative mt-10 aspect-[3/4] overflow-hidden sm:mt-[150px] lg:mt-[220px]">
-            <Image
-              src="/home/opportunity-lip-filler.jpg"
-              alt="A Chi Chi receiving a supervised treatment from a gloved practitioner"
-              fill
-              sizes="(min-width: 640px) 15vw, 50vw"
+              sizes="(min-width: 640px) 20vw, 33vw"
               className="object-cover"
             />
           </div>

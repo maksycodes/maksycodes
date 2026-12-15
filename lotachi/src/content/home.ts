@@ -110,12 +110,12 @@ export const whereWeAreToday = {
 // Shaped to the OpportunityListing type (src/types/opportunity.ts) so the
 // cards demonstrate the transparency a real listing is designed to provide.
 // At least one example per launch category (Hair, Beauty, Aesthetics,
-// Nails, SPMU) — six in total, filling two full rows in the grid.
+// Nails, SPMU).
 // Titles follow a consistent "[context] — [specific treatment]" pattern —
-// naming the actual technique (e.g. "Russian lip filler", "BIAB") rather
-// than a generic category description. `subcategory` carries that same
-// specific treatment type; for Beauty/Aesthetics this is also what would
-// let Skin become its own top-level category later if volume justifies it.
+// naming the actual technique (e.g. "BIAB") rather than a generic category
+// description. `subcategory` carries that same specific treatment type;
+// for Beauty/Aesthetics this is also what would let Skin become its own
+// top-level category later if volume justifies it.
 export const exampleOpportunities: OpportunityListing[] = [
   {
     id: "example-hair-urgent-colour",
@@ -156,26 +156,6 @@ export const exampleOpportunities: OpportunityListing[] = [
     aftercareProvided: true,
     cancellationPolicy: "At least 24 hours' notice requested",
     notice: "This week",
-  },
-  {
-    id: "example-aesthetics-lip-filler",
-    category: "Aesthetics",
-    subcategory: "Russian lip filler",
-    title: "Discounted training session: Russian lip filler",
-    location: "London",
-    reason: "Training",
-    performedBy: "Aesthetics practitioner in training",
-    supervision: "Supervised throughout by a qualified aesthetics tutor",
-    priceType: "Discounted",
-    modelPrice: "£40",
-    comparablePrice: "£180 standard clinic rate",
-    durationMinutes: 45,
-    eligibility: ["Full consultation carried out before anything proceeds", "Not currently pregnant or breastfeeding"],
-    modelCharacteristicsSought: null,
-    media: { photosOrVideoTaken: true, usage: ["Clinical notes", "Training records"], faceIdentifiable: true, requiresSeparateConsent: true },
-    aftercareProvided: true,
-    cancellationPolicy: "At least 24 hours' notice requested",
-    notice: "Flexible dates",
   },
   {
     id: "example-aesthetics-microneedling",
@@ -274,21 +254,26 @@ export const opportunityDiscovery = {
   // Sits directly beneath the examples now, rather than in the section
   // header — a lower-key, secondary link once you've seen the examples.
   moreLink: { label: "Find out more", href: "/how-it-works" },
-  // Six of the seven exampleOpportunities above, matched to the photos
-  // sourced for this section — filling two full rows in the sm/lg grid
-  // (3 columns at lg) rather than leaving a dangling single-card row.
-  // Deliberately not all free (one is £40): an all-free preview read as
-  // unrealistic in review. Includes one independently-delivered
-  // opportunity alongside the academy-based examples, so an independent
-  // professional sees themselves represented, not only training academies
-  // and clinics. Covers all five launch categories at least once (one
-  // extra Hair example for the independent-professional representation).
+  // Five of the exampleOpportunities above, matched to the photos sourced
+  // for this section. Deliberately not all free (one is £20): an all-free
+  // preview read as unrealistic in review. Includes one
+  // independently-delivered opportunity alongside the academy-based
+  // examples, so an independent professional sees themselves represented,
+  // not only training academies and clinics. Covers all five launch
+  // categories at least once.
+  //
+  // The chemical-peel example's photo was originally a clay face-mask
+  // shot, which doesn't read as a peel — swapped for the microneedling
+  // photo (a visible skin-treatment device + serum), the closest match
+  // already in the repo. TODO: source a genuine chemical-peel photo if one
+  // becomes available; nothing in the repo shows an actual peel being
+  // applied.
   items: [
     {
       opportunityId: "example-beauty-chemical-peel",
       image: {
-        src: "/home/opportunity-chemical-peel.jpg",
-        alt: "A Chi Chi receiving a supervised chemical peel treatment",
+        src: "/home/opportunity-microneedling.jpg",
+        alt: "A Chi Chi receiving a supervised skin treatment",
         width: 1200,
         height: 1800,
       },
@@ -300,15 +285,6 @@ export const opportunityDiscovery = {
         alt: "A Chi Chi receiving a supervised balayage colour application",
         width: 1800,
         height: 1200,
-      },
-    },
-    {
-      opportunityId: "example-aesthetics-lip-filler",
-      image: {
-        src: "/home/opportunity-lip-filler.jpg",
-        alt: "A Chi Chi receiving a supervised Russian lip filler treatment from a gloved practitioner",
-        width: 1323,
-        height: 1800,
       },
     },
     {
