@@ -30,7 +30,7 @@ export function Hero() {
           </h1>
           <p className="mt-4 max-w-[40ch] text-base text-ink-600 sm:text-lg">{hero.explainer}</p>
 
-          <div className="mt-6 max-w-sm">
+          <div id="hero-join-form" className="mt-6 max-w-sm scroll-mt-24">
             <EmailCaptureForm
               source="hero_email_capture"
               emailLabel={hero.emailLabel}
@@ -38,6 +38,7 @@ export function Hero() {
               submitLabel={hero.ctaJoin.label}
               variant="light"
               idPrefix="hero"
+              twoStep
             />
           </div>
           <p className="mt-4 max-w-[42ch] text-sm text-ink-500">{hero.note}</p>

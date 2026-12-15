@@ -1,15 +1,37 @@
-import { opportunityDiscovery } from "@/content/home";
+"use client";
+
+import { opportunityDiscovery, exampleOpportunities, categoryGrid } from "@/content/home";
 import { Container } from "../ui/Container";
+import { LinkButton } from "../ui/Button";
 import { OpportunityCarousel } from "./OpportunityCarousel";
 import { ExampleOpportunityCard } from "./ExampleOpportunityCard";
+import { useOpportunityFilter } from "./OpportunityFilterContext";
 
 // Three cards by default (the shorter homepage) — the rest of
-// opportunityDiscovery.items stays in content/home.ts so the category
-// filter (wired up in Part 5) has something to reveal.
+// opportunityDiscovery.items stays in content/home.ts for the category
+// filter below to reveal. When a category tile is selected, every matching
+// example shows (not capped at three); if none match, an empty state with
+// a join CTA shows instead.
 const DEFAULT_VISIBLE = 3;
 
 export function MarketOpportunitySection() {
-  const visibleItems = opportunityDiscovery.items.slice(0, DEFAULT_VISIBLE);
+  const { selectedSlug } = useOpportunityFilter();
+  const selectedTile = categoryGrid.items.find((item) => item.slug === selectedSlug) ?? null;
+
+  const items =
+    selectedTile === null
+      ? opportunityDiscovery.items.slice(0, DEFAULT_VISIBLE)
+      : opportunityDiscovery.items.filter((item) => {
+          const opportunity = exampleOpportunities.find((entry) => entry.id === item.opportunityId);
+          return opportunity?.category === selectedTile.opportunityCategory;
+        });
+
+  const announcement =
+    selectedTile === null
+      ? ""
+      : items.length > 0
+        ? `Showing ${items.length} example${items.length === 1 ? "" : "s"} in ${selectedTile.label}.`
+        : opportunityDiscovery.emptyState.replace("{category}", selectedTile.label);
 
   return (
     <section aria-label={opportunityDiscovery.heading} className="border-t border-ink-100">
@@ -21,15 +43,30 @@ export function MarketOpportunitySection() {
           <span className="font-semibold text-ink-900">{opportunityDiscovery.subheading}</span> {opportunityDiscovery.subheadingRest}
         </p>
 
-        {/* Mobile: a horizontal scroll-snap carousel. sm and up: the borderless grid. */}
-        <div className="mt-6 sm:hidden">
-          <OpportunityCarousel items={visibleItems} />
-        </div>
-        <div className="mt-6 hidden sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
-          {visibleItems.map((item) => (
-            <ExampleOpportunityCard key={item.opportunityId} item={item} />
-          ))}
-        </div>
+        <p role="status" aria-live="polite" className="sr-only">
+          {announcement}
+        </p>
+
+        {items.length === 0 ? (
+          <div className="mt-8 max-w-md border border-ink-100 bg-paper-muted p-6">
+            <p className="text-ink-600">{opportunityDiscovery.emptyState.replace("{category}", selectedTile?.label ?? "")}</p>
+            <LinkButton href="/models" variant="accent" className="mt-4">
+              Join free
+            </LinkButton>
+          </div>
+        ) : (
+          <>
+            {/* Mobile: a horizontal scroll-snap carousel. sm and up: the borderless grid. */}
+            <div className="mt-6 sm:hidden">
+              <OpportunityCarousel items={items} />
+            </div>
+            <div className="mt-6 hidden sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
+              {items.map((item) => (
+                <ExampleOpportunityCard key={item.opportunityId} item={item} />
+              ))}
+            </div>
+          </>
+        )}
       </Container>
     </section>
   );

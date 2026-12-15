@@ -31,20 +31,23 @@ export const hero = {
   },
 };
 
-// "Explore by treatment" category grid — a browsing entry point, not a
-// filtered live search (nothing is bookable yet). Six categories, matching
-// the full set ModelForm already asks Chi Chis to choose from in
-// categoryOptions (src/content/models.ts), so this grid never promises a
-// category the sign-up form doesn't actually capture.
+// "Explore by treatment" category grid — a browsing entry point, and
+// (Part 5) also the filter for the example cards below. `opportunityCategory`
+// maps each visual tile to the taxonomy exampleOpportunities actually uses
+// (Hair, Beauty, Aesthetics, Nails, SPMU — see categoryOptions in
+// src/content/models.ts): "Skin" tiles to "Beauty" (the chemical-peel
+// example) and "Lashes & brows" tiles to "SPMU" (the nanoblading example is
+// a brow treatment); "Makeup" has no close match in the current example
+// set, so it's null and correctly shows the filter's empty state.
 export const categoryGrid = {
   heading: "Explore by treatment",
   items: [
-    { slug: "hair", label: "Hair", image: { src: "/home/category-hair.jpg", alt: "A stylist blow-drying a client's curly hair against a pink backdrop", width: 463, height: 463 } },
-    { slug: "skin", label: "Skin", image: { src: "/home/category-skin.jpg", alt: "A client reclined wearing a sheet face mask during a skin treatment", width: 450, height: 450 } },
-    { slug: "nails", label: "Nails", image: { src: "/home/category-nails.jpg", alt: "A nail technician's gloved hands resting over a client's freshly polished red nails", width: 450, height: 450 } },
-    { slug: "makeup", label: "Makeup", image: { src: "/home/category-makeup.jpg", alt: "A makeup artist applying lip colour to a seated client in profile", width: 455, height: 455 } },
-    { slug: "lashes-brows", label: "Lashes & brows", image: { src: "/home/category-lashes-brows.jpg", alt: "A technician applying lash extensions with tweezers", width: 797, height: 1200 } },
-    { slug: "aesthetics", label: "Aesthetics", image: { src: "/home/category-aesthetics.jpg", alt: "A client reclined receiving a supervised facial treatment", width: 1200, height: 800 } },
+    { slug: "hair", label: "Hair", opportunityCategory: "Hair", image: { src: "/home/category-hair.jpg", alt: "A stylist blow-drying a client's curly hair against a pink backdrop", width: 463, height: 463 } },
+    { slug: "skin", label: "Skin", opportunityCategory: "Beauty", image: { src: "/home/category-skin.jpg", alt: "A client reclined wearing a sheet face mask during a skin treatment", width: 450, height: 450 } },
+    { slug: "nails", label: "Nails", opportunityCategory: "Nails", image: { src: "/home/category-nails.jpg", alt: "A nail technician's gloved hands resting over a client's freshly polished red nails", width: 450, height: 450 } },
+    { slug: "makeup", label: "Makeup", opportunityCategory: null, image: { src: "/home/category-makeup.jpg", alt: "A makeup artist applying lip colour to a seated client in profile", width: 455, height: 455 } },
+    { slug: "lashes-brows", label: "Lashes & brows", opportunityCategory: "SPMU", image: { src: "/home/category-lashes-brows.jpg", alt: "A technician applying lash extensions with tweezers", width: 797, height: 1200 } },
+    { slug: "aesthetics", label: "Aesthetics", opportunityCategory: "Aesthetics", image: { src: "/home/category-aesthetics.jpg", alt: "A client reclined receiving a supervised facial treatment", width: 1200, height: 800 } },
   ],
 };
 
@@ -249,6 +252,7 @@ export const opportunityDiscovery = {
   priceLabel: "Model price",
   // Shown when a category filter (wired up in Part 5) matches nothing.
   emptyState: "No examples for {category} yet. Join free and tell us you're interested.",
+  expandLabel: "What to expect",
   // Five of the exampleOpportunities above, matched to the photos sourced
   // for this section. Deliberately not all free (one is £20): an all-free
   // preview read as unrealistic in review. Includes one
@@ -272,6 +276,15 @@ export const opportunityDiscovery = {
     {
       opportunityId: "example-beauty-chemical-peel",
       metaLine: "Beauty therapy student · tutor present",
+      // "What happens" line is illustrative placeholder copy — TODO: founder
+      // to confirm or rewrite once a real chemical-peel example is sourced
+      // (see the chemical-peel photo TODO above). Duration and supervision
+      // lines are the real exampleOpportunities fields, just in longer form.
+      whatToExpect: [
+        "Session length: about 1 hour.",
+        "A tutor stays with you throughout and checks in before, during and after.",
+        "What happens: a consultation and patch test, then the peel applied in stages with time to settle between each.",
+      ],
       image: {
         src: "/home/opportunity-microneedling.jpg",
         alt: "A Chi Chi receiving a supervised skin treatment",
@@ -282,6 +295,12 @@ export const opportunityDiscovery = {
     {
       opportunityId: "example-hair-urgent-colour",
       metaLine: "Final-year student · educator present",
+      // Placeholder "what happens" line — TODO: founder to confirm wording.
+      whatToExpect: [
+        "Session length: about 3 hours.",
+        "An educator supervises the whole appointment.",
+        "What happens: a colour consultation, then correction work in sections, with breaks built in.",
+      ],
       image: {
         src: "/home/opportunity-balayage.jpg",
         alt: "A Chi Chi receiving a supervised balayage colour application",
@@ -292,6 +311,12 @@ export const opportunityDiscovery = {
     {
       opportunityId: "example-nails-newly-qualified",
       metaLine: "Newly qualified technician · salon owner on-site",
+      // Placeholder "what happens" line — TODO: founder to confirm wording.
+      whatToExpect: [
+        "Session length: about 1 hour.",
+        "The salon owner is on-site for the whole appointment.",
+        "What happens: nail prep, then BIAB gel applied and shaped to your preferred length.",
+      ],
       image: {
         src: "/home/opportunity-biab.jpg",
         alt: "A nail technician applying BIAB gel polish to a client's nails",
@@ -302,6 +327,12 @@ export const opportunityDiscovery = {
     {
       opportunityId: "example-hair-independent-portfolio",
       metaLine: "Independent hairdresser · no academy oversight",
+      // Placeholder "what happens" line — TODO: founder to confirm wording.
+      whatToExpect: [
+        "Session length: about 1.5 hours.",
+        "Delivered independently — no academy or clinic oversight.",
+        "What happens: a consultation on the look you're both going for, then the colour work itself.",
+      ],
       image: {
         src: "/home/opportunity-independent-hairdresser.jpg",
         alt: "An independent hairdresser cutting a client's hair in a cosy, independent salon setting",
@@ -312,6 +343,12 @@ export const opportunityDiscovery = {
     {
       opportunityId: "example-spmu-portfolio-brows",
       metaLine: "Newly qualified practitioner · academy support available",
+      // Placeholder "what happens" line — TODO: founder to confirm wording.
+      whatToExpect: [
+        "Session length: about 2 hours.",
+        "A newly qualified practitioner, with academy support available if needed.",
+        "What happens: a brow-mapping consultation, then the nanoblading itself in small sections.",
+      ],
       image: {
         src: "/home/opportunity-nanoblading.jpg",
         alt: "A supervised SPMU practitioner nanoblading a client's eyebrows",

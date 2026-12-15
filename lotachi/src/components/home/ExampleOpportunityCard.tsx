@@ -37,6 +37,17 @@ export function ExampleOpportunityCard({ item }: { item: Item }) {
         </p>
         <h3 className="line-clamp-2 font-serif text-base font-medium leading-snug text-ink-900">{opportunity.title}</h3>
         <p className="mt-2 border-t border-ink-100 pt-2 text-sm text-ink-600">{item.metaLine}</p>
+        <details className="group mt-2">
+          <summary className="cursor-pointer list-none text-sm font-medium text-accent-dark marker:content-none">
+            <span className="border-b border-accent-dark/40 group-open:hidden">{opportunityDiscovery.expandLabel}</span>
+            <span className="hidden border-b border-accent-dark/40 group-open:inline">Hide details</span>
+          </summary>
+          <ul className="mt-2 flex flex-col gap-1 text-sm text-ink-600">
+            {item.whatToExpect.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </details>
       </div>
     </div>
   );

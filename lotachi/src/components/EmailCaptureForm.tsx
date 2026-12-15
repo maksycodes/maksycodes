@@ -2,9 +2,11 @@
 
 import { FormEvent, useId, useState } from "react";
 import { siteConfig, footer } from "@/content/global";
+import { modelsPage } from "@/content/models";
 import { submitToFormspree } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
-import { Honeypot } from "./forms/fields";
+import { Honeypot, CheckboxGroup } from "./forms/fields";
+import { ShareButton } from "./ShareButton";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -14,6 +16,14 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // onboarding (see the homepage hero and closing CTA), capturing just
 // enough to add someone to early access. Anyone who wants to specify
 // treatment preferences now can still do that on the full /models form.
+//
+// `twoStep` (Part 5.3, used by the hero and closing CTA only — not the
+// footer) adds a second "what are you curious about" screen between the
+// email step and submission: email is validated but not sent until the
+// categories step is done or skipped, so a Formspree submission always
+// carries both fields together. The optional `categories` string this
+// adds to the payload is additive — existing records without it are
+// unaffected.
 export function EmailCaptureForm({
   source = "footer_email_capture",
   emailLabel = "Email address",
@@ -25,6 +35,7 @@ export function EmailCaptureForm({
   successMessage,
   variant = "dark",
   idPrefix,
+  twoStep = false,
 }: {
   source?: string;
   emailLabel?: string;
@@ -39,43 +50,53 @@ export function EmailCaptureForm({
   // background, e.g. the hero.
   variant?: "dark" | "light";
   idPrefix?: string;
+  twoStep?: boolean;
 }) {
   const reactId = useId();
   const prefix = idPrefix ?? reactId;
   const [email, setEmail] = useState("");
   const [city, setCity] = useState("");
   const [gotcha, setGotcha] = useState("");
+  const [categories, setCategories] = useState<string[]>([]);
+  const [step, setStep] = useState<"email" | "categories">("email");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (!EMAIL_PATTERN.test(email)) {
-      setStatus("error");
-      return;
-    }
-
+  async function submit(chosenCategories: string[]) {
     setStatus("submitting");
     try {
       await submitToFormspree(siteConfig.formspree.contactFormId, {
         source,
         email,
         ...(withCity && city ? { city } : {}),
+        ...(chosenCategories.length ? { categories: chosenCategories.join(", ") } : {}),
         _gotcha: gotcha,
         ...getUtmParams(),
       });
       trackEvent("form_complete", { form: source });
       setStatus("success");
+      window.dispatchEvent(new CustomEvent("lotachi:signup-success"));
     } catch {
       setStatus("error");
     }
   }
 
-  if (status === "success") {
-    return (
-      <p className={variant === "dark" ? "text-sm text-ink-200" : "text-sm text-ink-600"}>
-        {successMessage ?? footer.emailCapture.successMessage}
-      </p>
-    );
+  async function handleEmailSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!EMAIL_PATTERN.test(email)) {
+      setStatus("error");
+      return;
+    }
+    if (twoStep) {
+      setStatus("idle");
+      setStep("categories");
+    } else {
+      await submit([]);
+    }
+  }
+
+  function handleCategoriesSubmit(e: FormEvent) {
+    e.preventDefault();
+    submit(categories);
   }
 
   const inputClasses =
@@ -86,9 +107,43 @@ export function EmailCaptureForm({
     variant === "dark"
       ? "inline-flex min-h-[44px] items-center justify-center rounded-[2px] bg-blush px-5 py-2.5 text-sm font-medium text-ink-900 transition-colors hover:bg-paper disabled:opacity-60"
       : "inline-flex min-h-[44px] items-center justify-center rounded-[2px] bg-accent px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent-dark disabled:opacity-60";
+  const skipLinkClasses = variant === "dark" ? "text-sm text-ink-300 underline hover:text-paper" : "text-sm text-ink-500 underline hover:text-ink-900";
+
+  if (status === "success") {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <p className={variant === "dark" ? "text-sm text-ink-200" : "text-sm text-ink-600"}>
+          {successMessage ?? footer.emailCapture.successMessage}
+        </p>
+        <ShareButton variant={variant} />
+      </div>
+    );
+  }
+
+  if (step === "categories") {
+    return (
+      <form onSubmit={handleCategoriesSubmit} className="flex flex-col gap-4">
+        <CheckboxGroup
+          legend="What are you curious about?"
+          name={`${prefix}-categories`}
+          options={modelsPage.form.categoryOptions}
+          values={categories}
+          onChange={setCategories}
+        />
+        <div className="flex items-center gap-5">
+          <button type="submit" disabled={status === "submitting"} className={buttonClasses}>
+            {status === "submitting" ? "Saving…" : "Done"}
+          </button>
+          <button type="button" onClick={() => submit([])} className={skipLinkClasses}>
+            Skip
+          </button>
+        </div>
+      </form>
+    );
+  }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
+    <form onSubmit={handleEmailSubmit} noValidate className="flex flex-col gap-3">
       <Honeypot id={`_gotcha-${prefix}`} value={gotcha} onChange={setGotcha} />
       <div className={withCity ? "grid gap-3 sm:grid-cols-2" : "flex flex-col gap-2 sm:flex-row"}>
         <div className="flex-1">

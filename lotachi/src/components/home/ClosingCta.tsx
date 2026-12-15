@@ -4,7 +4,7 @@ import { EmailCaptureForm } from "../EmailCaptureForm";
 
 export function ClosingCta() {
   return (
-    <section aria-label="Join the founding Chi Chis" className="border-t border-ink-100">
+    <section id="join-band" aria-label="Join the founding Chi Chis" className="border-t border-ink-100">
       <div className="grid sm:grid-cols-2">
         <div className="relative aspect-[4/3] w-full sm:aspect-auto">
           <Image
@@ -29,6 +29,7 @@ export function ClosingCta() {
                 submitLabel={closingCta.ctaLabel}
                 variant="dark"
                 idPrefix="closing-cta"
+                twoStep
               />
             </div>
           </div>

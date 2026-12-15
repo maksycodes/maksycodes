@@ -11,7 +11,7 @@ export function ChiChiDictionary() {
       <Container className="py-12 sm:py-16">
         <div className="flex items-baseline justify-between gap-4 border-b border-ink-900/15 pb-3">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-dark">{chiChiDictionary.eyebrow}</p>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">{chiChiDictionary.dictionaryLabel}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-700">{chiChiDictionary.dictionaryLabel}</p>
         </div>
 
         {/* Capped at ~250px on desktop rather than scaling further at

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { nav, siteConfig } from "@/content/global";
 import { LinkButton } from "./ui/Button";
 import { Container } from "./ui/Container";
@@ -11,26 +12,63 @@ import { trackEvent } from "@/lib/analytics";
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [shrunk, setShrunk] = useState(false);
+  const [activeHash, setActiveHash] = useState<string | null>(null);
+  const pathname = usePathname();
 
   // A shadow that appears once the page has actually scrolled — a small,
   // continuous cue distinguishing "at the top" from "scrolled", rather
-  // than a permanent shadow that means nothing.
+  // than a permanent shadow that means nothing. The header also shrinks
+  // slightly (smaller logo and height) past 80px, same listener.
   useEffect(() => {
     function handleScroll() {
       setScrolled(window.scrollY > 8);
+      setShrunk(window.scrollY > 80);
     }
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Tells other components (the sticky mobile join bar) when the mobile
+  // menu opens or closes, without them needing to lift this state.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("lotachi:menu-toggle", { detail: { open } }));
+  }, [open]);
+
+  // Underlines the nav item for the homepage section currently in view —
+  // only "Discover" (/#explore) actually points at a homepage anchor today,
+  // so this only ever activates for that link, but it's written generically
+  // off nav.links rather than hardcoded to it.
+  useEffect(() => {
+    if (pathname !== "/") {
+      setActiveHash(null);
+      return;
+    }
+    const hashLinks = nav.links.filter((link) => link.href.startsWith("/#"));
+    const sections = hashLinks
+      .map((link) => document.getElementById(link.href.slice(2)))
+      .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible) setActiveHash(`/#${visible.target.id}`);
+      },
+      { rootMargin: "-40% 0px -50% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [pathname]);
+
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-ink-100 bg-paper/95 backdrop-blur transition-shadow duration-300 ${
+      className={`sticky top-0 z-40 border-b border-ink-100 bg-paper/95 backdrop-blur transition-[box-shadow,height] duration-300 ${
         scrolled ? "shadow-sm" : ""
       }`}
     >
-      <Container className="flex h-16 items-center justify-between gap-4 sm:h-20">
+      <Container className={`flex items-center justify-between gap-4 transition-[height] duration-300 ${shrunk ? "h-14 sm:h-16" : "h-16 sm:h-20"}`}>
         <Link href="/" aria-label={siteConfig.name} className="flex shrink-0 items-center">
           <Image
             src="/brand/lotachi-horizontal-colour.png"
@@ -38,7 +76,7 @@ export function Nav() {
             width={1350}
             height={320}
             priority
-            className="h-8 w-auto sm:h-9"
+            className={`w-auto transition-[height] duration-300 ${shrunk ? "h-6 sm:h-7" : "h-8 sm:h-9"}`}
           />
         </Link>
 
@@ -48,7 +86,9 @@ export function Nav() {
               key={link.href}
               href={link.href}
               onClick={() => trackEvent("nav_click", { label: link.label })}
-              className="whitespace-nowrap text-sm font-medium text-ink-700 hover:text-ink-900"
+              className={`whitespace-nowrap border-b-2 pb-0.5 text-sm font-medium transition-colors ${
+                activeHash === link.href ? "border-ink-900 text-ink-900" : "border-transparent text-ink-700 hover:text-ink-900"
+              }`}
             >
               {link.label}
             </Link>

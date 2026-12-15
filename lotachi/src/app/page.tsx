@@ -4,10 +4,12 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/home/Hero";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { MarketOpportunitySection } from "@/components/home/MarketOpportunitySection";
+import { OpportunityFilterProvider } from "@/components/home/OpportunityFilterContext";
 import { StatBand } from "@/components/home/StatBand";
 import { ChiChiDictionary } from "@/components/home/ChiChiDictionary";
 import { HowItWorksAndStandard } from "@/components/home/HowItWorksAndStandard";
 import { ClosingCta } from "@/components/home/ClosingCta";
+import { StickyMobileJoinBar } from "@/components/home/StickyMobileJoinBar";
 import { Footer } from "@/components/Footer";
 
 export const metadata = pageMetadata("/", `${siteConfig.name}: ${siteConfig.tagline}`, siteConfig.description);
@@ -24,14 +26,17 @@ export default function Home() {
       <Nav />
       <main id="main-content">
         <Hero />
-        <CategoryGrid />
-        <MarketOpportunitySection />
+        <OpportunityFilterProvider>
+          <CategoryGrid />
+          <MarketOpportunitySection />
+        </OpportunityFilterProvider>
         <StatBand />
         <ChiChiDictionary />
         <HowItWorksAndStandard />
         <ClosingCta />
       </main>
       <Footer />
+      <StickyMobileJoinBar />
     </>
   );
 }
