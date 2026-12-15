@@ -54,7 +54,7 @@ export function Nav() {
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible) setActiveHash(`/#${visible.target.id}`);
+        setActiveHash(visible ? `/#${visible.target.id}` : null);
       },
       { rootMargin: "-40% 0px -50% 0px" },
     );

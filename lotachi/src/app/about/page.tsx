@@ -101,7 +101,12 @@ export default function AboutPage() {
             </h2>
             <p className="mt-4 text-ink-600">{aboutPage.skinJourney.intro}</p>
           </div>
-          <div className="mt-8 flex gap-4 overflow-x-auto px-6 pb-2 sm:px-8 md:mx-auto md:max-w-content md:justify-center md:overflow-visible">
+          <div
+            className="mt-8 flex gap-4 overflow-x-auto px-6 pb-2 sm:px-8 xl:mx-auto xl:max-w-content xl:justify-center xl:overflow-visible"
+            tabIndex={0}
+            role="region"
+            aria-label={aboutPage.skinJourney.heading}
+          >
             {aboutPage.skinJourney.photos.map((photo) => (
               <figure key={photo.src} className="w-40 shrink-0 sm:w-48">
                 <div className="overflow-hidden rounded-2xl">
