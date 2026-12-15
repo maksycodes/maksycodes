@@ -4,19 +4,20 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/home/Hero";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { MarketOpportunitySection } from "@/components/home/MarketOpportunitySection";
+import { StatBand } from "@/components/home/StatBand";
 import { ChiChiDictionary } from "@/components/home/ChiChiDictionary";
 import { HowItWorksAndStandard } from "@/components/home/HowItWorksAndStandard";
-import { PartnersSection } from "@/components/home/PartnersSection";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { Footer } from "@/components/Footer";
 
 export const metadata = pageMetadata("/", `${siteConfig.name}: ${siteConfig.tagline}`, siteConfig.description);
 
-// Full homepage per the approved editorial art direction concept: hero,
-// category discovery, example opportunities, the Chi·Chi dictionary
-// section, how it works + the Model Care Standard, partner paths, and a
-// progressive closing CTA (email now, city optional, full preferences on
-// the dedicated /models form).
+// The shorter homepage: hero, category discovery, three example
+// opportunities, a compact stat band, the Chi Chi dictionary section, a
+// compact how-it-works (steps + Model Care Standard strip + provider/brand
+// links), and a closing join band. The separate four-tile "For partners"
+// section is retired — its two destinations now live as the link blocks
+// inside HowItWorksAndStandard.
 export default function Home() {
   return (
     <>
@@ -25,9 +26,9 @@ export default function Home() {
         <Hero />
         <CategoryGrid />
         <MarketOpportunitySection />
+        <StatBand />
         <ChiChiDictionary />
         <HowItWorksAndStandard />
-        <PartnersSection />
         <ClosingCta />
       </main>
       <Footer />

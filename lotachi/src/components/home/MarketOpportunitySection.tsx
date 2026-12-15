@@ -1,62 +1,18 @@
-import Image from "next/image";
-import Link from "next/link";
-import { marketOpportunity, opportunityDiscovery, exampleOpportunities } from "@/content/home";
+import { opportunityDiscovery } from "@/content/home";
 import { Container } from "../ui/Container";
 import { OpportunityCarousel } from "./OpportunityCarousel";
+import { ExampleOpportunityCard } from "./ExampleOpportunityCard";
 
-// A photo-led preview card: EXAMPLE badge and MODEL PRICE tag sit on the
-// photo itself, then performed-by/supervision show directly beneath —
-// no expand/collapse, since the card's whole point is showing the
-// transparency fields upfront rather than hiding them behind a toggle.
-// Borderless and unshadowed, per the editorial direction.
-function ListingCard({ item }: { item: (typeof opportunityDiscovery.items)[number] }) {
-  const opportunity = exampleOpportunities.find((entry) => entry.id === item.opportunityId);
-  if (!opportunity) return null;
+// Three cards by default (the shorter homepage) — the rest of
+// opportunityDiscovery.items stays in content/home.ts so the category
+// filter (wired up in Part 5) has something to reveal.
+const DEFAULT_VISIBLE = 3;
 
-  return (
-    <div className="flex flex-col">
-      <div className="relative aspect-[4/5] w-full overflow-hidden">
-        <Image
-          src={item.image.src}
-          alt={item.image.alt}
-          fill
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover"
-        />
-        <p className="absolute left-3 top-3 bg-paper px-2 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.06em] text-ink-900">
-          {opportunityDiscovery.cardBadge}
-        </p>
-        <div className="absolute bottom-3 right-3 bg-ink-900 px-3 py-1.5 text-right text-paper">
-          <p className="text-[0.6rem] font-semibold uppercase tracking-[0.08em]">{opportunityDiscovery.priceLabel}</p>
-          <p className="font-serif text-xl leading-tight">{opportunity.modelPrice}</p>
-        </div>
-      </div>
-      <div className="flex flex-1 flex-col gap-1 pt-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.04em] text-accent-dark">
-          {opportunity.category} · {opportunity.location}
-        </p>
-        <h3 className="line-clamp-2 font-serif text-base font-medium leading-snug text-ink-900">{opportunity.title}</h3>
-        <div className="mt-2 flex flex-col gap-1.5 border-t border-ink-100 pt-2 text-sm">
-          <p>
-            <span className="text-ink-500">Performed by </span>
-            <span className="text-ink-900">{opportunity.performedBy}</span>
-          </p>
-          <p>
-            <span className="text-ink-500">Supervision </span>
-            <span className="text-ink-900">{opportunity.supervision}</span>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Examples lead, then the supply statement — showing what people could find
-// sooner, with the "we found 129 spaces in 8 days" evidence following as
-// context for why LOTACHI exists, rather than gating the examples behind it.
 export function MarketOpportunitySection() {
+  const visibleItems = opportunityDiscovery.items.slice(0, DEFAULT_VISIBLE);
+
   return (
-    <section aria-label="Example opportunities, and the market behind them" className="border-t border-ink-100">
+    <section aria-label={opportunityDiscovery.heading} className="border-t border-ink-100">
       <Container className="py-10 sm:py-14">
         <h2 className="font-serif text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">
           {opportunityDiscovery.heading}
@@ -67,34 +23,14 @@ export function MarketOpportunitySection() {
 
         {/* Mobile: a horizontal scroll-snap carousel. sm and up: the borderless grid. */}
         <div className="mt-6 sm:hidden">
-          <OpportunityCarousel />
+          <OpportunityCarousel items={visibleItems} />
         </div>
         <div className="mt-6 hidden sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
-          {opportunityDiscovery.items.map((item) => (
-            <ListingCard key={item.opportunityId} item={item} />
+          {visibleItems.map((item) => (
+            <ExampleOpportunityCard key={item.opportunityId} item={item} />
           ))}
         </div>
-        <Link
-          href={opportunityDiscovery.moreLink.href}
-          className="mt-6 inline-block text-sm font-semibold text-ink-900 underline-offset-4 hover:underline"
-        >
-          {opportunityDiscovery.moreLink.label} →
-        </Link>
       </Container>
-
-      {/* Hidden on mobile: the supply-statement context stays on desktop
-          only — the mobile homepage goes straight from examples to the
-          footer, with the rest reachable via the mobile nav. */}
-      <div className="hidden bg-ink-900 py-12 text-paper sm:block sm:py-16">
-        <Container className="flex flex-col gap-5">
-          <h2 className="max-w-[22ch] font-serif text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
-            {marketOpportunity.heading}
-          </h2>
-          <p className="max-w-[52ch] text-sm leading-relaxed text-ink-100 sm:text-base">{marketOpportunity.intro}</p>
-          <p className="max-w-[38ch] font-serif text-lg italic leading-snug text-blush sm:text-xl">{marketOpportunity.statement}</p>
-          <p className="max-w-[60ch] text-xs text-ink-300">{marketOpportunity.sourceNote}</p>
-        </Container>
-      </div>
     </section>
   );
 }

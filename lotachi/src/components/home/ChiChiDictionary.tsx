@@ -14,66 +14,47 @@ export function ChiChiDictionary() {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">{chiChiDictionary.dictionaryLabel}</p>
         </div>
 
-        <p className="mt-6 font-serif text-7xl italic leading-none text-ink-900 sm:text-8xl lg:text-9xl">{chiChiDictionary.word}</p>
+        {/* Capped at ~250px on desktop rather than scaling further at
+            larger breakpoints — any bigger and the word stops reading as
+            a dictionary headword and starts crowding the definitions
+            below it. */}
+        <p className="mt-6 font-serif text-7xl italic leading-none text-ink-900 sm:text-[160px] lg:text-[250px]">
+          {chiChiDictionary.word}
+        </p>
         <p className="mt-3 text-sm text-ink-600">
           <span className="italic">{chiChiDictionary.ipa}</span> <span className="italic">{chiChiDictionary.partOfSpeech}</span>{" "}
           {chiChiDictionary.pluralNote}
         </p>
 
-        <div className="mt-8 grid gap-6 border-t border-ink-900/15 pt-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-ink-900/15">
-          {chiChiDictionary.definitions.map((definition, index) => (
-            <div key={definition} className="sm:px-6 sm:first:pl-0">
-              <span className="font-serif text-lg italic text-accent-dark">{index + 1}</span>
+        <div className="mt-8 grid gap-6 border-t border-ink-900/15 pt-6 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-ink-900/15">
+          {chiChiDictionary.definitions.map((definition) => (
+            <div key={definition} className="sm:pr-6">
+              <span className="font-serif text-lg italic text-accent-dark">1</span>
               <p className="mt-1 text-ink-900">{definition}</p>
             </div>
           ))}
-          <div className="sm:px-6">
+          <div className="sm:pl-6">
             <p className="font-serif italic leading-snug text-ink-700">“{chiChiDictionary.quote}”</p>
           </div>
         </div>
 
-        {/* A single-row, 3-column masonry: each column holds one photo at
-            its own aspect ratio, staggered downward with a fixed margin-top
-            (align-items: start) rather than spanning grid rows — a
-            row-span-based layout here produces irregular auto-placement
-            gaps once columns have mixed spans, so a plain staggered single
-            row is the robust way to get the editorial "falling" look.
-            Interim 3-photo layout — Part 2 of the homepage rebuild replaces
-            this with four equal-size portrait photos. */}
-        <div className="mt-10 grid grid-cols-3 items-start gap-2 sm:grid-cols-[5fr_3fr_4fr] sm:gap-3 lg:gap-4">
-          <div className="relative aspect-[3/4] overflow-hidden sm:aspect-[4/5]">
-            <Image
-              src="/home/audience-chi-chis.jpg"
-              alt="A group of Chi Chis laughing together"
-              fill
-              sizes="(min-width: 640px) 25vw, 33vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="relative mt-10 aspect-[3/4] overflow-hidden sm:mt-[110px] lg:mt-40">
-            <Image
-              src="/home/opportunity-balayage.jpg"
-              alt="A Chi Chi smiling during her treatment"
-              fill
-              sizes="(min-width: 640px) 15vw, 33vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="relative aspect-[3/4] overflow-hidden sm:aspect-square sm:mt-9">
-            <Image
-              src="/home/opportunity-microneedling.jpg"
-              alt="A Chi Chi receiving a facial treatment"
-              fill
-              sizes="(min-width: 640px) 20vw, 33vw"
-              className="object-cover"
-            />
-          </div>
+        {/* Four equal-size 3:4 photos in a single row, every second one
+            offset down ~36px on tablet/desktop — a plain 2x2 grid on
+            mobile. */}
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:items-start sm:gap-4">
+          {chiChiDictionary.photos.map((photo, index) => (
+            <div
+              key={photo.src}
+              className={`relative aspect-[3/4] overflow-hidden ${index % 2 === 1 ? "sm:mt-9" : ""}`}
+            >
+              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover" />
+            </div>
+          ))}
         </div>
 
         <LinkButton href={chiChiDictionary.cta.href} variant="primary" className="mt-8">
           {chiChiDictionary.cta.label}
         </LinkButton>
-        <p className="mt-4 max-w-[60ch] text-sm text-ink-700">{chiChiDictionary.ctaNote}</p>
       </Container>
     </section>
   );

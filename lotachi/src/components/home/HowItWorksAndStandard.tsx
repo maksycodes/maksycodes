@@ -1,61 +1,53 @@
-import { howLotachiWorks, modelCareStandardPanel, modelCareStandardTeaser } from "@/content/home";
-import { standardsPage } from "@/content/standards";
-import { LinkButton } from "../ui/Button";
+import { howLotachiWorks, modelCareStrip, homepagePartnerLinks } from "@/content/home";
 import { Container } from "../ui/Container";
-import { ModelCareStandardEmblem } from "./ModelCareStandardEmblem";
 
-// Principle heading/body text is pulled directly from standardsPage.principles
-// (not duplicated here) so this teaser can never drift from the full standard.
-const featuredPrinciples = modelCareStandardTeaser.principleHeadings
-  .map((heading) => standardsPage.principles.find((principle) => principle.heading === heading))
-  .filter((principle): principle is (typeof standardsPage.principles)[number] => Boolean(principle));
-
+// The homepage's compact "How it works": three steps, then a one-line
+// Model Care Standard strip (no seal, no roman numerals, no principle
+// list — those live at /standards), then two link blocks to the other two
+// audiences. Replaces the old two-panel "How it works + Model Care
+// Standard" layout and the separate four-tile "For partners" section.
 export function HowItWorksAndStandard() {
   return (
-    <section aria-label={howLotachiWorks.heading} className="border-t border-ink-100">
+    <section aria-label="How LOTACHI works" className="border-t border-ink-100">
       <Container className="py-10 sm:py-14">
-        <div className="grid gap-10 sm:grid-cols-2 sm:gap-14">
-          <div>
-            <h2 className="font-serif text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">
-              {howLotachiWorks.heading}
-            </h2>
-            <p className="mt-2 text-ink-600">{howLotachiWorks.intro}</p>
-          </div>
-          <div className="flex flex-col">
-            {howLotachiWorks.steps.map((step, index) => (
-              <div
-                key={step.number}
-                className={`flex gap-5 py-4 ${index > 0 ? "border-t border-ink-100" : ""}`}
-              >
-                <span className="font-serif text-3xl italic text-accent-dark">{step.number}</span>
-                <div>
-                  <h3 className="font-semibold text-ink-900">{step.title}</h3>
-                  <p className="mt-1 text-sm text-ink-600">{step.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* grid (not flex) + items-start so each step's heading lines up
+            on the same row regardless of how many lines its body wraps
+            to. */}
+        <div className="grid grid-cols-1 items-start gap-8 sm:grid-cols-3 sm:gap-10">
+          {howLotachiWorks.steps.map((step) => (
+            <div key={step.number} className="flex flex-col items-start">
+              <span className="font-serif text-4xl italic text-accent">{step.number}</span>
+              <h3 className="mt-2 font-serif text-xl font-medium text-ink-900">{step.title}</h3>
+              <p className="mt-1 text-sm text-ink-600">{step.body}</p>
+            </div>
+          ))}
         </div>
 
-        <div className="mt-10 grid gap-8 bg-paper-muted p-6 sm:grid-cols-2 sm:gap-12 sm:p-10">
+        <div className="mt-10 flex flex-col gap-3 bg-paper-muted p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
-            <ModelCareStandardEmblem size={120} />
-            <h3 className="mt-5 font-serif text-2xl font-medium text-ink-900">{modelCareStandardPanel.heading}</h3>
-            <p className="mt-3 max-w-[40ch] text-ink-600">{modelCareStandardPanel.body}</p>
-            <LinkButton href={modelCareStandardPanel.cta.href} variant="outline" className="mt-5">
-              {modelCareStandardPanel.cta.label}
-            </LinkButton>
+            <p className="font-serif text-lg font-medium text-ink-900">{modelCareStrip.heading}</p>
+            <p className="mt-1 text-sm text-ink-600">{modelCareStrip.body}</p>
           </div>
-          <div className="flex flex-col">
-            {featuredPrinciples.map((principle, index) => (
-              <div key={principle.heading} className={`py-3 ${index > 0 ? "border-t border-ink-200" : ""}`}>
-                <span className="font-serif italic text-accent-dark">{["i.", "ii.", "iii.", "iv."][index]}</span>{" "}
-                <span className="font-serif text-lg text-ink-900">{principle.heading}</span>
-                <p className="mt-1 text-sm text-ink-600">{principle.body}</p>
-              </div>
-            ))}
-            <p className="mt-4 text-xs text-ink-500">{modelCareStandardPanel.disclaimer}</p>
-          </div>
+          <a
+            href={modelCareStrip.cta.href}
+            className="shrink-0 text-sm font-semibold text-ink-900 underline-offset-4 hover:underline"
+          >
+            {modelCareStrip.cta.label} →
+          </a>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
+          {[homepagePartnerLinks.providers, homepagePartnerLinks.brands].map((link) => (
+            <a key={link.href} href={link.href} className="group block border-t border-ink-900 pt-4">
+              <span className="inline-flex items-center font-serif text-xl font-medium text-ink-900">
+                {link.label}
+                <span aria-hidden="true" className="ml-1.5 text-accent transition-transform group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5">
+                  →
+                </span>
+              </span>
+              <p className="mt-1 text-sm text-ink-600">{link.body}</p>
+            </a>
+          ))}
         </div>
       </Container>
     </section>

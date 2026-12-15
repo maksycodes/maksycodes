@@ -6,11 +6,10 @@ export const hero = {
   badge: "Early access · London pilot",
   // The middle line ("discounted") is rendered in italic as the one
   // emphasis word per the approved concept's type system.
-  headlineLines: ["Free and", "discounted", "model opportunities."],
+  headlineLines: ["Free and", "discounted", "beauty treatments."],
   headlineEmphasisIndex: 1,
-  explainer:
-    "Model treatments for practitioners in training. See the price, who'll treat you and how they're supervised, before you go.",
-  note: "Free to join, from anywhere. We'll email you as opportunities open.",
+  explainer: "Be a model for practitioners in training. See the price and who's supervising before you go.",
+  note: "No cost to join, from anywhere.",
   emailLabel: "Email address",
   emailPlaceholder: "you@example.com",
   ctaJoin: { label: "Join free" },
@@ -69,20 +68,15 @@ export const whereWeAre = {
   signupCountTemplate: "{count} Chi Chis have joined early access",
 };
 
-// "Where we are right now" content: the existing market evidence
-// (MarketOpportunitySection.tsx) and LOTACHI's own current progress
-// (StatusAudienceSection.tsx). `stats` is an array (not
-// three hardcoded fields) specifically so swapping in real traction
-// metrics later is a one-line data change.
-// Condensed to a single statement rather than a three-number stat row: the
-// figures tell a useful story about supply, but "one London training
-// college advertised 129 model spaces across 36 sessions in eight days" is
-// easier to read as one sentence than as three disconnected numbers.
+// The homepage's one compact stat band. `statNumber` is kept separate from
+// `heading` (rather than parsed out of the string) so the count-up effect
+// in Part 6 has an exact number to animate to, while `heading` stays the
+// single source of truth for the text — including for no-JS/screen readers.
 export const marketOpportunity = {
-  eyebrow: "The opportunity is already here",
-  heading: "Scattered. Not for long.",
-  intro: "Model opportunities live across websites, social media and private groups. LOTACHI brings them into one place.",
-  statement: "One London training college advertised 129 model spaces across 36 sessions in eight days.",
+  statNumber: 129,
+  heading: "129 model spaces. One college. Eight days.",
+  intro:
+    "Model opportunities are scattered across websites, social media and private groups. LOTACHI brings them into one place.",
   sourceNote: "17 to 24 November 2026. Not LOTACHI listings, bookings or confirmed unfilled spaces.",
 };
 
@@ -247,20 +241,26 @@ export const opportunityDiscovery = {
   // Deliberately not "Your next discovery" or "Browse" — these are
   // illustrative examples, not a bookable listings feed.
   heading: "What an opportunity looks like",
-  subheading: "Illustrative examples, not live listings.",
+  // Bold lead-in + plain rest, matching the shorter homepage's helper-text
+  // pattern used across this rebuild.
+  subheading: "Illustrative examples.",
   subheadingRest: "Nothing here can be booked yet.",
   cardBadge: "Example · not bookable",
   priceLabel: "Model price",
-  // Sits directly beneath the examples now, rather than in the section
-  // header — a lower-key, secondary link once you've seen the examples.
-  moreLink: { label: "Find out more", href: "/how-it-works" },
+  // Shown when a category filter (wired up in Part 5) matches nothing.
+  emptyState: "No examples for {category} yet. Join free and tell us you're interested.",
   // Five of the exampleOpportunities above, matched to the photos sourced
   // for this section. Deliberately not all free (one is £20): an all-free
   // preview read as unrealistic in review. Includes one
   // independently-delivered opportunity alongside the academy-based
   // examples, so an independent professional sees themselves represented,
   // not only training academies and clinics. Covers all five launch
-  // categories at least once.
+  // categories at least once. Only the first three show by default — the
+  // rest stay in this array so the category filter (Part 5) has something
+  // to reveal.
+  //
+  // `metaLine` condenses the old two-row "Performed by" / "Supervision"
+  // fields into the single line the shorter card design now shows.
   //
   // The chemical-peel example's photo was originally a clay face-mask
   // shot, which doesn't read as a peel — swapped for the microneedling
@@ -271,6 +271,7 @@ export const opportunityDiscovery = {
   items: [
     {
       opportunityId: "example-beauty-chemical-peel",
+      metaLine: "Beauty therapy student · tutor present",
       image: {
         src: "/home/opportunity-microneedling.jpg",
         alt: "A Chi Chi receiving a supervised skin treatment",
@@ -280,6 +281,7 @@ export const opportunityDiscovery = {
     },
     {
       opportunityId: "example-hair-urgent-colour",
+      metaLine: "Final-year student · educator present",
       image: {
         src: "/home/opportunity-balayage.jpg",
         alt: "A Chi Chi receiving a supervised balayage colour application",
@@ -289,6 +291,7 @@ export const opportunityDiscovery = {
     },
     {
       opportunityId: "example-nails-newly-qualified",
+      metaLine: "Newly qualified technician · salon owner on-site",
       image: {
         src: "/home/opportunity-biab.jpg",
         alt: "A nail technician applying BIAB gel polish to a client's nails",
@@ -298,6 +301,7 @@ export const opportunityDiscovery = {
     },
     {
       opportunityId: "example-hair-independent-portfolio",
+      metaLine: "Independent hairdresser · no academy oversight",
       image: {
         src: "/home/opportunity-independent-hairdresser.jpg",
         alt: "An independent hairdresser cutting a client's hair in a cosy, independent salon setting",
@@ -307,6 +311,7 @@ export const opportunityDiscovery = {
     },
     {
       opportunityId: "example-spmu-portfolio-brows",
+      metaLine: "Newly qualified practitioner · academy support available",
       image: {
         src: "/home/opportunity-nanoblading.jpg",
         alt: "A supervised SPMU practitioner nanoblading a client's eyebrows",
@@ -318,48 +323,61 @@ export const opportunityDiscovery = {
 };
 
 // "Meet the Chi Chis" dictionary-style section. Kept aspirational and
-// inclusive rather than clinical: the two definitions describe a role
-// (someone who models treatments) and a disposition (curious, and expects
-// transparency), not an appearance, age or look — consistent with the
-// site-wide rule that joining never implies any particular appearance.
+// inclusive rather than clinical: the definition describes a role (someone
+// who models treatments), not an appearance, age or look — consistent with
+// the site-wide rule that joining never implies any particular appearance.
+// No middle dot in `word` — it clashed visually with the dots on the two
+// "i"s at the large display size this renders at.
 export const chiChiDictionary = {
   eyebrow: "Meet the Chi Chis",
   dictionaryLabel: "The LOTACHI dictionary",
-  word: "Chi·Chi",
+  word: "Chi Chi",
   ipa: "/ˈtʃiː tʃiː/",
   partOfSpeech: "noun",
   pluralNote: "plural Chi Chis",
-  definitions: [
-    "A member of the LOTACHI community who models treatments for practitioners in training.",
-    "Someone curious about beauty who expects to know the price, the practitioner, and the plan before anyone begins.",
-  ],
+  definitions: ["A member of the LOTACHI community who models treatments for practitioners in training."],
   quote: "Ask a Chi Chi. She'll know who's doing the treatment, and who's checking it.",
   cta: { label: "Become a founding Chi Chi", href: "/models" },
-  ctaNote: "Founding Chi Chis hear first about London pilot opportunities and help shape the Model Care Standard.",
-};
-
-export const howLotachiWorks = {
-  heading: "How LOTACHI works",
-  intro: "Opportunities open in London first. Join now from anywhere.",
-  steps: [
-    { number: "01", title: "Join free", body: "Sign up with your email and tell us which treatments you're curious about." },
-    { number: "02", title: "Discover", body: "As the pilot opens, see each opportunity with its price, practitioner and supervision shown upfront." },
-    { number: "03", title: "Attend", body: "Go knowing what to expect, who's treating you and how to raise a concern." },
+  // Four equal-size 3:4 portraits, diverse in age and look — every second
+  // one offset down on tablet/desktop (see ChiChiDictionary.tsx), 2x2 on
+  // mobile.
+  photos: [
+    { src: "/home/chichi-portrait-1.jpg", alt: "A Chi Chi laughing during her salon appointment" },
+    { src: "/home/chichi-portrait-2.jpg", alt: "A Chi Chi with a silver bob, mid-conversation" },
+    { src: "/home/chichi-portrait-3.jpg", alt: "A Chi Chi having her hair coloured, foils in place" },
+    { src: "/home/chichi-portrait-4.jpg", alt: "A Chi Chi smiling, mid hair appointment" },
   ],
 };
 
-// The Model Care Standard panel shown on the homepage. Principle text
-// itself still comes from standards.ts (modelCareStandardTeaser below) so
-// this never drifts from the full standard — this object only carries the
-// emblem/panel-specific copy.
-export const modelCareStandardPanel = {
-  emblemInitials: "MCS",
-  emblemRingText: "Model Care Standard · LOTACHI ·",
-  heading: "The Model Care Standard",
-  body: "LOTACHI's own written commitments for how the providers we recruit should treat Chi Chis.",
-  cta: { label: "Read the full standard", href: "/standards" },
-  disclaimer:
-    "The standard is set by LOTACHI. It is not an independent accreditation or certification, and it does not guarantee clinical outcomes. All treatments carry some risk, and providers remain responsible for the care they give.",
+// The homepage's compact "How it works": three steps, a one-line Model
+// Care Standard strip (no seal, no numerals, no principle list — the full
+// standard lives at /standards), then two link blocks to the two other
+// audiences (providers, brands).
+export const howLotachiWorks = {
+  steps: [
+    { number: "01", title: "Join free", body: "Tell us what you're curious about." },
+    { number: "02", title: "Choose", body: "Price, practitioner and supervision, upfront." },
+    { number: "03", title: "Go", body: "Know what to expect, and who to tell if something's wrong." },
+  ],
+};
+
+export const modelCareStrip = {
+  heading: "Every provider agrees to our Model Care Standard.",
+  body: "Our own expectations, not an accreditation.",
+  cta: { label: "Read the standard", href: "/standards" },
+};
+
+export const homepagePartnerLinks = {
+  providers: {
+    label: "For providers",
+    body: "Find models for training and portfolio work.",
+    href: "/providers",
+  },
+  brands: {
+    label: "For brands",
+    body: "Explore an early partnership.",
+    href: "/brands",
+  },
 };
 
 // "For partners" — a four-tile photo grid so a visitor landing on the
@@ -404,18 +422,13 @@ export const partnersSection = {
   brandCta: { label: "Partner with us", href: "/brands" },
 };
 
-// Closing CTA: progressive by design — email is the only required field,
-// city is optional and framed as helping us plan the next pilot area, not
-// as a gate. Full treatment preferences stay on the dedicated /models form
-// rather than being crammed in here.
+// Closing CTA: email + button only, no city field and no body paragraph —
+// full treatment preferences stay on the dedicated /models form rather
+// than being crammed in here.
 export const closingCta = {
-  headlineLines: ["Join the founding Chi Chis, ", "wherever you are."],
-  headlineEmphasisIndex: 1,
-  body: "We're piloting in London first. Registration is free and open worldwide, so we know where to go next.",
+  heading: "Free to join, from anywhere.",
   emailLabel: "Email address",
   emailPlaceholder: "you@example.com",
-  cityLabel: "Your city (optional)",
-  cityPlaceholder: "e.g. Manchester, Lagos",
   ctaLabel: "Join free",
   photo: {
     src: "/home/audience-chi-chis.jpg",
@@ -468,18 +481,6 @@ export const howItWorksTeaser = {
   // lives at /how-it-works (src/content/howItWorksPage.ts) and is
   // deliberately not duplicated here: this is a simplified marketing teaser.
   moreLink: { label: "See the full picture", href: "/how-it-works" },
-};
-
-// Heading/body text for these four cards is pulled directly from
-// standardsPage.principles (src/content/standards.ts) by the component, not
-// duplicated here, so the homepage teaser can never drift from the full
-// standard. intro below is adapted from standardsPage.intro.
-export const modelCareStandardTeaser = {
-  eyebrow: "Our standards",
-  heading: "Beauty opportunities. Without the guesswork.",
-  intro: "Our own standard for how providers we recruit should treat Chi Chis — not an independent certification.",
-  principleHeadings: ["Transparent pricing", "Clear disclosure", "Informed, separate consent", "A way to complain"],
-  moreLink: { label: "Read the full standard", href: "/standards" },
 };
 
 // Adapted from brandsPage.intro/pilot (src/content/brands.ts): framed as an
