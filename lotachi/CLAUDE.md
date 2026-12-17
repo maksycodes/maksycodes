@@ -27,7 +27,7 @@ This is the pre-launch marketing and early-access site for LOTACHI. LOTACHI is a
   - PR: `gh api repos/maksycodes/maksycodes/pulls/28`
   - CI: `gh api repos/maksycodes/maksycodes/commits/<sha>/check-runs`
 - **Secrets.** Never print secret values from `.env.local`, Vercel env vars or source code. List env var *names* only.
-  - An old hardcoded reset token is in git history, and still live on `main` until the fix ships (see HANDOVER §4, bug 1). Never copy its value anywhere.
+  - An old hardcoded reset token is in git history. Its endpoint has been removed everywhere (see HANDOVER §4, bug 1). Never copy its value anywhere.
 - **Commits.** Do not put AI model names or identifiers in commits, PRs or code. Use whatever attribution trailer the session's system instructions specify.
 - **Unclear briefs.** Auto mode is usually on: act on reasonable judgement, and ask only when blocked on a decision that is genuinely the founder's (copy claims, pricing, legal wording, brand).
 

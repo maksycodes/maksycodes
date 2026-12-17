@@ -121,13 +121,12 @@ the business is in `BUSINESS_CONTEXT.md`.
 
 ## 4. Known bugs and loose ends
 
-1. **Security: hardcoded reset token. Fixed on this branch, still live in production.**
+1. **Security: hardcoded reset token. FIXED everywhere (17 Dec).**
    - The `DELETE` handler in `src/app/api/signup-count/route.ts` let anyone holding a hardcoded
      token reset the counter. The repo is public, so the token was exposed.
-   - Removed on `editorial-art-direction` (17 Dec). `DELETE` now returns 405.
-   - **`main` (production) still has the handler** until PR #28 merges or a one-line hotfix lands on
-     `main`. The founder decides which.
-   - The token stays in git history. That's harmless once the handler is gone everywhere.
+   - Removed on this branch (`304e5d8`) and hotfixed to `main` (`de7c884`) on the founder's
+     instruction. Production on lotachi.com is serving the fix. `DELETE` now returns 405.
+   - The token stays in git history. That's harmless now that the handler is gone.
    - If the live count looks wrong, reset the Blob value by hand in the Vercel dashboard.
    - Never copy the token's value anywhere.
 2. **`/brands` CTA is a dead anchor.**
@@ -329,9 +328,7 @@ Full lists are in `docs/legal-readiness-checklists.md`. These need a UK solicito
    - the hero inset (bug 3)
    - the Model Care Standard line (bug 4)
    - the "model opportunities" terminology (P-07)
-2. **Get the reset-endpoint fix to production** (bug 1). It's done on the branch, but `main` is
-   still exposed until PR #28 merges or a hotfix lands. The founder decides which.
-3. **Small safe fixes:** add `/us` to the sitemap; correct the `audience-chi-chis.jpg` dimensions;
+2. **Small safe fixes:** add `/us` to the sitemap; correct the `audience-chi-chis.jpg` dimensions;
    add the missing names to `.env.example`.
 4. **Test the full registration journey** on the preview (Chi Chi and provider forms, through to
    Formspree and the counter), then report to the founder so they can decide on merging PR #28.
