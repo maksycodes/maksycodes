@@ -48,9 +48,9 @@ export default function ForModelsPage() {
           ctaHref={forModelsPage.cta.href}
           photo={{
             src: "/for-models/hero.jpg",
-            alt: "A close-up of a Chi Chi with freckles and a septum piercing, looking thoughtfully to one side in warm light",
-            width: 1603,
-            height: 2000,
+            alt: "A woman laughing warmly, representing that any age or look is welcome as a Chi Chi",
+            width: 742,
+            height: 974,
           }}
         />
 
