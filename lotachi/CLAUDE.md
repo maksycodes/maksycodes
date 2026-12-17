@@ -6,12 +6,21 @@ Read this first in every session. Then read, in order:
 2. `DECISIONS.md`: what the founder has confirmed, kept apart from proposals.
 3. `DESIGN_SYSTEM.md`: before any visual or layout change.
 4. `BUSINESS_CONTEXT.md`: before any copy, pricing, regulatory or positioning change.
+5. `docs/strategy-gap-analysis-2026-12.md`: before any strategy or positioning work. It maps the site
+   against Business Plan v3.2 and the founder's 17 Dec directions (D-26). Its P0–P3 plan **awaits the
+   founder's approval**, so don't implement any of it unasked.
 
 Older background documents also exist: `PRODUCT.md`, `README.md`, `docs/legal-readiness-checklists.md` and `docs/media-consent-standard.md`. They are useful, but parts are **out of date**. For example, README still describes the Inter font, "no photography" and no cookie banner, and PRODUCT.md describes the old espresso/terracotta palette. Where they conflict with the five files above, the five files win.
 
 ## What this is
 
-This is the pre-launch marketing and early-access site for LOTACHI. LOTACHI is a beauty "model opportunity" discovery and recruitment platform: it connects consumers ("Chi Chis") with beauty professionals, salons, clinics, academies and brands that need models. The site is a validation-stage lead-capture site. It has no accounts, no database of users, no bookings and no payments.
+This is the pre-launch marketing and early-access site for LOTACHI.
+- LOTACHI is a beauty "model opportunity" discovery and recruitment platform. It connects consumers
+  ("Chi Chis") with beauty professionals, salons, clinics, educators, academies and brands that need
+  models.
+- The founder's vision: global model recruitment and beauty opportunity infrastructure, built as five
+  conditional pillars (Marketplace, Pro, Connect, Brand Partnerships, Audiences).
+- Only the Marketplace is being built. The site is a validation-stage lead-capture site. It has no accounts, no database of users, no bookings and no payments.
 
 - Repo: `maksycodes/maksycodes`. The app lives in `lotachi/`, which is also the Vercel root directory.
 - Founder and decision-maker: Amaka Ananti. Copy, pricing, legal and brand decisions belong to the founder. Never invent them.
@@ -43,6 +52,9 @@ These are summarised here; the rationale is in `DECISIONS.md`.
 - **Consent.** Photo and video consent is always separate from treatment consent. Never imply a blanket photo requirement, and never promise that photos will never be asked for.
 - **Age.** Joining is 18+, by self-declaration only. Do not call the site "age-verified".
 - **Internal pricing.** Fee hypotheses from the business plan are never published, on the site or in this repo.
+- **No unvalidated prices, projections or launch dates** in public claims. This includes invented
+  "normal price" comparisons.
+- **No new commercial commitments, and no visual-identity redesign,** without the founder's approval.
 - **Legal pages** are placeholders pending solicitor review. Do not edit legal wording casually.
 
 ## Stack and commands

@@ -4,15 +4,38 @@ Last updated: 2026-12-17. This file covers where the work stands, what's broken 
 Read `CLAUDE.md` first. Decisions are in `DECISIONS.md`, design rules are in `DESIGN_SYSTEM.md` and
 the business is in `BUSINESS_CONTEXT.md`.
 
+### Where to find each topic
+
+| Topic | Where |
+|---|---|
+| Business strategy: vision, five pillars, plan v3.2 roadmap, international | `BUSINESS_CONTEXT.md` §1–§4 |
+| Brand identity: tokens, fonts, components, photo rules, favicon | `DESIGN_SYSTEM.md`; `DECISIONS.md` D-01, D-02, D-21 |
+| Architecture | this file §2 |
+| Current implementation and verification | this file §1 |
+| Outstanding bugs and conflicting copy | this file §4 |
+| Commercial decisions (confirmed) and hypotheses | `DECISIONS.md` D-12 to D-14, P-03, P-12; `BUSINESS_CONTEXT.md` §5 |
+| Regulatory considerations | `BUSINESS_CONTEXT.md` §8; this file §6; `docs/legal-readiness-checklists.md` |
+| Confirmed decisions versus proposals versus open questions | `DECISIONS.md` Parts A, B and C |
+| Strategy gap analysis and the P0–P3 plan (awaiting approval) | `docs/strategy-gap-analysis-2026-12.md` |
+| Pending tasks | this file §7 |
+
 ---
 
 ## 1. Where things stand
 
-- **Live production** is `main`. Its last merge was PR #27, which added the `/us` landing page.
+- **Live production** is `main`, at `de7c884`. That's the reset-endpoint security hotfix (approved by
+  the founder on 17 Dec, "Only the security fix"). It sits on top of PR #27, which added `/us`.
+  lotachi.com serves it.
 - **All current work** is on branch `editorial-art-direction`, which is **PR #28** → `main`.
-  - The PR is open, unmerged and mergeable.
-  - The branch is 45 commits ahead of `main` and 0 behind.
-  - CI ("Vercel Preview Comments") was green on the last code commit, `dfcdb8c`.
+  - The PR is open, unmerged and mergeable. It merges cleanly with the hotfix.
+  - On 17 Dec the branch was about 51 commits ahead of `main` and 1 behind (the hotfix, whose change
+    the branch already has as `304e5d8`).
+  - CI ("Vercel Preview Comments") was green on the last code commit, `dc7e1a1` (favicon).
+- **Strategy review (17 Dec): awaiting the founder's approval.** The founder asked for a gap analysis
+  against Business Plan v3.2 before any further changes. It's in
+  `docs/strategy-gap-analysis-2026-12.md`: a gap table, conflicts A–H, a progressive-profile design and
+  a prioritised plan, P0–P3. **None of it is implemented.** Don't start any P-item until the founder
+  approves it (see §7).
 - **Preview:** https://lotachi-git-editorial-art-direction-maksycodes-projects.vercel.app
 - **Before PR #28 can merge:** the founder wants the **full registration journey tested** (sign-up
   forms end to end, including Formspree delivery and the sign-up counter). Merge and production
@@ -43,7 +66,19 @@ the business is in `BUSINESS_CONTEXT.md`.
    - Two "Who it's for" link blocks.
    - Homepage join band.
    - The footer newsletter is hidden, so there's one sign-up per page.
-9. **`Section spacing="compact"`** added (the homepage rhythm), used on those two pages.
+9. **`Section spacing="compact"`** added (the homepage rhythm), used on those pages and on
+   `/standards`.
+10. **`/standards` rebuilt below the hero** (`f29433a`):
+    - The eight commitments grouped into four moments, numbered 01–08 (DOM and visual order match).
+    - An "If a provider falls short" section with a **founder TODO placeholder** (bug 13).
+    - The three-photo row removed.
+    - The "Still a draft" band left-aligned, wording unchanged (legal qualifier).
+    - The newsletter band replaced by two closing link blocks (to `/models` and `/providers`).
+    - Height at 1440: 3346 → 2751. 0 axe violations.
+11. **Favicon** (`dc7e1a1`): the founder's ring-and-dot SVG (`public/icon.svg`, adapts to dark mode),
+    plus a regenerated `favicon.ico` and `apple-touch-icon.png` on ivory. In `layout.tsx` the ICO is
+    declared `sizes: "32x32"`, not `"any"`, so Chrome prefers the SVG.
+12. **The reset-endpoint removal** (`304e5d8`), the same change as the `main` hotfix.
 
 ### Last verification results (17 Dec)
 
@@ -92,13 +127,16 @@ the business is in `BUSINESS_CONTEXT.md`.
 - **Sign-up counter:** `api/signup-count` stores a count in **Vercel Blob**. The homepage hides the
   counter when the store is missing or errors.
 - **Analytics:** GA4 loads only if `NEXT_PUBLIC_GA4_MEASUREMENT_ID` is set **and** the visitor
-  accepts analytics in the cookie banner. The ID is currently unset.
+  accepts analytics in the cookie banner. The ID **is set** in Vercel for production and preview
+  (checked 17 Dec by name, without reading the value). It may be unset in a local `.env.local`.
 - **Env var names** (values are in `.env.local` and Vercel, never in the repo):
   - `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_PROVIDER_EMAIL`
   - `NEXT_PUBLIC_FORMSPREE_MODEL_FORM_ID`, `NEXT_PUBLIC_FORMSPREE_PROVIDER_FORM_ID`,
     `NEXT_PUBLIC_FORMSPREE_CONTACT_FORM_ID`, `NEXT_PUBLIC_FORMSPREE_BRAND_FORM_ID` (not in
-    `.env.example`)
-  - `BLOB_READ_WRITE_TOKEN`
+    `.env.example`; **set in Vercel** for production and preview, so `BrandForm` will work once
+    rendered)
+  - `BLOB_READ_WRITE_TOKEN` (not listed among the project env vars; probably injected by the Blob
+    store integration, unverified)
   - `NEXT_PUBLIC_GA4_MEASUREMENT_ID`
 - **Images** are in `public/`: `home/`, `for-providers/`, `about/` and `brand/` (logos). After
   replacing a file, run `rm -rf .next/cache/images` and restart the dev server.
@@ -132,15 +170,15 @@ the business is in `BUSINESS_CONTEXT.md`.
 2. **`/brands` CTA is a dead anchor.**
    - "Discuss a partnership" points to `#brand-form`, and `/providers` links to `/brands#brand-form`.
      But `BrandForm` isn't rendered on any page.
-   - This is task #16, still undecided. Options: render `BrandForm` on `/brands`, or point the CTA
-     at `/contact`. The founder decides. The missing partner images from task #16 are resolved: no
-     broken image references remain.
+   - **Decided 17 Dec** (D-26, point 4): restore the form. It's gap analysis P0, item 1: render
+     `BrandForm` at `#brand-form` on `/brands`, then send a test submission on the preview. Its
+     Formspree ID is set in Vercel. **Waiting on the go-ahead for the P0 batch.**
 3. **Hero inset photo conflict.** The founder asked for "the small picture on the hero pic" to be
    removed (15 Dec). It was restored ten minutes later and is still live. It also breaks the
    no-shadow rule. Ask the founder (`DECISIONS.md` Part C #17).
 4. **Model Care Standard claim.** The homepage says "Every provider agrees to our Model Care
    Standard." (`home.ts`). No providers are live yet, so this reads as a current claim. Proposal
-   P-09: make it pilot-scoped or future tense. Needs the founder's OK.
+   P-09: make it pilot-scoped or future tense (gap analysis P0, item 4). Needs the founder's OK.
 5. **`sitemap.ts` omits `/us`.** `public/robots.txt` exists and is fine.
 6. **`home.ts` has 8 TODOs:** a nanoblading reference photo, and placeholder "What happens" lines on
    the illustrative example cards.
@@ -166,7 +204,26 @@ the business is in `BUSINESS_CONTEXT.md`.
     - Update them, or leave them and rely on the five handover files.
 13. **`/standards` placeholder: founder to write.** The "If a provider falls short" paragraph is
     a visible `[TODO: …]` placeholder (`src/content/standards.ts`, `fallsShort.body`). The
-    founder writes the real policy. Don't invent it.
+    founder writes the real policy. Don't invent it. **It must be replaced before PR #28 goes live.**
+
+**Copy that conflicts with Business Plan v3.2 or the 17 Dec directions** (found in the strategy
+review; each fix awaits approval):
+
+14. **Comparison "normal prices" on illustrative cards.** `home.ts` cards carry
+    `comparablePrice` ("standard salon/clinic rate"). These are invented reference prices, a risk
+    under the DMCC Act 2024 (P0, item 2; DECISIONS Part C #28).
+15. **FAQ "LOTACHI doesn't take a cut… during the pilot"** contradicts the v3.2 commission experiment
+    (P0, item 3; Part C #23).
+16. **"We launch in an area once 1,000 people there have joined"**, in the `global.ts` subscribe
+    success message and in `ShareButton`. The plan's gates don't support it as a promise (P1, item 6;
+    Part C #20).
+17. **Narrow positioning:** the homepage hero explainer says "Be a model for practitioners in
+    training", and `ShareButton` says "for practitioners in training" (P1, item 1; Part C #19).
+18. **Fee-range question** on the provider form: its £ bands may read as LOTACHI's price
+    (Part C #24).
+19. **Provider types** on the provider form lack manufacturers and distributors. Those currently go
+    through the (unrendered) brand form.
+20. **The five pillars aren't named anywhere on the site** (P1, item 4).
 
 ---
 
@@ -326,18 +383,37 @@ Full lists are in `docs/legal-readiness-checklists.md`. These need a UK solicito
 
 ## 7. Suggested next steps (in order)
 
-1. **Ask the founder** about:
-   - storage for Request B (§5)
-   - the `/brands` CTA (bug 2)
+**Current status: the founder is reviewing the strategy gap analysis.** Do nothing from the plan
+until they approve it. They may approve it all, part of it, or with different wording.
+
+1. **Get the founder's decisions** on `docs/strategy-gap-analysis-2026-12.md`:
+   - approval of the P0 batch
+   - conflicts A–H, plus the fee-range question and comparison prices (DECISIONS Part C #19–28)
+   - storage for Request B and the progressive profile (§5, Part C #15 and #27)
    - the hero inset (bug 3)
-   - the Model Care Standard line (bug 4)
-   - the "model opportunities" terminology (P-07)
-2. **Small safe fixes:** add `/us` to the sitemap; correct the `audience-chi-chis.jpg` dimensions;
+   - the "falls short" policy text (bug 13)
+2. **P0, once approved** (removes risk, adds no commitments):
+   - render `BrandForm` on `/brands` and test it end to end
+   - remove comparison prices from the cards
+   - neutral fee wording in the FAQ
+   - an accurate Model Care Standard strip
+3. **Small safe fixes:** add `/us` to the sitemap; correct the `audience-chi-chis.jpg` dimensions;
    add the missing names to `.env.example`.
-3. **Test the full registration journey** on the preview (Chi Chi and provider forms, through to
-   Formspree and the counter), then report to the founder so they can decide on merging PR #28.
-4. **Request B**, once storage is decided.
-5. **Optional, ask first:** compact spacing on the other inner pages, and design-drift cleanup.
+4. **Test the full registration journey** on the preview (Chi Chi, provider and brand forms, through
+   to Formspree and the counter), then report to the founder so they can decide on merging PR #28.
+5. **P1 positioning copy**, with the founder approving the wording item by item:
+   - hero, share text, meta and FAQ
+   - "Works with what you already use"
+   - the four brand models
+   - the five-pillar roadmap
+   - the international partner route
+   - the 1,000-people wording
+6. **P2:** after the storage decision, Request B plus progressive profile Tiers 1–2. Tier 3 only after
+   a solicitor review, a DPIA and ICO registration.
+7. **Optional, ask first:** compact spacing on the other inner pages, and design-drift cleanup.
+
+**Every strategy change must keep to:** no new commercial commitments, no prices, projections or
+launch dates, no visual redesign (D-26), and no production deploy without explicit approval.
 
 ---
 

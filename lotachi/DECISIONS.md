@@ -71,7 +71,8 @@ make copy more concise and human like".
 
 **D-06 · Pilot in London, sign-ups worldwide, and launch at 1,000 people per area.** In the founder's
 words: "We are launching when we hit 1000 people in one of our target areas so spread the love so we
-can launch near you!" This is now in the success copy.
+can launch near you!" This is now in the success copy. *Under review:* Business Plan v3.2 gates
+the Marketplace on paying demand, retention and funding instead. See Part C #20 (conflict B).
 
 **D-07 · Never overclaim.**
 - No fake testimonials, provider commitments, live availability, clinical guarantees or unsupported
@@ -102,6 +103,39 @@ photos will never be asked for.
 **D-11 · The Model Care Standard is "our own expectations, not an accreditation".** It is a real
 policy. Its legal review and enforcement aren't confirmed. Keep proportionate verification, insurance
 checks and treatment-specific eligibility as the intent, but never claim them as live guarantees.
+Reaffirmed 17 Dec (D-26, point 9): an existing, evolving written policy, not an accreditation.
+
+### Strategy (17 Dec 2026)
+
+**D-26 · The founder's strategic directions.** These were given with the request to review the site
+against Business Plan v3.2. They are confirmed *direction*. The exact site wording for each still
+needs the founder's approval, and **nothing has been implemented yet** (see
+`docs/strategy-gap-analysis-2026-12.md`).
+
+- **Vision:** global model recruitment and beauty opportunity infrastructure.
+- **Five conditional pillars:** Marketplace, Pro, Connect, Brand Partnerships and Audiences. Only the
+  Marketplace is being built.
+
+The ten points:
+
+1. **Broaden positioning** beyond training academies. Name qualified professionals, independent
+   hairdressers, salons, clinics, educators, manufacturers and distributors. This extends D-04.
+2. **Strengthen the provider proposition:** LOTACHI complements existing booking systems and model
+   coordinators. It doesn't replace them.
+3. **Expand brand partnerships:** recruitment, preferred supplier, sponsored education and
+   professional-network distribution.
+4. **Restore the brand partnership form.** This answers the old open question on the `/brands` CTA.
+5. **An international founding-partner pathway,** distinct from the London-first pilot. The name and
+   wording are still open (Part C #21).
+6. **Progressive consumer profiles** for future matching and permission-based relevant advertising,
+   without collecting unnecessary sensitive data.
+7. **Future software, integrations and audiences appear only as conditional roadmap items.**
+8. **Keep the editorial visual identity.** This reaffirms D-02.
+9. **The Model Care Standard** is an existing, evolving written policy, not an accreditation (D-11).
+10. **No unvalidated prices, projections or launch dates in public claims.**
+
+Standing guardrail with this brief, in the founder's words: "Do not introduce new commercial
+commitments, deploy to production or redesign the visual identity without my approval."
 
 ### Commercial
 
@@ -136,7 +170,8 @@ details anywhere.
 **D-17 · Legal pages stay marked as placeholders** until a UK solicitor reviews them.
 
 **D-18 · GA4 runs only with consent.** Consent Mode v2 defaults to denied. A cookie banner exists. The
-script loads only after analytics consent, and only if a Measurement ID is set.
+script loads only after analytics consent, and only if a Measurement ID is set. The ID **is set** in
+Vercel for production and preview (checked 17 Dec by name only).
 
 ### Design (details in DESIGN_SYSTEM.md)
 
@@ -184,9 +219,9 @@ brief). See P-06 for the conflict that creates.
 
 | # | Item | Status / what would decide it |
 |---|---|---|
-| P-01 | Four product layers: Marketplace, **Pro**, **Connect**, **Brand Partnerships** | Strategy. Only Marketplace is being built. Pro depends on willingness to pay; Connect on committed partners. |
-| P-02 | Four brand partnership shapes: direct recruitment, preferred-supplier referral, brand-sponsored recruitment, network/distribution integration | Discovery conversations |
-| P-03 | The per-fill fee amount (hypotheses are in the private business plan) | Internal. **Never publish or commit the figures.** The fee-range question on the provider form is research, not a price. |
+| P-01 | ~~Four product layers~~ → now **five conditional pillars** (Marketplace, Pro, Connect, Brand Partnerships, Audiences) | The pillars as a *structure* are confirmed direction (D-26). Each one beyond the Marketplace is still a hypothesis: Pro depends on willingness to pay, Connect on committed partners, Brand Partnerships on discovery, Audiences on validated advertiser demand plus legal review. |
+| P-02 | Four brand partnership models (plan v3.2 §6): direct recruitment, preferred supplier, sponsored education, education/professional-network distribution | Discovery conversations. Showing them on `/brands` is proposed (gap analysis P1, item 3). |
+| P-03 | The per-fill fee amount (hypotheses are in the private business plan) | Internal. **Never publish or commit the figures.** The fee-range question on the provider form is research, not a price, but its £ bands may read as a price signal (Part C #24). |
 | P-04 | Roadmap items shown publicly as "not live yet" (`/how-it-works` "What's next", `/for-providers` "Coming later") | Exploration, depending on what the pilot teaches |
 | P-05 | US expansion: `/us` page, US terms, a discovery exercise with US beauty schools | Exploratory only. `/us` is live, with no city, date or pricing. It came from advisor-style text the founder pasted in. |
 | P-06 | **Request B**: split the sign-up forms into a short required sign-up plus an optional one-question-at-a-time follow-up, with save-as-you-go, versioned consent and silent duplicate handling | **Fully specified, paused, never started.** It needs records that can be updated, but Formspree is one-shot and the founder said not to change storage. **This must go to the founder before any work starts.** The full spec is in `HANDOVER.md` §5. |
@@ -195,6 +230,13 @@ brief). See P-06 for the conflict that creates.
 | P-09 | Make the homepage "Every provider agrees to our Model Care Standard." pilot-scoped or future-tense | Recommendation. It reads as a claim while no providers are live. |
 | P-10 | Make the media consent standard a mandatory listing schema (`src/types/opportunity.ts`) | Proposed. Becomes binding once listings exist and a solicitor has reviewed it. |
 | P-11 | Motion effects and extra design skills (taste, Playwright CLI, frontend-design and others) | The founder asked about them. Only `impeccable` is installed. Nothing was decided about where motion goes. |
+| P-12 | **Commission experiment** (plan v3.2 §6.1): a provider-paid commission on the model fee | Hypothesis. Needs legal review for each treatment category. No commission on POMs or medical referrals. The rate stays internal. Conflicts with the live FAQ (Part C #23). |
+| P-13 | **Provider page section "Works with what you already use"**: booking systems, academy software, model coordinators, WhatsApp and mailing lists. In the pilot, LOTACHI hands matched people to the provider's own booking route, by hand | Proposed (gap analysis P1, item 2). Implements D-26 point 2. |
+| P-14 | **International partner pathway**: an "Outside London? Register partner interest" route on `/providers` and `/brands`. It offers no pilot place, pricing or dates. A form field records "London pilot" or "International interest" | Proposed (P1, item 5). Implements D-26 point 5. The name is open (Part C #21). |
+| P-15 | **Progressive consumer profile in three tiers**: 1 join, 2 matching preferences, 3 offers and research under a separate consent. Eligibility data is collected per opportunity and never used for advertising | Proposed design (gap analysis §3). Blocked on storage (Part C #15). Tier 3 waits for a solicitor, a DPIA and ICO registration. Implements D-26 point 6. |
+| P-16 | **"Where LOTACHI is heading" five-pillar roadmap block** (on `/about` or `/how-it-works`), with status tags and no dates | Proposed (P1, item 4). Implements D-26 point 7. How visible Audiences should be is open (Part C #22). |
+| P-17 | **Prioritised plan P0–P3** in `docs/strategy-gap-analysis-2026-12.md` | Awaiting the founder's approval. Nothing is implemented. |
+| P-18 | Business plan v3.3: bring §1 and §5 in line with the broader vision | Proposed (P3). Founder's document. |
 | ✗ | Egg-shell blue palette | **Superseded** by D-02. Don't revive it. |
 | ✗ | Espresso/cream/terracotta palette (PRODUCT.md) | **Superseded** by D-02 |
 
@@ -205,7 +247,8 @@ brief). See P-06 for the conflict that creates.
 1. Pricing after the pilot (the per-fill amount, or another model), and pricing for brands.
 2. What "provider verification" will mean once it's introduced.
 3. Fixed data retention periods.
-4. Whether to switch GA4 on (set the Measurement ID).
+4. ~~Whether to switch GA4 on.~~ The Measurement ID is set in Vercel (see D-18). Still to confirm:
+   the founder intends analytics to be on, and the cookie policy names GA4 correctly.
 5. LOTACHI's own insurance (professional indemnity, cyber).
 6. A disputes and escalation process.
 7. Governing law and jurisdiction for users outside England and Wales.
@@ -216,8 +259,9 @@ brief). See P-06 for the conflict that creates.
 11. The legal-review status and enforcement of the Model Care Standard.
 12. Whether the "129 model spaces" stat has been verified. Keep the source note regardless.
 13. Whether blush should formally become the general light accent (see D-19 and DESIGN_SYSTEM §2).
-14. `/brands`: restore an enquiry form, or point the CTA at `/contact`. The CTA is currently broken; see
-    HANDOVER.
+14. ~~`/brands`: restore an enquiry form, or point the CTA at `/contact`.~~ **Answered 17 Dec**
+    (D-26, point 4): restore the brand partnership form. It's queued as gap analysis P0, item 1, and
+    awaits the go-ahead to implement.
 15. Storage for Request B: a second Formspree submission, or a real datastore (P-06).
 16. Provider-type wording: the founder asked "Which of these would a hairdresser pick? It's not very
     clear." Request B proposes adding "Independent professional". Not yet done.
@@ -226,3 +270,30 @@ brief). See P-06 for the conflict that creates.
     from the source brand-design PDF") without a new instruction in the log. It is still live
     (`Hero.tsx`, `home.ts` `insetPhoto`). Ask the founder whether it should go.
 18. Wording: "model opportunities" sitewide (P-07).
+
+**Raised by the 17 Dec strategy review.** Conflicts A–H are in
+`docs/strategy-gap-analysis-2026-12.md` §2, with a recommendation for each.
+
+19. **(A) Hero wording.** Keep "Free and discounted beauty treatments", or adopt the plan's line
+    "Discover treatments. Find model opportunities. Save on beauty." The live explainer "Be a model
+    for practitioners in training" and the share text are narrower than D-26 point 1.
+20. **(B) The 1,000-people launch rule** (D-06) versus the plan's gates. Recommendation: reword it as
+    a demand signal, not a launch promise.
+21. **(C) What to call the international pathway.** "Founding partner" outside London may imply the
+    same future benefits as the London Founding Provider pilot, and those need solicitor drafting.
+    Recommendation: "international partner interest".
+22. **(D) How public to make Audiences.** Recommendation: name it only on `/brands` and in the roadmap
+    block ("only with permission"), and keep it off consumer sign-up pages until the consent wording
+    has been through legal review.
+23. **(E) FAQ "LOTACHI doesn't take a cut… during the pilot"** versus the commission experiment (P-12).
+    Recommendation: neutral wording ("the fee is agreed in your pilot agreement before any recruiting").
+24. **Fee-range question on the provider form.** Keep the £ bands, or ask an open question so the
+    bands don't read as LOTACHI's price.
+25. **(F) Plan §1 and §5 say "training providers"; the founder's vision is broader.** Recommendation:
+    the site follows the newer direction, and the plan is updated in v3.3 (P-18).
+26. **(G) "Say plainly a student may perform the treatment"** versus broadening to qualified
+    professionals. Recommendation: show the delivery type on every opportunity (as D-04 already asks).
+27. **(H) Storage.** Request B's "don't change storage" versus progressive profiles. One decision
+    covers both (#15).
+28. **Removing comparison "normal prices"** from the illustrative cards (DMCC Act risk). Recommended
+    as P0. It removes a claim and adds none, but it changes the cards, so the founder confirms.
