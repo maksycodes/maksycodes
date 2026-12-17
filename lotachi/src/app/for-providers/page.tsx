@@ -79,7 +79,7 @@ export default function ForProvidersPage() {
               <p className="mt-4 max-w-md text-ink-200">{forProvidersPage.pricing.body}</p>
             </div>
 
-            <div className="order-2 flex gap-8 sm:col-start-2 sm:row-start-1 sm:row-span-2 sm:flex-col sm:gap-0 sm:divide-y sm:divide-blush sm:self-center">
+            <div className="order-2 flex flex-col gap-6 sm:col-start-2 sm:row-start-1 sm:row-span-2 sm:gap-0 sm:divide-y sm:divide-blush sm:self-center">
               {forProvidersPage.pricing.figures.map((figure) => (
                 <div key={figure.caption} className="sm:py-5 sm:first:pt-0 sm:last:pb-0">
                   <p className="font-serif text-4xl font-medium text-blush sm:text-5xl">{figure.value}</p>

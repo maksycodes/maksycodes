@@ -73,12 +73,7 @@ export default function ProvidersPage() {
             </div>
 
             <div id="provider-form" className="scroll-mt-24 border-t-2 border-ink-900 bg-white p-6 sm:p-8">
-              <FactsStrip
-                items={[
-                  { value: "£0", caption: "Subscription or set-up" },
-                  { value: "Per fill", caption: "Only after confirmed attendance" },
-                ]}
-              />
+              <FactsStrip items={providersPage.pilotNote.figures} />
               <p className="mt-4 text-sm text-ink-500">{providersPage.pilotNote.constraints}</p>
               <div className="mt-6">
                 <ProviderForm />

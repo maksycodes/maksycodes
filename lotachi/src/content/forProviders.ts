@@ -37,12 +37,14 @@ export const forProvidersPage = {
       },
     ],
   },
+  // Founder decision, 17 Dec: £0 is scoped to the founding-provider pilot,
+  // and no fee structure (fixed, commission or hybrid) is committed to.
   pricing: {
-    heading: "You pay only when a Chi Chi attends.",
-    body: "Set out upfront in a short pilot agreement, which may differ for urgent or hard-to-fill requirements. Chi Chis pay you directly for the session; pilot places are limited.",
+    heading: "No set-up cost for founding providers.",
+    body: "Recruitment fees are agreed before we begin sourcing models. During the pilot, any model treatment fee is paid directly to the provider. Pilot places are limited.",
     figures: [
-      { value: "£0", caption: "Subscription or set-up" },
-      { value: "Per fill", caption: "Only after confirmed attendance" },
+      { value: "£0", caption: "Set-up or subscription in the founding-provider pilot" },
+      { value: "Performance-based", caption: "Recruitment fees" },
     ],
     cta: { label: "Apply for a pilot place", href: "/providers#provider-form" },
   },

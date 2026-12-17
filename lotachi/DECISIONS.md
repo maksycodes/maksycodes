@@ -193,12 +193,82 @@ commitments, deploy to production or redesign the visual identity without my app
     split. It's in `docs/data-architecture-proposal.md`, **awaiting review**.
   - No production deploy until it's reviewed.
 
+**D-28 · Data architecture approved in principle, with requirements (17 Dec 2026).** The founder
+approved the direction in `docs/data-architecture-proposal.md`: PostgreSQL, a unified identity model,
+separate organisation records, multiple roles and locations, versioned consent, and operational data
+kept apart from advertising data. The approval comes with these requirements:
+
+1. **Provider pricing copy.**
+   - Keep "£0 set-up or subscription", scoped to the founding-provider pilot.
+   - "Per fill" becomes **"Performance-based recruitment fees"**.
+   - Supporting copy: "Recruitment fees are agreed before we begin sourcing models. During the
+     pilot, any model treatment fee is paid directly to the provider."
+   - Never commit publicly to a commission rate or a permanent pricing structure. Fixed, commission
+     and hybrid pricing are all being tested.
+2. **Provider pricing research on the form.** It asks:
+   - whether they charge models, and their typical price range in local currency
+   - whether those fees cover materials or bring in income
+   - fixed, percentage or hybrid preference
+   - willingness to pay more for urgent or specialist recruitment
+
+   All of it is optional, so registration doesn't get longer.
+3. **Identity rules.**
+   - One person can be a Chi Chi and also a provider or brand contact.
+   - An organisation can have several authorised contacts and decision-makers.
+   - One person can represent several organisations.
+   - Independent professionals register without a company.
+   - Registering interest does not create a sign-in.
+   - Duplicates are identified and reconciled safely.
+   - Locations carry country, region, city, postcode, timezone and currency.
+4. **Room to grow.** The design must take these later without restructuring:
+   - opportunities and individual model requirements
+   - referrals, bookings and verified attendance
+   - cancellations, no-shows and replacements
+   - fixed, commission and hybrid fees
+   - invoices, refunds and reconciliation
+   - actual model fees
+   - acquisition attribution for providers and consumers
+   - brand campaigns and sponsored opportunities
+   - preferences and geographic demand
+   - retention
+
+   **Not to be built now.**
+5. **Profiles and Audiences.**
+   - Matching, preferences, clinical suitability and advertising stay separate.
+   - Clinical information is never exposed to advertising or used for audience selection.
+   - No detailed sensitive data at early-access sign-up.
+   - Withdrawal, deletion, retention and access control are designed in from the start.
+6. **Formspree migration is documented before any import.** It covers:
+   - mapping
+   - duplicates
+   - historical consent, preserved without assuming new permissions
+   - incomplete records
+   - rollback
+
+   PostgreSQL becomes the source of truth. Formspree stays only as a notification channel.
+7. **The Model Care Standard gets a reporting and escalation process.**
+   - The steps are review, corrective action, restricted listings and suspension.
+   - It must not imply that LOTACHI investigates clinical negligence or guarantees outcomes.
+8. **Design.** Keep the editorial art direction, and remove repeated photography where it weakens the
+   design. No major redesign.
+9. **Before building, show:**
+   - the ERD and schema
+   - the access-control model
+   - environment separation
+   - the phased plan, split into now, pilot and after validation
+
+   After review, build the minimum backend for early access and the concierge pilot. **No production
+   deploy, live data migration or full-marketplace build without approval.**
+
+Status: items 1, 2, 7 and 8 are on the preview branch. Items 3–6 and 9 are in the proposal v2,
+`docs/data-architecture/phase1-schema.sql` and the rendered ERDs, **awaiting review**.
+
 ### Commercial
 
 **D-12 · Providers pay a successful-fill fee only.** *Qualified by D-27 E (17 Dec): the fee
 structure itself (fixed recruitment fee, percentage commission or hybrid) is a hypothesis. Public copy
-must not commit to one. Whether the "Per fill / only after confirmed attendance" wording stays is
-Part C #29.* £0 subscription or set-up. The fee is charged
+must not commit to one. Public wording is now "Performance-based recruitment fees" with £0 set-up or
+subscription scoped to the founding-provider pilot (D-28 item 1; Part C #29 closed).* £0 subscription or set-up. The fee is charged
 only after confirmed attendance. A short written pilot agreement comes before any recruiting. Pilot
 places are limited.
 
@@ -280,7 +350,7 @@ brief). See P-06 for the conflict that creates.
 |---|---|---|
 | P-01 | ~~Four product layers~~ → now **five conditional pillars** (Marketplace, Pro, Connect, Brand Partnerships, Audiences) | The pillars as a *structure* are confirmed direction (D-26). Each one beyond the Marketplace is still a hypothesis: Pro depends on willingness to pay, Connect on committed partners, Brand Partnerships on discovery, Audiences on validated advertiser demand plus legal review. |
 | P-02 | Four brand partnership models (plan v3.2 §6): direct recruitment, preferred supplier, sponsored education, education/professional-network distribution | Discovery conversations. Showing them on `/brands` is proposed (gap analysis P1, item 3). |
-| P-03 | The per-fill fee amount (hypotheses are in the private business plan) | Internal. **Never publish or commit the figures.** The fee-range question on the provider form is research, not a price, but its £ bands may read as a price signal (Part C #24). |
+| P-03 | The per-fill fee amount (hypotheses are in the private business plan) | Internal. **Never publish or commit the figures.** The old £ fee bands are gone. The provider form now has optional pricing research in local currency, with no LOTACHI prices (D-28 item 2). |
 | P-04 | Roadmap items shown publicly as "not live yet" (`/how-it-works` "What's next", `/for-providers` "Coming later") | Exploration, depending on what the pilot teaches |
 | P-05 | US expansion: `/us` page, US terms, a discovery exercise with US beauty schools | Exploratory only. `/us` is live, with no city, date or pricing. It came from advisor-style text the founder pasted in. |
 | P-06 | **Request B**: split the sign-up forms into a short required sign-up plus an optional one-question-at-a-time follow-up, with save-as-you-go, versioned consent and silent duplicate handling | **Fully specified, paused, never started.** It needs records that can be updated, but Formspree is one-shot and the founder said not to change storage. **This must go to the founder before any work starts.** The full spec is in `HANDOVER.md` §5. |
@@ -292,7 +362,7 @@ brief). See P-06 for the conflict that creates.
 | P-12 | **Commission experiment** (plan v3.2 §6.1): a provider-paid commission on the model fee | Hypothesis. Needs legal review for each treatment category. No commission on POMs or medical referrals. The rate stays internal. Conflicts with the live FAQ (Part C #23). |
 | P-13 | **Provider page section "Works with what you already use"**: booking systems, academy software, model coordinators, WhatsApp and mailing lists. In the pilot, LOTACHI hands matched people to the provider's own booking route, by hand | Proposed (gap analysis P1, item 2). Implements D-26 point 2. |
 | P-14 | **International Partner Interest route** on `/providers` and `/brands`. It offers no pilot place, pricing or dates. A form field records "London pilot" or "International Partner Interest" | Name decided (D-27 C). The brand form's outside-UK success message uses it now. The `/providers` route and form field are still to build (P1, item 5). |
-| P-15 | **Progressive consumer profile in three tiers**: 1 join, 2 matching preferences, 3 offers and research under a separate consent. Eligibility data is collected per opportunity and never used for advertising | Direction confirmed (D-27 D, H). The full schema, migration and consent design are in `docs/data-architecture-proposal.md`, **awaiting the founder's review**. Tier 3 waits for a solicitor, a DPIA and ICO registration. |
+| P-15 | **Progressive consumer profile in three tiers**: 1 join, 2 matching preferences, 3 offers and research under a separate consent. Eligibility data is collected per opportunity and never used for advertising | Direction approved in principle (D-27 D, H; D-28). Proposal v2 (ERD, schema, access, environments and phases) is in `docs/data-architecture-proposal.md`, **awaiting review before the Phase 1 build**. Tier 3 waits for a solicitor, a DPIA and ICO registration. |
 | P-16 | **"Where LOTACHI is heading" five-pillar roadmap block** (on `/about` or `/how-it-works`), with status tags and no dates | Proposed (P1, item 4). Implements D-26 point 7. How visible Audiences should be is open (Part C #22). |
 | P-17 | **Prioritised plan P0–P3** in `docs/strategy-gap-analysis-2026-12.md` | Awaiting the founder's approval. Nothing is implemented. |
 | P-18 | Business plan v3.3: bring §1 and §5 in line with the broader vision | Proposed (P3). Founder's document. |
@@ -347,8 +417,9 @@ resulting copy changes are on the branch. They are kept here for the record.
     has been through legal review.
 23. **[Decided, D-27 E] (E) FAQ "LOTACHI doesn't take a cut… during the pilot"** versus the commission experiment (P-12).
     Recommendation: neutral wording ("the fee is agreed in your pilot agreement before any recruiting").
-24. **[Open] Fee-range question on the provider form.** Keep the £ bands, or ask an open question so the
-    bands don't read as LOTACHI's price.
+24. **[Decided, D-28 item 2] Fee-range question on the provider form.** The £ bands are retired. They're
+    replaced by optional pricing research: the provider's *own* model prices in local currency, plus
+    their fee-structure and premium preferences. Old answers are kept as text only.
 25. **[Decided, D-27 F] (F) Plan §1 and §5 say "training providers"; the founder's vision is broader.** Recommendation:
     the site follows the newer direction, and the plan is updated in v3.3 (P-18).
 26. **[Decided, D-27 G] (G) "Say plainly a student may perform the treatment"** versus broadening to qualified
@@ -357,7 +428,9 @@ resulting copy changes are on the branch. They are kept here for the record.
     covers both (#15).
 28. **Removing comparison "normal prices"** from the illustrative cards (DMCC Act risk). Done as P0
     (all `comparablePrice` values are now null). They weren't rendered on any live card.
-29. **Provider pricing wording after D-27 E.** `/for-providers`, `/providers` and the `/providers`
+29. **[Decided, D-28 item 1] Provider pricing wording after D-27 E.** It's now "£0 set-up or subscription
+    (founding-provider pilot)" and "Performance-based recruitment fees". The text below is the original
+    question. `/for-providers`, `/providers` and the `/providers`
     meta still say "£0 subscription or set-up" and "Per fill, only after confirmed attendance". This
     describes a contingent per-fill fee, which fits fixed, commission and hybrid models *if* every fee
     is charged only after attendance. Founder to confirm: keep it, or switch to the neutral line

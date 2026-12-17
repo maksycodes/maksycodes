@@ -18,9 +18,14 @@ import {
   buildStakeholderPayload,
 } from "./StakeholderFields";
 import { isLikelyPilotArea } from "@/lib/location";
+import { CURRENCY_OPTIONS, currencyLabel, defaultCurrencyForCountry } from "@/lib/currency";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = providersPage;
+const pricing = form.pricingResearch;
+// Bump when the pricing-research questions change, so answers can be
+// interpreted against the wording that was shown.
+const PRICING_RESEARCH_VERSION = "2026-12-17";
 // Only the academy/college type runs scheduled classes with cohorts, so
 // only that type is asked class-size and training-schedule questions;
 // independent professionals aren't asked for irrelevant course-schedule
@@ -45,8 +50,15 @@ export function ProviderForm() {
   const [volume, setVolume] = useState("");
   const [requirementsNext30Days, setRequirementsNext30Days] = useState("");
   const [urgentHardToFillValue, setUrgentHardToFillValue] = useState("");
-  const [successfulFillFeeInterest, setSuccessfulFillFeeInterest] = useState("");
-  const [successfulFillFeeRange, setSuccessfulFillFeeRange] = useState("");
+  const [chargesModels, setChargesModels] = useState("");
+  const [priceCurrency, setPriceCurrency] = useState("");
+  const [priceCurrencyOther, setPriceCurrencyOther] = useState("");
+  const [priceFrom, setPriceFrom] = useState("");
+  const [priceTo, setPriceTo] = useState("");
+  const [feeCovers, setFeeCovers] = useState("");
+  const [feeInterest, setFeeInterest] = useState("");
+  const [feeStructure, setFeeStructure] = useState("");
+  const [premium, setPremium] = useState("");
   const [nextTrainingDates, setNextTrainingDates] = useState("");
   const [purposes, setPurposes] = useState<string[]>([]);
   const [purposesOther, setPurposesOther] = useState("");
@@ -64,6 +76,11 @@ export function ProviderForm() {
   const [state, setState] = useState<SubmitState>("idle");
   const hasStarted = useRef(false);
   const isAcademyType = providerType === ACADEMY_PROVIDER_TYPE;
+  // Preselect the currency from the first location's country until the
+  // provider picks one themselves.
+  const firstCountryCode = locationRows.find((row) => row.country)?.country?.code ?? "";
+  const effectiveCurrency = priceCurrency || defaultCurrencyForCountry(firstCountryCode);
+  const chargesModelsAnswered = chargesModels !== "" && chargesModels !== pricing.noChargeOption;
 
   function markStarted() {
     if (hasStarted.current) return;
@@ -90,6 +107,7 @@ export function ProviderForm() {
     if (!email.trim()) nextErrors.email = "Please enter your email address.";
     else if (!EMAIL_PATTERN.test(email)) nextErrors.email = "Please enter a valid email address.";
     Object.assign(nextErrors, validateStakeholder(stakeholder));
+    if (priceFrom && priceTo && Number(priceTo) < Number(priceFrom)) nextErrors.priceRange = pricing.priceRangeError;
 
     const nextLocationErrors = validateLocationRows(locationRows, {
       locationRequiredError: form.locationRequiredError,
@@ -132,8 +150,19 @@ export function ProviderForm() {
         model_volume: volume,
         model_requirements_next_30_days: requirementsNext30Days,
         urgent_hard_to_fill_value: urgentHardToFillValue,
-        successful_fill_fee_interest: successfulFillFeeInterest,
-        successful_fill_fee_range: successfulFillFeeRange,
+        // Optional pricing research. The old key successful_fill_fee_interest
+        // is kept for continuity with earlier submissions; the £ range
+        // question was retired, so its key is sent empty.
+        successful_fill_fee_interest: feeInterest,
+        successful_fill_fee_range: null,
+        pricing_research_version: PRICING_RESEARCH_VERSION,
+        charges_models: chargesModels,
+        model_price_currency: chargesModelsAnswered ? (effectiveCurrency === "Other" ? priceCurrencyOther.trim().toUpperCase() : effectiveCurrency) : "",
+        model_price_from: chargesModelsAnswered && priceFrom !== "" ? Number(priceFrom) : null,
+        model_price_to: chargesModelsAnswered && priceTo !== "" ? Number(priceTo) : null,
+        model_fee_covers: chargesModelsAnswered ? feeCovers : "",
+        recruitment_fee_structure_preference: feeStructure,
+        urgent_specialist_premium: premium,
         next_training_dates: nextTrainingDates,
         purposes,
         purposes_other: purposesOther,
@@ -345,22 +374,6 @@ export function ProviderForm() {
           onChange={setUrgentHardToFillValue}
         />
 
-        <RadioGroup
-          legend="If LOTACHI recruited a suitable Chi Chi who attended, would you pay a successful-fill fee?"
-          name="successfulFillFeeInterest"
-          options={form.successfulFillFeeInterestOptions}
-          value={successfulFillFeeInterest}
-          onChange={setSuccessfulFillFeeInterest}
-        />
-
-        <RadioGroup
-          legend="For a verified successful attendance, which fee range would feel reasonable? (optional)"
-          name="successfulFillFeeRange"
-          options={form.successfulFillFeeRangeOptions}
-          value={successfulFillFeeRange}
-          onChange={setSuccessfulFillFeeRange}
-        />
-
         {isAcademyType && (
           <Field label={form.nextTrainingDatesLabel} htmlFor="provider-next-training-dates" optional>
             <TextInput
@@ -434,7 +447,123 @@ export function ProviderForm() {
         </Field>
       </FormSection>
 
-      <FormSection step={3} title="Confirm & consent">
+      <FormSection step={3} title={pricing.title} description={pricing.description}>
+        {/* Collapsed by default so registration stays short; opening it
+            keeps every answer optional. */}
+        <details className="group" open={Boolean(errors.priceRange) || undefined}>
+          <summary className="cursor-pointer list-none text-sm font-medium text-accent-dark marker:content-none">
+            <span className="border-b border-accent-dark/40">{pricing.toggleLabel}</span>
+            <span aria-hidden="true" className="ml-1 inline-block transition-transform group-open:rotate-90">
+              →
+            </span>
+          </summary>
+          <div className="mt-6 flex flex-col gap-5">
+            <RadioGroup
+              legend={pricing.chargesModelsLegend}
+              name="chargesModels"
+              options={pricing.chargesModelsOptions}
+              value={chargesModels}
+              onChange={setChargesModels}
+            />
+
+            {chargesModelsAnswered && (
+              <>
+                <fieldset className="flex flex-col">
+                  <legend className="text-sm font-medium text-ink-900">{pricing.priceRangeLegend}</legend>
+                  <p className="mt-1 text-sm text-ink-500">{pricing.priceRangeHint}</p>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                    <Field label={pricing.currencyLabel} htmlFor="provider-price-currency">
+                      <Select
+                        id="provider-price-currency"
+                        name="priceCurrency"
+                        value={effectiveCurrency}
+                        onChange={(e) => setPriceCurrency(e.target.value)}
+                      >
+                        <option value="">Select…</option>
+                        {CURRENCY_OPTIONS.map((code) => (
+                          <option key={code} value={code}>
+                            {currencyLabel(code)}
+                          </option>
+                        ))}
+                        <option value="Other">Other</option>
+                      </Select>
+                      {effectiveCurrency === "Other" && (
+                        <TextInput
+                          className="mt-3"
+                          name="priceCurrencyOther"
+                          maxLength={3}
+                          placeholder="e.g. THB"
+                          aria-label={pricing.currencyOtherLabel}
+                          value={priceCurrencyOther}
+                          onChange={(e) => setPriceCurrencyOther(e.target.value)}
+                        />
+                      )}
+                    </Field>
+                    <Field label={pricing.priceFromLabel} htmlFor="provider-price-from">
+                      <TextInput
+                        id="provider-price-from"
+                        name="priceFrom"
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        step="any"
+                        value={priceFrom}
+                        onChange={(e) => setPriceFrom(e.target.value)}
+                      />
+                    </Field>
+                    <Field label={pricing.priceToLabel} htmlFor="provider-price-to" error={errors.priceRange}>
+                      <TextInput
+                        id="provider-price-to"
+                        name="priceTo"
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        step="any"
+                        value={priceTo}
+                        onChange={(e) => setPriceTo(e.target.value)}
+                      />
+                    </Field>
+                  </div>
+                </fieldset>
+
+                <RadioGroup
+                  legend={pricing.feeCoversLegend}
+                  name="feeCovers"
+                  options={pricing.feeCoversOptions}
+                  value={feeCovers}
+                  onChange={setFeeCovers}
+                />
+              </>
+            )}
+
+            <RadioGroup
+              legend={pricing.feeInterestLegend}
+              name="feeInterest"
+              options={pricing.feeInterestOptions}
+              value={feeInterest}
+              onChange={setFeeInterest}
+            />
+
+            <RadioGroup
+              legend={pricing.feeStructureLegend}
+              name="feeStructure"
+              options={pricing.feeStructureOptions}
+              value={feeStructure}
+              onChange={setFeeStructure}
+            />
+
+            <RadioGroup
+              legend={pricing.premiumLegend}
+              name="premium"
+              options={pricing.premiumOptions}
+              value={premium}
+              onChange={setPremium}
+            />
+          </div>
+        </details>
+      </FormSection>
+
+      <FormSection step={4} title="Confirm & consent">
         <div className="flex flex-col gap-3 border-t border-rule pt-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Founding Provider Pilot</p>
           <Checkbox id="provider-pilot" checked={pilot} onChange={setPilot}>

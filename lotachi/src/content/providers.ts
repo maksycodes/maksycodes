@@ -3,17 +3,22 @@
 export const providersPage = {
   metaTitle: "Become a Founding Provider: Find Models for Your Opportunities",
   metaDescription:
-    "Become a LOTACHI Founding Provider. No subscription: a successful-fill fee applies only after a recruited Chi Chi has attended and you've confirmed it.",
+    "Become a LOTACHI Founding Provider: no set-up or subscription cost in the pilot, and performance-based recruitment fees agreed before we begin sourcing models.",
   eyebrow: "Founding provider pilot",
   headline: "Become a Founding Provider.",
   body: "Chi Chis are LOTACHI members looking for model opportunities. Whether you're a training academy, a salon or clinic, or an independent hairdresser, barber or beauty professional, our pilot runs in and around London, and we welcome interest from providers anywhere as we plan where to expand next. Tell us about yourself and how you recruit today, and we'll be in touch.",
   pilotFocusNote:
     "Our pilot runs in and around London, prioritising hair and aesthetics providers. Working in beauty, nails or SPMU, or outside our pilot area? Register now and we'll reach out as the pilot extends to your category or area.",
   pilotNote: {
-    heading: "Founding Provider Pilot: you pay only when a Chi Chi attends.",
-    body: "No subscription, no set-up cost. Tell us what you need, and we'll recruit and match Chi Chis for you. A successful-fill fee applies only once a recruited Chi Chi has attended and you've confirmed it, set out in a short pilot agreement beforehand, and it may differ for urgent or hard-to-fill requirements.",
+    heading: "Founding Provider Pilot: no set-up or subscription cost.",
+    body: "Tell us what you need, and we'll recruit and match Chi Chis for you. Recruitment fees are performance-based and agreed before we begin sourcing models.",
+    // Founder wording, 17 Dec. Don't commit to a fee structure or rate.
     constraints:
-      "Chi Chis pay you directly for any priced opportunity; LOTACHI doesn't handle payments during the pilot. Pilot places are limited, and platform-wide pricing will be set later, based on what we learn.",
+      "Recruitment fees are agreed before we begin sourcing models. During the pilot, any model treatment fee is paid directly to the provider. Pilot places are limited.",
+    figures: [
+      { value: "£0", caption: "Set-up or subscription (pilot)" },
+      { value: "Performance-based", caption: "Recruitment fees" },
+    ],
     cta: { label: "Join the Founding Provider Pilot", href: "#provider-form" },
   },
   form: {
@@ -58,8 +63,39 @@ export const providersPage = {
       "Somewhat valuable",
       "Not a priority for us",
     ],
-    successfulFillFeeInterestOptions: ["Yes", "Possibly, depends on the fee", "Only for certain requirements", "No"],
-    successfulFillFeeRangeOptions: ["Under £5", "£5–£10", "£10–£20", "£20+", "Depends on the requirement"],
+    // Optional pricing research (founder brief, 17 Dec). Research only:
+    // nothing here is a LOTACHI price, rate or commitment, and the old £ fee
+    // bands were removed so international providers answer in their own
+    // currency and the bands can't read as LOTACHI's price.
+    pricingResearch: {
+      title: "Pricing research",
+      description: "Optional, about a minute. It helps us design fair pricing. Nothing here is binding.",
+      toggleLabel: "Answer a few quick pricing questions",
+      chargesModelsLegend: "Do you normally charge models for their treatment?",
+      chargesModelsOptions: ["Always", "Sometimes, depending on the treatment", "No, it's free for models"],
+      noChargeOption: "No, it's free for models",
+      priceRangeLegend: "Typical model treatment price",
+      priceRangeHint: "Roughly what a model pays you per treatment, in your local currency.",
+      currencyLabel: "Currency",
+      currencyOtherLabel: "Currency code",
+      priceFromLabel: "From",
+      priceToLabel: "To",
+      priceRangeError: "The \"to\" price should be the same as or higher than the \"from\" price.",
+      feeCoversLegend: "What do those fees mainly cover?",
+      feeCoversOptions: ["Materials and products only", "Materials plus some income", "Mainly a source of income", "Not sure"],
+      feeInterestLegend: "Would you consider paying a recruitment fee when LOTACHI finds you a suitable model?",
+      feeInterestOptions: ["Yes", "Possibly, depends on the fee", "Only for certain requirements", "No"],
+      feeStructureLegend: "If you paid a recruitment fee, which arrangement would suit you best?",
+      feeStructureOptions: [
+        "A fixed fee per model",
+        "A percentage of the model treatment fee",
+        "A mix of both",
+        "No preference",
+        "Not sure yet",
+      ],
+      premiumLegend: "Would you pay more for urgent or specialist recruitment?",
+      premiumOptions: ["Yes, for urgent requests", "Yes, for specialist or hard-to-find models", "Yes, for both", "No", "It depends"],
+    },
     purposeOptions: [
       "Training",
       "Assessment",

@@ -87,7 +87,7 @@ export default function StandardsPage() {
           </div>
         </Section>
 
-        {/* 2. If a provider falls short (policy text is a TODO for the founder) */}
+        {/* 2. If a provider falls short: reporting and escalation, in order */}
         <Section ariaLabel={fallsShort.heading} spacing="compact" className="pt-0 sm:pt-0">
           <div className="grid gap-6 border-t border-rule pt-6 lg:grid-cols-12 lg:gap-10">
             <h2 className="font-serif text-[1.75rem] font-medium leading-tight text-ink-900 sm:text-[2rem] lg:col-span-3">
@@ -95,6 +95,20 @@ export default function StandardsPage() {
             </h2>
             <div className="max-w-2xl lg:col-span-9">
               <p className="text-ink-600">{fallsShort.body}</p>
+              <ol className="mt-6 flex flex-col gap-5">
+                {fallsShort.steps.map((step, index) => (
+                  <li key={step.heading} className="grid grid-cols-[2.5rem_1fr] gap-x-3 border-t border-rule pt-4">
+                    <span aria-hidden="true" className="font-serif text-2xl italic leading-none text-accent">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-serif text-xl font-medium text-ink-900">{step.heading}</h3>
+                      <p className="mt-1 text-ink-600">{step.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-6 border-l-2 border-accent pl-4 text-sm text-ink-600">{fallsShort.clinicalNote}</p>
               <Link
                 href={fallsShort.link.href}
                 className="group mt-4 inline-flex items-center text-sm font-medium text-ink-900 underline underline-offset-4"

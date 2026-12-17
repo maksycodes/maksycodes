@@ -179,10 +179,14 @@ Roadmap items shown publicly as "not live yet" (`/how-it-works` "What's next" an
 ## 5. Commercial model
 
 **[Confirmed]**
-- **Providers pay only on a successful fill.** There's no subscription and no set-up fee. The fee
-  applies only once a LOTACHI-recruited Chi Chi has attended and the provider has confirmed it.
-  Shipped copy: "You pay only when a Chi Chi attends." with "£0 subscription or set-up" and "Per fill,
-  only after confirmed attendance".
+- **Founding-provider pilot: no set-up or subscription cost.** Recruitment fees are
+  performance-based and agreed before LOTACHI begins sourcing models (D-28 item 1, which supersedes
+  the earlier "per fill, only after confirmed attendance" wording).
+  - Shipped copy: "No set-up cost for founding providers." with "£0, set-up or subscription in the
+    founding-provider pilot" and "Performance-based, recruitment fees".
+  - The body reads: "Recruitment fees are agreed before we begin sourcing models. During the pilot,
+    any model treatment fee is paid directly to the provider."
+  - Never publish a commission rate or a permanent pricing structure.
 - Founding Provider Pilot commercial terms are set in a separate written pilot agreement before
   LOTACHI recruits for any requirement (`legal.ts`, Provider Terms). The website terms create no fee
   obligation.
@@ -190,8 +194,9 @@ Roadmap items shown publicly as "not live yet" (`/how-it-works` "What's next" an
 
 **[Open]**
 - The fee amount, and pricing after the pilot. Internal hypotheses exist in the business plan. They
-  **must never be published**, on the site or in this repo. (The provider form asks providers which
-  fee range they'd accept. That's a research question, not a price.)
+  **must never be published**, on the site or in this repo. (The provider form's optional "Pricing research"
+  step asks about the provider's *own* model prices, in local currency, and their fee-structure
+  preferences. It's research, not a LOTACHI price.)
 - Pricing for brands.
 - **[Hypothesis, plan v3.2]** The provider fee structure:
   - a **fixed recruitment fee**
@@ -204,8 +209,7 @@ Roadmap items shown publicly as "not live yet" (`/how-it-works` "What's next" an
   sourcing models."
   - Never commit to a fee structure, and never claim LOTACHI won't take a commission.
   - The FAQ was reworded on 17 Dec.
-  - Whether to keep "Per fill, only after confirmed attendance" on the provider pages is open
-    (`DECISIONS.md` Part C #29).
+  - The provider pages moved to "Performance-based recruitment fees" (D-28; Part C #29 closed).
 - Whether LOTACHI will ever take consumer payments, and what that means for regulation (client money,
   FCA, PCI). See `HANDOVER.md` §6.
 - Willingness to pay for Pro.

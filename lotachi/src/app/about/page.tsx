@@ -193,7 +193,7 @@ export default function AboutPage() {
           heading={aboutPage.closing.tagline}
           body={`${aboutPage.closing.body} ${aboutPage.closing.welcome}`}
           emailSource="about_closing_band"
-          photo={aboutPage.rediscovering.photo}
+          photo={aboutPage.closing.photo}
         >
           <p className="mt-4 text-sm italic text-paper/90">{aboutPage.closing.signoff}</p>
           <div className="mt-5 flex flex-wrap gap-3">

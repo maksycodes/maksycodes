@@ -42,7 +42,7 @@ export default function BrandsPage() {
           <PhotoBreak
             ariaLabel="Brand training in practice"
             images={[
-              { src: "/brands/hero.jpg", alt: "A makeup artist demonstrating a lip-color application on a model during a product workshop" },
+              { src: "/home/opportunity-biab.jpg", alt: "A nail technician applying BIAB gel polish to a client's nails" },
               { src: "/home/opportunity-balayage.jpg", alt: "A supervised balayage training session" },
               { src: "/home/opportunity-independent-hairdresser.jpg", alt: "An independent hairdresser working with a client" },
             ]}

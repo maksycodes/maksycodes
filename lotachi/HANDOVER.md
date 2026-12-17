@@ -35,8 +35,15 @@ the business is in `BUSINESS_CONTEXT.md`.
   `docs/strategy-gap-analysis-2026-12.md`. The founder decided conflicts A–H the same day
   (`DECISIONS.md` D-27).
   - **On the branch:** P0 items 1–4 plus the copy for A, B, C (partly) and G (see item 13 below).
-  - **Awaiting review:** the data-architecture proposal, `docs/data-architecture-proposal.md`. Build
-    nothing from it until the founder approves.
+  - **Data architecture (D-28).** The founder approved the direction in principle on 17 Dec, with
+    nine requirements.
+    - Proposal **v2** answers them: `docs/data-architecture-proposal.md` (ERDs, table catalogue,
+      access model, environments, migration and phases), plus `docs/data-architecture/phase1-schema.sql`.
+    - The SQL was checked against an in-memory Postgres (PGlite): it applies cleanly, and a smoke
+      test confirmed case-insensitive email uniqueness, one person in several organisations, several
+      contacts per organisation, latest-consent-wins and the price-range check.
+    - **Awaiting review before the Phase 1 build.** No database exists yet. Build nothing, run no
+      import and make no production change until the founder approves.
   - **Not started:** the remaining P1 items.
 - **Preview:** https://lotachi-git-editorial-art-direction-maksycodes-projects.vercel.app
 - **Before PR #28 can merge:** the founder wants the **full registration journey tested** (sign-up
@@ -57,7 +64,7 @@ the business is in `BUSINESS_CONTEXT.md`.
    sign-up (`06675c5`).
 7. **`/for-providers` rebuilt below the hero** (`a073764`, spacing in `dfcdb8c`):
    - Sticky image with four numbered benefits.
-   - Black-cherry pricing band (£0 / Per fill).
+   - Black-cherry pricing band (£0 / Performance-based since D-28; the figures stack on mobile).
    - Four "Who it's for" tiles.
    - Compact "Coming later".
    - Berry closing band with the quote.
@@ -72,7 +79,8 @@ the business is in `BUSINESS_CONTEXT.md`.
    `/standards`.
 10. **`/standards` rebuilt below the hero** (`f29433a`):
     - The eight commitments grouped into four moments, numbered 01–08 (DOM and visual order match).
-    - An "If a provider falls short" section with a **founder TODO placeholder** (bug 13).
+    - An "If a provider falls short" section. Since D-28 it has a five-step escalation process plus a
+      clinical-limits note (bug 13).
     - The three-photo row removed.
     - The "Still a draft" band left-aligned, wording unchanged (legal qualifier).
     - The newsletter band replaced by two closing link blocks (to `/models` and `/providers`).
@@ -91,6 +99,37 @@ the business is in `BUSINESS_CONTEXT.md`.
     - The subscribe-success and share text treat 1,000 as a demand signal.
     - The brand form's outside-UK message says "international partner interest".
     - The example cards' "What to expect" list now shows Purpose and Requirements.
+
+14. **D-28 items applied (17 Dec, late):**
+    - **Provider pricing copy.** On `/for-providers`, `/providers` (FactsStrip, pilot note and meta),
+      the heading is now "No set-up cost for founding providers." The figures are "£0, set-up or
+      subscription in the founding-provider pilot" and "Performance-based, recruitment fees". The
+      body is the founder's wording.
+    - **Provider form.** The two £ fee-band questions are replaced by an optional step 3, "Pricing
+      research", collapsed in a `<details>`. It asks:
+      - whether they charge models
+      - their price range in a local currency (defaulted from the first location's country by
+        `src/lib/currency.ts`; 27 currencies plus Other)
+      - what the fees cover
+      - their interest in a recruitment fee
+      - fixed, percentage or hybrid preference
+      - urgent or specialist premium
+
+      Price and currency appear only if they charge models. "To" must be at least "From".
+      - Payload keys: `pricing_research_version`, `charges_models`, `model_price_currency`,
+        `model_price_from`, `model_price_to`, `model_fee_covers`, `successful_fill_fee_interest`,
+        `recruitment_fee_structure_preference`, `urgent_specialist_premium`.
+      - `successful_fill_fee_range` is sent as null.
+    - **`/standards` "If a provider falls short".** Five steps: you tell us → we review it → we ask
+      for it to be put right → we restrict their opportunities → we suspend them. A bordered note
+      says LOTACHI doesn't investigate clinical negligence or guarantee outcomes, and points to 999 or
+      NHS 111 and the provider's professional or regulatory body. **Solicitor review is needed**
+      (the page sits under the "Still a draft" band).
+    - **Repeated photos removed.**
+      - `/about`: the closing band now uses the founder's own `about/founder-story.jpg` instead of
+        repeating `rediscovering.jpg`.
+      - `/brands`: the photo row uses `home/opportunity-biab.jpg` instead of repeating `hero.jpg`.
+      - A scan of 12 routes at 390 and 1440 found no visible repeated image.
 
 ### Last verification results (17 Dec)
 
@@ -182,8 +221,7 @@ the business is in `BUSINESS_CONTEXT.md`.
 2. **`/brands` CTA. FIXED on the branch (17 Dec).** `BrandForm` is rendered at `#brand-form`.
    **Not yet verified:** a real test submission reaching Formspree on the preview (the sandbox can't
    reach the preview). The founder should send one.
-   - `/brands/hero.jpg` still appears twice on the page (hero and photo row). It was three times
-     before. Fix it in the P1 `/brands` rebuild.
+   - ~~`/brands/hero.jpg` appeared twice.~~ **FIXED** (D-28 item 8).
 3. **Hero inset photo conflict.** The founder asked for "the small picture on the hero pic" to be
    removed (15 Dec). It was restored ten minutes later and is still live. It also breaks the
    no-shadow rule. Ask the founder (`DECISIONS.md` Part C #17).
@@ -212,22 +250,22 @@ the business is in `BUSINESS_CONTEXT.md`.
     - `PRODUCT.md` has the old palette and London-only scope.
     - `.env.example` says there's no cookie banner and lacks the brand form ID.
     - Update them, or leave them and rely on the five handover files.
-13. **`/standards` placeholder: founder to write.** The "If a provider falls short" paragraph is
-    a visible `[TODO: …]` placeholder (`src/content/standards.ts`, `fallsShort.body`). The
-    founder writes the real policy. Don't invent it. **It must be replaced before PR #28 goes live.**
+13. ~~**`/standards` placeholder.**~~ **FIXED (D-28 item 7).** The escalation process the founder
+    specified replaces the TODO (`src/content/standards.ts`, `fallsShort`). The founder and a solicitor
+    should still review the exact wording before PR #28 goes live.
 
 **Copy that conflicts with Business Plan v3.2 or the 17 Dec directions** (found in the strategy
 review; each fix awaits approval):
 
 14. ~~Comparison "normal prices" on illustrative cards.~~ **FIXED** (all `comparablePrice` values are
     now null).
-15. ~~FAQ "doesn't take a cut".~~ **FIXED** (D-27 E wording). **Open:** the provider pages still say
-    "Per fill, only after confirmed attendance" (Part C #29).
+15. ~~FAQ "doesn't take a cut".~~ **FIXED** (D-27 E wording). ~~Provider pages "Per fill".~~
+    **FIXED** (D-28 item 1).
 16. ~~The "we launch at 1,000" copy.~~ **FIXED** (D-27 B).
 17. ~~Narrow hero and share positioning.~~ **FIXED** (D-27 A). Meta descriptions and the FAQ
     "What is LOTACHI?" answer haven't been reviewed yet (P1, item 1).
-18. **Fee-range question** on the provider form: its £ bands may read as LOTACHI's price
-    (Part C #24).
+18. ~~**Fee-range question** £ bands.~~ **FIXED** (D-28 item 2): replaced by optional pricing
+    research in local currency.
 19. **Provider types** on the provider form lack manufacturers and distributors. Those currently go
     through the (unrendered) brand form.
 20. **The five pillars aren't named anywhere on the site** (P1, item 4).
@@ -319,8 +357,8 @@ submissions are stored". The founder must choose between:
   pilot."; required privacy; optional updates.
 - **Button:** "Apply for a pilot place", with "About a minute. Nothing is binding until you sign a
   pilot agreement."
-- **Above the form:** the two figures (£0 | subscription or set-up cost; Per fill | only after
-  confirmed attendance) instead of the long paragraph.
+- **Above the form:** the two figures instead of the long paragraph. Since D-28 they're "£0 |
+  set-up or subscription (pilot)" and "Performance-based | recruitment fees".
 - **Stop asking** "Your role", "Are you responsible for approving new partnerships?" and the
   recruitment-description box. Keep those backend fields.
 
@@ -393,15 +431,15 @@ Full lists are in `docs/legal-readiness-checklists.md`. These need a UK solicito
 
 ## 7. Suggested next steps (in order)
 
-**Current status (17 Dec, end of day):** A–H are decided (D-27). P0 items 1–4 are on the branch.
-The data-architecture proposal is awaiting the founder's review.
+**Current status (17 Dec, end of day):** A–H are decided (D-27). The data architecture is approved in
+principle (D-28). Its items 1, 2, 7 and 8 are on the branch. Proposal v2 awaits review before the
+Phase 1 build.
 
-1. **Get the founder's review and decisions** on:
-   - `docs/data-architecture-proposal.md` (§9 lists the decisions needed)
-   - the provider pricing wording (Part C #29)
-   - the fee-range question (Part C #24)
+1. **Get the founder's review** of:
+   - proposal v2: the ERDs (§3), schema (§4 and `docs/data-architecture/phase1-schema.sql`), access
+     model (§7), environments (§8), migration (§9), phases (§10) and the decisions list (§11)
+   - the escalation wording on `/standards`, also for the solicitor
    - the hero inset (bug 3)
-   - the "falls short" policy text (bug 13)
 2. **Founder test:** send one brand enquiry on the preview and confirm it arrives in Formspree.
 3. **Small safe fixes:** add `/us` to the sitemap; correct the `audience-chi-chis.jpg` dimensions;
    add the missing names to `.env.example`.
@@ -414,8 +452,12 @@ The data-architecture proposal is awaiting the founder's review.
    - the five-pillar roadmap block
    - the International Partner Interest route and form field on `/providers`
    - provider-type options that include manufacturers, distributors and educators (D-27 F)
-6. **P2:** once the data-architecture proposal is approved, build Phases 1 and 3 on the preview, with
-   Request B as the screen spec. Tier 3 waits for a solicitor review, a DPIA and ICO registration.
+6. **Phase 1 backend**, once the founder approves v2: the minimum backend for early access and the
+   concierge pilot, built on the preview only behind the `REGISTRATION_BACKEND` flag, with Request B
+   as the screen spec.
+   - No production database, no Formspree import and no production deploy without explicit approval.
+   - Phase 2 (pilot operations) and Phase 3 (accounts, billing, Audiences) follow the proposal §10.
+   - Audiences also waits for a solicitor review, a DPIA and ICO registration.
 7. **Optional, ask first:** compact spacing on the other inner pages, and design-drift cleanup.
 
 **Every strategy change must keep to:** no new commercial commitments, no prices, projections or

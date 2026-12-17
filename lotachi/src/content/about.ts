@@ -141,6 +141,15 @@ export const aboutPage = {
     tagline: "Discover model opportunities. Find your next one. Save on beauty.",
     welcome: "Welcome to LOTACHI.",
     signoff: "Amaka Ananti, Founder, LOTACHI",
+    // The founder's own portrait, beside the founder's sign-off. Previously this band
+    // reused the "rediscovering" photo from earlier on the page (17 Dec:
+    // remove repeated photography).
+    photo: {
+      src: "/about/founder-story.jpg",
+      alt: "Amaka Ananti, founder of LOTACHI, standing beside a display of pink blossom",
+      width: 952,
+      height: 1188,
+    },
   },
   cta: {
     model: { label: "Join Early Access", href: "/models" },

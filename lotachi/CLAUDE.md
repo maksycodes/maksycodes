@@ -10,8 +10,10 @@ Read this first in every session. Then read, in order:
    against Business Plan v3.2 and the founder's 17 Dec directions (D-26). Its P0–P3 plan **awaits the
    founder's approval**, so don't implement any of it unasked. The founder's answers are
    `DECISIONS.md` D-27.
-6. `docs/data-architecture-proposal.md`: before any storage, form-backend or profile work. It's
-   **awaiting review**, so don't build it unasked.
+6. `docs/data-architecture-proposal.md` (v2) and `docs/data-architecture/phase1-schema.sql`: before
+   any storage, form-backend or profile work. The direction is approved in principle (`DECISIONS.md`
+   D-28), but the v2 detail is **awaiting review**. Don't build the backend, run an import or touch
+   production until the founder approves.
 
 Older background documents also exist: `PRODUCT.md`, `README.md`, `docs/legal-readiness-checklists.md` and `docs/media-consent-standard.md`. They are useful, but parts are **out of date**. For example, README still describes the Inter font, "no photography" and no cookie banner, and PRODUCT.md describes the old espresso/terracotta palette. Where they conflict with the five files above, the five files win.
 

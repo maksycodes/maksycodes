@@ -68,10 +68,36 @@ export const standardsPage = {
   ],
   fallsShort: {
     heading: "If a provider falls short",
-    // TODO(founder): replace this placeholder with the real policy: how a
-    // Chi Chi reports a provider who doesn't meet the standard, and what
-    // LOTACHI does next. Don't invent it.
-    body: "[TODO: what LOTACHI does when a provider doesn't meet the standard, e.g. how to report it and what happens next.]",
+    // Reporting and escalation process requested by the founder (17 Dec):
+    // review, corrective action, restricted listings, suspension. Proportionate
+    // steps, not a promise that every step happens every time. Never imply
+    // LOTACHI investigates clinical negligence or guarantees outcomes. Still
+    // covered by the "Still a draft" legal qualifier below.
+    body: "Tell us if a provider doesn't meet the standard. What we do next depends on what we find.",
+    steps: [
+      {
+        heading: "You tell us",
+        body: "Use the contact form and say what happened, when, and with which provider. You don't need proof to raise a concern.",
+      },
+      {
+        heading: "We review it",
+        body: "We look at what you've told us, ask the provider for their account and check it against the standard. We'll tell you what happens next.",
+      },
+      {
+        heading: "We ask for it to be put right",
+        body: "If the provider fell short, we ask them to correct it, for example clearer pricing, disclosure or consent, and check that they have.",
+      },
+      {
+        heading: "We restrict their opportunities",
+        body: "For a serious or repeated concern, we can pause or remove a provider's opportunities on LOTACHI while it's resolved.",
+      },
+      {
+        heading: "We suspend them",
+        body: "If a provider can't or won't meet the standard, we can suspend them from LOTACHI.",
+      },
+    ],
+    clinicalNote:
+      "LOTACHI doesn't investigate clinical negligence or guarantee clinical outcomes. If you're hurt or unwell after a treatment, get medical help first (999 in an emergency, or NHS 111 in the UK) and tell the provider. Clinical complaints can also go to the provider's professional or regulatory body. We'd still like to hear from you.",
     link: { label: "Raise a concern", href: "/contact#feedback" },
   },
   // Legal qualifier: keep this wording unchanged.
