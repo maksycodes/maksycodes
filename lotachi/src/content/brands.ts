@@ -4,11 +4,11 @@ export const brandsPage = {
   eyebrow: "Professional brand partnerships",
   heading: "Models for your product training, found for you.",
   intro:
-    "LOTACHI is building model recruitment for beauty brands running practitioner education, product demos and workshops. Early-stage, not live yet — and we never name a brand without their permission.",
+    "LOTACHI helps beauty brands find models for practitioner education, product demos and workshops. We're early-stage and not live yet — and we never name a brand without their permission.",
   sections: [
     {
       heading: "Training model recruitment",
-      body: "Suitable models for product-specific training, so your trainers can spend their time teaching.",
+      body: "The right models for product-specific training, so your trainers can focus on teaching.",
     },
     {
       heading: "Workshop and event support",
@@ -20,27 +20,27 @@ export const brandsPage = {
     },
     {
       heading: "Multi-location recruitment",
-      body: "Recruiting across more than one training location, as your programme reaches more cities.",
+      body: "Recruiting across every city your programme reaches, not just one location.",
     },
     {
       heading: "Practitioner network support",
-      body: "Helping practitioners who've completed your training keep access to suitable models afterwards.",
+      body: "Helping practitioners keep access to suitable models after they finish your training.",
     },
   ],
   builtAround: {
     heading: "It fits how you already train",
-    body: "LOTACHI sits alongside the recruitment, booking and training processes you already run. All we're asking is that you try the recruiting. There's no new software to adopt.",
+    body: "LOTACHI sits alongside the recruitment, booking and training processes you already run — just give the recruiting a try. No new software to adopt.",
   },
   pilot: {
     heading: "Explore a pilot partnership",
-    body: "LOTACHI's partnership pilot is starting in and around London and Essex, with conversations welcome from anywhere in the world. If you run practical training, demonstrations or workshops, we'd like to hear from your team.",
+    body: "Our partnership pilot is starting in and around London and Essex — though we're happy to talk to teams anywhere. If you run practical training, demonstrations or workshops, we'd like to hear from you.",
     cta: { label: "Discuss a partnership", href: "#brand-form" },
   },
   disclaimer:
     "LOTACHI does not deliver treatments, prescribe medicines or assess clinical suitability. Providers and brands remain responsible for their own clinical assessment, consent, supervision and regulatory compliance.",
   formHeading: "Brand Partnership Enquiry",
   formIntro:
-    "Tell us about your organisation and we'll be in touch. These are interests to explore, not services we're confirming we can deliver.",
+    "Tell us about your organisation and we'll be in touch. This is about exploring interest, not confirming services we can deliver.",
   form: {
     organisationTypeOptions: ["Manufacturer", "Distributor", "Professional brand", "Other"],
     organisationTypeRequiredError: "Please select your organisation type.",

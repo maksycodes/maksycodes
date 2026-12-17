@@ -4,7 +4,7 @@ export const howItWorksPage = {
   eyebrow: "How It Works",
   heading: "From finding a session to aftercare.",
   intro:
-    "From finding an opportunity to leaving with clear aftercare, openly and without guesswork. Below: what's true today, and what we're building toward.",
+    "Here's what's true today, and what we're building toward — from finding an opportunity to leaving with clear aftercare.",
 
   // The page's status key: a compact three-way legend (not a fourth
   // "intended experience" card — that's the page's overarching narrative,
@@ -33,7 +33,7 @@ export const howItWorksPage = {
         "Browse opportunities filtered to your category, location, availability and preferences — free and discounted, training, demonstrations and portfolio work included.",
       todayHeading: "How this works today",
       todayBody:
-        "You tell us your category, location, availability and preferences; providers tell us what they need. During the pilot we match the two manually, not yet automated.",
+        "You tell us your category, location, availability and preferences; providers tell us what they need. We match manually during the pilot — not automated yet.",
       plannedNote: "",
     },
     {
@@ -45,7 +45,7 @@ export const howItWorksPage = {
         "You'll be told clearly what's being asked for a potential match. Where clinical judgement applies, the provider — never LOTACHI, never from appearance or photos — confirms suitability directly.",
       todayHeading: "How this works today",
       todayBody:
-        "LOTACHI surfaces potentially suitable people from what you and the provider told us — manual and case-by-case during the pilot. The provider always confirms suitability directly; that decision is never LOTACHI's.",
+        "LOTACHI surfaces people who might be a fit from what you and the provider told us — manual and case-by-case for now. The provider always confirms suitability directly; that call is never LOTACHI's.",
       plannedNote: "",
     },
     {
@@ -57,7 +57,7 @@ export const howItWorksPage = {
         "Once matched, pricing is confirmed upfront. Any cost goes straight to the provider — LOTACHI never takes payment for opportunities.",
       todayHeading: "How this works today",
       todayBody:
-        "In-platform booking is planned for later. For now, LOTACHI introduces you and the provider, who confirms directly with you, and payment goes straight to them.",
+        "In-platform booking is coming later. For now, LOTACHI makes the introduction; the provider confirms directly with you, and payment goes straight to them.",
       plannedNote: "Planned: structured booking and confirmation inside LOTACHI itself.",
     },
     {
@@ -80,7 +80,7 @@ export const howItWorksPage = {
         "Leave with clear aftercare, a way to reach your provider if a concern comes up, and a record of what you booked.",
       todayHeading: "How this works today",
       todayBody:
-        "Planned, not live today: providers will attach their own written aftercare and contact details to each completed booking — their responsibility, never LOTACHI's.",
+        "Not live yet: providers will attach their own written aftercare and contact details to every completed booking — their responsibility, not LOTACHI's.",
       plannedNote: "Planned: aftercare on every booking, plus reminders, favourite providers and reviews — see what's next below.",
     },
   ],
@@ -90,22 +90,22 @@ export const howItWorksPage = {
   whatsNext: {
     eyebrow: "Looking ahead",
     heading: "What's next for LOTACHI",
-    intro: "Things we're planning. None of them are available yet — what we build next depends on what the pilot teaches us.",
+    intro: "What we're planning next. None of it's live yet — what we build depends on what the pilot teaches us.",
     items: [
       {
         icon: "bell",
         title: "Personalised opportunity alerts",
-        body: "Hear about matching opportunities as soon as they come up.",
+        body: "Hear about matches as soon as they come up.",
       },
       {
         icon: "pin",
         title: "Location-based discovery",
-        body: "Find opportunities near you, wherever you are.",
+        body: "Find what's near you, wherever you are.",
       },
       {
         icon: "bookmark",
         title: "Treatment wishlists",
-        body: "Save treatments you're interested in for later.",
+        body: "Save ones you're curious about for later.",
       },
       {
         icon: "clock",
@@ -115,7 +115,7 @@ export const howItWorksPage = {
       {
         icon: "heart",
         title: "Favourite providers",
-        body: "Keep track of providers you've had a good experience with.",
+        body: "Keep track of providers you've liked.",
       },
       {
         icon: "list",
@@ -130,7 +130,7 @@ export const howItWorksPage = {
       {
         icon: "clipboard",
         title: "Aftercare, attached to every booking",
-        body: "Clear aftercare and a way to reach your provider, attached to every booking.",
+        body: "Clear aftercare and a way to reach your provider, every time.",
       },
       {
         icon: "star",

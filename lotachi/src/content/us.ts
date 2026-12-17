@@ -12,17 +12,17 @@ export const usPage = {
   eyebrow: "United States",
   heading: "Bringing LOTACHI to the US starts with a conversation.",
   intro:
-    "LOTACHI's first pilot is in and around London. We're now exploring whether — and where — that same idea fits the US: people finding free or discounted hair, beauty and aesthetics model opportunities, and the cosmetology schools, student salons and med spas that need reliable people to practice on. Nothing is live here yet, and early access is open from anywhere in the US today.",
+    "LOTACHI's first pilot is in and around London. We're exploring whether that same idea works in the US too — people finding free or discounted hair, beauty and aesthetics model opportunities, and the cosmetology schools, student salons and med spas who need reliable people to practice on. Nothing's live here yet, but early access is open from anywhere in the US today.",
 
   consumer: {
-    heading: "Looking for free or discounted model opportunities?",
-    body: "Early access is already open to Chi Chis anywhere in the US. Tell us your state, city and ZIP code, what you're interested in, and how you'd like to be contacted — we'll use it to understand US demand and reach out as opportunities take shape near you.",
+    heading: "Want free or discounted model opportunities?",
+    body: "Early access is already open to Chi Chis anywhere in the US. Tell us your state, city and ZIP, what you're interested in, and how to reach you — it helps us gauge US demand and get in touch as opportunities come up near you.",
     cta: { label: "Join early access", href: "/models" },
   },
 
   business: {
     heading: "Cosmetology schools, student salons and med spas",
-    body: "If you run practical training, assessments or portfolio work — a cosmetology school, an esthetics program, a student salon, or a med spa working with newly licensed estheticians and injectors — we'd like to understand how you recruit models today, and what gets in the way.",
+    body: "Run practical training, assessments or portfolio work — a cosmetology school, an esthetics program, a student salon, or a med spa working with newly licensed estheticians and injectors? We'd like to understand how you recruit models today, and what gets in the way.",
     cta: { label: "Register your interest", href: "/providers" },
   },
 
@@ -30,11 +30,11 @@ export const usPage = {
     eyebrow: "Where this stands",
     heading: "A discovery phase, not a launch date",
     body: [
-      "We're running a small discovery effort with American cosmetology schools and training providers alongside the London pilot — comparing recruitment problems, willingness to pay, and consumer demand, before committing to US operations.",
-      "That means: no US pilot city or launch date yet, no US-specific pricing confirmed, and no promise of when (or whether) a dedicated US rollout follows. What we do have is a working early-access form, open to the whole US today, which feeds directly into that decision.",
+      "Alongside the London pilot, we're running a small discovery effort with American cosmetology schools and training providers — comparing recruitment problems, willingness to pay and consumer demand before committing to US operations.",
+      "That means no US pilot city or launch date yet, no US-specific pricing confirmed, and no promise of when — or whether — a dedicated US rollout follows. What we do have is a working early-access form, open to the whole US today, feeding directly into that decision.",
     ],
   },
 
   disclaimer:
-    "LOTACHI does not deliver treatments, prescribe medicines or assess clinical suitability. Registering your interest doesn't commit you to anything, and doesn't yet unlock a localized US form — today's form uses the same country/city fields as the rest of the site.",
+    "LOTACHI doesn't deliver treatments, prescribe medicines or assess clinical suitability. Registering your interest doesn't commit you to anything, and doesn't yet unlock a localized US form — today's form just uses the same country/city fields as the rest of the site.",
 };

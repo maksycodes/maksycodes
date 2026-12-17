@@ -4,11 +4,11 @@ export const standardsPage = {
   eyebrow: "Our standards",
   heading: "The LOTACHI Model Care Standard",
   intro:
-    "Before anyone books through LOTACHI, we want them to know what to expect. So we wrote down what we ask of every provider. These are expectations we set ourselves. It isn't a certification, and we're still reviewing it as the pilot runs.",
+    "Before anyone takes part through LOTACHI, we want them to know what to expect. So we wrote down what we ask of every provider. These are expectations we set ourselves. It isn't a certification, and we're still reviewing it as the pilot runs.",
   principles: [
     {
       heading: "Transparent pricing",
-      body: "Every cost, add-ons included, is listed before you book. Nothing gets added halfway through.",
+      body: "Every cost, add-ons included, is listed upfront. Nothing gets added halfway through.",
     },
     {
       heading: "Clear disclosure",
@@ -16,7 +16,7 @@ export const standardsPage = {
     },
     {
       heading: "Credentials and insurance",
-      body: "Providers self-attest to having the qualifications, supervision and insurance appropriate to what they offer.",
+      body: "Providers self-attest to having the qualifications, supervision and insurance for what they offer.",
     },
     {
       heading: "Informed, separate consent",
@@ -41,7 +41,7 @@ export const standardsPage = {
   ],
   status: {
     heading: "Still a draft, and we'll say so",
-    body: "The Model Care Standard is a written set of expectations, not yet through full legal review, and we can't yet independently verify every provider meets every point. Our Safety & Marketplace Disclaimer sets out how responsibility works while LOTACHI is pre-launch.",
+    body: "The Model Care Standard is a written set of expectations. It hasn't been through full legal review, and we can't yet independently verify that every provider meets every point. Our Safety & Marketplace Disclaimer sets out how responsibility works while LOTACHI is pre-launch.",
     cta: { label: "Read the Marketplace Disclaimer", href: "/safety" },
   },
 };
