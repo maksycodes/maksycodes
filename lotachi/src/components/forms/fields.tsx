@@ -20,11 +20,9 @@ export function FormSection({
   return (
     <div className="flex flex-col gap-5 border-t border-ink-100 pt-6 first:border-t-0 first:pt-0">
       <div>
-        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-400">
-          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink-900 text-[10px] text-paper">
-            {step}
-          </span>
-          {title}
+        <p className="flex items-baseline gap-2">
+          <span className="font-serif text-base italic text-accent">{String(step).padStart(2, "0")}</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-ink-400">{title}</span>
         </p>
         {description && <p className="mt-2 text-sm text-ink-500">{description}</p>}
       </div>

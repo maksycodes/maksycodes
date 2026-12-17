@@ -435,7 +435,7 @@ export function ProviderForm() {
       </FormSection>
 
       <FormSection step={3} title="Confirm & consent">
-        <div className="flex flex-col gap-3 rounded-lg bg-paper-muted p-4">
+        <div className="flex flex-col gap-3 border-t border-rule pt-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Founding Provider Pilot</p>
           <Checkbox id="provider-pilot" checked={pilot} onChange={setPilot}>
             {form.pilotLabel}
