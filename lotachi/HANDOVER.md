@@ -121,12 +121,14 @@ the business is in `BUSINESS_CONTEXT.md`.
 
 ## 4. Known bugs and loose ends
 
-1. **Security: hardcoded reset token.**
-   - `src/app/api/signup-count/route.ts` (around line 70) has a hardcoded `RESET_TOKEN` and a
-     `DELETE` handler gated by it. Anyone holding the token can reset the counter.
-   - **The repo is public, so treat the token as already exposed.**
-   - Fix: remove the `DELETE` handler (or move the token to an env var and rotate it), and if needed
-     reset the Blob value by hand.
+1. **Security: hardcoded reset token. Fixed on this branch, still live in production.**
+   - The `DELETE` handler in `src/app/api/signup-count/route.ts` let anyone holding a hardcoded
+     token reset the counter. The repo is public, so the token was exposed.
+   - Removed on `editorial-art-direction` (17 Dec). `DELETE` now returns 405.
+   - **`main` (production) still has the handler** until PR #28 merges or a one-line hotfix lands on
+     `main`. The founder decides which.
+   - The token stays in git history. That's harmless once the handler is gone everywhere.
+   - If the live count looks wrong, reset the Blob value by hand in the Vercel dashboard.
    - Never copy the token's value anywhere.
 2. **`/brands` CTA is a dead anchor.**
    - "Discuss a partnership" points to `#brand-form`, and `/providers` links to `/brands#brand-form`.
@@ -327,8 +329,8 @@ Full lists are in `docs/legal-readiness-checklists.md`. These need a UK solicito
    - the hero inset (bug 3)
    - the Model Care Standard line (bug 4)
    - the "model opportunities" terminology (P-07)
-2. **Fix the reset-token endpoint** (bug 1). This is a security fix and needs no copy decision.
-   Confirm with the founder before pushing, because it changes an API.
+2. **Get the reset-endpoint fix to production** (bug 1). It's done on the branch, but `main` is
+   still exposed until PR #28 merges or a hotfix lands. The founder decides which.
 3. **Small safe fixes:** add `/us` to the sitemap; correct the `audience-chi-chis.jpg` dimensions;
    add the missing names to `.env.example`.
 4. **Test the full registration journey** on the preview (Chi Chi and provider forms, through to
