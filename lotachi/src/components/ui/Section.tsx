@@ -15,7 +15,7 @@ export function Section({
   containerClassName?: string;
   children: ReactNode;
   ariaLabel?: string;
-  // Set on a page's top/hero section only, matching the homepage — renders
+  // Set on a page's top/hero section only, matching the homepage: renders
   // the faint logo-symbol corner flourish behind the section's content.
   watermark?: boolean;
 }) {
@@ -36,7 +36,7 @@ export function Eyebrow({
   variant = "default",
 }: {
   children: ReactNode;
-  // "inverse" for an eyebrow on a dark (bg-ink-900) section — berry fails
+  // "inverse" for an eyebrow on a dark (bg-ink-900) section: berry fails
   // contrast there, so it switches to blush, same rule as Button.tsx.
   variant?: "default" | "inverse";
 }) {

@@ -1,6 +1,6 @@
 // A lightweight, bounded heuristic for "is this registration likely inside
 // LOTACHI's initial pilot area (Greater London and the surrounding
-// commuter area)?" — used only to choose which success-message variant a
+// commuter area)?", used only to choose which success-message variant a
 // registration form shows, never to gate or restrict who can register.
 // Deliberately not a full postcode/geocoding lookup: that would be real
 // operational complexity this pre-launch stage doesn't need.
@@ -31,7 +31,7 @@ export function isLikelyPilotArea(
 ): boolean {
   if (country !== "GB") return false;
 
-  // A city picked from search results carries real coordinates — the most
+  // A city picked from search results carries real coordinates: the most
   // reliable signal available without a full geocoding lookup.
   if (coordinates) {
     return haversineDistanceKm(coordinates.latitude, coordinates.longitude, LONDON_LATITUDE, LONDON_LONGITUDE) <= PILOT_RADIUS_KM;

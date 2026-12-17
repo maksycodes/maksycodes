@@ -4,10 +4,10 @@ export const howItWorksPage = {
   eyebrow: "How It Works",
   heading: "From finding a session to aftercare.",
   intro:
-    "Here's what's true today, and what we're building toward — from finding an opportunity to leaving with clear aftercare.",
+    "Here's what's true today, and what we're building toward: from finding an opportunity to leaving with clear aftercare.",
 
   // The page's status key: a compact three-way legend (not a fourth
-  // "intended experience" card — that's the page's overarching narrative,
+  // "intended experience" card: that's the page's overarching narrative,
   // carried by this heading/intro instead). Reused in the stage list below.
   statusLegend: {
     heading: "What you can do today, and what comes later.",
@@ -30,10 +30,10 @@ export const howItWorksPage = {
       title: "Discover",
       tagline: "Find opportunities that match you.",
       intendedExperience:
-        "Browse opportunities filtered to your category, location, availability and preferences — free and discounted, training, demonstrations and portfolio work included.",
+        "Browse opportunities filtered to your category, location, availability and preferences: free and discounted, training, demonstrations and portfolio work included.",
       todayHeading: "How this works today",
       todayBody:
-        "You tell us your category, location, availability and preferences; providers tell us what they need. We match manually during the pilot — not automated yet.",
+        "You tell us your category, location, availability and preferences; providers tell us what they need. We match manually during the pilot, not automated yet.",
       plannedNote: "",
     },
     {
@@ -42,10 +42,10 @@ export const howItWorksPage = {
       title: "Connect",
       tagline: "See if you're a potential match, and know who decides.",
       intendedExperience:
-        "You'll be told clearly what's being asked for a potential match. Where clinical judgement applies, the provider — never LOTACHI, never from appearance or photos — confirms suitability directly.",
+        "You'll be told clearly what's being asked for a potential match. Where clinical judgement applies, the provider (never LOTACHI, never from appearance or photos) confirms suitability directly.",
       todayHeading: "How this works today",
       todayBody:
-        "LOTACHI surfaces people who might be a fit from what you and the provider told us — manual and case-by-case for now. The provider always confirms suitability directly; that call is never LOTACHI's.",
+        "LOTACHI surfaces people who might be a fit from what you and the provider told us, manual and case-by-case for now. The provider always confirms suitability directly; that call is never LOTACHI's.",
       plannedNote: "",
     },
     {
@@ -54,7 +54,7 @@ export const howItWorksPage = {
       title: "Book",
       tagline: "Confirm the opportunity, and know exactly who you pay.",
       intendedExperience:
-        "Once matched, pricing is confirmed upfront. Any cost goes straight to the provider — LOTACHI never takes payment for opportunities.",
+        "Once matched, pricing is confirmed upfront. Any cost goes straight to the provider. LOTACHI never takes payment for opportunities.",
       todayHeading: "How this works today",
       todayBody:
         "In-platform booking is coming later. For now, LOTACHI makes the introduction; the provider confirms directly with you, and payment goes straight to them.",
@@ -80,17 +80,17 @@ export const howItWorksPage = {
         "Leave with clear aftercare, a way to reach your provider if a concern comes up, and a record of what you booked.",
       todayHeading: "How this works today",
       todayBody:
-        "Not live yet: providers will attach their own written aftercare and contact details to every completed booking — their responsibility, not LOTACHI's.",
-      plannedNote: "Planned: aftercare on every booking, plus reminders, favourite providers and reviews — see what's next below.",
+        "Not live yet: providers will attach their own written aftercare and contact details to every completed booking, their responsibility, not LOTACHI's.",
+      plannedNote: "Planned: aftercare on every booking, plus reminders, favourite providers and reviews. See what's next below.",
     },
   ],
 
-  note: "Where clinical judgement is involved, LOTACHI calls people 'potentially suitable' or 'potentially eligible' — the final decision always sits with the provider, never from appearance.",
+  note: "Where clinical judgement is involved, LOTACHI calls people 'potentially suitable' or 'potentially eligible'. The final decision always sits with the provider, never from appearance.",
 
   whatsNext: {
     eyebrow: "Looking ahead",
     heading: "What's next for LOTACHI",
-    intro: "What we're planning next. None of it's live yet — what we build depends on what the pilot teaches us.",
+    intro: "What we're planning next. None of it's live yet: what we build depends on what the pilot teaches us.",
     items: [
       {
         icon: "bell",

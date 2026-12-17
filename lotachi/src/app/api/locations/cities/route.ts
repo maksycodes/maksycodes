@@ -5,7 +5,7 @@ import { countries } from "@/content/countries";
 // Server-only: `all-the-cities` (MIT, derived from GeoNames' public gazetteer)
 // decodes a ~135k-row dataset into memory once per warm server instance. It's
 // never imported by a client component, so none of that data reaches the
-// browser bundle — only the small, filtered JSON response for one request.
+// browser bundle: only the small, filtered JSON response for one request.
 type City = {
   cityId: number;
   name: string;

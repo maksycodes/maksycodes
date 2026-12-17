@@ -65,7 +65,7 @@ export function ModelForm() {
 
   function handleCityChange(next: CityFieldValue) {
     setCityValue(next);
-    // Only records that a location was entered — never the value itself,
+    // Only records that a location was entered, never the value itself,
     // which isn't needed for analytics and shouldn't be collected purely
     // to track form progress.
     if (!hasCapturedLocation.current && next.city.trim()) {
@@ -143,7 +143,7 @@ export function ModelForm() {
       });
       trackEvent("model_signup_completed");
       setState("success");
-      // Best-effort — the sign-up itself already succeeded above, so a
+      // Best-effort: the sign-up itself already succeeded above, so a
       // failure here shouldn't affect the visitor's experience.
       fetch("/api/signup-count", { method: "POST" }).catch(() => {});
     } catch {
@@ -220,7 +220,7 @@ export function ModelForm() {
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Town or city — where you live" htmlFor="model-city" required error={errors.city}>
+          <Field label="Town or city, where you live" htmlFor="model-city" required error={errors.city}>
             <CityField
               id="model-city"
               countryCode={country?.code ?? ""}
@@ -244,7 +244,7 @@ export function ModelForm() {
         </div>
 
         <Field
-          label="Preferred areas — where you'd attend an opportunity"
+          label="Preferred areas, where you'd attend an opportunity"
           htmlFor="model-preferred-locations"
           optional
         >

@@ -92,7 +92,7 @@ export function Combobox({
 
   function handleBlur() {
     // Delay so a click on an option (mousedown fires first) registers before
-    // the listbox unmounts — otherwise the blur would close it first.
+    // the listbox unmounts, otherwise the blur would close it first.
     blurTimeout.current = setTimeout(() => closeList({ revert: true }), 120);
   }
 

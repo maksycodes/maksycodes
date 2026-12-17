@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 // A single slow fade + letter-spacing settle, played once the first time the
-// "Chi Chi" headword scrolls into view — nowhere else on the site. The
+// "Chi Chi" headword scrolls into view, nowhere else on the site. The
 // pre-reveal state starts at 60% opacity rather than 0: this is real content
 // (the dictionary headword, not a decorative flourish), so it's never
-// actually invisible — 60% against the blush background still clears the
+// actually invisible: 60% against the blush background still clears the
 // large-text 3:1 contrast minimum with margin, so it reads correctly for a
 // crawler, a full-page capture, or a reader who never scrolls this far,
 // while still looking like a clear fade-in for everyone who does.

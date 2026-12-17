@@ -7,7 +7,7 @@ type Item = (typeof opportunityDiscovery.items)[number];
 // mobile carousel (OpportunityCarousel) so the card markup only exists
 // once. EXAMPLE badge and MODEL PRICE tag sit on the photo itself, then a
 // single condensed meta line (e.g. "Final-year student · educator
-// present") shows beneath — no expand/collapse, since the card's whole
+// present") shows beneath: no expand/collapse, since the card's whole
 // point is showing the transparency fields upfront.
 export function ExampleOpportunityCard({ item }: { item: Item }) {
   const opportunity = exampleOpportunities.find((entry) => entry.id === item.opportunityId);

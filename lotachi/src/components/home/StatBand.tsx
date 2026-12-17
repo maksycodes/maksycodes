@@ -13,7 +13,7 @@ function easeOut(t: number) {
 // One compact stat band, shown at every width (unlike the old
 // supply-statement block this replaces, which was desktop-only). The "129"
 // is rendered as its own element so it can count up from 0 the first time
-// it's in view (Part 6) — the full final number is already in the static
+// it's in view (Part 6): the full final number is already in the static
 // markup below, so no-JS visitors and screen readers always see "129",
 // never an animated intermediate value.
 export function StatBand() {

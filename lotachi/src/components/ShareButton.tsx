@@ -16,11 +16,11 @@ export function ShareButton({ variant }: { variant: "dark" | "light" }) {
       try {
         await navigator.share({
           title: siteConfig.name,
-          text: "I just joined LOTACHI — free and discounted beauty treatments for practitioners in training.",
+          text: "I just joined LOTACHI: free and discounted beauty treatments for practitioners in training.",
           url,
         });
       } catch {
-        // User dismissed the native share sheet — nothing to recover from.
+        // User dismissed the native share sheet: nothing to recover from.
       }
       return;
     }
@@ -30,7 +30,7 @@ export function ShareButton({ variant }: { variant: "dark" | "light" }) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Clipboard access denied or unavailable — no further fallback.
+      // Clipboard access denied or unavailable: no further fallback.
     }
   }
 

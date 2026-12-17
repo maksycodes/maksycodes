@@ -1,11 +1,11 @@
 export const forProvidersPage = {
   metaTitle: "For Providers: Find Models for Beauty & Training Opportunities",
   metaDescription:
-    "LOTACHI is building a marketplace to help training academies, salons, clinics and independent beauty professionals find and manage suitable models — piloting in London, open to interest worldwide.",
+    "LOTACHI is building a marketplace to help training academies, salons, clinics and independent beauty professionals find and manage suitable models, piloting in London, open to interest worldwide.",
   eyebrow: "For providers",
   heading: "Find the right models without the chase.",
   intro:
-    "LOTACHI is an early-stage, global marketplace connecting providers with Chi Chis — LOTACHI members looking for model opportunities in training, assessments, demonstrations, content creation and portfolio work. It isn't only for training academies: independent hairdressers, barbers, makeup artists, nail technicians, and brow and lash technicians are just as welcome. Our pilot runs with providers in and around London, shaped by conversations with tutors, academies, clinics and independent professionals about how model recruitment and session logistics really work.",
+    "LOTACHI is an early-stage, global marketplace connecting providers with Chi Chis: LOTACHI members looking for model opportunities in training, assessments, demonstrations, content creation and portfolio work. It isn't only for training academies: independent hairdressers, barbers, makeup artists, nail technicians, and brow and lash technicians are just as welcome. Our pilot runs with providers in and around London, shaped by conversations with tutors, academies, clinics and independent professionals about how model recruitment and session logistics really work.",
   sections: [
     {
       heading: "Fill difficult, specialist and last-minute requirements",
@@ -13,11 +13,11 @@ export const forProvidersPage = {
     },
     {
       heading: "Reach a wider pool, without replacing your booking system",
-      body: "Reach a wider pool of suitable models without replacing your booking system — LOTACHI works alongside it.",
+      body: "Reach a wider pool of suitable models without replacing your booking system: LOTACHI works alongside it.",
     },
     {
       heading: "Be specific about who you're looking for",
-      body: "During the pilot, tell us the hair type, skin type or other traits a session needs, and we'll match people likely to fit — not just guess from appearance.",
+      body: "During the pilot, tell us the hair type, skin type or other traits a session needs, and we'll match people likely to fit, not just guess from appearance.",
     },
     {
       heading: "Be clear about photos, video and aftercare",
@@ -29,7 +29,7 @@ export const forProvidersPage = {
     },
     {
       heading: "Recruit last-minute replacements",
-      body: "When a model drops out, LOTACHI aims to help you find someone suitable fast — not start your search from scratch.",
+      body: "When a model drops out, LOTACHI aims to help you find someone suitable fast, not start your search from scratch.",
     },
     {
       heading: "A pool of returning models: planned",
@@ -46,9 +46,9 @@ export const forProvidersPage = {
   ],
   pilot: {
     heading: "Founding Provider Pilot: you pay LOTACHI only when a Chi Chi attends.",
-    body: "No subscription, no set-up cost. Tell us what you need, and we'll recruit and match Chi Chis for you. You pay LOTACHI a successful-fill fee only once a recruited Chi Chi has attended and you've confirmed it — set out upfront in a short pilot agreement, and it may differ for urgent or hard-to-fill requirements. That's separate from anything a Chi Chi pays you directly for the session itself.",
+    body: "No subscription, no set-up cost. Tell us what you need, and we'll recruit and match Chi Chis for you. You pay LOTACHI a successful-fill fee only once a recruited Chi Chi has attended and you've confirmed it, set out upfront in a short pilot agreement, and it may differ for urgent or hard-to-fill requirements. That's separate from anything a Chi Chi pays you directly for the session itself.",
     constraints:
-      "If a session has a price, Chi Chis pay you directly for it — LOTACHI doesn't take a cut or handle that payment during the pilot. Pilot places are limited; LOTACHI's own pricing to providers beyond the pilot comes later, based on what we learn.",
+      "If a session has a price, Chi Chis pay you directly for it. LOTACHI doesn't take a cut or handle that payment during the pilot. Pilot places are limited; LOTACHI's own pricing to providers beyond the pilot comes later, based on what we learn.",
     cta: { label: "Join the Founding Provider Pilot", href: "/providers#provider-form" },
   },
   builtWith: {
@@ -59,11 +59,11 @@ export const forProvidersPage = {
     eyebrow: "The wider direction",
     heading: "Where LOTACHI is heading",
     intro:
-      "LOTACHI works alongside the booking and practice-management systems you already use. The themes below are things we're exploring, not software available today — subject to commercial validation.",
+      "LOTACHI works alongside the booking and practice-management systems you already use. The themes below are things we're exploring, not software available today, subject to commercial validation.",
     themes: [
       {
         heading: "Find models",
-        body: "Reach the right models faster — including at short notice — without extra manual outreach.",
+        body: "Reach the right models faster (including at short notice) without extra manual outreach.",
         tags: ["Targeted recruitment", "Last-minute replacements", "Local model discovery", "Recruitment coordination"],
       },
       {

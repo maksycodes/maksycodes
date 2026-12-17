@@ -6,13 +6,13 @@ import { GA4_MEASUREMENT_ID } from "@/lib/ga4";
 import { CONSENT_CHANGED_EVENT, ConsentPreferences, getStoredConsent } from "@/lib/consent";
 import { GA4PageView } from "./GA4PageView";
 
-// Loads the GA4 script only once analytics consent is actually granted —
+// Loads the GA4 script only once analytics consent is actually granted:
 // either already stored from a previous visit, or the moment a visitor
 // grants it during this session (via CookieConsent.tsx). Before that, this
 // renders nothing: no request to googletagmanager.com or google-analytics.com
 // is made at all, not even a cookieless one. This intentionally replaces an
 // earlier version that loaded the script immediately with consent defaulted
-// to "denied" — Google's gtag.js still sends a limited cookieless ping in
+// to "denied": Google's gtag.js still sends a limited cookieless ping in
 // that state ("Consent Mode Advanced"), which is harder to defend as
 // obviously non-tracking than simply not loading the script yet.
 export function GA4Loader() {

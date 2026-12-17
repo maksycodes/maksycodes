@@ -22,7 +22,7 @@ import { isLikelyPilotArea } from "@/lib/location";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = providersPage;
 // Only the academy/college type runs scheduled classes with cohorts, so
-// only that type is asked class-size and training-schedule questions —
+// only that type is asked class-size and training-schedule questions;
 // independent professionals aren't asked for irrelevant course-schedule
 // or class-size information that doesn't apply to how they work.
 const ACADEMY_PROVIDER_TYPE = "Training academy or college";

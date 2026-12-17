@@ -13,7 +13,7 @@ export function CategoryGrid() {
   const { selectedSlug, toggle } = useOpportunityFilter();
 
   // The filtered cards render in MarketOpportunitySection, a separate
-  // section further down the page — without this, selecting a tile had no
+  // section further down the page: without this, selecting a tile had no
   // visible effect until you scrolled down yourself, which read as broken.
   function handleSelect(slug: string) {
     const wasSelected = selectedSlug === slug;

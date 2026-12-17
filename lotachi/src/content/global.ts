@@ -7,7 +7,7 @@ export const siteConfig = {
   domain: "lotachi.com",
   tagline: "Free and discounted model opportunities, open to everyone.",
   // Concise brand descriptor for metadata, social sharing and footer/About
-  // copy — not used as a competing second headline in the hero.
+  // copy; not used as a competing second headline in the hero.
   descriptor: "A global beauty opportunity marketplace, piloting in London. Early access, open worldwide.",
   description:
     "Free and discounted hair, beauty, aesthetics, nails and SPMU model opportunities with supervised students, piloting in and around London. No photos required, any age, look or skin type. LOTACHI connects providers with the Chi Chis they need. Early access open worldwide.",
@@ -92,7 +92,7 @@ export const footer = {
     body: "Get occasional updates as LOTACHI develops. No spam.",
     placeholder: "Your email address",
     submitLabel: "Subscribe",
-    successMessage: "Thanks — you're subscribed.",
+    successMessage: "Thanks, you're subscribed.",
   },
   copyright: `© ${new Date().getFullYear()} LOTACHI. All rights reserved.`,
   status: "LOTACHI is in early access, piloting in London. The marketplace is not yet live.",

@@ -6,13 +6,13 @@ import { head, put } from "@vercel/blob";
 // a paid Formspree plan). GET returns the count; POST increments it by one
 // and is called client-side right after a successful Formspree submission
 // (see ModelForm.tsx). Needs a Blob store created in the Vercel dashboard
-// and connected to this project — see .env.example and the README.
+// and connected to this project: see .env.example and the README.
 //
 // This is a simple read-modify-write, not an atomic increment: two
 // submissions landing in the same instant could race and one increment
 // could be lost. Formspree's own submission endpoint has no stronger
 // protection against duplicate/spam calls either, so this isn't a
-// regression — just not worth building compare-and-swap logic for a
+// regression, just not worth building compare-and-swap logic for a
 // pilot-scale waitlist counter.
 
 const BLOB_PATH = "signup-count.json";
@@ -38,7 +38,7 @@ export async function GET() {
   try {
     const count = await readCount();
     if (count <= 0) {
-      // Hide rather than show "0" — same rule as when the count can't load.
+      // Hide rather than show "0": same rule as when the count can't load.
       return NextResponse.json({ error: "No signups yet" }, { status: 404 });
     }
     return NextResponse.json({ count });
@@ -53,13 +53,13 @@ export async function POST() {
     try {
       current = await readCount();
     } catch {
-      current = 0; // first-ever increment — blob doesn't exist yet
+      current = 0; // first-ever increment, blob doesn't exist yet
     }
     const next = current + 1;
     await writeCount(next);
     return NextResponse.json({ count: next });
   } catch {
-    // Non-critical — the sign-up itself already succeeded via Formspree.
+    // Non-critical: the sign-up itself already succeeded via Formspree.
     return NextResponse.json({ error: "Unavailable" }, { status: 502 });
   }
 }

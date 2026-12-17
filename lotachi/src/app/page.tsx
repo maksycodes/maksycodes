@@ -18,7 +18,7 @@ export const metadata = pageMetadata("/", `${siteConfig.name}: ${siteConfig.tagl
 // opportunities, a compact stat band, the Chi Chi dictionary section, a
 // compact how-it-works (steps + Model Care Standard strip + provider/brand
 // links), and a closing join band. The separate four-tile "For partners"
-// section is retired — its two destinations now live as the link blocks
+// section is retired: its two destinations now live as the link blocks
 // inside HowItWorksAndStandard.
 export default function Home() {
   return (

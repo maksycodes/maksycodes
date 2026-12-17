@@ -12,17 +12,17 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // A reusable progressive capture: email is always required, city is
 // optional and only shown when `withCity` is set. This is deliberately NOT
-// the full ModelForm — it's the lightweight first step of progressive
+// the full ModelForm: it's the lightweight first step of progressive
 // onboarding (see the homepage hero and closing CTA), capturing just
 // enough to add someone to early access. Anyone who wants to specify
 // treatment preferences now can still do that on the full /models form.
 //
-// `twoStep` (Part 5.3, used by the hero and closing CTA only — not the
+// `twoStep` (Part 5.3, used by the hero and closing CTA only, not the
 // footer) adds a second "what are you curious about" screen between the
 // email step and submission: email is validated but not sent until the
 // categories step is done or skipped, so a Formspree submission always
 // carries both fields together. The optional `categories` string this
-// adds to the payload is additive — existing records without it are
+// adds to the payload is additive: existing records without it are
 // unaffected.
 export function EmailCaptureForm({
   source = "footer_email_capture",

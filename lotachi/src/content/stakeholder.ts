@@ -1,5 +1,5 @@
 // Shared copy for the "who's registering, and who else should be involved"
-// block reused by both the provider and brand partnership forms — see
+// block reused by both the provider and brand partnership forms; see
 // StakeholderFields.tsx. Kept separate from either page's own content file
 // so the two forms show identical wording rather than two copies that can
 // drift apart.

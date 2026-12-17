@@ -47,7 +47,7 @@ export function buildStakeholderPayload(value: StakeholderValue) {
 // Registered by: whoever filled in the form, who may not be the person who
 // can actually approve a partnership. Reused as-is by both the provider and
 // brand partnership forms so the question and the "who else is involved"
-// fallback read identically everywhere they appear — see
+// fallback read identically everywhere they appear: see
 // src/content/stakeholder.ts for the shared copy, and ProviderForm.tsx /
 // BrandForm.tsx for how `value`/`onChange` are wired into each form's own
 // state and Formspree payload.

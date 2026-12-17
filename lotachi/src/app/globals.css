@@ -24,7 +24,7 @@
 
 /* A faint paper-grain texture over the whole page. Fixed and
    pointer-events: none so it never blocks a click or visually sits in
-   front of interactive content — only CookieConsent (z-50) and the
+   front of interactive content; only CookieConsent (z-50) and the
    mobile menu share this stacking context, and this is a translucent
    multiply-blend texture, not a solid layer, so neither is obscured. */
 .grain::after {
@@ -41,7 +41,7 @@
 
 /* Route transitions (see components/ViewTransitions.tsx): the default
    cross-fade stays, with a slight upward shift added as the new page
-   settles into place. The header isn't singled out — it renders
+   settles into place. The header isn't singled out: it renders
    identically across routes, so its "before"/"after" snapshots overlap
    and the cross-fade is invisible on it; only the content that actually
    changed appears to move. */

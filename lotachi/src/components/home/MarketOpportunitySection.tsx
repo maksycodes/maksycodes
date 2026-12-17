@@ -7,7 +7,7 @@ import { OpportunityCarousel } from "./OpportunityCarousel";
 import { ExampleOpportunityCard } from "./ExampleOpportunityCard";
 import { useOpportunityFilter } from "./OpportunityFilterContext";
 
-// Three cards by default (the shorter homepage) — the rest of
+// Three cards by default (the shorter homepage); the rest of
 // opportunityDiscovery.items stays in content/home.ts for the category
 // filter below to reveal. When a category tile is selected, every matching
 // example shows (not capped at three); if none match, an empty state with

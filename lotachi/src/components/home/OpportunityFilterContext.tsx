@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, ReactNode } from "react";
 
 // Shared selection state between CategoryGrid (the tiles) and
-// MarketOpportunitySection (the example cards below it) — the two are
+// MarketOpportunitySection (the example cards below it); the two are
 // separate homepage sections, so a tile click needs to reach the cards
 // without a page reload or prop-drilling through page.tsx.
 type OpportunityFilterContextValue = {

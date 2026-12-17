@@ -38,7 +38,7 @@ export function LegalPageLayout({ doc }: { doc: LegalDoc }) {
                       ))}
                     </ul>
                   )}
-                  {/* section.flag holds internal solicitor-review notes — see
+                  {/* section.flag holds internal solicitor-review notes; see
                       src/content/legal.ts. Deliberately not rendered here;
                       these are notes for LOTACHI/its advisors, not visitors. */}
                 </section>

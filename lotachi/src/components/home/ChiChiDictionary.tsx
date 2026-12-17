@@ -4,7 +4,7 @@ import { LinkButton } from "../ui/Button";
 import { Container } from "../ui/Container";
 import { ChiChiWordReveal } from "./ChiChiWordReveal";
 
-// A dictionary-entry treatment for the community name — blush is reserved
+// A dictionary-entry treatment for the community name: blush is reserved
 // for exactly this section (see tailwind.config.ts), nowhere else.
 export function ChiChiDictionary() {
   return (
@@ -16,7 +16,7 @@ export function ChiChiDictionary() {
         </div>
 
         {/* Capped at ~250px on desktop rather than scaling further at
-            larger breakpoints — any bigger and the word stops reading as
+            larger breakpoints; any bigger and the word stops reading as
             a dictionary headword and starts crowding the definitions
             below it. */}
         <p className="mt-6 font-serif text-7xl italic leading-none text-ink-900 sm:text-[160px] lg:text-[250px]">
@@ -40,7 +40,7 @@ export function ChiChiDictionary() {
         </div>
 
         {/* Four equal-size 3:4 photos in a single row, every second one
-            offset down ~36px on tablet/desktop — a plain 2x2 grid on
+            offset down ~36px on tablet/desktop; a plain 2x2 grid on
             mobile. */}
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:items-start sm:gap-4">
           {chiChiDictionary.photos.map((photo, index) => (

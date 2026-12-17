@@ -38,7 +38,7 @@ function toCountryOptions(list: { code: string; name: string }[]): ComboboxOptio
   return list.map((c) => ({ id: c.code, label: c.name }));
 }
 
-// Searches the small, already-bundled country list client-side — only the
+// Searches the small, already-bundled country list client-side: only the
 // (much larger) city dataset needs a server round trip.
 export function CountryCombobox({
   id,
@@ -79,7 +79,7 @@ export function CountryCombobox({
   );
 }
 
-// Not exported — only ever used inside CityField, which also handles the
+// Not exported: only ever used inside CityField, which also handles the
 // "isn't listed" manual-entry fallback this component reports up to.
 function CityCombobox({
   id,
@@ -158,7 +158,7 @@ function CityCombobox({
       disabled={!countryCode}
       manualOptionLabel={manualOptionLabel}
       onManualSelect={onManualSelect}
-      noResultsLabel="No matches — try a different spelling, or use the option below."
+      noResultsLabel="No matches: try a different spelling, or use the option below."
       autoComplete="address-level2"
       error={error}
     />
@@ -167,7 +167,7 @@ function CityCombobox({
 
 // Combines the searchable city combobox with the "my city isn't listed"
 // manual-entry fallback, switching between the two based on how `value` was
-// last populated — so resetting `value` (e.g. a cleared or changed country)
+// last populated, so resetting `value` (e.g. a cleared or changed country)
 // naturally snaps the field back to search mode with no extra state to track.
 export function CityField({
   id,
@@ -352,7 +352,7 @@ export function MultiCityField({
       ) : (
         <CityCombobox
           // Remounts the search box after every pick, which is what actually
-          // clears its displayed text for the next entry — the combobox
+          // clears its displayed text for the next entry: the combobox
           // itself has no "selected value" to fall back to here (`value` is
           // always null, since picks are appended to `values` instead), so
           // without a fresh instance its text field would keep showing
@@ -383,7 +383,7 @@ export function MultiCityField({
 export type CountryTag = { code: string; name: string };
 
 // A tag-style "add several countries" field, for things like a brand's
-// markets served — no server round trip needed since the whole country list
+// markets served, no server round trip needed since the whole country list
 // is already bundled, so this just filters it client-side like
 // CountryCombobox does, but appends each pick to a list instead of replacing
 // a single selection.
@@ -492,7 +492,7 @@ export function validateLocationRows(
   return errors;
 }
 
-// Repeatable "country + city" rows — an organisation operating from several
+// Repeatable "country + city" rows: an organisation operating from several
 // places (a provider's training sites, a brand's event locations) adds one
 // row per location, each with its own independent country, so locations
 // scattered across different countries are captured as separate, fully

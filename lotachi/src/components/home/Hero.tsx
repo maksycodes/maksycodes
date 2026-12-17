@@ -10,7 +10,7 @@ const INSET_PHOTO_PARALLAX_MAX_PX = 24;
 
 // Mobile-first: text (badge, headline, value prop, email capture) comes
 // BEFORE the photo in document order, and the photo is capped at a modest
-// height on small screens — not full-bleed — specifically so the headline,
+// height on small screens (not full-bleed), specifically so the headline,
 // value proposition and primary CTA land within or just below the first
 // viewport on a real phone, rather than requiring a scroll past a tall
 // hero photo first. On desktop (sm+), the two sit side by side instead,
@@ -101,7 +101,7 @@ export function Hero() {
           </div>
 
           {/* The smaller portrait inset, layered over the main photo's
-              bottom-left corner and overflowing slightly past its edge —
+              bottom-left corner and overflowing slightly past its edge,
               desktop only; the compact mobile hero has no room for a second
               photo. */}
           <div
@@ -119,7 +119,7 @@ export function Hero() {
           </div>
 
           {/* Desktop-only badge, overlaid on the main photo's bottom-right
-              corner — the compact mobile hero already shows the badge
+              corner: the compact mobile hero already shows the badge
               inline above the headline. */}
           <p className="absolute bottom-4 right-4 hidden rounded-sm bg-paper px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-ink-900 sm:inline-flex sm:items-center">
             {hero.badge}

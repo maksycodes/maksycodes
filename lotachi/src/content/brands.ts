@@ -4,7 +4,7 @@ export const brandsPage = {
   eyebrow: "Professional brand partnerships",
   heading: "Models for your product training, found for you.",
   intro:
-    "LOTACHI helps beauty brands find models for practitioner education, product demos and workshops. We're early-stage and not live yet — and we never name a brand without their permission.",
+    "LOTACHI helps beauty brands find models for practitioner education, product demos and workshops. We're early-stage and not live yet, and we never name a brand without their permission.",
   sections: [
     {
       heading: "Training model recruitment",
@@ -29,11 +29,11 @@ export const brandsPage = {
   ],
   builtAround: {
     heading: "It fits how you already train",
-    body: "LOTACHI sits alongside the recruitment, booking and training processes you already run — just give the recruiting a try. No new software to adopt.",
+    body: "LOTACHI sits alongside the recruitment, booking and training processes you already run: just give the recruiting a try. No new software to adopt.",
   },
   pilot: {
     heading: "Explore a pilot partnership",
-    body: "Our partnership pilot is starting in and around London and Essex — though we're happy to talk to teams anywhere. If you run practical training, demonstrations or workshops, we'd like to hear from you.",
+    body: "Our partnership pilot is starting in and around London and Essex, though we're happy to talk to teams anywhere. If you run practical training, demonstrations or workshops, we'd like to hear from you.",
     cta: { label: "Discuss a partnership", href: "#brand-form" },
   },
   disclaimer:
@@ -59,7 +59,7 @@ export const brandsPage = {
     countriesServedPlaceholder: "Start typing a country",
     trainingLocationsHeading: "Training and event locations",
     trainingLocationsIntro:
-      "If different from the markets above, add the towns or cities where you actually run training, demonstrations or events. Optional — add as many as apply.",
+      "If different from the markets above, add the towns or cities where you actually run training, demonstrations or events. Optional: add as many as apply.",
     categoryOptions: ["Hair", "Beauty", "Aesthetics", "Nails", "SPMU", "Skincare", "Equipment / devices", "Other"],
     educationTypeOptions: [
       "Practical training workshops",
@@ -89,7 +89,7 @@ export const brandsPage = {
     // Two variants, same pattern as the model and provider forms: the pilot
     // area gets told the timing is useful, everyone else gets told their
     // enquiry is international demand signal. See BrandForm.tsx.
-    successHeadingPilotArea: "Thank you — we've received your partnership enquiry.",
+    successHeadingPilotArea: "Thank you, we've received your partnership enquiry.",
     successBodyPilotArea: "Our pilot operates in and around London, so the timing helps. We'll be in touch as the programme develops.",
     successHeadingElsewhere: "Thank you for your interest from outside our pilot area.",
     successBodyElsewhere: "Your enquiry helps us understand international demand and where to take the programme next. We'll be in touch.",

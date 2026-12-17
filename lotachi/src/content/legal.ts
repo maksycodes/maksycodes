@@ -1,4 +1,4 @@
-// Legal page content — Privacy Policy, Terms of Use, Provider Terms, Cookie
+// Legal page content: Privacy Policy, Terms of Use, Provider Terms, Cookie
 // Policy, and Safety & Marketplace Disclaimer.
 //
 // This is written specifically around LOTACHI's own business model and its
@@ -11,12 +11,12 @@
 // It does not imply functionality that doesn't exist yet.
 //
 // It is NOT based on, modelled after, or copied from any other
-// organisation's policies — those were used only as a reference to spot
+// organisation's policies; those were used only as a reference to spot
 // which operational topics this kind of business needs to cover, nothing
 // more. Sections marked with a `flag` are specific points a UK-qualified
 // solicitor should review and finalise before public launch.
 //
-// INTERNAL ONLY — legalReviewNotice and every section's `flag` field are
+// INTERNAL ONLY: legalReviewNotice and every section's `flag` field are
 // notes for LOTACHI and its future solicitor, not for site visitors.
 // LegalPageLayout.tsx deliberately does not render either of these publicly
 // (see the comment there). Keep this data here as the internal review
@@ -24,14 +24,14 @@
 // content first.
 
 export const legalReviewNotice =
-  "This is an early-stage placeholder, written in plain English for LOTACHI's pre-launch site. It is not final legal advice — a UK-qualified solicitor should review this document, and in particular every section marked \"Solicitor review recommended\" below, before public launch.";
+  "This is an early-stage placeholder, written in plain English for LOTACHI's pre-launch site. It is not final legal advice: a UK-qualified solicitor should review this document, and in particular every section marked \"Solicitor review recommended\" below, before public launch.";
 
 export const privacyPolicy = {
   slug: "privacy",
   metaTitle: "Privacy Policy",
   heading: "Privacy Policy",
   intro:
-    "This policy explains what personal data LOTACHI collects through this website today, why, and what choices you have. LOTACHI is an early-stage two-sided marketplace connecting prospective models with independent training providers, academies, salons, clinics, educators and practitioners — LOTACHI does not itself provide any treatment or training service.",
+    "This policy explains what personal data LOTACHI collects through this website today, why, and what choices you have. LOTACHI is an early-stage two-sided marketplace connecting prospective models with independent training providers, academies, salons, clinics, educators and practitioners. LOTACHI does not itself provide any treatment or training service.",
   sections: [
     {
       heading: "Who we are",
@@ -55,7 +55,7 @@ export const privacyPolicy = {
     {
       heading: "What we don't currently collect",
       body: "We do not ask for medical history, clinical or treatment history, clinical eligibility information, or photographs or video of you, on any of our current forms.",
-      flag: "This policy must be reviewed and updated — including identifying an appropriate UK GDPR Article 9 condition and any additional safeguards — before LOTACHI begins collecting treatment history, clinical eligibility information, photographs, video, or other special-category data.",
+      flag: "This policy must be reviewed and updated (including identifying an appropriate UK GDPR Article 9 condition and any additional safeguards) before LOTACHI begins collecting treatment history, clinical eligibility information, photographs, video, or other special-category data.",
     },
     {
       heading: "Why we use your data",
@@ -65,23 +65,23 @@ export const privacyPolicy = {
       heading: "Our lawful bases",
       body: "We rely on a small number of lawful bases, depending on the purpose:",
       list: [
-        "Consent — for marketing-style contact (opportunity updates, launch news, pilot invitations) and for analytics cookies, where either is used. You can withdraw consent at any time.",
-        "Legitimate interests — for operating and improving the waitlists and enquiry process, and for keeping the site secure. We only rely on this where it doesn't override your own rights and interests.",
-        "Legal obligation — where we're required to use or disclose data by law, for example in response to a regulator.",
+        "Consent: for marketing-style contact (opportunity updates, launch news, pilot invitations) and for analytics cookies, where either is used. You can withdraw consent at any time.",
+        "Legitimate interests: for operating and improving the waitlists and enquiry process, and for keeping the site secure. We only rely on this where it doesn't override your own rights and interests.",
+        "Legal obligation: where we're required to use or disclose data by law, for example in response to a regulator.",
       ],
-      flag: "Confirm the lawful basis for each specific processing activity with a data-protection specialist before launch — in particular, whether requiring the marketing-contact checkbox as a condition of joining the model waitlist should instead be framed as legitimate interests rather than consent, given consent must be freely given.",
+      flag: "Confirm the lawful basis for each specific processing activity with a data-protection specialist before launch: in particular, whether requiring the marketing-contact checkbox as a condition of joining the model waitlist should instead be framed as legitimate interests rather than consent, given consent must be freely given.",
     },
     {
       heading: "Marketing consent",
-      body: "Where a form includes a checkbox about hearing from us, it is unticked by default — we don't opt you in automatically. You can withdraw this consent at any time using the unsubscribe link in our emails, or by emailing hello@lotachi.com.",
+      body: "Where a form includes a checkbox about hearing from us, it is unticked by default. We don't opt you in automatically. You can withdraw this consent at any time using the unsubscribe link in our emails, or by emailing hello@lotachi.com.",
     },
     {
       heading: "Who we share it with",
       body: "We use a small number of service providers (processors) to run this site and handle submissions:",
       list: [
-        "Formspree — receives and stores form submissions and forwards them to LOTACHI's email inboxes.",
-        "Our hosting provider — serves the website and necessarily processes basic technical/server data.",
-        "Google Analytics 4 — only once activated and only with your consent (see Cookie Policy).",
+        "Formspree: receives and stores form submissions and forwards them to LOTACHI's email inboxes.",
+        "Our hosting provider: serves the website and necessarily processes basic technical/server data.",
+        "Google Analytics 4: only once activated and only with your consent (see Cookie Policy).",
       ],
       flag: "Confirm current data-processing terms with Formspree, our hosting provider and Google directly, and have a solicitor confirm each has an appropriate data-processing agreement in place before launch.",
     },
@@ -96,7 +96,7 @@ export const privacyPolicy = {
     },
     {
       heading: "How long we keep your data",
-      body: "We keep waitlist and enquiry data only for as long as it's reasonably needed for the purpose it was collected — broadly, until you ask us to delete it, you unsubscribe, or the information becomes clearly out of date (for example, once the platform launches and pre-launch waitlist data is superseded).",
+      body: "We keep waitlist and enquiry data only for as long as it's reasonably needed for the purpose it was collected: broadly, until you ask us to delete it, you unsubscribe, or the information becomes clearly out of date (for example, once the platform launches and pre-launch waitlist data is superseded).",
       flag: "Define and document fixed retention periods per data category (or clear deletion triggers) in an internal retention schedule, reviewed by a solicitor or data-protection specialist, before launch.",
     },
     {
@@ -113,7 +113,7 @@ export const privacyPolicy = {
     },
     {
       heading: "How to exercise your rights, or complain",
-      body: "Email hello@lotachi.com from the address you used to contact us — we aim to respond within 30 days. If you're unhappy with our response, you have the right to complain to the UK's data protection regulator, the Information Commissioner's Office (ICO): 0303 123 1113, casework@ico.org.uk, or by post to Information Commissioner's Office, Wycliffe House, Water Lane, Wilmslow, Cheshire, SK9 5AF.",
+      body: "Email hello@lotachi.com from the address you used to contact us. We aim to respond within 30 days. If you're unhappy with our response, you have the right to complain to the UK's data protection regulator, the Information Commissioner's Office (ICO): 0303 123 1113, casework@ico.org.uk, or by post to Information Commissioner's Office, Wycliffe House, Water Lane, Wilmslow, Cheshire, SK9 5AF.",
     },
     {
       heading: "Security",
@@ -121,7 +121,7 @@ export const privacyPolicy = {
     },
     {
       heading: "Changes to this policy",
-      body: "We may update this policy as LOTACHI develops — in particular, before we introduce bookings, payments, analytics, or any collection of health, treatment-history or photographic data. This page will always show when it was last updated, and we'll aim to let you know directly if we make a significant change.",
+      body: "We may update this policy as LOTACHI develops, in particular before we introduce bookings, payments, analytics, or any collection of health, treatment-history or photographic data. This page will always show when it was last updated, and we'll aim to let you know directly if we make a significant change.",
     },
   ],
 };
@@ -135,7 +135,7 @@ export const termsOfUse = {
   sections: [
     {
       heading: "What LOTACHI currently does",
-      body: "Today, LOTACHI operates a public informational website with a model early-access/waitlist form, a provider network/pilot form, and a general contact form, using Formspree to receive submissions. LOTACHI currently facilitates discovery, enquiries and early-access matching — it does not itself perform any treatment, training session or service.",
+      body: "Today, LOTACHI operates a public informational website with a model early-access/waitlist form, a provider network/pilot form, and a general contact form, using Formspree to receive submissions. LOTACHI currently facilitates discovery, enquiries and early-access matching. It does not itself perform any treatment, training session or service.",
     },
     {
       heading: "What LOTACHI does not currently do",
@@ -154,7 +154,7 @@ export const termsOfUse = {
     },
     {
       heading: "Eligibility",
-      body: "LOTACHI is for adults aged 18 and over. You may be asked to verify your age before accessing future booking functionality, and participating providers may require valid photographic ID when you attend. Today, joining the model waitlist requires you to self-declare that you're 18 or over — LOTACHI does not collect or store any identity document for this.",
+      body: "LOTACHI is for adults aged 18 and over. You may be asked to verify your age before accessing future booking functionality, and participating providers may require valid photographic ID when you attend. Today, joining the model waitlist requires you to self-declare that you're 18 or over. LOTACHI does not collect or store any identity document for this.",
       flag: "This reflects a phased approach: self-declaration only today; platform-level age verification (ideally via a privacy-preserving third-party provider returning only an \"18+/not 18+\" result) before booking functionality launches; and both platform- and provider-level checks for higher-risk categories. A solicitor should confirm this phasing, and any parental/guardian consent or safeguarding process if under-18s are ever permitted, before booking functionality launches.",
     },
     {
@@ -163,7 +163,7 @@ export const termsOfUse = {
     },
     {
       heading: "No advice given",
-      body: "Nothing on this site constitutes medical, clinical, financial or legal advice. Treatment or service suitability, consultation, consent, supervision and delivery remain the responsibility of the individual provider — see our Safety & Marketplace Disclaimer.",
+      body: "Nothing on this site constitutes medical, clinical, financial or legal advice. Treatment or service suitability, consultation, consent, supervision and delivery remain the responsibility of the individual provider: see our Safety & Marketplace Disclaimer.",
     },
     {
       heading: "Intellectual property",
@@ -171,7 +171,7 @@ export const termsOfUse = {
     },
     {
       heading: "Liability",
-      body: "Nothing in these terms excludes or limits LOTACHI's liability where it would be unlawful to do so — including liability for death or personal injury caused by negligence, for fraud, or for breach of your statutory rights. Subject to that, and because LOTACHI does not itself provide any treatment or training service, LOTACHI is not responsible for the acts, omissions, advice, treatments or services of any independent provider or model — any arrangement between a model and a provider is between them directly.",
+      body: "Nothing in these terms excludes or limits LOTACHI's liability where it would be unlawful to do so, including liability for death or personal injury caused by negligence, for fraud, or for breach of your statutory rights. Subject to that, and because LOTACHI does not itself provide any treatment or training service, LOTACHI is not responsible for the acts, omissions, advice, treatments or services of any independent provider or model. Any arrangement between a model and a provider is between them directly.",
       flag: "This liability clause needs drafting and finalising by a UK-qualified solicitor before public launch, with specific consideration of the Consumer Rights Act 2015, the Consumer Contracts Regulations, and any applicable online-marketplace regulation. It must not attempt to exclude statutory consumer rights.",
     },
     {
@@ -203,7 +203,7 @@ export const providerTerms = {
   sections: [
     {
       heading: "Accuracy of your information and listings",
-      body: "You're responsible for the accuracy of everything you tell LOTACHI about your organisation, and — once listings exist — for each opportunity you publish, including who will perform the service and why a model is required for it.",
+      body: "You're responsible for the accuracy of everything you tell LOTACHI about your organisation, and (once listings exist) for each opportunity you publish, including who will perform the service and why a model is required for it.",
     },
     {
       heading: "Qualifications, competence and registration",
@@ -223,12 +223,12 @@ export const providerTerms = {
     },
     {
       heading: "Treatment/service consent",
-      body: "You're responsible for obtaining valid, informed consent to any treatment or service directly from the model. This consent is separate from — and must never be bundled with — any consent to photography or video (see below).",
+      body: "You're responsible for obtaining valid, informed consent to any treatment or service directly from the model. This consent is separate from, and must never be bundled with, any consent to photography or video (see below).",
     },
     {
       heading: "Photography, video and media consent",
-      body: "For any opportunity involving photos or video, you must clearly disclose whether it's required or optional, what it will be used for (for example clinical/client records, teaching or assessment, your portfolio, your website, organic social media, or paid advertising), and whether the model would be identifiable. This consent must always be requested separately from treatment consent — a model is never treated as having agreed to photography or video simply because they agreed to a session, and declining photography or video is never treated as declining the treatment itself.",
-      flag: "This clause reflects LOTACHI's proposed media-consent standard — see the internal Media & Photography Consent Standard document for the full disclosure checklist. A solicitor should confirm the enforceability of this clause and how it interacts with UK GDPR (particularly the right to erasure/withdrawal where content has already been published) before launch.",
+      body: "For any opportunity involving photos or video, you must clearly disclose whether it's required or optional, what it will be used for (for example clinical/client records, teaching or assessment, your portfolio, your website, organic social media, or paid advertising), and whether the model would be identifiable. This consent must always be requested separately from treatment consent: a model is never treated as having agreed to photography or video simply because they agreed to a session, and declining photography or video is never treated as declining the treatment itself.",
+      flag: "This clause reflects LOTACHI's proposed media-consent standard: see the internal Media & Photography Consent Standard document for the full disclosure checklist. A solicitor should confirm the enforceability of this clause and how it interacts with UK GDPR (particularly the right to erasure/withdrawal where content has already been published) before launch.",
     },
     {
       heading: "Safeguarding",
@@ -253,7 +253,7 @@ export const providerTerms = {
     },
     {
       heading: "Data protection",
-      body: "You're responsible for your own compliance with data protection law for any personal data you collect or receive directly from a model — for example once live matching and direct contact exists. LOTACHI's own handling of data is set out in our Privacy Policy.",
+      body: "You're responsible for your own compliance with data protection law for any personal data you collect or receive directly from a model, for example once live matching and direct contact exists. LOTACHI's own handling of data is set out in our Privacy Policy.",
     },
     {
       heading: "No misleading claims",
@@ -270,7 +270,7 @@ export const providerTerms = {
     },
     {
       heading: "Full terms ahead of launch",
-      body: "These provider terms are a placeholder outline covering the topics we expect to need. Full, legally reviewed provider terms — including a finalised commercial structure — will be published before providers can list live, bookable opportunities.",
+      body: "These provider terms are a placeholder outline covering the topics we expect to need. Full, legally reviewed provider terms (including a finalised commercial structure) will be published before providers can list live, bookable opportunities.",
     },
   ],
 };
@@ -288,11 +288,11 @@ export const cookiePolicy = {
     },
     {
       heading: "Analytics",
-      body: "If you accept this category, LOTACHI uses Google Analytics 4 to understand how the site is used (pages viewed, approximate location, device/browser type). This is off by default. The site uses Google's Consent Mode, so no analytics cookie is set and no data reaches Google until you actively accept this category — either via \"Accept all\" or by switching it on in \"Manage preferences.\"",
+      body: "If you accept this category, LOTACHI uses Google Analytics 4 to understand how the site is used (pages viewed, approximate location, device/browser type). This is off by default. The site uses Google's Consent Mode, so no analytics cookie is set and no data reaches Google until you actively accept this category, either via \"Accept all\" or by switching it on in \"Manage preferences.\"",
     },
     {
       heading: "Marketing",
-      body: "Shown as its own category for transparency, but no marketing or advertising cookie or pixel is used on this site today — accepting this category currently has no effect. If that changes, this policy and the banner will be updated first, and your consent requested again before any marketing cookie is set.",
+      body: "Shown as its own category for transparency, but no marketing or advertising cookie or pixel is used on this site today: accepting this category currently has no effect. If that changes, this policy and the banner will be updated first, and your consent requested again before any marketing cookie is set.",
     },
     {
       heading: "Changing your choice",
@@ -320,7 +320,7 @@ export const safetyDisclaimer = {
     },
     {
       heading: "Provider responsibility",
-      body: "The provider offering an opportunity is responsible for consultation, professional or clinical assessment, informed consent, delivery, supervision and aftercare for anything they offer — not LOTACHI.",
+      body: "The provider offering an opportunity is responsible for consultation, professional or clinical assessment, informed consent, delivery, supervision and aftercare for anything they offer, not LOTACHI.",
     },
     {
       heading: "LOTACHI does not make suitability decisions",
@@ -328,11 +328,11 @@ export const safetyDisclaimer = {
     },
     {
       heading: "Questions about a specific treatment or service",
-      body: "Raise these directly with the provider offering the opportunity — they're best placed to answer, and responsible for the answer.",
+      body: "Raise these directly with the provider offering the opportunity: they're best placed to answer, and responsible for the answer.",
     },
     {
       heading: "Emergencies and urgent concerns",
-      body: "LOTACHI is not a medical or emergency service and does not monitor this site for urgent issues. If you have an urgent or emergency concern, contact the relevant emergency or healthcare services directly (999 or 111 in the UK) — not LOTACHI.",
+      body: "LOTACHI is not a medical or emergency service and does not monitor this site for urgent issues. If you have an urgent or emergency concern, contact the relevant emergency or healthcare services directly (999 or 111 in the UK), not LOTACHI.",
     },
     {
       heading: "The limits of this disclaimer",
@@ -345,7 +345,7 @@ export const safetyDisclaimer = {
     },
     {
       heading: "What providers agree to, before being listed",
-      body: "Under our Provider Terms, every provider confirms they (and anyone performing a service on their behalf) hold the qualifications, licences and professional body memberships required for what they're offering, confirms they carry adequate public liability and, where relevant, professional indemnity insurance, and agrees to give us evidence of either if we reasonably ask for it. This is a confirmation providers give us, not an independent check LOTACHI has carried out — see Verification above.",
+      body: "Under our Provider Terms, every provider confirms they (and anyone performing a service on their behalf) hold the qualifications, licences and professional body memberships required for what they're offering, confirms they carry adequate public liability and, where relevant, professional indemnity insurance, and agrees to give us evidence of either if we reasonably ask for it. This is a confirmation providers give us, not an independent check LOTACHI has carried out: see Verification above.",
       flag: "A solicitor should confirm this accurately summarises the Provider Terms' qualifications/insurance clauses and doesn't overstate what's actually enforced before public launch.",
     },
     {

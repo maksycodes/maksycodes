@@ -75,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/*
           GA4Loader only injects the GA4 script once analytics consent is
           actually granted (stored from a prior visit, or granted live via
-          CookieConsent below) — see components/GA4Loader.tsx and
+          CookieConsent below); see components/GA4Loader.tsx and
           lib/consent.ts. Nothing Google-related loads before that, not even
           a cookieless ping.
         */}

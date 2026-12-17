@@ -8,7 +8,7 @@ type Item = (typeof opportunityDiscovery.items)[number];
 
 // Mobile-only (see MarketOpportunitySection): a horizontal scroll-snap
 // carousel, with real prev/next buttons as an accessible alternative to
-// touch-scrolling — each scrolls by roughly one card width, and both
+// touch-scrolling: each scrolls by roughly one card width, and both
 // expose their purpose via aria-label rather than relying on an icon alone.
 export function OpportunityCarousel({ items }: { items: Item[] }) {
   const trackRef = useRef<HTMLDivElement>(null);

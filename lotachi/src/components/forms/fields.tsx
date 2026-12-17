@@ -5,7 +5,7 @@ const inputClasses =
 
 // Groups a form's fields into a labelled, numbered section so a long form
 // reads as a handful of digestible steps rather than one undifferentiated
-// wall of choices — see ModelForm.tsx and ProviderForm.tsx.
+// wall of choices: see ModelForm.tsx and ProviderForm.tsx.
 export function FormSection({
   step,
   title,
@@ -107,7 +107,7 @@ export function CheckboxGroup({
   error?: string;
   required?: boolean;
   // When one of `options` is exactly "Other", pass these to reveal a
-  // free-text field for it once selected — otherwise "Other" is collected
+  // free-text field for it once selected, otherwise "Other" is collected
   // with no way to say what it means.
   otherValue?: string;
   onOtherChange?: (value: string) => void;
@@ -202,7 +202,7 @@ export function RadioGroup({
   error?: string;
   required?: boolean;
   // When one of `options` is exactly "Other", pass these to reveal a
-  // free-text field for it once selected — otherwise "Other" is collected
+  // free-text field for it once selected, otherwise "Other" is collected
   // with no way to say what it means.
   otherValue?: string;
   onOtherChange?: (value: string) => void;
@@ -301,8 +301,8 @@ export function Checkbox({
 // Formspree's honeypot convention: a field named "_gotcha" that's invisible
 // to real visitors (off-screen, unfocusable, hidden from assistive tech) but
 // still present in the DOM for simple bots to fill in. If Formspree receives
-// a non-empty value for it, the submission is silently discarded server-side
-// — the field's value must be included in the payload passed to
+// a non-empty value for it, the submission is silently discarded server-side;
+// the field's value must be included in the payload passed to
 // submitToFormspree() for this to work, since our forms build a plain JSON
 // object rather than relying on native form-encoded submission.
 export function Honeypot({
@@ -314,7 +314,7 @@ export function Honeypot({
   onChange: (value: string) => void;
   // Unique per form instance so multiple forms rendered on the same page
   // (e.g. a page form plus the footer's email-capture form) never produce
-  // duplicate DOM ids. The field NAME stays "_gotcha" on every instance —
+  // duplicate DOM ids. The field NAME stays "_gotcha" on every instance:
   // that's the part Formspree actually checks.
   id?: string;
 }) {

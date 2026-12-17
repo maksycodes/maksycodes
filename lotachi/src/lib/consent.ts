@@ -1,12 +1,12 @@
 "use client";
 
 // Owns the visitor's cookie-consent choice: reading/writing it to
-// localStorage (not a cookie — remembering "what the visitor chose" is
+// localStorage (not a cookie: remembering "what the visitor chose" is
 // itself strictly necessary and doesn't require its own consent), and
 // translating that choice into a Google Consent Mode v2 update.
 //
 // The GA4 script itself is NOT loaded until analytics consent is actually
-// granted — see components/GA4Loader.tsx, which listens for
+// granted: see components/GA4Loader.tsx, which listens for
 // CONSENT_CHANGED_EVENT below to load it the moment consent is first given,
 // without needing a page reload. This file only calls gtag('consent',
 // 'update', ...) for the case where the script is already loaded and a
@@ -15,7 +15,7 @@
 // Marketing/advertising signals (ad_storage, ad_user_data,
 // ad_personalization) are always sent as "denied" regardless of the stored
 // preference, because no marketing/advertising cookie or pixel actually
-// exists on this site yet — there is nothing to grant. The "marketing"
+// exists on this site yet: there is nothing to grant. The "marketing"
 // preference is still recorded for transparency and is wired up here ready
 // for the day a real marketing technology is added; update applyConsent()
 // at that point to actually gate it.
@@ -64,7 +64,7 @@ export function applyConsent(prefs: ConsentPreferences): void {
 // Deletes any GA4 cookies already set in the browser. Called whenever
 // analytics consent is denied/withdrawn, so a "reject" or "change your mind"
 // choice actually removes prior tracking cookies rather than only stopping
-// new ones — gtag.js isn't guaranteed to clean these up itself on denial.
+// new ones: gtag.js isn't guaranteed to clean these up itself on denial.
 function clearAnalyticsCookies(): void {
   if (typeof document === "undefined") return;
   const names = document.cookie
@@ -82,7 +82,7 @@ export function saveConsent(prefs: ConsentPreferences): void {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
     } catch {
-      // localStorage unavailable (e.g. private browsing) — the choice just
+      // localStorage unavailable (e.g. private browsing): the choice just
       // won't persist, so the banner will show again next visit.
     }
   }

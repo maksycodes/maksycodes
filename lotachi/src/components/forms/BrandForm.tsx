@@ -66,7 +66,7 @@ export function BrandForm() {
     if (countriesServed.length === 0) nextErrors.countriesServed = form.countriesServedRequiredError;
     Object.assign(nextErrors, validateStakeholder(stakeholder));
 
-    // Training/event locations are optional discovery, not required — but a
+    // Training/event locations are optional discovery, not required, but a
     // half-filled row (a country with no city, or vice versa) still isn't a
     // usable location, so that's still reported rather than silently sent.
     const nextTrainingLocationErrors = validateLocationRows(
@@ -127,7 +127,7 @@ export function BrandForm() {
   if (state === "success") {
     // No single coordinate to check (countries served is a list, and
     // training locations are optional), so the pilot-area signal here is
-    // simply "is GB one of the markets they named" — simpler than, but
+    // simply "is GB one of the markets they named", simpler than, but
     // consistent with, the bounded heuristic the other forms use.
     const inPilotArea = countriesServed.some((c) => c.code === "GB");
     return (

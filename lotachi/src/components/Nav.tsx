@@ -16,7 +16,7 @@ export function Nav() {
   const [activeHash, setActiveHash] = useState<string | null>(null);
   const pathname = usePathname();
 
-  // A shadow that appears once the page has actually scrolled — a small,
+  // A shadow that appears once the page has actually scrolled: a small,
   // continuous cue distinguishing "at the top" from "scrolled", rather
   // than a permanent shadow that means nothing. The header also shrinks
   // slightly (smaller logo and height) past 80px, same listener.
@@ -36,7 +36,7 @@ export function Nav() {
     window.dispatchEvent(new CustomEvent("lotachi:menu-toggle", { detail: { open } }));
   }, [open]);
 
-  // Underlines the nav item for the homepage section currently in view —
+  // Underlines the nav item for the homepage section currently in view;
   // only "Discover" (/#explore) actually points at a homepage anchor today,
   // so this only ever activates for that link, but it's written generically
   // off nav.links rather than hardcoded to it.
@@ -129,7 +129,7 @@ export function Nav() {
 
       {open && (
         // Full panel in ink-900 (the same colour-block treatment used
-        // across the page) with large serif links — mobile navigation gets
+        // across the page) with large serif links: mobile navigation gets
         // the same visual care as the homepage, not a plain dropdown list.
         <div id="mobile-menu" className="max-h-[calc(100vh-4rem)] overflow-y-auto bg-ink-900 text-paper lg:hidden">
           <Container className="flex flex-col gap-8 py-8">

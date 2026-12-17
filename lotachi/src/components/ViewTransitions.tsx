@@ -16,7 +16,7 @@ function startPageTransition(run: () => void) {
 
   document.startViewTransition(() => {
     run();
-    // The DOM hasn't updated yet when this callback runs — Next's route
+    // The DOM hasn't updated yet when this callback runs: Next's route
     // change is an async React re-render. Returning this promise keeps the
     // transition's "after" snapshot pending until the component below
     // confirms a commit actually happened, instead of capturing a stale frame.
@@ -29,7 +29,7 @@ function startPageTransition(run: () => void) {
 // Next.js 14's App Router has no built-in View Transitions integration (that
 // landed later, behind an experimental flag), so this wires the browser API
 // up directly: one delegated click listener covers every ordinary internal
-// link sitewide — header, footer, in-page CTAs — rather than requiring each
+// link sitewide (header, footer, in-page CTAs) rather than requiring each
 // of them to be swapped for a custom Link. Falls back to a plain navigation
 // wherever the API is unsupported or the visitor prefers reduced motion.
 export function ViewTransitions() {
@@ -59,7 +59,7 @@ export function ViewTransitions() {
         return;
       }
       if (url.origin !== window.location.origin) return;
-      // Same-page hash link (e.g. "/#explore" while already on "/") —
+      // Same-page hash link (e.g. "/#explore" while already on "/"):
       // leave it to native in-page scrolling, not a route transition.
       if (url.pathname === window.location.pathname && url.hash) return;
 

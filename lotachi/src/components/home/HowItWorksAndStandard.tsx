@@ -3,7 +3,7 @@ import { Container } from "../ui/Container";
 
 // The homepage's compact "How it works": three steps, then a one-line
 // Model Care Standard strip (no seal, no roman numerals, no principle
-// list — those live at /standards), then two link blocks to the other two
+// list (those live at /standards), then two link blocks to the other two
 // audiences. Replaces the old two-panel "How it works + Model Care
 // Standard" layout and the separate four-tile "For partners" section.
 export function HowItWorksAndStandard() {

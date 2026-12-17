@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 // A slim bottom bar, under 720px only, that appears once the hero's email
-// form has scrolled out of view — nudging a visitor back to joining
+// form has scrolled out of view, nudging a visitor back to joining
 // without following them with anything more insistent. Hidden again once
 // the join band (the bottom-of-page CTA, which has its own email form) is
 // on screen, once someone has actually signed up anywhere on the page, or
