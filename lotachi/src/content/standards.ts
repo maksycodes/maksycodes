@@ -4,7 +4,7 @@ export const standardsPage = {
   eyebrow: "Our standards",
   heading: "The LOTACHI Model Care Standard",
   intro:
-    "Before anyone takes part through LOTACHI, we want them to know what to expect. So we wrote down what we ask of every provider. These are expectations we set ourselves. It isn't a certification, and we're still reviewing it as the pilot runs.",
+    "What we ask of every provider, written down. It isn't a certification, and we're still reviewing it as the pilot runs.",
   principles: [
     {
       heading: "Transparent pricing",

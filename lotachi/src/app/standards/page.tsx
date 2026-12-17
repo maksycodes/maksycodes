@@ -1,50 +1,77 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { standardsPage } from "@/content/standards";
+import { nav } from "@/content/global";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Section } from "@/components/ui/Section";
-import { Badge } from "@/components/ui/Badge";
-import { LinkButton } from "@/components/ui/Button";
+import { PageHero } from "@/components/ui/PageHero";
+import { EditorialList } from "@/components/ui/EditorialList";
+import { PhotoBreak } from "@/components/ui/PhotoBreak";
+import { FeatureBand } from "@/components/ui/FeatureBand";
+import { ClosingBand } from "@/components/ui/ClosingBand";
 
 export const metadata: Metadata = pageMetadata("/standards", standardsPage.metaTitle, standardsPage.metaDescription);
 
 export default function StandardsPage() {
+  const items = standardsPage.principles.map((principle, index) => ({
+    number: String(index + 1).padStart(2, "0"),
+    heading: principle.heading,
+    body: principle.body,
+  }));
+
   return (
     <>
       <Nav />
       <main id="main-content">
-        <Section ariaLabel="Our standards" watermark>
-          <div className="max-w-2xl">
-            <Badge tone="accent">{standardsPage.eyebrow}</Badge>
-            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
-              {standardsPage.heading}
-            </h1>
-            <p className="mt-5 text-ink-600">{standardsPage.intro}</p>
-          </div>
+        <PageHero
+          eyebrow={standardsPage.eyebrow}
+          heading={standardsPage.heading}
+          lead={standardsPage.intro}
+          ctaLabel={nav.ctaModel.label}
+          ctaHref={nav.ctaModel.href}
+          secondaryLabel={standardsPage.status.cta.label}
+          secondaryHref={standardsPage.status.cta.href}
+          photo={{
+            src: "/home/opportunity-independent-hairdresser.jpg",
+            alt: "An independent hairdresser working with a client, representing the providers LOTACHI's standards apply to",
+            width: 1600,
+            height: 2400,
+          }}
+        />
 
-          <div className="mt-16 divide-y divide-rule border-t border-rule">
-            {standardsPage.principles.map((principle, index) => (
-              <div key={principle.heading} className="grid gap-2 py-7 sm:grid-cols-[4rem_1fr] sm:gap-8">
-                <p className="font-serif text-4xl italic text-accent">{String(index + 1).padStart(2, "0")}</p>
-                <div>
-                  <h2 className="font-serif text-xl font-medium text-ink-900">{principle.heading}</h2>
-                  <p className="mt-2 max-w-[60ch] text-ink-600">{principle.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+        <Section ariaLabel="The Model Care Standard" containerClassName="pt-10 sm:pt-14">
+          <EditorialList items={items} columns={4} />
         </Section>
 
-        <Section ariaLabel="Where this stands today" className="border-t border-ink-100 bg-ink-900 text-paper">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-semibold tracking-tight">{standardsPage.status.heading}</h2>
-            <p className="mt-3 text-ink-200">{standardsPage.status.body}</p>
-            <LinkButton href={standardsPage.status.cta.href} variant="inverse" className="mt-6">
-              {standardsPage.status.cta.label}
-            </LinkButton>
-          </div>
+        <Section ariaLabel="Chi Chis on LOTACHI" containerClassName="py-10 sm:py-14">
+          <PhotoBreak
+            ariaLabel="Chi Chis on LOTACHI"
+            images={[
+              { src: "/home/chichi-portrait-1.jpg", alt: "A Chi Chi laughing during her salon appointment" },
+              { src: "/home/opportunity-balayage.jpg", alt: "A supervised balayage training session" },
+              { src: "/home/chichi-portrait-2.jpg", alt: "A Chi Chi with long silver hair, smiling warmly" },
+            ]}
+          />
         </Section>
+
+        <FeatureBand
+          heading={standardsPage.status.heading}
+          body={standardsPage.status.body}
+          cta={standardsPage.status.cta}
+        />
+
+        <ClosingBand
+          heading="Free to join, from anywhere."
+          body="Leave your email and we'll let you know when early access opens near you. This joins our mailing list, not an account: nothing else is needed yet."
+          emailSource="standards_closing_band"
+          photo={{
+            src: "/home/audience-chi-chis.jpg",
+            alt: "A group of Chi Chis laughing together",
+            width: 1600,
+            height: 1200,
+          }}
+        />
       </main>
       <Footer />
     </>

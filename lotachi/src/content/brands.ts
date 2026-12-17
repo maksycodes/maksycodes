@@ -4,7 +4,7 @@ export const brandsPage = {
   eyebrow: "Professional brand partnerships",
   heading: "Models for your product training, found for you.",
   intro:
-    "LOTACHI helps beauty brands find models for practitioner education, product demos and workshops. We're early-stage and not live yet, and we never name a brand without their permission.",
+    "LOTACHI helps beauty brands find models for practitioner education, product demos and workshops. We're early-stage, and never name a brand without permission.",
   sections: [
     {
       heading: "Training model recruitment",
