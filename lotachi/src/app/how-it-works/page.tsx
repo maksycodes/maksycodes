@@ -38,10 +38,10 @@ export default function HowItWorksPage() {
           ctaLabel={nav.ctaModel.label}
           ctaHref={nav.ctaModel.href}
           photo={{
-            src: "/home/chichi-portrait-2.jpg",
-            alt: "A Chi Chi with long silver hair, smiling warmly",
-            width: 1200,
-            height: 1500,
+            src: "/how-it-works/hero.jpg",
+            alt: "A close-up of a Chi Chi with freckles and a septum piercing, looking thoughtfully to one side in warm light",
+            width: 1603,
+            height: 2000,
           }}
         />
 
