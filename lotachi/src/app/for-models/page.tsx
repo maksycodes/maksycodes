@@ -48,9 +48,9 @@ export default function ForModelsPage() {
           ctaHref={forModelsPage.cta.href}
           photo={{
             src: "/for-models/hero.jpg",
-            alt: "A woman laughing warmly, representing that any age or look is welcome as a Chi Chi",
-            width: 933,
-            height: 1400,
+            alt: "A close-up of a Chi Chi with freckles and a septum piercing, looking thoughtfully to one side in warm light",
+            width: 1603,
+            height: 2000,
           }}
         />
 
@@ -64,7 +64,7 @@ export default function ForModelsPage() {
             images={[
               { src: "/home/chichi-portrait-1.jpg", alt: "A Chi Chi laughing during her salon appointment" },
               { src: "/home/chichi-portrait-2.jpg", alt: "A Chi Chi with long silver hair, smiling warmly" },
-              { src: "/home/chichi-portrait-3.jpg", alt: "A Chi Chi with a sleek blonde bob, looking thoughtfully off camera" },
+              { src: "/for-models/gallery-spa-treatment.jpg", alt: "A Chi Chi relaxing during a facial treatment, with a green mask and lemon slices over her eyes" },
               { src: "/home/chichi-portrait-4.jpg", alt: "A Chi Chi laughing joyfully" },
             ]}
           />
