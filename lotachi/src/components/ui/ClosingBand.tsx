@@ -22,7 +22,7 @@ export function ClosingBand({
   children,
 }: {
   heading: string;
-  body?: string;
+  body?: ReactNode;
   photo: Photo;
   variant?: "capture" | "cta";
   emailSource?: string;

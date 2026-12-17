@@ -7,106 +7,108 @@ export const forProvidersPage = {
   lead: "For academies, salons, clinics and independent professionals who need models for training, assessments and portfolio work. Piloting in London.",
   cta: { label: "Apply for a pilot place", href: "/providers#provider-form" },
   secondaryCta: { label: "How the pilot works", href: "/how-it-works" },
-  groups: [
-    {
-      heading: "Recruit",
-      status: "pilot" as const,
-      items: [
-        {
-          heading: "Specialist and last-minute requirements",
-          body: "Fill hard-to-find roles without relying only on social posts and mailing lists.",
-        },
-        {
-          heading: "Reach further",
-          body: "Beyond your existing customer list and social following.",
-        },
-        {
-          heading: "Be specific",
-          body: "Tell us the hair type, skin type or other traits a session needs, and we match people likely to fit.",
-        },
-      ],
+  pilotBenefits: {
+    heading: "What the pilot does for you",
+    note: "All available during the London pilot.",
+    photo: {
+      src: "/home/opportunity-independent-hairdresser.jpg",
+      alt: "A hairdresser cutting a client's hair in a plant-filled studio",
     },
-    {
-      heading: "Run sessions",
-      status: "pilot" as const,
-      items: [
-        {
-          heading: "Works alongside your booking system",
-          body: "LOTACHI doesn't replace what you already use.",
-        },
-        {
-          heading: "Photos, video and aftercare",
-          body: "Tell us what any media is for, and attach written aftercare to each booking.",
-        },
-        {
-          heading: "Fast replacements",
-          body: "When a model drops out, find someone suitable quickly.",
-        },
-      ],
-    },
-    {
-      heading: "Coming later",
-      status: "planned" as const,
-      items: [
-        {
-          heading: "A pool of returning models",
-          body: "Invite back people who've been a good fit before.",
-        },
-        {
-          heading: "Less repetitive admin",
-          body: "Cut the time spent re-posting the same requirement.",
-        },
-        {
-          heading: "Matching and workflow tools",
-          body: "Manage interest, bookings and replacements more systematically.",
-        },
-      ],
-    },
-  ],
-  pullQuote: "Shaped by tutors, academies, clinics, salons and independent professionals.",
-  pilot: {
+    items: [
+      {
+        number: "01",
+        heading: "Fill the hard ones",
+        body: "Specialist and last-minute requirements, without relying only on social posts and mailing lists.",
+      },
+      {
+        number: "02",
+        heading: "Ask for exactly who you need",
+        body: "Tell us the hair type, skin type or other traits a session needs, and we match people likely to fit.",
+      },
+      {
+        number: "03",
+        heading: "Replace a no-show fast",
+        body: "When a model drops out, we help you find someone suitable quickly.",
+      },
+      {
+        number: "04",
+        heading: "Keep your own system",
+        body: "LOTACHI works alongside your booking system. You tell us what photos or video are for, and attach your aftercare.",
+      },
+    ],
+  },
+  pricing: {
     heading: "You pay only when a Chi Chi attends.",
-    body: "Tell us what you need, and we'll recruit and match Chi Chis for you. Set out upfront in a short pilot agreement, which may differ for urgent or hard-to-fill requirements. Chi Chis pay you directly for the session; pilot places are limited.",
+    body: "Set out upfront in a short pilot agreement, which may differ for urgent or hard-to-fill requirements. Chi Chis pay you directly for the session; pilot places are limited.",
     figures: [
       { value: "£0", caption: "Subscription or set-up" },
       { value: "Per fill", caption: "Only after confirmed attendance" },
     ],
-    cta: { label: "Join the Founding Provider Pilot", href: "/providers#provider-form" },
+    cta: { label: "Apply for a pilot place", href: "/providers#provider-form" },
   },
-  vision: {
-    eyebrow: "The wider direction",
-    heading: "Where LOTACHI is heading",
-    intro:
-      "LOTACHI works alongside the booking and practice-management systems you already use. The themes below are things we're exploring, not software available today, subject to commercial validation.",
-    themes: [
+  whoItsFor: {
+    heading: "Who it's for",
+    tiles: [
+      {
+        label: "Training academies",
+        caption: "Assessments, practicals and demos",
+        photo: {
+          src: "/home/audience-providers.jpg",
+          alt: "A beauty professional in a training studio, ready for a practical session",
+        },
+      },
+      {
+        label: "Salons & clinics",
+        caption: "Training new and existing staff",
+        photo: {
+          src: "/home/category-aesthetics.jpg",
+          alt: "A calming facial treatment in a salon setting",
+        },
+      },
+      {
+        label: "Hairdressers & barbers",
+        caption: "Portfolio and creative work",
+        photo: {
+          src: "/home/opportunity-balayage.jpg",
+          alt: "A hairdresser applying colour during a cut",
+        },
+      },
+      {
+        label: "Makeup, nails, brows & lashes",
+        caption: "Practice, portfolio and content",
+        photo: {
+          src: "/home/opportunity-biab.jpg",
+          alt: "A nail technician applying gel polish",
+        },
+      },
+    ],
+  },
+  comingLater: {
+    label: "Coming later",
+    intro: "Ideas we're exploring with providers. None of these are available yet.",
+    columns: [
       {
         heading: "Find models",
-        body: "Reach the right models faster (including at short notice) without extra manual outreach.",
-        tags: ["Targeted recruitment", "Last-minute replacements", "Local model discovery", "Recruitment coordination"],
+        items: ["Targeted recruitment", "Local model discovery", "Returning-model pools"],
       },
       {
         heading: "Manage opportunities",
-        body: "Keep sessions organised from interest through to attendance, alongside the tools you already use.",
-        tags: [
-          "Optional booking management",
-          "Waiting lists",
-          "Automated reminders",
-          "Attendance tracking",
-          "Cancellation management",
-          "Reporting",
-        ],
+        items: ["Waiting lists and reminders", "Attendance tracking", "Reporting"],
       },
       {
         heading: "Grow your reach",
-        body: "Extend how, and where, your opportunities reach potential models.",
-        tags: [
-          "Opportunity distribution",
-          "Booking handoffs",
-          "Complementary integrations",
-          "Multi-location recruitment",
-          "Professional brand and practitioner networks",
-        ],
+        items: ["Multi-location recruitment", "Booking handoffs", "Brand and educator networks"],
       },
     ],
+  },
+  closing: {
+    heading: "Apply for a pilot place",
+    quote: "Shaped by tutors, academies, clinics, salons and independent professionals.",
+    photo: {
+      src: "/home/audience-chi-chis.jpg",
+      alt: "A group of Chi Chis laughing together",
+      width: 1600,
+      height: 1200,
+    },
   },
 };
