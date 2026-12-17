@@ -1,80 +1,112 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { pageMetadata } from "@/lib/seo";
 import { forModelsPage } from "@/content/forModels";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Section, Eyebrow } from "@/components/ui/Section";
-import { Badge } from "@/components/ui/Badge";
-import { LinkButton } from "@/components/ui/Button";
+import { PageHero } from "@/components/ui/PageHero";
+import { FactsStrip } from "@/components/ui/FactsStrip";
+import { PhotoBreak } from "@/components/ui/PhotoBreak";
+import { EditorialList } from "@/components/ui/EditorialList";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
+import { ClosingBand } from "@/components/ui/ClosingBand";
 
 export const metadata: Metadata = pageMetadata("/for-models", forModelsPage.metaTitle, forModelsPage.metaDescription);
 
+// The 6 questions most Chi Chis ask first, pulled from the full set in
+// content/faq.ts by question text so there's one source of truth; the rest
+// stay on /faq via the link below rather than being duplicated here.
+const MINI_FAQ_QUESTIONS = [
+  "Do I get paid?",
+  "Who do I pay?",
+  "Do I need to look a certain way?",
+  "Will providers take photos or video of me during my opportunity?",
+  "Are trainees supervised?",
+  "What if I need to cancel?",
+];
+
 export default function ForModelsPage() {
+  const miniFaqs = forModelsPage.faqs
+    .filter((item) => MINI_FAQ_QUESTIONS.includes(item.question))
+    .sort((a, b) => MINI_FAQ_QUESTIONS.indexOf(a.question) - MINI_FAQ_QUESTIONS.indexOf(b.question));
+
   return (
     <>
       <Nav />
       <main id="main-content">
-        <Section ariaLabel="For Chi Chis" containerClassName="py-14 sm:py-20">
-          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-            <div className="motion-safe:animate-rise-in">
-              <Badge tone="accent">{forModelsPage.eyebrow}</Badge>
-              <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
-                {forModelsPage.headingBefore}
-                <em className="italic text-accent">{forModelsPage.headingEmphasis}</em>
-                {forModelsPage.headingAfter}
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-ink-600 motion-safe:animate-rise-in [animation-delay:80ms]">
-                {forModelsPage.intro}
-              </p>
-              <LinkButton
-                href={forModelsPage.cta.href}
-                variant="accent"
-                className="mt-8 motion-safe:animate-rise-in [animation-delay:160ms]"
-              >
-                {forModelsPage.cta.label}
-              </LinkButton>
-            </div>
+        <PageHero
+          eyebrow={forModelsPage.eyebrow}
+          heading={
+            <>
+              {forModelsPage.headingBefore}
+              <em className="italic text-accent">{forModelsPage.headingEmphasis}</em>
+              {forModelsPage.headingAfter}
+            </>
+          }
+          lead={forModelsPage.lead}
+          ctaLabel={forModelsPage.cta.label}
+          ctaHref={forModelsPage.cta.href}
+          photo={{
+            src: "/for-models/hero.jpg",
+            alt: "A woman laughing warmly, representing that any age or look is welcome as a Chi Chi",
+            width: 933,
+            height: 1400,
+          }}
+        />
 
-            <div className="overflow-hidden rounded-3xl motion-safe:animate-rise-in [animation-delay:120ms]">
-              <Image
-                src="/for-models/hero.jpg"
-                alt="A woman in a relaxed, thoughtful pose, representing that any age or look is welcome as a Chi Chi"
-                width={933}
-                height={1400}
-                priority
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="h-[280px] w-full object-cover sm:h-[360px] md:h-[440px]"
-              />
-            </div>
-          </div>
+        <Section containerClassName="pt-10 sm:pt-14">
+          <FactsStrip items={forModelsPage.facts} />
+        </Section>
 
-          <div className="mt-16 grid gap-5 sm:grid-cols-2">
-            {forModelsPage.sections.map((section, index) => (
-              <div
-                key={section.heading}
-                className="rounded-2xl border border-ink-100 bg-white p-6 shadow-sm"
-              >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent-dark">
-                  {index + 1}
-                </span>
-                <h2 className="mt-4 font-serif text-lg font-semibold text-ink-900">{section.heading}</h2>
-                <p className="mt-2 text-sm text-ink-600">{section.body}</p>
-              </div>
-            ))}
+        <Section ariaLabel="Chi Chis of all ages and looks" containerClassName="py-10 sm:py-14">
+          <PhotoBreak
+            ariaLabel="Chi Chis of all ages and looks"
+            images={[
+              { src: "/home/chichi-portrait-1.jpg", alt: "A Chi Chi laughing during her salon appointment" },
+              { src: "/home/chichi-portrait-2.jpg", alt: "A Chi Chi with long silver hair, smiling warmly" },
+              { src: "/home/chichi-portrait-3.jpg", alt: "A Chi Chi with a sleek blonde bob, looking thoughtfully off camera" },
+              { src: "/home/chichi-portrait-4.jpg", alt: "A Chi Chi laughing joyfully" },
+            ]}
+          />
+        </Section>
+
+        <Section ariaLabel="What to know" className="border-t border-ink-100">
+          <Eyebrow>What to know</Eyebrow>
+          <div className="mt-6">
+            <EditorialList items={forModelsPage.sections} columns={2} />
           </div>
         </Section>
 
         <Section ariaLabel="Model FAQs" className="border-t border-ink-100 bg-paper-muted">
           <Eyebrow>FAQ</Eyebrow>
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
-            Questions models ask
+          <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
+            Questions Chi Chis ask
           </h2>
           <div className="mt-10 max-w-3xl">
-            <FAQAccordion items={forModelsPage.faqs} />
+            <FAQAccordion items={miniFaqs} />
+            <a href="/faq" className="group mt-6 inline-flex items-center text-sm font-medium text-ink-900">
+              See all questions
+              <span
+                aria-hidden="true"
+                className="ml-1.5 text-accent transition-transform group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5"
+              >
+                →
+              </span>
+            </a>
           </div>
         </Section>
+
+        <ClosingBand
+          heading="Free to join, from anywhere."
+          body="Leave your email and we'll let you know when early access opens near you. This joins our mailing list, not an account: nothing else is needed yet."
+          emailSource="for_models_closing_band"
+          photo={{
+            src: "/home/audience-chi-chis.jpg",
+            alt: "A group of Chi Chis laughing together",
+            width: 1600,
+            height: 1200,
+          }}
+        />
       </main>
       <Footer />
     </>
