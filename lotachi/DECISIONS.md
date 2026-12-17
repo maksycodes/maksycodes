@@ -288,8 +288,8 @@ editorial direction and asked for stronger conversion design. On the preview bra
 7. **Localisation:** one global site. Region landing pages are proposed in
    `docs/localisation-proposal.md`, **awaiting review**. The existing `/us` page was restyled and its
    CTAs canonicalised; "injectors" was removed because it implies a prescription-only treatment.
-8. **Photos:** `/for-models` gallery is now silver-hair, rust-turtleneck, laughing (all dark
-   backgrounds, all smiling). The light salon portrait and then the blonde portrait were replaced
+8. **Photos:** `/for-models` gallery is now silver-hair, dark-hijab (founder's choice from seven
+   options), laughing (all dark backgrounds, all smiling). The light salon portrait and then the blonde portrait were replaced
    there at the founder's request.
 
 ### Commercial

@@ -64,9 +64,10 @@ export default function ForModelsPage() {
             images={[
               // Founder requests (D-29): all three on dark backgrounds and smiling.
               // The light salon portrait (chichi-portrait-1) and then the blonde
-              // portrait (chichi-portrait-3) were replaced at the founder's request.
+              // portrait (chichi-portrait-3) were replaced at the founder's request;
+              // the founder chose the hijab portrait (option C) for the middle.
               { src: "/home/chichi-portrait-2.jpg", alt: "A Chi Chi with long silver hair, smiling warmly" },
-              { src: "/home/chichi-portrait-studio-laughing.jpg", alt: "A Chi Chi in a rust turtleneck, laughing" },
+              { src: "/home/chichi-portrait-studio-hijab.jpg", alt: "A Chi Chi in a dark hijab, smiling" },
               { src: "/home/chichi-portrait-4.jpg", alt: "A Chi Chi laughing joyfully" },
             ]}
           />

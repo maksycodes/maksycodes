@@ -135,7 +135,7 @@ the business is in `BUSINESS_CONTEXT.md`.
       `chichi-portrait-studio-laughing.jpg`, `chichi-portrait-4.jpg`. The earlier
       `chichi-portrait-smiling-studio.jpg` (Pexels 16154298) was dropped because its Pexels page shows
       no camera data, so it couldn't be checked as a real photograph.
-    - **`/for-models` gallery (D-29):** `chichi-portrait-2`, `chichi-portrait-studio-laughing` and
+    - **`/for-models` gallery (D-29):** `chichi-portrait-2`, `chichi-portrait-studio-hijab` and
       `chichi-portrait-4`. `chichi-portrait-3` (blonde bob) was removed at the founder's request.
       `chichi-portrait-1` is still used on `/models` and `/how-it-works`.
     - **Photo provenance (new photos, Pexels licence, camera data read from each Pexels page):**
@@ -143,6 +143,7 @@ the business is in `BUSINESS_CONTEXT.md`.
       |---|---|---|
       | `home/chichi-portrait-studio-short-hair.jpg` | 38197025 | Canon EOS 70D, Oct 2023 |
       | `home/chichi-portrait-studio-laughing.jpg` | 2997544 | Canon EOS 7D, Mar 2019 |
+      | `home/chichi-portrait-studio-hijab.jpg` | 35295548 | Canon EOS 5D Mark II, Nov 2025 |
       | `for-providers/who-academies.jpg` | 18186944 | Canon EOS R6, London, Oct 2021 |
       | `for-providers/who-hair-barbers.jpg` | 7697320 | Canon 5D Mark IV, Apr 2021 |
       | `for-providers/who-independent.jpg` | 8031807 | Canon 5D Mark II, May 2021 |
