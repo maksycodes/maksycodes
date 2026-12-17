@@ -135,8 +135,9 @@ the business is in `BUSINESS_CONTEXT.md`.
       `chichi-portrait-studio-laughing.jpg`, `chichi-portrait-4.jpg`. The earlier
       `chichi-portrait-smiling-studio.jpg` (Pexels 16154298) was dropped because its Pexels page shows
       no camera data, so it couldn't be checked as a real photograph.
-    - **`/for-models` gallery (D-29):** `chichi-portrait-2`, `chichi-portrait-3` (restored) and
-      `chichi-portrait-4`. `chichi-portrait-1` is still used on `/models` and `/how-it-works`.
+    - **`/for-models` gallery (D-29):** `chichi-portrait-2`, `chichi-portrait-studio-laughing` and
+      `chichi-portrait-4`. `chichi-portrait-3` (blonde bob) was removed at the founder's request.
+      `chichi-portrait-1` is still used on `/models` and `/how-it-works`.
     - **Photo provenance (new photos, Pexels licence, camera data read from each Pexels page):**
       | File | Pexels ID | Camera, date |
       |---|---|---|
@@ -147,7 +148,7 @@ the business is in `BUSINESS_CONTEXT.md`.
       | `for-providers/who-independent.jpg` | 8031807 | Canon 5D Mark II, May 2021 |
       | `for-providers/who-educators.jpg` | 35983895 | Sony ILCE-7M3, Jan 2025 |
 
-      Camera data is evidence of a real photograph, not proof. `chichi-portrait-2/3/4` predate this
+      Camera data is evidence of a real photograph, not proof. `chichi-portrait-1/2/4` predate this
       record and their source isn't documented; treat them as unverified.
 
 ### Last verification results (17 Dec)

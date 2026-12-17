@@ -62,11 +62,11 @@ export default function ForModelsPage() {
           <PhotoBreak
             ariaLabel="Chi Chis of all ages and looks"
             images={[
-              // Founder request (D-29): all three on dark backgrounds. The light
-              // salon portrait (chichi-portrait-1) was removed from this gallery
-              // and the blonde portrait (chichi-portrait-3) restored.
+              // Founder requests (D-29): all three on dark backgrounds and smiling.
+              // The light salon portrait (chichi-portrait-1) and then the blonde
+              // portrait (chichi-portrait-3) were replaced at the founder's request.
               { src: "/home/chichi-portrait-2.jpg", alt: "A Chi Chi with long silver hair, smiling warmly" },
-              { src: "/home/chichi-portrait-3.jpg", alt: "A Chi Chi with a sleek blonde bob, looking thoughtfully off camera" },
+              { src: "/home/chichi-portrait-studio-laughing.jpg", alt: "A Chi Chi in a rust turtleneck, laughing" },
               { src: "/home/chichi-portrait-4.jpg", alt: "A Chi Chi laughing joyfully" },
             ]}
           />
