@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ReactNode } from "react";
 import { EmailCaptureForm } from "../EmailCaptureForm";
 import { LinkButton } from "./Button";
 
@@ -18,6 +19,7 @@ export function ClosingBand({
   variant = "capture",
   emailSource,
   cta,
+  children,
 }: {
   heading: string;
   body?: string;
@@ -25,6 +27,9 @@ export function ClosingBand({
   variant?: "capture" | "cta";
   emailSource?: string;
   cta?: { label: string; href: string };
+  // Extra content after the email form / CTA button, e.g. a second CTA
+  // that doesn't fit this component's single-button "cta" variant.
+  children?: ReactNode;
 }) {
   return (
     <section aria-label={heading} className="border-t border-ink-100">
@@ -55,6 +60,7 @@ export function ClosingBand({
                 )
               )}
             </div>
+            {children}
           </div>
         </div>
       </div>

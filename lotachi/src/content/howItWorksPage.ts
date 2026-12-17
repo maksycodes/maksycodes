@@ -10,13 +10,12 @@ export const howItWorksPage = {
   // "intended experience" card: that's the page's overarching narrative,
   // carried by this heading/intro instead). Reused in the stage list below.
   statusLegend: {
-    heading: "What you can do today, and what comes later.",
-    intro: "We're building LOTACHI in stages. Here's what's available now, and what's next.",
     disclosure: "Early access is open worldwide. Our initial pilot is operating in and around London. The marketplace is not yet live.",
   },
 
   // Keep these short: the per-stage detail below carries the nuance
   // (manual/case-by-case, provider-led suitability, direct payment, etc).
+  // "stage" values map onto StatusTag's now/pilot/planned states in the page.
   stageLegend: [
     { stage: "available", label: "Available now", body: "Ready for you to access today." },
     { stage: "pilot", label: "Pilot", body: "Being tested with our founding community." },
@@ -90,52 +89,31 @@ export const howItWorksPage = {
   whatsNext: {
     eyebrow: "Looking ahead",
     heading: "What's next for LOTACHI",
-    intro: "What we're planning next. None of it's live yet: what we build depends on what the pilot teaches us.",
-    items: [
+    intro: "None of this is live yet: what we build depends on what the pilot teaches us.",
+    groups: [
       {
-        icon: "bell",
-        title: "Personalised opportunity alerts",
-        body: "Hear about matches as soon as they come up.",
+        heading: "Discovery",
+        items: [
+          { heading: "Personalised opportunity alerts", body: "Hear about matches as soon as they come up." },
+          { heading: "Location-based discovery", body: "Find what's near you, wherever you are." },
+          { heading: "Treatment wishlists", body: "Save ones you're curious about for later." },
+        ],
       },
       {
-        icon: "pin",
-        title: "Location-based discovery",
-        body: "Find what's near you, wherever you are.",
+        heading: "Booking",
+        items: [
+          { heading: "Last-minute opportunities", body: "Get a heads-up on short-notice slots." },
+          { heading: "Centralised booking management", body: "See everything you've booked in one place." },
+          { heading: "Opportunity reminders", body: "A reminder so you don't miss a session." },
+        ],
       },
       {
-        icon: "bookmark",
-        title: "Treatment wishlists",
-        body: "Save ones you're curious about for later.",
-      },
-      {
-        icon: "clock",
-        title: "Last-minute opportunities",
-        body: "Get a heads-up on short-notice slots.",
-      },
-      {
-        icon: "heart",
-        title: "Favourite providers",
-        body: "Keep track of providers you've liked.",
-      },
-      {
-        icon: "list",
-        title: "Centralised booking management",
-        body: "See everything you've booked, past and upcoming, in one place.",
-      },
-      {
-        icon: "calendar",
-        title: "Opportunity reminders",
-        body: "A reminder so you don't miss a session.",
-      },
-      {
-        icon: "clipboard",
-        title: "Aftercare, attached to every booking",
-        body: "Clear aftercare and a way to reach your provider, every time.",
-      },
-      {
-        icon: "star",
-        title: "Reviews and feedback",
-        body: "Share honest feedback, and read what others found before you book.",
+        heading: "Aftercare & community",
+        items: [
+          { heading: "Aftercare on every booking", body: "Clear aftercare and a way to reach your provider, every time." },
+          { heading: "Favourite providers", body: "Keep track of providers you've liked." },
+          { heading: "Reviews and feedback", body: "Share honest feedback, and read what others found before you book." },
+        ],
       },
     ],
   },
