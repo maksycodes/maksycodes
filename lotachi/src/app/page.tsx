@@ -35,7 +35,7 @@ export default function Home() {
         <HowItWorksAndStandard />
         <ClosingCta />
       </main>
-      <Footer />
+      <Footer showNewsletter={false} />
       <StickyMobileJoinBar />
     </>
   );
