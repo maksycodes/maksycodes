@@ -37,7 +37,7 @@ export default function ForProvidersPage() {
           }}
         />
 
-        <Section ariaLabel={forProvidersPage.pilotBenefits.heading} containerClassName="pt-10 sm:pt-14">
+        <Section ariaLabel={forProvidersPage.pilotBenefits.heading} spacing="compact">
           <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
             <div className="relative aspect-[4/3] w-full overflow-hidden lg:aspect-[3/4] lg:sticky lg:top-24 lg:self-start">
               <Image
@@ -70,7 +70,7 @@ export default function ForProvidersPage() {
           </div>
         </Section>
 
-        <Section ariaLabel={forProvidersPage.pricing.heading} className="bg-ink-900 text-paper">
+        <Section ariaLabel={forProvidersPage.pricing.heading} spacing="compact" className="bg-ink-900 text-paper">
           <div className="grid gap-10 sm:grid-cols-2 sm:gap-x-16">
             <div className="order-1 sm:col-start-1 sm:row-start-1">
               <h2 className="font-serif text-4xl font-medium tracking-tight sm:text-5xl">
@@ -96,7 +96,7 @@ export default function ForProvidersPage() {
           </div>
         </Section>
 
-        <Section ariaLabel={forProvidersPage.whoItsFor.heading} className="border-t border-ink-100">
+        <Section ariaLabel={forProvidersPage.whoItsFor.heading} spacing="compact" className="border-t border-ink-100">
           <h2 className="font-serif text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">
             {forProvidersPage.whoItsFor.heading}
           </h2>
@@ -121,7 +121,7 @@ export default function ForProvidersPage() {
           </div>
         </Section>
 
-        <Section ariaLabel={forProvidersPage.comingLater.label} className="border-t border-ink-100">
+        <Section ariaLabel={forProvidersPage.comingLater.label} spacing="compact" className="border-t border-ink-100">
           <div className="flex items-center gap-3">
             <Eyebrow>{forProvidersPage.comingLater.label}</Eyebrow>
             <StatusTag status="planned" />
