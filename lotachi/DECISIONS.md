@@ -1,0 +1,228 @@
+# LOTACHI — Decision log
+
+Last updated: 2026-12-17. The log is split into three parts. Keep them apart.
+
+- **Part A: Confirmed decisions.** The founder stated these, or they shipped on the founder's
+  explicit instruction. Follow them. Change one only if the founder asks.
+- **Part B: Proposals, hypotheses and superseded ideas.** These are **not** decided.
+- **Part C: Open questions.** These need the founder (and sometimes a solicitor). Don't decide them
+  in code or copy.
+
+Sources: `PRODUCT.md`, `docs/*.md`, shipped code, and the founder's messages in Claude sessions on
+11–17 Dec 2026. Where a newer confirmed decision conflicts with an older document, the newer one wins.
+The conflict is noted so nobody "fixes" it back.
+
+---
+
+## Part A — Confirmed decisions
+
+### Brand and positioning
+
+**D-01 · The name is LOTACHI, and the logo stays as it is.** The founder rejected every alternative
+logo font and colour that was shown. *Source: PRODUCT.md; founder, Dec 2026.*
+
+**D-02 · The approved visual direction is the Editorial Art Direction (approved 14 Dec 2026).**
+- **No more wholesale redesigns.**
+- Keep the logo, typography, palette, editorial photography, desktop layouts, the Chi Chi identity and
+  the Model Care Standard emblem.
+- The founder approved 12 refinements:
+  1. On mobile, the hero photo, headline, value proposition and CTA show on or near the first screen.
+  2. Keep the hero portrait and use accurate treatment photos.
+  3. The categories are hair, skin, nails, makeup, brows & lashes and aesthetics.
+  4. Picking a category collects optional preferences.
+  5. Better opportunity cards: clearer hierarchy and price placement, and an accessible carousel.
+  6. Keep the Chi Chi dictionary, with more aspirational and inclusive wording.
+  7. Make provider and brand sections visually distinct, but keep the homepage consumer-first.
+  8. The hero sign-up asks for email only. The rest comes later.
+  9. Accept sign-ups worldwide, but say clearly that the pilot is in London.
+  10. Build the system from tokens and components.
+  11. Accessibility: contrast, keyboard use, reduced motion, form validation and image optimisation.
+  12. Keep all existing working functionality.
+- This **supersedes** PRODUCT.md's espresso/cream/terracotta palette and the earlier "egg-shell blue"
+  idea.
+- 15 Dec: from the reference design artifact, copy only its themes, colours and fonts, "not the text
+  or the reformatting of the pages".
+
+**D-03 · Concise, human, beauty-led copy.** Early feedback was that the site was "too tech focused and
+not like a beauty platform" and "too wordy". Every copy pass since has been about making it shorter
+and more human. The 17 Dec instruction: roll the editorial redesign out to the other pages and "only
+make copy more concise and human like".
+
+**D-04 · LOTACHI is broader than training academies (14 Dec 2026).**
+- It connects consumers with independent professionals, salons, clinics, educators, academies and
+  brands.
+- Say "beauty professionals and providers" rather than "training providers".
+- Explicitly welcome hairdressers, barbers, makeup artists, and nail, brow and lash techs. An
+  independent professional should "feel just as welcome as the owner of a large training academy".
+- Don't ask independents for academy accreditation.
+- Opportunity types include training, assessment, portfolio, creative, content, CPD, demos and
+  workshops.
+- Distinguish student-led, supervised and independently delivered sessions.
+- At least one illustrative opportunity comes from an independent hairdresser.
+
+**D-05 · Language: "Chi Chi" for consumers, "model" for the industry, and "For Models" in the nav.**
+- Consumer-facing body copy uses **Chi Chi**, "treatment" and "opportunity". *Rationale:* "model"
+  suggests photogenic or conventionally beautiful to everyday people. *Source: PRODUCT.md.*
+- Provider-facing copy uses "model", because that's the trade's own word.
+- **Later change (Dec 2026, the founder chose it from the options):** the nav label and the
+  `/for-models` page label changed from "For Chi Chi's" to **"For Models"**. The founder picked this
+  over "For the Beauty Savvy". **The eyebrow above the page title must match the nav label.** Keep it,
+  even though it departs from the strict rule above.
+
+**D-06 · Pilot in London, sign-ups worldwide, and launch at 1,000 people per area.** In the founder's
+words: "We are launching when we hit 1000 people in one of our target areas so spread the love so we
+can launch near you!" This is now in the success copy.
+
+**D-07 · Never overclaim.**
+- No fake testimonials, provider commitments, live availability, clinical guarantees or unsupported
+  savings claims.
+- Never imply that planned features are live.
+- Illustrative cards keep their "Illustrative example" label.
+- **Status labels (locked wording, 16 Dec):** **Now** = "Available today." **Pilot** = "Being tested by
+  hand with our founding community in London." **Planned** = "Not built yet."
+  - "No 'Now' tag may sit next to text saying something isn't live."
+  - On `/how-it-works`: Discover, Connect, Book and Attend are Pilot. Aftercare is Planned.
+  - The founder renamed two stages: "Experience" became "Attend", and "Stay connected" became
+    "Aftercare".
+  - This supersedes PRODUCT.md's older "Available now / Pilot / Planned" lock.
+
+**D-08 · Brand partnerships: discovery tone only.** Never name or show the logo of a prospective
+manufacturer or distributor. Never imply a relationship. Never promote prescription-only medicines.
+Never imply that LOTACHI assesses clinical suitability, prescribes or treats. Avoid injectable or
+clinical-looking imagery on provider pages.
+
+**D-09 · Clinical judgement and suitability sit with the provider.** Suitability is confirmed by the
+provider, "never LOTACHI and never from photos". Shipped copy: "Where clinical judgement applies, the
+final decision always sits with the provider."
+
+**D-10 · Treatment consent and media consent are always separate.** Photo and content requirements are
+disclosed before a consumer commits. No photos are needed to join, and the site never promises that
+photos will never be asked for.
+
+**D-11 · The Model Care Standard is "our own expectations, not an accreditation".** It is a real
+policy. Its legal review and enforcement aren't confirmed. Keep proportionate verification, insurance
+checks and treatment-specific eligibility as the intent, but never claim them as live guarantees.
+
+### Commercial
+
+**D-12 · Providers pay a successful-fill fee only.** £0 subscription or set-up. The fee is charged
+only after confirmed attendance. A short written pilot agreement comes before any recruiting. Pilot
+places are limited.
+
+**D-13 · Free for Chi Chis to join.** During the pilot, Chi Chis pay providers directly and the price
+is confirmed upfront. Opportunities can be free, discounted or low-cost (for example, a massage
+example at £20–£30). No money passes through LOTACHI.
+
+**D-14 · Internal pricing hypotheses are never published,** on the site or in this (public) repo.
+The figures live only in the founder's private business plan.
+
+### Legal and regulatory
+
+**D-15 · Minimum age is 18+, phased.**
+- Now: self-declared.
+- Once bookings exist: third-party age assurance that returns only an 18+ result.
+- For injectables: checks by both LOTACHI and the provider.
+- Providers check photo ID in person and record only an "18+ verified" flag.
+- Never say "age-verified platform" while checks are self-declared.
+
+*Source: docs/legal-readiness-checklists.md. The self-declared 18+ rule is live and confirmed. The
+later phases are the documented plan and were not re-confirmed by the founder in the Dec 2026
+sessions.*
+
+**D-16 · Incorporate LOTACHI LTD separately from Osari (the founder's sole-trader name) before
+bookings, payments or provider contracts.** Decided, **not yet done**. Don't add placeholder company
+details anywhere.
+
+**D-17 · Legal pages stay marked as placeholders** until a UK solicitor reviews them.
+
+**D-18 · GA4 runs only with consent.** Consent Mode v2 defaults to denied. A cookie banner exists. The
+script loads only after analytics consent, and only if a Measurement ID is set.
+
+### Design (details in DESIGN_SYSTEM.md)
+
+**D-19 · Email-capture fields are filled blush, and their copy says it's "just our mailing list, not
+the model or provider sign-up"** (Dec 2026). This came from the founder's feedback that "two email
+sign-ups bleed into one".
+
+**D-20 · One sign-up action per page.** Audience CTAs must be obviously different (models versus
+providers).
+
+**D-21 · Photo rules.**
+- No image used twice on a page.
+- No cropped or low-resolution images.
+- Subjects look happy, and the people shown are diverse.
+- Nothing that looks out of place.
+- Don't use the wood-therapy image on `/for-providers`.
+- Founder picks that must not be reverted:
+  - The `/about` photo is the founder speaking on stage (`/about/founder-stage.jpg`).
+  - The `/for-models` hero is the uncropped preferred photo.
+  - The `/how-it-works` hero is the freckled close-up portrait, in the higher-resolution crop.
+  - The `/how-it-works` photo row has three photos.
+  - One sad-looking photo was replaced sitewide with "an older female model that looks happier".
+
+**D-22 · Homepage section rhythm (`py-10 sm:py-14`) for rebuilt inner pages** (`Section
+spacing="compact"`), as the `/for-providers` and `/how-it-works` briefs required. On rebuilt pages:
+no pills, no rounded cards, no centred body text and no box shadows. The founder explicitly asked for
+centred FeatureBand text earlier. **Ask before un-centring older sections.**
+
+**D-23 · Category tiles must do something.** The founder flagged that they were clickable but went
+nowhere. They now filter the example opportunities (`CategoryGrid.tsx`, as buttons).
+
+### Process
+
+**D-24 · Branch `editorial-art-direction` (PR #28).** "Don't merge or deploy to production; push to the
+branch and summarise for review." Test the **full registration journey** before any production deploy.
+The founder asked Claude to watch PR #28 for CI and review comments.
+
+**D-25 · Forms submit to Formspree, and there's no database.** Every submission carries `user_type`,
+UTM fields and a `_gotcha` honeypot. The founder said "don't change the storage destination" (Request B
+brief). See P-06 for the conflict that creates.
+
+---
+
+## Part B — Proposals, hypotheses and superseded ideas (not decided)
+
+| # | Item | Status / what would decide it |
+|---|---|---|
+| P-01 | Four product layers: Marketplace, **Pro**, **Connect**, **Brand Partnerships** | Strategy. Only Marketplace is being built. Pro depends on willingness to pay; Connect on committed partners. |
+| P-02 | Four brand partnership shapes: direct recruitment, preferred-supplier referral, brand-sponsored recruitment, network/distribution integration | Discovery conversations |
+| P-03 | The per-fill fee amount (hypotheses are in the private business plan) | Internal. **Never publish or commit the figures.** The fee-range question on the provider form is research, not a price. |
+| P-04 | Roadmap items shown publicly as "not live yet" (`/how-it-works` "What's next", `/for-providers` "Coming later") | Exploration, depending on what the pilot teaches |
+| P-05 | US expansion: `/us` page, US terms, a discovery exercise with US beauty schools | Exploratory only. `/us` is live, with no city, date or pricing. It came from advisor-style text the founder pasted in. |
+| P-06 | **Request B**: split the sign-up forms into a short required sign-up plus an optional one-question-at-a-time follow-up, with save-as-you-go, versioned consent and silent duplicate handling | **Fully specified, paused, never started.** It needs records that can be updated, but Formspree is one-shot and the founder said not to change storage. **This must go to the founder before any work starts.** The full spec is in `HANDOVER.md` §5. |
+| P-07 | Change "free treatments"/"appointment" to "model opportunities" across the whole site | The founder said "yes" in principle, but the change was never applied sitewide. Confirm before a bulk change. |
+| P-08 | Compact spacing on the remaining inner pages | Recommendation. Not requested. |
+| P-09 | Make the homepage "Every provider agrees to our Model Care Standard." pilot-scoped or future-tense | Recommendation. It reads as a claim while no providers are live. |
+| P-10 | Make the media consent standard a mandatory listing schema (`src/types/opportunity.ts`) | Proposed. Becomes binding once listings exist and a solicitor has reviewed it. |
+| P-11 | Motion effects and extra design skills (taste, Playwright CLI, frontend-design and others) | The founder asked about them. Only `impeccable` is installed. Nothing was decided about where motion goes. |
+| ✗ | Egg-shell blue palette | **Superseded** by D-02. Don't revive it. |
+| ✗ | Espresso/cream/terracotta palette (PRODUCT.md) | **Superseded** by D-02 |
+
+---
+
+## Part C — Open questions (founder and/or solicitor)
+
+1. Pricing after the pilot (the per-fill amount, or another model), and pricing for brands.
+2. What "provider verification" will mean once it's introduced.
+3. Fixed data retention periods.
+4. Whether to switch GA4 on (set the Measurement ID).
+5. LOTACHI's own insurance (professional indemnity, cyber).
+6. A disputes and escalation process.
+7. Governing law and jurisdiction for users outside England and Wales.
+8. How "models" are characterised in law: a free or discounted service in exchange for being a
+   training subject.
+9. A safeguarding policy for LOTACHI's own role.
+10. Media consent withdrawal versus already-published content (Article 17).
+11. The legal-review status and enforcement of the Model Care Standard.
+12. Whether the "129 model spaces" stat has been verified. Keep the source note regardless.
+13. Whether blush should formally become the general light accent (see D-19 and DESIGN_SYSTEM §2).
+14. `/brands`: restore an enquiry form, or point the CTA at `/contact`. The CTA is currently broken; see
+    HANDOVER.
+15. Storage for Request B: a second Formspree submission, or a real datastore (P-06).
+16. Provider-type wording: the founder asked "Which of these would a hairdresser pick? It's not very
+    clear." Request B proposes adding "Independent professional". Not yet done.
+17. **Homepage hero inset photo.** On 15 Dec the founder wrote "REMOVE the small picture on the hero
+    pic". It was removed, then restored about ten minutes later (commit `829a0fa`, "cropped exactly
+    from the source brand-design PDF") without a new instruction in the log. It is still live
+    (`Hero.tsx`, `home.ts` `insetPhoto`). Ask the founder whether it should go.
+18. Wording: "model opportunities" sitewide (P-07).
