@@ -27,7 +27,7 @@ export default function ContactPage() {
                   <p className="text-sm text-ink-400">General enquiries</p>
                   <a
                     href={`mailto:${siteConfig.emails.general}`}
-                    className="mt-1 block font-serif text-2xl font-medium text-ink-900 hover:text-accent"
+                    className="mt-1 block py-1.5 font-serif text-2xl font-medium text-ink-900 hover:text-accent"
                   >
                     {siteConfig.emails.general}
                   </a>
@@ -36,7 +36,7 @@ export default function ContactPage() {
                   <p className="text-sm text-ink-400">Provider enquiries</p>
                   <a
                     href={`mailto:${siteConfig.emails.providers}`}
-                    className="mt-1 block font-serif text-2xl font-medium text-ink-900 hover:text-accent"
+                    className="mt-1 block py-1.5 font-serif text-2xl font-medium text-ink-900 hover:text-accent"
                   >
                     {siteConfig.emails.providers}
                   </a>

@@ -195,7 +195,7 @@ export default function AboutPage() {
           emailSource="about_closing_band"
           photo={aboutPage.rediscovering.photo}
         >
-          <p className="mt-4 text-sm italic text-paper/70">{aboutPage.closing.signoff}</p>
+          <p className="mt-4 text-sm italic text-paper/90">{aboutPage.closing.signoff}</p>
           <div className="mt-5 flex flex-wrap gap-3">
             <LinkButton href={aboutPage.cta.model.href} variant="inverse">
               {aboutPage.cta.model.label}

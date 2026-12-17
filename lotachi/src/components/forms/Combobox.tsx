@@ -9,7 +9,7 @@ export type ComboboxOption = {
 };
 
 const inputClasses =
-  "w-full rounded-lg border border-ink-200 bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:bg-paper-muted disabled:text-ink-400";
+  "w-full rounded-[2px] border border-[#CDBDB3] bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:bg-paper-muted disabled:text-ink-400";
 
 // A single accessible combobox implementation (WAI-ARIA combobox pattern)
 // shared by the Country and City fields on every registration form. It owns
@@ -150,7 +150,7 @@ export function Combobox({
         <ul
           id={listboxId}
           role="listbox"
-          className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded-lg border border-ink-200 bg-white py-1 shadow-lg"
+          className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded-[2px] border border-ink-300 bg-white py-1"
         >
           {loading && <li className="px-4 py-2 text-sm text-ink-400">Searching…</li>}
           {!loading && options.length === 0 && (

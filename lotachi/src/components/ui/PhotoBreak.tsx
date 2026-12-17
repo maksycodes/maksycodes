@@ -10,7 +10,12 @@ type Photo = { src: string; alt: string; caption?: string };
 // this keeps it deliberately restrained: transform-only, motion-safe-gated.
 export function PhotoBreak({ images, ariaLabel }: { images: Photo[]; ariaLabel: string }) {
   return (
-    <div aria-label={ariaLabel} className="flex items-start gap-4 overflow-x-auto px-6 sm:gap-5 sm:overflow-visible sm:px-0">
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      tabIndex={0}
+      className="flex items-start gap-4 overflow-x-auto px-6 sm:gap-5 sm:overflow-visible sm:px-0"
+    >
       {images.map((image, index) => (
         <div key={image.src} className={`w-[70vw] shrink-0 sm:w-auto sm:flex-1 ${index % 2 === 1 ? "sm:mt-10" : ""}`}>
           <div className="relative aspect-[3/4] overflow-hidden">
