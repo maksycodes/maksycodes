@@ -49,8 +49,8 @@ export default function ForModelsPage() {
           photo={{
             src: "/for-models/hero.jpg",
             alt: "A woman laughing warmly, representing that any age or look is welcome as a Chi Chi",
-            width: 742,
-            height: 974,
+            width: 933,
+            height: 1400,
           }}
         />
 
