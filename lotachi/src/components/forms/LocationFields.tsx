@@ -198,7 +198,7 @@ export function CityField({
           placeholder={manualPlaceholder}
           value={value.city}
           onChange={(e) => onChange({ ...EMPTY_CITY_VALUE, city: e.target.value, selectionMethod: "manual" })}
-          className="w-full rounded-lg border border-ink-200 bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="w-full rounded-[2px] border border-[#CDBDB3] bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           aria-invalid={Boolean(error)}
         />
         <button
@@ -300,7 +300,7 @@ export function MultiCityField({
           {values.map((v, index) => (
             <li
               key={`${v.cityId ?? v.label}-${index}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-paper-muted px-3 py-1.5 text-sm text-ink-700"
+              className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#CDBDB3] bg-paper px-3 py-1.5 text-sm text-ink-700"
             >
               {v.label}
               <button
@@ -331,12 +331,12 @@ export function MultiCityField({
                   handleManualAdd();
                 }
               }}
-              className="w-full rounded-lg border border-ink-200 bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="w-full rounded-[2px] border border-[#CDBDB3] bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             />
             <button
               type="button"
               onClick={handleManualAdd}
-              className="shrink-0 rounded-lg border border-ink-300 px-4 py-2.5 text-sm font-medium text-ink-700 hover:border-ink-500"
+              className="shrink-0 rounded-[2px] border border-[#CDBDB3] px-4 py-2.5 text-sm font-medium text-ink-700 hover:border-ink-500"
             >
               {addLabel}
             </button>
@@ -424,7 +424,7 @@ export function MultiCountryField({
           {values.map((v, index) => (
             <li
               key={v.code}
-              className="inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-paper-muted px-3 py-1.5 text-sm text-ink-700"
+              className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#CDBDB3] bg-paper px-3 py-1.5 text-sm text-ink-700"
             >
               {v.name}
               <button
@@ -571,7 +571,7 @@ export function LocationRowsField({
       </div>
 
       {rows.map((row, index) => (
-        <div key={index} className="rounded-xl border border-ink-100 p-4">
+        <div key={index} className="rounded-[2px] border border-rule p-4">
           <div className="grid gap-5 sm:grid-cols-2">
             <Field
               label="Country"
