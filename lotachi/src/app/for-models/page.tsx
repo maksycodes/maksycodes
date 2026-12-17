@@ -64,7 +64,6 @@ export default function ForModelsPage() {
             images={[
               { src: "/home/chichi-portrait-1.jpg", alt: "A Chi Chi laughing during her salon appointment" },
               { src: "/home/chichi-portrait-2.jpg", alt: "A Chi Chi with long silver hair, smiling warmly" },
-              { src: "/home/chichi-portrait-3.jpg", alt: "A Chi Chi with a sleek blonde bob, looking thoughtfully off camera" },
               { src: "/home/chichi-portrait-4.jpg", alt: "A Chi Chi laughing joyfully" },
             ]}
           />

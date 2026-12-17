@@ -1,7 +1,7 @@
 export const forModelsPage = {
   metaTitle: "For Chi Chis: Discounted Model Opportunities Explained",
   metaDescription: "What a Chi Chi is, what taking part in a LOTACHI model opportunity means, and what to expect.",
-  eyebrow: "For Chi Chis",
+  eyebrow: "For Models",
   headingBefore: "What it means to be a ",
   headingEmphasis: "Chi Chi",
   headingAfter: ".",

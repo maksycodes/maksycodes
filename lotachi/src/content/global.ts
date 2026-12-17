@@ -35,14 +35,14 @@ export const siteConfig = {
 
 export const nav = {
   // Simplified to the approved concept's five-link nav + single CTA.
-  // "Discover" and "The Chi Chis" point at homepage sections; the other
-  // three keep their existing dedicated pages (just relabelled). Pages not
-  // linked here any more (About, FAQ, Contact, For Brands) still exist and
-  // are reachable from the footer.
+  // "Discover" points at a homepage section; the other four keep their
+  // existing dedicated pages (just relabelled). Pages not linked here any
+  // more (About, FAQ, Contact, For Brands) still exist and are reachable
+  // from the footer.
   links: [
     { label: "Discover", href: "/#explore" },
     { label: "How it works", href: "/how-it-works" },
-    { label: "The Chi Chis", href: "/for-models" },
+    { label: "For Models", href: "/for-models" },
     { label: "Model Care Standard", href: "/standards" },
     { label: "For partners", href: "/for-providers" },
   ],

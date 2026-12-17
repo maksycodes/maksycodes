@@ -30,8 +30,8 @@ export default function StandardsPage() {
           lead={standardsPage.intro}
           ctaLabel={nav.ctaModel.label}
           ctaHref={nav.ctaModel.href}
-          secondaryLabel={standardsPage.status.cta.label}
-          secondaryHref={standardsPage.status.cta.href}
+          secondaryLabel={nav.ctaProvider.label}
+          secondaryHref={nav.ctaProvider.href}
           photo={{
             src: "/home/opportunity-independent-hairdresser.jpg",
             alt: "An independent hairdresser working with a client, representing the providers LOTACHI's standards apply to",
