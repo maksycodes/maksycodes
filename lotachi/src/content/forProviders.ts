@@ -45,10 +45,10 @@ export const forProvidersPage = {
     },
   ],
   pilot: {
-    heading: "Founding Provider Pilot: you pay only when a Chi Chi attends.",
-    body: "No subscription, no set-up cost. Tell us what you need, and we'll recruit and match Chi Chis for you. A successful-fill fee applies only once a recruited Chi Chi has attended and you've confirmed it — set out upfront in a short pilot agreement, and it may differ for urgent or hard-to-fill requirements.",
+    heading: "Founding Provider Pilot: you pay LOTACHI only when a Chi Chi attends.",
+    body: "No subscription, no set-up cost. Tell us what you need, and we'll recruit and match Chi Chis for you. You pay LOTACHI a successful-fill fee only once a recruited Chi Chi has attended and you've confirmed it — set out upfront in a short pilot agreement, and it may differ for urgent or hard-to-fill requirements. That's separate from anything a Chi Chi pays you directly for the session itself.",
     constraints:
-      "Chi Chis pay you directly for any priced opportunity — LOTACHI doesn't handle payments during the pilot. Pilot places are limited; platform-wide pricing comes later, based on what we learn.",
+      "If a session has a price, Chi Chis pay you directly for it — LOTACHI doesn't take a cut or handle that payment during the pilot. Pilot places are limited; LOTACHI's own pricing to providers beyond the pilot comes later, based on what we learn.",
     cta: { label: "Join the Founding Provider Pilot", href: "/providers#provider-form" },
   },
   builtWith: {

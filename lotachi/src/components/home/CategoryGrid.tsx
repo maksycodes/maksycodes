@@ -12,6 +12,17 @@ import { useOpportunityFilter } from "./OpportunityFilterContext";
 export function CategoryGrid() {
   const { selectedSlug, toggle } = useOpportunityFilter();
 
+  // The filtered cards render in MarketOpportunitySection, a separate
+  // section further down the page — without this, selecting a tile had no
+  // visible effect until you scrolled down yourself, which read as broken.
+  function handleSelect(slug: string) {
+    const wasSelected = selectedSlug === slug;
+    toggle(slug);
+    if (!wasSelected) {
+      document.getElementById("opportunities")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
   return (
     <section id="explore" aria-label="Explore by treatment" className="scroll-mt-20">
       <Container className="py-10 sm:py-14">
@@ -24,7 +35,7 @@ export function CategoryGrid() {
                 key={item.slug}
                 type="button"
                 aria-pressed={selected}
-                onClick={() => toggle(item.slug)}
+                onClick={() => handleSelect(item.slug)}
                 className="group text-left"
               >
                 <div

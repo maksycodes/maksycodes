@@ -37,7 +37,7 @@ export const hero = {
 // (Hair, Beauty, Aesthetics, Nails, SPMU — see categoryOptions in
 // src/content/models.ts): "Skin" tiles to "Beauty" (the chemical-peel
 // example) and "Lashes & brows" tiles to "SPMU" (the nanoblading example is
-// a brow treatment); "Makeup" has no close match in the current example
+// a brow treatment); "Massage" has no close match in the current example
 // set, so it's null and correctly shows the filter's empty state.
 export const categoryGrid = {
   heading: "Explore by treatment",
@@ -45,7 +45,7 @@ export const categoryGrid = {
     { slug: "hair", label: "Hair", opportunityCategory: "Hair", image: { src: "/home/category-hair.jpg", alt: "A stylist blow-drying a client's curly hair against a pink backdrop", width: 463, height: 463 } },
     { slug: "skin", label: "Skin", opportunityCategory: "Beauty", image: { src: "/home/category-skin.jpg", alt: "A client reclined wearing a sheet face mask during a skin treatment", width: 450, height: 450 } },
     { slug: "nails", label: "Nails", opportunityCategory: "Nails", image: { src: "/home/category-nails.jpg", alt: "A nail technician's gloved hands resting over a client's freshly polished red nails", width: 450, height: 450 } },
-    { slug: "makeup", label: "Makeup", opportunityCategory: null, image: { src: "/home/category-makeup.jpg", alt: "A makeup artist applying lip colour to a seated client in profile", width: 455, height: 455 } },
+    { slug: "massage", label: "Massage", opportunityCategory: null, image: { src: "/home/category-massage.jpg", alt: "A therapist's hands giving a client a back massage", width: 600, height: 600 } },
     { slug: "lashes-brows", label: "Lashes & brows", opportunityCategory: "SPMU", image: { src: "/home/category-lashes-brows.jpg", alt: "A technician applying lash extensions with tweezers", width: 797, height: 1200 } },
     { slug: "aesthetics", label: "Aesthetics", opportunityCategory: "Aesthetics", image: { src: "/home/category-aesthetics.jpg", alt: "A client reclined receiving a supervised facial treatment", width: 1200, height: 800 } },
   ],
@@ -265,29 +265,22 @@ export const opportunityDiscovery = {
   //
   // `metaLine` condenses the old two-row "Performed by" / "Supervision"
   // fields into the single line the shorter card design now shows.
-  //
-  // The chemical-peel example's photo was originally a clay face-mask
-  // shot, which doesn't read as a peel — swapped for the microneedling
-  // photo (a visible skin-treatment device + serum), the closest match
-  // already in the repo. TODO: source a genuine chemical-peel photo if one
-  // becomes available; nothing in the repo shows an actual peel being
-  // applied.
   items: [
     {
       opportunityId: "example-beauty-chemical-peel",
       metaLine: "Beauty therapy student · tutor present",
       // "What happens" line is illustrative placeholder copy — TODO: founder
-      // to confirm or rewrite once a real chemical-peel example is sourced
-      // (see the chemical-peel photo TODO above). Duration and supervision
-      // lines are the real exampleOpportunities fields, just in longer form.
+      // to confirm or rewrite once a real chemical-peel example is sourced.
+      // Duration and supervision lines are the real exampleOpportunities
+      // fields, just in longer form.
       whatToExpect: [
         "Session length: about 1 hour.",
         "A tutor stays with you throughout and checks in before, during and after.",
         "What happens: a consultation and patch test, then the peel applied in stages with time to settle between each.",
       ],
       image: {
-        src: "/home/opportunity-microneedling.jpg",
-        alt: "A Chi Chi receiving a supervised skin treatment",
+        src: "/home/opportunity-chemical-peel.jpg",
+        alt: "A Chi Chi receiving a supervised chemical peel treatment",
         width: 1200,
         height: 1800,
       },
@@ -354,6 +347,25 @@ export const opportunityDiscovery = {
         alt: "A supervised SPMU practitioner nanoblading a client's eyebrows",
         width: 1120,
         height: 1400,
+      },
+    },
+    {
+      // Previously missing from this list entirely — the Aesthetics tile
+      // had a matching exampleOpportunities entry all along, but with no
+      // item here it always hit the empty state instead of showing it.
+      opportunityId: "example-aesthetics-microneedling",
+      metaLine: "Aesthetics practitioner in training · tutor present",
+      // Placeholder "what happens" line — TODO: founder to confirm wording.
+      whatToExpect: [
+        "Session length: about 1 hour.",
+        "A qualified aesthetics tutor supervises throughout.",
+        "What happens: a consultation and patch test, then microneedling applied in sections.",
+      ],
+      image: {
+        src: "/home/opportunity-microneedling.jpg",
+        alt: "A Chi Chi receiving a supervised microneedling treatment",
+        width: 1200,
+        height: 1800,
       },
     },
   ],

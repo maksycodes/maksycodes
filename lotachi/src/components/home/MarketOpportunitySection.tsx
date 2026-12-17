@@ -34,7 +34,7 @@ export function MarketOpportunitySection() {
         : opportunityDiscovery.emptyState.replace("{category}", selectedTile.label);
 
   return (
-    <section aria-label={opportunityDiscovery.heading} className="border-t border-ink-100">
+    <section id="opportunities" aria-label={opportunityDiscovery.heading} className="border-t border-ink-100">
       <Container className="py-10 sm:py-14">
         <h2 className="font-serif text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">
           {opportunityDiscovery.heading}

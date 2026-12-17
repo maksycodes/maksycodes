@@ -109,7 +109,7 @@ export const faqPage = {
     {
       question: "How much will it cost, and who pays whom?",
       answer:
-        "No subscription, no set-up cost. A successful-fill fee applies only once a LOTACHI-recruited Chi Chi has attended and you've confirmed it — set out in a short pilot agreement beforehand, and it may differ for standard versus urgent requirements. Chi Chis pay you directly for any priced opportunity; LOTACHI doesn't handle payments during the pilot. Pilot places are limited, and platform-wide pricing will be set later.",
+        "No subscription, no set-up cost. You pay LOTACHI a successful-fill fee only once a LOTACHI-recruited Chi Chi has attended and you've confirmed it — set out in a short pilot agreement beforehand, and it may differ for standard versus urgent requirements. That's separate from the session itself: if it has a price, Chi Chis pay you directly for it, and LOTACHI doesn't take a cut or handle that payment during the pilot. Pilot places are limited, and LOTACHI's own pricing to providers beyond the pilot will be set later.",
     },
   ],
 };
