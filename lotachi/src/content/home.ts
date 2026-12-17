@@ -407,7 +407,7 @@ export const modelCareStrip = {
 export const homepagePartnerLinks = {
   providers: {
     label: "For providers",
-    body: "Find models for training and portfolio work.",
+    body: "Salons, academies and independent hairdressers — find models for training and portfolio work.",
     href: "/providers",
   },
   brands: {
