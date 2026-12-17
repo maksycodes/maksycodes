@@ -101,7 +101,7 @@ export function EmailCaptureForm({
 
   const inputClasses =
     variant === "dark"
-      ? "w-full rounded-[2px] border border-ink-600 bg-transparent px-4 py-2.5 text-sm text-paper placeholder:text-ink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush"
+      ? "w-full rounded-[2px] border border-blush bg-blush px-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-900"
       : "w-full rounded-[2px] border border-ink-200 bg-paper px-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
   const buttonClasses =
     variant === "dark"

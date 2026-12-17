@@ -63,7 +63,7 @@ export default function StandardsPage() {
 
         <ClosingBand
           heading="Free to join, from anywhere."
-          body="Leave your email and we'll let you know when early access opens near you. This joins our mailing list, not an account: nothing else is needed yet."
+          body="Leave your email and we'll let you know when early access opens near you. This is just our mailing list, not the model or provider sign-up — nothing else is needed yet."
           emailSource="standards_closing_band"
           photo={{
             src: "/home/audience-chi-chis.jpg",
