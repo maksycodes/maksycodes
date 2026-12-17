@@ -152,10 +152,11 @@ the business is in `BUSINESS_CONTEXT.md`.
    - `EmailCaptureForm` has an unused "light" variant.
 8. **Wrong image dimensions.** `audience-chi-chis.jpg` is declared as 1600×1200 but is really
    1200×800 (in `closingCta.photo` and the `/for-providers` closing). Nothing renders wrong today.
-9. **Spacing consistency.** Only `/for-providers` and `/how-it-works` use the compact homepage
+9. **Spacing consistency.** Only `/for-providers`, `/how-it-works` and `/standards` use the compact homepage
    rhythm. Other inner pages still use the larger `Section` default (P-08, not requested).
-10. **Centred text.** The FeatureBand on `/brands` and `/standards` is centred, at the founder's
-    earlier request, while rebuilt pages follow "no centred body text". Ask before changing it.
+10. **Centred text.** The FeatureBand on `/brands` is centred, at the founder's earlier request,
+    while rebuilt pages follow "no centred body text". Ask before changing it. (`/standards` was
+    left-aligned at the founder's request on 17 Dec.)
 11. **Missing photo.** There's no real training-academy or classroom photo. `audience-providers.jpg`
     stands in for the "Training academies" tile.
 12. **Stale docs.**
@@ -163,6 +164,9 @@ the business is in `BUSINESS_CONTEXT.md`.
     - `PRODUCT.md` has the old palette and London-only scope.
     - `.env.example` says there's no cookie banner and lacks the brand form ID.
     - Update them, or leave them and rely on the five handover files.
+13. **`/standards` placeholder: founder to write.** The "If a provider falls short" paragraph is
+    a visible `[TODO: …]` placeholder (`src/content/standards.ts`, `fallsShort.body`). The
+    founder writes the real policy. Don't invent it.
 
 ---
 
