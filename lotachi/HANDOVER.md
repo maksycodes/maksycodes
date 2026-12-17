@@ -330,10 +330,10 @@ Full lists are in `docs/legal-readiness-checklists.md`. These need a UK solicito
    - the "model opportunities" terminology (P-07)
 2. **Small safe fixes:** add `/us` to the sitemap; correct the `audience-chi-chis.jpg` dimensions;
    add the missing names to `.env.example`.
-4. **Test the full registration journey** on the preview (Chi Chi and provider forms, through to
+3. **Test the full registration journey** on the preview (Chi Chi and provider forms, through to
    Formspree and the counter), then report to the founder so they can decide on merging PR #28.
-5. **Request B**, once storage is decided.
-6. **Optional, ask first:** compact spacing on the other inner pages, and design-drift cleanup.
+4. **Request B**, once storage is decided.
+5. **Optional, ask first:** compact spacing on the other inner pages, and design-drift cleanup.
 
 ---
 
