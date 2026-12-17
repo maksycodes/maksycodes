@@ -130,6 +130,9 @@ the business is in `BUSINESS_CONTEXT.md`.
         repeating `rediscovering.jpg`.
       - `/brands`: the photo row uses `home/opportunity-biab.jpg` instead of repeating `hero.jpg`.
       - A scan of 12 routes at 390 and 1440 found no visible repeated image.
+    - **Homepage Chi Chi portraits.** At the founder's request, the third portrait (a serious-looking
+      model) was replaced with `home/chichi-portrait-smiling-studio.jpg`. Source: Pexels photo 16154298
+      (Pexels licence), cropped to 3:4.
 
 ### Last verification results (17 Dec)
 
