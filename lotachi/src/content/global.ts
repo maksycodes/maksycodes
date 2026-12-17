@@ -92,7 +92,7 @@ export const footer = {
     body: "Get occasional updates as LOTACHI develops. No spam.",
     placeholder: "Your email address",
     submitLabel: "Subscribe",
-    successMessage: "Thanks, you're subscribed.",
+    successMessage: "Thanks, you're subscribed. We launch in an area once 1,000 people there have joined — share to help it happen sooner near you.",
   },
   copyright: `© ${new Date().getFullYear()} LOTACHI. All rights reserved.`,
   status: "LOTACHI is in early access, piloting in London. The marketplace is not yet live.",

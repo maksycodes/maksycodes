@@ -16,7 +16,7 @@ export function ShareButton({ variant }: { variant: "dark" | "light" }) {
       try {
         await navigator.share({
           title: siteConfig.name,
-          text: "I just joined LOTACHI: free and discounted beauty treatments for practitioners in training.",
+          text: "I just joined LOTACHI: free and discounted beauty treatments for practitioners in training. We launch in an area once 1,000 people there join — join me and help bring it near you.",
           url,
         });
       } catch {
