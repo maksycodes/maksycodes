@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { howItWorksPage } from "@/content/howItWorksPage";
 import { Nav } from "@/components/Nav";
@@ -6,10 +7,9 @@ import { Footer } from "@/components/Footer";
 import { Section, Eyebrow } from "@/components/ui/Section";
 import { PageHero } from "@/components/ui/PageHero";
 import { StatusTag } from "@/components/ui/StatusTag";
-import { EditorialList } from "@/components/ui/EditorialList";
 import { PhotoBreak } from "@/components/ui/PhotoBreak";
-import { ClosingBand } from "@/components/ui/ClosingBand";
-import { LinkButton } from "@/components/ui/Button";
+import { HowItWorksStages } from "@/components/HowItWorksStages";
+import { ClosingCta } from "@/components/home/ClosingCta";
 import { nav } from "@/content/global";
 
 export const metadata: Metadata = pageMetadata(
@@ -17,14 +17,6 @@ export const metadata: Metadata = pageMetadata(
   howItWorksPage.metaTitle,
   howItWorksPage.metaDescription,
 );
-
-// The content's three-way legend ("available"/"pilot"/"future") maps onto
-// StatusTag's now/pilot/planned states, reused per-stage below.
-const statusTagFor: Record<string, "now" | "pilot" | "planned"> = {
-  available: "now",
-  pilot: "pilot",
-  future: "planned",
-};
 
 export default function HowItWorksPage() {
   return (
@@ -35,8 +27,8 @@ export default function HowItWorksPage() {
           eyebrow={howItWorksPage.eyebrow}
           heading={howItWorksPage.heading}
           lead={howItWorksPage.intro}
-          ctaLabel={nav.ctaModel.label}
-          ctaHref={nav.ctaModel.href}
+          ctaLabel={nav.ctaJoin.label}
+          ctaHref={nav.ctaJoin.href}
           photo={{
             src: "/how-it-works/hero.jpg",
             alt: "A close-up of a Chi Chi with freckles and a septum piercing, looking thoughtfully to one side in warm light",
@@ -45,11 +37,11 @@ export default function HowItWorksPage() {
           }}
         />
 
-        <Section ariaLabel="How we describe progress" containerClassName="pt-10 sm:pt-14">
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <Section ariaLabel="How we describe progress" spacing="compact">
+          <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
             {howItWorksPage.stageLegend.map((item) => (
-              <div key={item.stage} className="flex items-center gap-2">
-                <StatusTag status={statusTagFor[item.stage]} />
+              <div key={item.status} className="flex items-start gap-2">
+                <StatusTag status={item.status} />
                 <p className="text-sm text-ink-600">{item.body}</p>
               </div>
             ))}
@@ -57,38 +49,11 @@ export default function HowItWorksPage() {
           <p className="mt-5 text-sm text-ink-400">{howItWorksPage.statusLegend.disclosure}</p>
         </Section>
 
-        <Section ariaLabel="The five stages" className="border-t border-ink-100">
-          <ol className="flex flex-col gap-14">
-            {howItWorksPage.stages.map((stage) => (
-              <li key={stage.id} id={stage.id} className="border-t border-ink-100 pt-14 first:border-t-0 first:pt-0">
-                <div className="max-w-2xl">
-                  <p aria-hidden="true" className="font-serif text-sm font-medium text-accent">
-                    {stage.number}
-                  </p>
-                  <h2 className="mt-1 font-serif text-2xl font-medium text-ink-900 sm:text-3xl">{stage.title}</h2>
-                  <p className="mt-2 text-base font-medium text-ink-500">{stage.tagline}</p>
-                  <p className="mt-5 text-ink-700">{stage.intendedExperience}</p>
-
-                  <div className="mt-6 flex items-start gap-2">
-                    <StatusTag status="now" />
-                    <p className="text-sm text-ink-600">{stage.todayBody}</p>
-                  </div>
-
-                  {stage.plannedNote && (
-                    <div className="mt-3 flex items-start gap-2">
-                      <StatusTag status="planned" />
-                      <p className="text-sm text-ink-500">{stage.plannedNote}</p>
-                    </div>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <p className="mt-14 max-w-2xl text-sm text-ink-500">{howItWorksPage.note}</p>
+        <Section ariaLabel="The five stages" spacing="compact" className="border-t border-ink-100">
+          <HowItWorksStages stages={howItWorksPage.stages} note={howItWorksPage.note} />
         </Section>
 
-        <Section ariaLabel="Chi Chis and providers on LOTACHI" containerClassName="py-10 sm:py-14 border-t border-ink-100">
+        <Section ariaLabel="Chi Chis and providers on LOTACHI" spacing="compact" className="border-t border-ink-100">
           <PhotoBreak
             ariaLabel="Chi Chis and providers on LOTACHI"
             images={[
@@ -99,67 +64,78 @@ export default function HowItWorksPage() {
           />
         </Section>
 
-        <Section ariaLabel="What's next for LOTACHI" className="border-t border-ink-100">
-          <Eyebrow>{howItWorksPage.whatsNext.eyebrow}</Eyebrow>
-          <h2 className="mt-2 max-w-xl font-serif text-2xl font-medium tracking-tight text-ink-900 sm:text-3xl">
-            {howItWorksPage.whatsNext.heading}
-          </h2>
+        <Section ariaLabel="What's next" spacing="compact" className="border-t border-ink-100">
+          <div className="flex items-center gap-3">
+            <Eyebrow>{howItWorksPage.whatsNext.label}</Eyebrow>
+            <StatusTag status="planned" />
+          </div>
           <p className="mt-3 max-w-2xl text-ink-600">{howItWorksPage.whatsNext.intro}</p>
 
-          <div className="mt-8 grid gap-x-10 sm:grid-cols-3">
-            {howItWorksPage.whatsNext.groups.map((group) => (
-              <div key={group.heading}>
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">{group.heading}</p>
-                <EditorialList items={group.items} columns={1} />
+          <div className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            {howItWorksPage.whatsNext.items.map((item) => (
+              <div
+                key={item.heading}
+                className="border-t border-rule py-6 first:border-t-0 first:pt-0 sm:[&:nth-child(-n+2)]:border-t-0 sm:[&:nth-child(-n+2)]:pt-0 lg:[&:nth-child(-n+3)]:border-t-0 lg:[&:nth-child(-n+3)]:pt-0"
+              >
+                <h3 className="font-serif text-[1.375rem] font-medium text-ink-900">{item.heading}</h3>
+                <p className="mt-1 text-sm text-ink-600">{item.body}</p>
               </div>
             ))}
           </div>
         </Section>
 
-        <Section ariaLabel="Who this is for" className="border-t border-ink-100">
-          <div className="grid gap-10 sm:grid-cols-2">
-            <div>
-              <h2 className="font-serif text-xl font-medium text-ink-900">{howItWorksPage.forModels.heading}</h2>
-              <p className="mt-3 text-sm text-ink-600">
-                {howItWorksPage.forModels.opportunityTypesHeading}: {howItWorksPage.forModels.opportunityTypes.join(", ")}.
-              </p>
-              <ul className="mt-4 space-y-2 border-t border-rule pt-4">
-                {howItWorksPage.forModels.caveats.map((item) => (
-                  <li key={item} className="text-sm text-ink-600">
+        <Section ariaLabel="Who this is for" spacing="compact" className="border-t border-ink-100">
+          <div className="grid gap-10 sm:grid-cols-2 sm:gap-16">
+            <div className="border-t border-ink-900 pt-4">
+              <Link
+                href={howItWorksPage.whoItsFor.forModels.href}
+                className="group inline-flex items-center font-serif text-xl font-medium text-ink-900"
+              >
+                {howItWorksPage.whoItsFor.forModels.heading}
+                <span
+                  aria-hidden="true"
+                  className="ml-1.5 text-accent transition-transform group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5"
+                >
+                  →
+                </span>
+              </Link>
+              <div className="mt-4 divide-y divide-rule border-t border-rule">
+                {howItWorksPage.whoItsFor.forModels.items.map((item) => (
+                  <p key={item} className="py-3 text-sm text-ink-600">
                     {item}
-                  </li>
+                  </p>
                 ))}
-              </ul>
-              <LinkButton href={nav.ctaModel.href} variant="outline" className="mt-6">
-                {nav.ctaModel.label}
-              </LinkButton>
+              </div>
+              <p className="mt-4 text-sm text-ink-500">{howItWorksPage.whoItsFor.forModels.note}</p>
             </div>
 
-            <div>
-              <h2 className="font-serif text-xl font-medium text-ink-900">{howItWorksPage.forProviders.heading}</h2>
-              <p className="mt-3 text-sm text-ink-600">
-                {howItWorksPage.forProviders.audiencesHeading}: {howItWorksPage.forProviders.audiences.join(", ")}.
-              </p>
-              <LinkButton href={nav.ctaProvider.href} variant="outline" className="mt-6">
-                {nav.ctaProvider.label}
-              </LinkButton>
+            <div className="border-t border-ink-900 pt-4">
+              <Link
+                href={howItWorksPage.whoItsFor.forProviders.href}
+                className="group inline-flex items-center font-serif text-xl font-medium text-ink-900"
+              >
+                {howItWorksPage.whoItsFor.forProviders.heading}
+                <span
+                  aria-hidden="true"
+                  className="ml-1.5 text-accent transition-transform group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5"
+                >
+                  →
+                </span>
+              </Link>
+              <div className="mt-4 divide-y divide-rule border-t border-rule">
+                {howItWorksPage.whoItsFor.forProviders.items.map((item) => (
+                  <p key={item} className="py-3 text-sm text-ink-600">
+                    {item}
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
         </Section>
 
-        <ClosingBand
-          heading="Free to join, from anywhere."
-          body="Leave your email and we'll let you know when early access opens near you. This is just our mailing list, not the model or provider sign-up — nothing else is needed yet."
-          emailSource="how_it_works_closing_band"
-          photo={{
-            src: "/home/audience-chi-chis.jpg",
-            alt: "A group of Chi Chis laughing together",
-            width: 1600,
-            height: 1200,
-          }}
-        />
+        <ClosingCta />
       </main>
-      <Footer />
+      <Footer showNewsletter={false} />
     </>
   );
 }
