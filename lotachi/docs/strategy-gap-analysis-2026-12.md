@@ -1,6 +1,20 @@
 # Website vs Business Plan v3.2: gap analysis and plan
 
-Prepared 17 Dec 2026 for the founder's review. **Nothing in here is implemented yet.** It maps the
+Prepared 17 Dec 2026 for the founder's review.
+
+> **Status update, 17 Dec.**
+> - The founder decided conflicts A–H the same day (`DECISIONS.md` D-27).
+> - **Done on the branch:**
+>   - P0 items 1–4 (brand form rendered, comparison prices removed, neutral fee wording, accurate
+>     Model Care Standard strip)
+>   - hero and share copy (A)
+>   - the 1,000-sign-up wording (B)
+>   - "International Partner Interest" in the brand form's outside-UK message (C)
+>   - purpose and requirements on the example cards (G)
+> - **Still to do:** P0 item 5 (the founder's "falls short" text) and the remaining P1 items.
+> - **P2** has a written proposal awaiting review: `docs/data-architecture-proposal.md`.
+>
+> The original analysis follows unchanged. It maps the
 editorial redesign (branch `editorial-art-direction`, PR #28) against the internal Business Plan v3.2
 (2027–2029) and the founder's 17 Dec strategic directions. It lists conflicts that need a decision and
 proposes an order of work.

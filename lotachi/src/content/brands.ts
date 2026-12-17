@@ -91,7 +91,10 @@ export const brandsPage = {
     // enquiry is international demand signal. See BrandForm.tsx.
     successHeadingPilotArea: "Thank you, we've received your partnership enquiry.",
     successBodyPilotArea: "Our pilot operates in and around London, so the timing helps. We'll be in touch as the programme develops.",
-    successHeadingElsewhere: "Thank you for your interest from outside our pilot area.",
-    successBodyElsewhere: "Your enquiry helps us understand international demand and where to take the programme next. We'll be in touch.",
+    // Founder decision C (17 Dec): "International Partner Interest", kept
+    // distinct from the London founding-provider pilot. No place, pricing
+    // or dates are offered.
+    successHeadingElsewhere: "Thank you. We've registered your international partner interest.",
+    successBodyElsewhere: "London is our first operational market, so this isn't a pilot place or an offer. Your details help us plan where LOTACHI goes next, and we'll be in touch.",
   },
 };

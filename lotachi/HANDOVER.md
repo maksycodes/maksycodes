@@ -31,11 +31,13 @@ the business is in `BUSINESS_CONTEXT.md`.
   - On 17 Dec the branch was about 51 commits ahead of `main` and 1 behind (the hotfix, whose change
     the branch already has as `304e5d8`).
   - CI ("Vercel Preview Comments") was green on the last code commit, `dc7e1a1` (favicon).
-- **Strategy review (17 Dec): awaiting the founder's approval.** The founder asked for a gap analysis
-  against Business Plan v3.2 before any further changes. It's in
-  `docs/strategy-gap-analysis-2026-12.md`: a gap table, conflicts A–H, a progressive-profile design and
-  a prioritised plan, P0–P3. **None of it is implemented.** Don't start any P-item until the founder
-  approves it (see §7).
+- **Strategy review (17 Dec).** The gap analysis against Business Plan v3.2 is in
+  `docs/strategy-gap-analysis-2026-12.md`. The founder decided conflicts A–H the same day
+  (`DECISIONS.md` D-27).
+  - **On the branch:** P0 items 1–4 plus the copy for A, B, C (partly) and G (see item 13 below).
+  - **Awaiting review:** the data-architecture proposal, `docs/data-architecture-proposal.md`. Build
+    nothing from it until the founder approves.
+  - **Not started:** the remaining P1 items.
 - **Preview:** https://lotachi-git-editorial-art-direction-maksycodes-projects.vercel.app
 - **Before PR #28 can merge:** the founder wants the **full registration journey tested** (sign-up
   forms end to end, including Formspree delivery and the sign-up counter). Merge and production
@@ -79,6 +81,16 @@ the business is in `BUSINESS_CONTEXT.md`.
     plus a regenerated `favicon.ico` and `apple-touch-icon.png` on ivory. In `layout.tsx` the ICO is
     declared `sizes: "32x32"`, not `"any"`, so Chrome prefers the SVG.
 12. **The reset-endpoint removal** (`304e5d8`), the same change as the `main` hotfix.
+13. **Strategy decisions applied (17 Dec, D-27):**
+    - `BrandForm` is rendered at `/brands#brand-form`. It replaces the closing band, and the footer
+      newsletter is hidden there, so there's one sign-up per page.
+    - Comparison prices were removed from the example data.
+    - FAQ fee answer: "Recruitment fees are agreed with you before we begin sourcing models…"
+    - Homepage strip: "A written standard every pilot provider agrees to."
+    - The hero explainer, Chi Chi definition and share text are broadened.
+    - The subscribe-success and share text treat 1,000 as a demand signal.
+    - The brand form's outside-UK message says "international partner interest".
+    - The example cards' "What to expect" list now shows Purpose and Requirements.
 
 ### Last verification results (17 Dec)
 
@@ -167,18 +179,16 @@ the business is in `BUSINESS_CONTEXT.md`.
    - The token stays in git history. That's harmless now that the handler is gone.
    - If the live count looks wrong, reset the Blob value by hand in the Vercel dashboard.
    - Never copy the token's value anywhere.
-2. **`/brands` CTA is a dead anchor.**
-   - "Discuss a partnership" points to `#brand-form`, and `/providers` links to `/brands#brand-form`.
-     But `BrandForm` isn't rendered on any page.
-   - **Decided 17 Dec** (D-26, point 4): restore the form. It's gap analysis P0, item 1: render
-     `BrandForm` at `#brand-form` on `/brands`, then send a test submission on the preview. Its
-     Formspree ID is set in Vercel. **Waiting on the go-ahead for the P0 batch.**
+2. **`/brands` CTA. FIXED on the branch (17 Dec).** `BrandForm` is rendered at `#brand-form`.
+   **Not yet verified:** a real test submission reaching Formspree on the preview (the sandbox can't
+   reach the preview). The founder should send one.
+   - `/brands/hero.jpg` still appears twice on the page (hero and photo row). It was three times
+     before. Fix it in the P1 `/brands` rebuild.
 3. **Hero inset photo conflict.** The founder asked for "the small picture on the hero pic" to be
    removed (15 Dec). It was restored ten minutes later and is still live. It also breaks the
    no-shadow rule. Ask the founder (`DECISIONS.md` Part C #17).
-4. **Model Care Standard claim.** The homepage says "Every provider agrees to our Model Care
-   Standard." (`home.ts`). No providers are live yet, so this reads as a current claim. Proposal
-   P-09: make it pilot-scoped or future tense (gap analysis P0, item 4). Needs the founder's OK.
+4. **Model Care Standard claim. FIXED on the branch (17 Dec):** "A written standard every pilot
+   provider agrees to." / "Our own expectations, still evolving. Not an accreditation."
 5. **`sitemap.ts` omits `/us`.** `public/robots.txt` exists and is fine.
 6. **`home.ts` has 8 TODOs:** a nanoblading reference photo, and placeholder "What happens" lines on
    the illustrative example cards.
@@ -209,16 +219,13 @@ the business is in `BUSINESS_CONTEXT.md`.
 **Copy that conflicts with Business Plan v3.2 or the 17 Dec directions** (found in the strategy
 review; each fix awaits approval):
 
-14. **Comparison "normal prices" on illustrative cards.** `home.ts` cards carry
-    `comparablePrice` ("standard salon/clinic rate"). These are invented reference prices, a risk
-    under the DMCC Act 2024 (P0, item 2; DECISIONS Part C #28).
-15. **FAQ "LOTACHI doesn't take a cut… during the pilot"** contradicts the v3.2 commission experiment
-    (P0, item 3; Part C #23).
-16. **"We launch in an area once 1,000 people there have joined"**, in the `global.ts` subscribe
-    success message and in `ShareButton`. The plan's gates don't support it as a promise (P1, item 6;
-    Part C #20).
-17. **Narrow positioning:** the homepage hero explainer says "Be a model for practitioners in
-    training", and `ShareButton` says "for practitioners in training" (P1, item 1; Part C #19).
+14. ~~Comparison "normal prices" on illustrative cards.~~ **FIXED** (all `comparablePrice` values are
+    now null).
+15. ~~FAQ "doesn't take a cut".~~ **FIXED** (D-27 E wording). **Open:** the provider pages still say
+    "Per fill, only after confirmed attendance" (Part C #29).
+16. ~~The "we launch at 1,000" copy.~~ **FIXED** (D-27 B).
+17. ~~Narrow hero and share positioning.~~ **FIXED** (D-27 A). Meta descriptions and the FAQ
+    "What is LOTACHI?" answer haven't been reviewed yet (P1, item 1).
 18. **Fee-range question** on the provider form: its £ bands may read as LOTACHI's price
     (Part C #24).
 19. **Provider types** on the provider form lack manufacturers and distributors. Those currently go
@@ -229,10 +236,13 @@ review; each fix awaits approval):
 
 ## 5. Paused brief: "Request B" (splitting the forms)
 
-**Status: fully specified by the founder, paused, never started. Don't start it until the storage
-question below has been answered.**
+**Status: fully specified by the founder, paused, never started.**
 
-### The blocker: put this to the founder first
+**Storage decided 17 Dec (D-27 H):** a unified backend. Option (a) below, in its fuller form. The
+schema, migration and consent design are in `docs/data-architecture-proposal.md`, **awaiting the
+founder's review**. Request B starts once that's approved.
+
+### The original blocker (kept for the record)
 The brief needs:
 - answers saved one at a time to an existing record
 - a check that reloads the stored record
@@ -383,33 +393,29 @@ Full lists are in `docs/legal-readiness-checklists.md`. These need a UK solicito
 
 ## 7. Suggested next steps (in order)
 
-**Current status: the founder is reviewing the strategy gap analysis.** Do nothing from the plan
-until they approve it. They may approve it all, part of it, or with different wording.
+**Current status (17 Dec, end of day):** A–H are decided (D-27). P0 items 1–4 are on the branch.
+The data-architecture proposal is awaiting the founder's review.
 
-1. **Get the founder's decisions** on `docs/strategy-gap-analysis-2026-12.md`:
-   - approval of the P0 batch
-   - conflicts A–H, plus the fee-range question and comparison prices (DECISIONS Part C #19–28)
-   - storage for Request B and the progressive profile (§5, Part C #15 and #27)
+1. **Get the founder's review and decisions** on:
+   - `docs/data-architecture-proposal.md` (§9 lists the decisions needed)
+   - the provider pricing wording (Part C #29)
+   - the fee-range question (Part C #24)
    - the hero inset (bug 3)
    - the "falls short" policy text (bug 13)
-2. **P0, once approved** (removes risk, adds no commitments):
-   - render `BrandForm` on `/brands` and test it end to end
-   - remove comparison prices from the cards
-   - neutral fee wording in the FAQ
-   - an accurate Model Care Standard strip
+2. **Founder test:** send one brand enquiry on the preview and confirm it arrives in Formspree.
 3. **Small safe fixes:** add `/us` to the sitemap; correct the `audience-chi-chis.jpg` dimensions;
    add the missing names to `.env.example`.
 4. **Test the full registration journey** on the preview (Chi Chi, provider and brand forms, through
    to Formspree and the counter), then report to the founder so they can decide on merging PR #28.
-5. **P1 positioning copy**, with the founder approving the wording item by item:
-   - hero, share text, meta and FAQ
-   - "Works with what you already use"
-   - the four brand models
-   - the five-pillar roadmap
-   - the international partner route
-   - the 1,000-people wording
-6. **P2:** after the storage decision, Request B plus progressive profile Tiers 1–2. Tier 3 only after
-   a solicitor review, a DPIA and ICO registration.
+5. **Remaining P1 items**, with the founder approving the wording item by item:
+   - meta descriptions and the FAQ "What is LOTACHI?" answer (the hero and share text are done)
+   - "Works with what you already use" on `/for-providers`
+   - `/brands` rebuilt around the four models, with Audiences as a future offering (D-27 D)
+   - the five-pillar roadmap block
+   - the International Partner Interest route and form field on `/providers`
+   - provider-type options that include manufacturers, distributors and educators (D-27 F)
+6. **P2:** once the data-architecture proposal is approved, build Phases 1 and 3 on the preview, with
+   Request B as the screen spec. Tier 3 waits for a solicitor review, a DPIA and ICO registration.
 7. **Optional, ask first:** compact spacing on the other inner pages, and design-drift cleanup.
 
 **Every strategy change must keep to:** no new commercial commitments, no prices, projections or

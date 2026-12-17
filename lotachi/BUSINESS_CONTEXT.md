@@ -61,10 +61,16 @@ bio, LinkedIn and trading status ("not yet trading — pre-launch") are public o
   bookings and no payments.
 - Early access is **open worldwide**. The **pilot runs in and around London**. The `/brands` page also
   mentions Essex for the brand partnership pilot.
-- **Launch rule:** LOTACHI launches in an area once **1,000 people in that area** have joined
-  ("spread the love so we can launch near you"). This appears in sign-up success messages and the
-  share text. **[Open]** It conflicts with the plan's gates (§2 roadmap below), which depend on
-  paying demand, retention and funding, not sign-up counts. See conflict B in the gap analysis.
+- **[Confirmed, D-27 B] Demand signal, not a launch rule.** Around 1,000 sign-ups in an area is an
+  *indicative demand signal*. Expansion also weighs:
+  - concentrated local demand
+  - provider interest
+  - category demand
+  - operational feasibility
+  - commercial viability
+  - local regulation
+
+  The old "we launch at 1,000" copy was reworded on 17 Dec.
 - During the pilot, Chi Chis pay providers directly. Nothing runs through LOTACHI.
 - Pilot recruiting is done by hand with a founding community. Shipped copy on `/how-it-works` reads:
   "Being tested by hand with our founding community in London."
@@ -86,8 +92,9 @@ The first market is **London and Essex** (all of 2027). The plan is staged, and 
 - Collect early-access demand worldwide.
 - Limited, remote US discovery only.
 - No bookings or promises of local availability outside the UK pilot area.
-- **[Confirmed direction, 17 Dec]** an international founding-partner pathway that is clearly separate
-  from the London pilot. Its name and wording are open (gap analysis conflict C).
+- **[Confirmed, D-27 C]** **"International Partner Interest"** for prospective partners outside the
+  London founding-provider pilot. LOTACHI is a global business in development, and London is its
+  first operational market.
 
 **Competitors named in the plan:** GoGiniPig, Modelly, WellDrop and NewerU in the UK. In the US: Salon
 Model, Project Glammers LEAP and IAFA. Never name competitors on the site without the founder's say-so.
@@ -99,9 +106,19 @@ Not industry people. Any age, look or skin type. No photos are needed to join. A
 (self-declared today). The term "Chi Chi" is LOTACHI's own community name. See the language rules in
 `DECISIONS.md` (D-03), including the founder's 2026 change of the public nav label to "For Models".
 
-### Providers — [Confirmed]
-Academies, colleges, clinics, salons, educators, tutors, qualified professionals and independent
-practitioners such as hairdressers, barbers, and makeup, nail, brow and lash artists. "Model" is
+### Providers — [Confirmed, D-27 F]
+Training academies, colleges, independent professionals, salons, clinics, educators, manufacturers,
+distributors and professional brands. **Training academies are an initial customer segment, not the
+boundary of the business.** Independents include hairdressers, barbers, and makeup, nail, brow and
+lash artists.
+
+**[Confirmed, D-27 G]** Every opportunity must say:
+- who performs it, and their professional or training status
+- whether supervision applies, and who supervises
+- its purpose
+- the total price and any requirements
+
+Never imply every opportunity is student-led. "Model" is
 their normal working word. The founding provider pilot is open. Sign-up is at `/providers`; the pitch
 page is `/for-providers`.
 
@@ -150,7 +167,9 @@ they must appear as conditional roadmap items, with no dates.
 - No health data or inferred sensitive data in targeting.
 - Clear notices, opt-outs, deletion and retention periods.
 - Partners get aggregated reporting, never a sale of personal records.
-- The proposed three-tier profile design is in the gap analysis §3.
+- **[Confirmed, D-27 D]** Present Audiences on `/brands` and in the roadmap as a future offering.
+  Build the data architecture for it from the start. The proposal is in
+  `docs/data-architecture-proposal.md`, awaiting review.
 - The site's current privacy and cookie copy says there's no advertising. That stays true until the
   wording has been through legal review.
 
@@ -174,10 +193,19 @@ Roadmap items shown publicly as "not live yet" (`/how-it-works` "What's next" an
   **must never be published**, on the site or in this repo. (The provider form asks providers which
   fee range they'd accept. That's a research question, not a price.)
 - Pricing for brands.
-- **[Hypothesis, plan v3.2 §6.1]** A **provider-paid commission experiment** on the model fee. It needs
-  legal review for each treatment category, and there's no commission on prescription-only medicines or
-  medical referrals. The rate is internal. This contradicts the live FAQ line "LOTACHI doesn't take a
-  cut… during the pilot" (gap analysis conflict E).
+- **[Hypothesis, plan v3.2]** The provider fee structure:
+  - a **fixed recruitment fee**
+  - a **percentage commission** on the model fee (§6.1 experiment; legal review for each category,
+    and no commission on POMs or medical referrals)
+  - or a **hybrid**
+
+  The figures stay internal.
+- **[Confirmed, D-27 E] Public wording:** "Recruitment fees are agreed with you before we begin
+  sourcing models."
+  - Never commit to a fee structure, and never claim LOTACHI won't take a commission.
+  - The FAQ was reworded on 17 Dec.
+  - Whether to keep "Per fill, only after confirmed attendance" on the provider pages is open
+    (`DECISIONS.md` Part C #29).
 - Whether LOTACHI will ever take consumer payments, and what that means for regulation (client money,
   FCA, PCI). See `HANDOVER.md` §6.
 - Willingness to pay for Pro.

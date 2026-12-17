@@ -46,6 +46,14 @@ export function ExampleOpportunityCard({ item }: { item: Item }) {
             {item.whatToExpect.map((line) => (
               <li key={line}>{line}</li>
             ))}
+            <li>
+              {opportunityDiscovery.purposeLabel}: {opportunity.reason}.
+            </li>
+            {opportunity.eligibility.length > 0 && (
+              <li>
+                {opportunityDiscovery.requirementsLabel}: {opportunity.eligibility.join(". ")}.
+              </li>
+            )}
           </ul>
         </details>
       </div>

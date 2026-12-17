@@ -8,7 +8,8 @@ export const hero = {
   // emphasis word per the approved concept's type system.
   headlineLines: ["Free and", "discounted", "beauty treatments."],
   headlineEmphasisIndex: 1,
-  explainer: "Be a model for practitioners in training. See the price and who's supervising before you go.",
+  explainer:
+    "Be a model for academies, qualified professionals, independent practitioners, educators and brands. See the price and who's treating you before you go.",
   note: "No cost to join, from anywhere.",
   emailLabel: "Email address",
   emailPlaceholder: "you@example.com",
@@ -101,7 +102,10 @@ export const whereWeAreToday = {
   // StatusAudienceSection.tsx.
 };
 
-// Illustrative only, not live opportunities. Every card using this data
+// Illustrative only, not live opportunities. No comparison "normal"
+// prices: invented reference prices are a DMCC Act 2024 risk, so
+// comparablePrice stays null until a real provider supplies a genuine one.
+// Every card using this data
 // must be labelled "Illustrative example: not a live listing" in the UI.
 // Shaped to the OpportunityListing type (src/types/opportunity.ts) so the
 // cards demonstrate the transparency a real listing is designed to provide.
@@ -124,7 +128,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Supervised throughout by a qualified tutor",
     priceType: "Free",
     modelPrice: "Free",
-    comparablePrice: "£85–£120 at standard salon rate",
+    comparablePrice: null,
     durationMinutes: 180,
     eligibility: ["Hair not chemically coloured within the last 4 weeks"],
     modelCharacteristicsSought: "Looking for a range of hair types and lengths, ask if you're unsure whether yours fits",
@@ -144,7 +148,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Supervised throughout by a qualified tutor",
     priceType: "Discounted",
     modelPrice: "£15",
-    comparablePrice: "£50 standard clinic rate",
+    comparablePrice: null,
     durationMinutes: 60,
     eligibility: ["Full consultation carried out before anything proceeds", "No active skin infections in the treatment area"],
     modelCharacteristicsSought: null,
@@ -164,7 +168,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Supervised throughout by a qualified aesthetics tutor",
     priceType: "Discounted",
     modelPrice: "£25",
-    comparablePrice: "£120 standard clinic rate",
+    comparablePrice: null,
     durationMinutes: 60,
     eligibility: ["Full consultation carried out before anything proceeds", "No active skin infections or recent sunburn in the treatment area"],
     modelCharacteristicsSought: null,
@@ -184,7 +188,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Salon owner available on-site throughout",
     priceType: "Discounted",
     modelPrice: "£20",
-    comparablePrice: "£45 standard salon price",
+    comparablePrice: null,
     durationMinutes: 60,
     eligibility: ["No known nail or skin conditions affecting the treatment area"],
     modelCharacteristicsSought: null,
@@ -204,7 +208,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Independently delivered; no academy, clinic or employer oversight",
     priceType: "Discounted",
     modelPrice: "£20",
-    comparablePrice: "£90 standard salon rate",
+    comparablePrice: null,
     durationMinutes: 90,
     eligibility: ["Hair not chemically treated within the last 2 weeks"],
     modelCharacteristicsSought: "Looking for a range of hair lengths and textures for portfolio variety",
@@ -224,7 +228,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Working independently as a newly qualified practitioner; academy remains available for support",
     priceType: "Free",
     modelPrice: "Free",
-    comparablePrice: "£45–£65 typical salon rate",
+    comparablePrice: null,
     durationMinutes: 60,
     eligibility: ["No active eye infections", "No lash extensions currently worn"],
     modelCharacteristicsSought: "Looking for a range of lash lengths and skin tones for portfolio variety",
@@ -244,7 +248,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Supervised throughout by a qualified tutor",
     priceType: "Discounted",
     modelPrice: "£25",
-    comparablePrice: "£45 standard salon rate",
+    comparablePrice: null,
     durationMinutes: 60,
     eligibility: ["No known circulatory conditions or recent injuries in the treatment area", "Not currently pregnant"],
     modelCharacteristicsSought: null,
@@ -268,7 +272,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Working independently as a newly qualified practitioner; academy remains available for support",
     priceType: "Free",
     modelPrice: "Free",
-    comparablePrice: "£150–£250 typical studio rate",
+    comparablePrice: null,
     durationMinutes: 120,
     eligibility: ["Not currently pregnant or breastfeeding", "No previous SPMU in the treatment area"],
     modelCharacteristicsSought: "Looking for a range of brow shapes and skin tones for portfolio variety",
@@ -296,6 +300,10 @@ export const opportunityDiscovery = {
   // Shown when a category filter (wired up in Part 5) matches nothing.
   emptyState: "No examples for {category} yet. Join free and tell us you're interested.",
   expandLabel: "What to expect",
+  // Appended to each card's "What to expect" list from the listing data, so
+  // every example shows its purpose and requirements (founder decision G).
+  purposeLabel: "Purpose",
+  requirementsLabel: "Requirements",
   // Five of the exampleOpportunities above, matched to the photos sourced
   // for this section. Deliberately not all free (one is £20): an all-free
   // preview read as unrealistic in review. Includes one
@@ -443,7 +451,7 @@ export const chiChiDictionary = {
   ipa: "/ˈtʃiː tʃiː/",
   partOfSpeech: "noun",
   pluralNote: "plural Chi Chis",
-  definitions: ["A member of the LOTACHI community who models treatments for practitioners in training."],
+  definitions: ["A member of the LOTACHI community who models treatments for beauty professionals, educators and practitioners in training."],
   quote: "Ask a Chi Chi. She'll know who's doing the treatment, and who's checking it.",
   cta: { label: "Become a founding Chi Chi", href: "/models" },
   // Four equal-size 3:4 portraits, diverse in age and look, every second
@@ -470,8 +478,10 @@ export const howLotachiWorks = {
 };
 
 export const modelCareStrip = {
-  heading: "Every provider agrees to our Model Care Standard.",
-  body: "Our own expectations, not an accreditation.",
+  // Pilot-scoped on purpose: no providers are live yet (founder decision,
+  // 17 Dec: an existing, evolving written policy, not an accreditation).
+  heading: "A written standard every pilot provider agrees to.",
+  body: "Our own expectations, still evolving. Not an accreditation.",
   cta: { label: "Read the standard", href: "/standards" },
 };
 

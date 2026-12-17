@@ -71,8 +71,8 @@ make copy more concise and human like".
 
 **D-06 · Pilot in London, sign-ups worldwide, and launch at 1,000 people per area.** In the founder's
 words: "We are launching when we hit 1000 people in one of our target areas so spread the love so we
-can launch near you!" This is now in the success copy. *Under review:* Business Plan v3.2 gates
-the Marketplace on paying demand, retention and funding instead. See Part C #20 (conflict B).
+can launch near you!" **Superseded in part by D-27 B (17 Dec):** 1,000 sign-ups in an area is an
+*indicative demand signal*, not a launch promise. The success and share copy was reworded to match.
 
 **D-07 · Never overclaim.**
 - No fake testimonials, provider commitments, live availability, clinical guarantees or unsupported
@@ -137,9 +137,68 @@ The ten points:
 Standing guardrail with this brief, in the founder's words: "Do not introduce new commercial
 commitments, deploy to production or redesign the visual identity without my approval."
 
+**D-27 · The founder's decisions on conflicts A–H (17 Dec 2026).** These answer Part C #19–28.
+
+- **A. Hero.**
+  - The headline stays "Free and discounted beauty treatments."
+  - The supporting copy names training academies, qualified professionals, independent
+    practitioners, educators and brands.
+  - LOTACHI is not only for student-led treatments.
+- **B. 1,000 sign-ups is an indicative demand signal, not a launch commitment.** Expansion decisions
+  also weigh:
+  - concentrated local consumer demand
+  - provider interest
+  - category demand
+  - operational feasibility
+  - commercial viability
+  - local regulation
+- **C. "International Partner Interest"** is the name for prospective partners outside the London
+  founding-provider pilot. LOTACHI is a global business in development, and London is its first
+  operational market.
+- **D. Audiences.**
+  - Present it on `/brands` and in the roadmap as a *future* commercial offering.
+  - Design the consumer profile and data architecture for progressive preference collection from the
+    start, so Audiences needs no rebuild.
+  - Keep marketing and advertising permissions separate from matching data and clinical eligibility
+    data.
+- **E. Fees.**
+  - Fixed recruitment fees, percentage commission and hybrid pricing are all hypotheses in the
+    business plan.
+  - Public wording: **"Recruitment fees are agreed with you before we begin sourcing models."**
+  - Never commit to a fee structure, and never claim LOTACHI will never take a commission.
+  - During the pilot, consumers keep paying providers directly.
+- **F. Broader provider market.**
+  - LOTACHI serves training academies, colleges, independent professionals, salons, clinics,
+    educators, manufacturers, distributors and professional brands.
+  - Training academies are an initial segment, not the boundary of the business.
+- **G. Practitioner disclosure.** Every opportunity identifies:
+  - who performs the service
+  - their professional or training status
+  - whether supervision applies
+  - who supervises, where applicable
+  - the purpose
+  - the total price and any requirements
+
+  Never imply every opportunity is student-led or supervised.
+- **H. Storage and profiles.**
+  - A unified backend with distinct but connected journeys for consumers, providers and brand
+    partners.
+  - A single identity system with roles and separate profile entities.
+  - Progressive completion, multiple provider locations, decision-makers, consumer preferences,
+    marketing permissions and future opportunity history.
+  - Save enough first, before any optional steps.
+  - No unnecessary sensitive data, and clinical data restricted and kept apart from advertising
+    profiles.
+  - **Before building:** a proposal covering the schema, migration, consent and pilot-versus-later
+    split. It's in `docs/data-architecture-proposal.md`, **awaiting review**.
+  - No production deploy until it's reviewed.
+
 ### Commercial
 
-**D-12 · Providers pay a successful-fill fee only.** £0 subscription or set-up. The fee is charged
+**D-12 · Providers pay a successful-fill fee only.** *Qualified by D-27 E (17 Dec): the fee
+structure itself (fixed recruitment fee, percentage commission or hybrid) is a hypothesis. Public copy
+must not commit to one. Whether the "Per fill / only after confirmed attendance" wording stays is
+Part C #29.* £0 subscription or set-up. The fee is charged
 only after confirmed attendance. A short written pilot agreement comes before any recruiting. Pilot
 places are limited.
 
@@ -232,8 +291,8 @@ brief). See P-06 for the conflict that creates.
 | P-11 | Motion effects and extra design skills (taste, Playwright CLI, frontend-design and others) | The founder asked about them. Only `impeccable` is installed. Nothing was decided about where motion goes. |
 | P-12 | **Commission experiment** (plan v3.2 §6.1): a provider-paid commission on the model fee | Hypothesis. Needs legal review for each treatment category. No commission on POMs or medical referrals. The rate stays internal. Conflicts with the live FAQ (Part C #23). |
 | P-13 | **Provider page section "Works with what you already use"**: booking systems, academy software, model coordinators, WhatsApp and mailing lists. In the pilot, LOTACHI hands matched people to the provider's own booking route, by hand | Proposed (gap analysis P1, item 2). Implements D-26 point 2. |
-| P-14 | **International partner pathway**: an "Outside London? Register partner interest" route on `/providers` and `/brands`. It offers no pilot place, pricing or dates. A form field records "London pilot" or "International interest" | Proposed (P1, item 5). Implements D-26 point 5. The name is open (Part C #21). |
-| P-15 | **Progressive consumer profile in three tiers**: 1 join, 2 matching preferences, 3 offers and research under a separate consent. Eligibility data is collected per opportunity and never used for advertising | Proposed design (gap analysis §3). Blocked on storage (Part C #15). Tier 3 waits for a solicitor, a DPIA and ICO registration. Implements D-26 point 6. |
+| P-14 | **International Partner Interest route** on `/providers` and `/brands`. It offers no pilot place, pricing or dates. A form field records "London pilot" or "International Partner Interest" | Name decided (D-27 C). The brand form's outside-UK success message uses it now. The `/providers` route and form field are still to build (P1, item 5). |
+| P-15 | **Progressive consumer profile in three tiers**: 1 join, 2 matching preferences, 3 offers and research under a separate consent. Eligibility data is collected per opportunity and never used for advertising | Direction confirmed (D-27 D, H). The full schema, migration and consent design are in `docs/data-architecture-proposal.md`, **awaiting the founder's review**. Tier 3 waits for a solicitor, a DPIA and ICO registration. |
 | P-16 | **"Where LOTACHI is heading" five-pillar roadmap block** (on `/about` or `/how-it-works`), with status tags and no dates | Proposed (P1, item 4). Implements D-26 point 7. How visible Audiences should be is open (Part C #22). |
 | P-17 | **Prioritised plan P0–P3** in `docs/strategy-gap-analysis-2026-12.md` | Awaiting the founder's approval. Nothing is implemented. |
 | P-18 | Business plan v3.3: bring §1 and §5 in line with the broader vision | Proposed (P3). Founder's document. |
@@ -262,7 +321,7 @@ brief). See P-06 for the conflict that creates.
 14. ~~`/brands`: restore an enquiry form, or point the CTA at `/contact`.~~ **Answered 17 Dec**
     (D-26, point 4): restore the brand partnership form. It's queued as gap analysis P0, item 1, and
     awaits the go-ahead to implement.
-15. Storage for Request B: a second Formspree submission, or a real datastore (P-06).
+15. ~~Storage for Request B.~~ **Decided (D-27 H):** a unified backend. The proposal awaits review.
 16. Provider-type wording: the founder asked "Which of these would a hairdresser pick? It's not very
     clear." Request B proposes adding "Independent professional". Not yet done.
 17. **Homepage hero inset photo.** On 15 Dec the founder wrote "REMOVE the small picture on the hero
@@ -272,28 +331,34 @@ brief). See P-06 for the conflict that creates.
 18. Wording: "model opportunities" sitewide (P-07).
 
 **Raised by the 17 Dec strategy review.** Conflicts A–H are in
-`docs/strategy-gap-analysis-2026-12.md` §2, with a recommendation for each.
+`docs/strategy-gap-analysis-2026-12.md` §2. **#19–28 were answered the same day (D-27)**, and the
+resulting copy changes are on the branch. They are kept here for the record.
 
-19. **(A) Hero wording.** Keep "Free and discounted beauty treatments", or adopt the plan's line
+19. **[Decided, D-27 A] (A) Hero wording.** Keep "Free and discounted beauty treatments", or adopt the plan's line
     "Discover treatments. Find model opportunities. Save on beauty." The live explainer "Be a model
     for practitioners in training" and the share text are narrower than D-26 point 1.
-20. **(B) The 1,000-people launch rule** (D-06) versus the plan's gates. Recommendation: reword it as
+20. **[Decided, D-27 B] (B) The 1,000-people launch rule** (D-06) versus the plan's gates. Recommendation: reword it as
     a demand signal, not a launch promise.
-21. **(C) What to call the international pathway.** "Founding partner" outside London may imply the
+21. **[Decided, D-27 C] (C) What to call the international pathway.** "Founding partner" outside London may imply the
     same future benefits as the London Founding Provider pilot, and those need solicitor drafting.
     Recommendation: "international partner interest".
-22. **(D) How public to make Audiences.** Recommendation: name it only on `/brands` and in the roadmap
+22. **[Decided, D-27 D] (D) How public to make Audiences.** Recommendation: name it only on `/brands` and in the roadmap
     block ("only with permission"), and keep it off consumer sign-up pages until the consent wording
     has been through legal review.
-23. **(E) FAQ "LOTACHI doesn't take a cut… during the pilot"** versus the commission experiment (P-12).
+23. **[Decided, D-27 E] (E) FAQ "LOTACHI doesn't take a cut… during the pilot"** versus the commission experiment (P-12).
     Recommendation: neutral wording ("the fee is agreed in your pilot agreement before any recruiting").
-24. **Fee-range question on the provider form.** Keep the £ bands, or ask an open question so the
+24. **[Open] Fee-range question on the provider form.** Keep the £ bands, or ask an open question so the
     bands don't read as LOTACHI's price.
-25. **(F) Plan §1 and §5 say "training providers"; the founder's vision is broader.** Recommendation:
+25. **[Decided, D-27 F] (F) Plan §1 and §5 say "training providers"; the founder's vision is broader.** Recommendation:
     the site follows the newer direction, and the plan is updated in v3.3 (P-18).
-26. **(G) "Say plainly a student may perform the treatment"** versus broadening to qualified
+26. **[Decided, D-27 G] (G) "Say plainly a student may perform the treatment"** versus broadening to qualified
     professionals. Recommendation: show the delivery type on every opportunity (as D-04 already asks).
-27. **(H) Storage.** Request B's "don't change storage" versus progressive profiles. One decision
+27. **[Decided, D-27 H] (H) Storage.** Request B's "don't change storage" versus progressive profiles. One decision
     covers both (#15).
-28. **Removing comparison "normal prices"** from the illustrative cards (DMCC Act risk). Recommended
-    as P0. It removes a claim and adds none, but it changes the cards, so the founder confirms.
+28. **Removing comparison "normal prices"** from the illustrative cards (DMCC Act risk). Done as P0
+    (all `comparablePrice` values are now null). They weren't rendered on any live card.
+29. **Provider pricing wording after D-27 E.** `/for-providers`, `/providers` and the `/providers`
+    meta still say "£0 subscription or set-up" and "Per fill, only after confirmed attendance". This
+    describes a contingent per-fill fee, which fits fixed, commission and hybrid models *if* every fee
+    is charged only after attendance. Founder to confirm: keep it, or switch to the neutral line
+    everywhere.

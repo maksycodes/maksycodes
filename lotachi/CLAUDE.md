@@ -8,7 +8,10 @@ Read this first in every session. Then read, in order:
 4. `BUSINESS_CONTEXT.md`: before any copy, pricing, regulatory or positioning change.
 5. `docs/strategy-gap-analysis-2026-12.md`: before any strategy or positioning work. It maps the site
    against Business Plan v3.2 and the founder's 17 Dec directions (D-26). Its P0–P3 plan **awaits the
-   founder's approval**, so don't implement any of it unasked.
+   founder's approval**, so don't implement any of it unasked. The founder's answers are
+   `DECISIONS.md` D-27.
+6. `docs/data-architecture-proposal.md`: before any storage, form-backend or profile work. It's
+   **awaiting review**, so don't build it unasked.
 
 Older background documents also exist: `PRODUCT.md`, `README.md`, `docs/legal-readiness-checklists.md` and `docs/media-consent-standard.md`. They are useful, but parts are **out of date**. For example, README still describes the Inter font, "no photography" and no cookie banner, and PRODUCT.md describes the old espresso/terracotta palette. Where they conflict with the five files above, the five files win.
 
