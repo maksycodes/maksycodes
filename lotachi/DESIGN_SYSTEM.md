@@ -64,6 +64,10 @@ fields + Chi Chi moment". Update the comment, or confirm the original rule with 
 - There's a site-wide **paper-grain overlay** (`body.grain::after`, fixed SVG noise, multiply blend,
   `pointer-events:none`).
 - Logo files are in `public/brand/` (horizontal and symbol, in colour/black/white, plus an app icon).
+- **Favicon (17 Dec, supplied by the founder):** `public/icon.svg` is the main favicon. It's the ring
+  and dot, and the ring switches to ivory in dark mode. `favicon.ico` (16/32/48 px, on an ivory tile)
+  and `apple-touch-icon.png` (180 px, ivory) are rendered from it. If the SVG changes, regenerate
+  both. `icon-512.png` is the transparent 512 px version and isn't linked in `<head>`.
   The symbol is a ring with a small approaching dot. `BrandWatermark` uses it decoratively.
 
 **[Drift]** These still use pill or round shapes and/or shadows:

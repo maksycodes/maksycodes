@@ -51,9 +51,13 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
   icons: {
+    // The SVG is the main favicon: it swaps the ring to ivory in dark mode.
+    // favicon.ico (16/32/48, on an ivory tile so it stays legible on dark
+    // tab bars) is the fallback for browsers without SVG favicons. Its
+    // sizes must not be "any", or Chrome picks it over the SVG.
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon.svg", type: "image/svg+xml" },
     ],
     apple: "/apple-touch-icon.png",
   },
