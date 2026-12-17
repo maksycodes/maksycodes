@@ -263,6 +263,34 @@ kept apart from advertising data. The approval comes with these requirements:
 Status: items 1, 2, 7 and 8 are on the preview branch. Items 3–6 and 9 are in the proposal v2,
 `docs/data-architecture/phase1-schema.sql` and the rendered ERDs, **awaiting review**.
 
+**D-29 · Conversion design and international positioning (17 Dec 2026).** The founder approved the
+editorial direction and asked for stronger conversion design. On the preview branch:
+1. **CTA canon** (`src/content/global.ts` `ctas`), used everywhere: "Join Early Access" (consumer),
+   "Become a Founding Provider" (London pilot), "Register international interest" (providers outside
+   the UK, `/providers/international`), "Discuss a brand partnership" (`/brands#brand-form`).
+   Understated text links became buttons or colour-blocked `PathwayPanels` (berry, black cherry,
+   blush only).
+2. **Nav:** "For partners" became a "For Businesses" menu: Find models, Brand partnerships,
+   International enquiries.
+3. **`/for-providers` "Who it's for"**: six categories with the founder's descriptions.
+4. **Pricing:** the "Performance-based" figure is replaced by the founder's mockup wording ("Flexible
+   pricing: Recruitment fees agreed before sourcing begins"; "£0 Setup or subscription fees during
+   the pilot"; "recruitment fees are agreed upfront and linked to successful recruitment"). No fee
+   structure or rate is published.
+5. **`/standards`:** "When something isn't right." concern copy (founder wording). Possible actions are
+   "may" language with no fixed sequence or timeline, because the escalation process isn't
+   established. This replaces D-28 item 7's five ordered steps. **"Still a draft, and we'll say so"
+   is replaced by "A standard that grows with us."** at the founder's request. The legal limits stay
+   in that block: not legally reviewed, not an accreditation, no outcome guarantee, can't yet verify
+   every provider.
+6. **International form:** same questions as the pilot form, tagged `programme`
+   (`london_pilot` / `international_partner_interest`, matching `core.organisation.programme`).
+7. **Localisation:** one global site. Region landing pages are proposed in
+   `docs/localisation-proposal.md`, **awaiting review**. The existing `/us` page was restyled and its
+   CTAs canonicalised; "injectors" was removed because it implies a prescription-only treatment.
+8. **Photos:** `/for-models` gallery is now silver-hair, blonde-bob, laughing (all darker
+   backgrounds); the light salon portrait was removed there and `chichi-portrait-3.jpg` restored.
+
 ### Commercial
 
 **D-12 · Providers pay a successful-fill fee only.** *Qualified by D-27 E (17 Dec): the fee

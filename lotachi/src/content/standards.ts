@@ -67,51 +67,38 @@ export const standardsPage = {
     },
   ],
   fallsShort: {
-    heading: "If a provider falls short",
-    // Reporting and escalation process requested by the founder (17 Dec):
-    // review, corrective action, restricted listings, suspension. Proportionate
-    // steps, not a promise that every step happens every time. Never imply
-    // LOTACHI investigates clinical negligence or guarantees outcomes. Still
-    // covered by the "Still a draft" legal qualifier below.
-    body: "Tell us if a provider doesn't meet the standard. What we do next depends on what we find.",
-    steps: [
-      {
-        heading: "You tell us",
-        body: "Use the contact form and say what happened, when, and with which provider. You don't need proof to raise a concern.",
-      },
-      {
-        heading: "We review it",
-        body: "We look at what you've told us, ask the provider for their account and check it against the standard. We'll tell you what happens next.",
-      },
-      {
-        heading: "We ask for it to be put right",
-        body: "If the provider fell short, we ask them to correct it, for example clearer pricing, disclosure or consent, and check that they have.",
-      },
-      {
-        heading: "We restrict their opportunities",
-        body: "For a serious or repeated concern, we can pause or remove a provider's opportunities on LOTACHI while it's resolved.",
-      },
-      {
-        heading: "We suspend them",
-        body: "If a provider can't or won't meet the standard, we can suspend them from LOTACHI.",
-      },
+    heading: "When something isn't right.",
+    // Founder copy (D-29). Describes what LOTACHI *may* do, with no fixed
+    // sequence, timeline or promised outcome: the escalation process itself
+    // hasn't been established yet, so never present it as a set procedure.
+    // Never imply LOTACHI investigates clinical negligence or guarantees outcomes.
+    body: "If an experience falls short of our Model Care Standard, we want to hear about it. You can raise a concern with LOTACHI, and we will review it within the scope of our marketplace responsibilities.",
+    howHeading: "How to raise a concern",
+    how: [
+      "Use the contact form and tell us what happened, when, and with which provider.",
+      "You don't need proof to raise a concern.",
+      "Treatment-related concerns should also be raised directly with the responsible provider.",
+    ],
+    actionsIntro:
+      "Where appropriate, we may request further information or take action regarding a provider's participation on LOTACHI. Depending on what we find, that could include:",
+    actions: [
+      "asking the provider for their account",
+      "asking them to put something right, such as clearer pricing, disclosure or consent",
+      "pausing or removing their opportunities on LOTACHI",
+      "suspending them from LOTACHI",
     ],
     clinicalNote:
       "LOTACHI doesn't investigate clinical negligence or guarantee clinical outcomes. If you're hurt or unwell after a treatment, get medical help first (999 in an emergency, or NHS 111 in the UK) and tell the provider. Clinical complaints can also go to the provider's professional or regulatory body. We'd still like to hear from you.",
-    link: { label: "Raise a concern", href: "/contact#feedback" },
+    cta: { label: "Raise a concern", href: "/contact#feedback" },
   },
-  // Legal qualifier: keep this wording unchanged.
+  // Founder-approved replacement for "Still a draft, and we'll say so" (D-29).
+  // The legal limits (not legally reviewed, not an accreditation, no outcome
+  // guarantee, can't yet verify every provider) must stay in this block.
   status: {
-    heading: "Still a draft, and we'll say so",
-    body: "The Model Care Standard is a written set of expectations. It hasn't been through full legal review, and we can't yet independently verify that every provider meets every point. Our Safety & Marketplace Disclaimer sets out how responsibility works while LOTACHI is pre-launch.",
-    cta: { label: "Read the Marketplace Disclaimer", href: "/safety" },
+    heading: "A standard that grows with us.",
+    body: "The Model Care Standard is our written framework for transparency, respect and accountability. We continue to refine it as LOTACHI develops. It remains subject to full legal review and is not an independent accreditation or guarantee of treatment outcomes.",
+    limits:
+      "We can't yet independently verify that every provider meets every point. Our Safety & Marketplace Disclaimer sets out how responsibility works while LOTACHI is pre-launch.",
+    cta: { label: "Read our Marketplace Disclaimer", href: "/safety" },
   },
-  closingLinks: [
-    { label: "Join as a Chi Chi", body: "Free, from anywhere.", href: "/models" },
-    {
-      label: "Become a founding provider",
-      body: "Agree to the standard and join the pilot.",
-      href: "/providers",
-    },
-  ],
 };

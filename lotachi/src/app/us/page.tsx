@@ -4,8 +4,7 @@ import { usPage } from "@/content/us";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Section, Eyebrow } from "@/components/ui/Section";
-import { Badge } from "@/components/ui/Badge";
-import { LinkButton } from "@/components/ui/Button";
+import { PathwayPanels } from "@/components/ui/PathwayPanels";
 
 export const metadata: Metadata = pageMetadata("/us", usPage.metaTitle, usPage.metaDescription);
 
@@ -14,39 +13,46 @@ export default function UsPage() {
     <>
       <Nav />
       <main id="main-content">
-        <Section ariaLabel="LOTACHI in the United States" containerClassName="py-14 sm:py-20">
-          <div className="mx-auto max-w-2xl text-center">
-            <Badge tone="accent">{usPage.eyebrow}</Badge>
-            <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
+        <Section ariaLabel="LOTACHI in the United States" containerClassName="pt-4 sm:pt-6" spacing="compact">
+          <div className="max-w-3xl">
+            <Eyebrow>{usPage.eyebrow}</Eyebrow>
+            <h1
+              className="mt-3 font-serif font-medium leading-[1.04] tracking-tight text-ink-900"
+              style={{ fontSize: "clamp(2.25rem, 5.5vw, 4rem)" }}
+            >
               {usPage.heading}
             </h1>
-            <p className="mt-5 text-ink-600">{usPage.intro}</p>
+            <p className="mt-5 max-w-[60ch] text-ink-600">{usPage.intro}</p>
           </div>
         </Section>
 
-        <Section ariaLabel="Register your interest" className="border-t border-ink-100 bg-paper-muted">
-          <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
-            <div className="rounded-2xl border border-ink-100 bg-white p-7 shadow-sm">
-              <h2 className="font-serif text-xl font-semibold text-ink-900">{usPage.consumer.heading}</h2>
-              <p className="mt-3 text-sm text-ink-600">{usPage.consumer.body}</p>
-              <LinkButton href={usPage.consumer.cta.href} variant="primary" className="mt-6">
-                {usPage.consumer.cta.label}
-              </LinkButton>
-            </div>
-            <div className="rounded-2xl border border-ink-100 bg-white p-7 shadow-sm">
-              <h2 className="font-serif text-xl font-semibold text-ink-900">{usPage.business.heading}</h2>
-              <p className="mt-3 text-sm text-ink-600">{usPage.business.body}</p>
-              <LinkButton href={usPage.business.cta.href} variant="outline" className="mt-6">
-                {usPage.business.cta.label}
-              </LinkButton>
-            </div>
-          </div>
+        <Section ariaLabel="Register your interest" spacing="compact" className="pt-0 sm:pt-0">
+          <PathwayPanels
+            pathways={[
+              {
+                tone: "berry",
+                eyebrow: "Chi Chis in the US",
+                heading: usPage.consumer.heading,
+                body: usPage.consumer.body,
+                cta: usPage.consumer.cta,
+                note: "Free to join. Nothing is live in the US yet.",
+              },
+              {
+                tone: "cherry",
+                eyebrow: "US providers",
+                heading: usPage.business.heading,
+                body: usPage.business.body,
+                cta: usPage.business.cta,
+                note: "No US pilot places, pricing or launch dates yet.",
+              },
+            ]}
+          />
         </Section>
 
-        <Section ariaLabel="Where this stands" className="border-t border-ink-100">
+        <Section ariaLabel="Where this stands" spacing="compact" className="border-t border-ink-100">
           <div className="mx-auto max-w-2xl">
             <Eyebrow>{usPage.discovery.eyebrow}</Eyebrow>
-            <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-ink-900">
+            <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink-900">
               {usPage.discovery.heading}
             </h2>
             <div className="mt-4 flex flex-col gap-4 text-ink-600">
@@ -54,7 +60,7 @@ export default function UsPage() {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <p className="mt-6 text-xs text-ink-400">{usPage.disclaimer}</p>
+            <p className="mt-6 border-t border-rule pt-4 text-sm text-ink-500">{usPage.disclaimer}</p>
           </div>
         </Section>
       </main>

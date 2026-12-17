@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ReactNode } from "react";
 import { LinkButton } from "./Button";
 import { Eyebrow } from "./Section";
@@ -45,20 +44,14 @@ export function PageHero({
             {heading}
           </h1>
           <p className="mt-4 max-w-[38ch] text-ink-600 motion-safe:animate-rise-in [animation-delay:120ms]">{lead}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 motion-safe:animate-rise-in [animation-delay:160ms]">
+          <div className="mt-7 flex flex-wrap items-center gap-3 motion-safe:animate-rise-in [animation-delay:160ms]">
             <LinkButton href={ctaHref} variant="primary">
               {ctaLabel}
             </LinkButton>
             {secondaryLabel && secondaryHref && (
-              <Link href={secondaryHref} className="group inline-flex items-center text-sm font-medium text-ink-900">
+              <LinkButton href={secondaryHref} variant="outline">
                 {secondaryLabel}
-                <span
-                  aria-hidden="true"
-                  className="ml-1.5 text-accent transition-transform group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5"
-                >
-                  →
-                </span>
-              </Link>
+              </LinkButton>
             )}
           </div>
         </div>

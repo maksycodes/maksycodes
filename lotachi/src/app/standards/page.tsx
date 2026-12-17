@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { standardsPage } from "@/content/standards";
-import { nav } from "@/content/global";
+import { ctas } from "@/content/global";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Section } from "@/components/ui/Section";
 import { PageHero } from "@/components/ui/PageHero";
 import { LinkButton } from "@/components/ui/Button";
+import { PathwayPanels } from "@/components/ui/PathwayPanels";
 
 export const metadata: Metadata = pageMetadata("/standards", standardsPage.metaTitle, standardsPage.metaDescription);
 
@@ -30,7 +30,7 @@ const commitmentGrid: Record<number, string> = {
 
 export default function StandardsPage() {
   const moments = numberedMoments();
-  const { fallsShort, status, closingLinks } = standardsPage;
+  const { fallsShort, status } = standardsPage;
 
   return (
     <>
@@ -40,10 +40,10 @@ export default function StandardsPage() {
           eyebrow={standardsPage.eyebrow}
           heading={standardsPage.heading}
           lead={standardsPage.intro}
-          ctaLabel={nav.ctaModel.label}
-          ctaHref={nav.ctaModel.href}
-          secondaryLabel={nav.ctaProvider.label}
-          secondaryHref={nav.ctaProvider.href}
+          ctaLabel={ctas.chiChi.label}
+          ctaHref={ctas.chiChi.href}
+          secondaryLabel={ctas.londonPilot.label}
+          secondaryHref={ctas.londonPilot.href}
           photo={{
             src: "/home/opportunity-independent-hairdresser.jpg",
             alt: "An independent hairdresser working with a client, representing the providers LOTACHI's standards apply to",
@@ -87,77 +87,99 @@ export default function StandardsPage() {
           </div>
         </Section>
 
-        {/* 2. If a provider falls short: reporting and escalation, in order */}
+        {/* 2. When something isn't right: concern reporting. Possible actions
+            are "may" language only; no established escalation sequence. */}
         <Section ariaLabel={fallsShort.heading} spacing="compact" className="pt-0 sm:pt-0">
-          <div className="grid gap-6 border-t border-rule pt-6 lg:grid-cols-12 lg:gap-10">
-            <h2 className="font-serif text-[1.75rem] font-medium leading-tight text-ink-900 sm:text-[2rem] lg:col-span-3">
-              {fallsShort.heading}
-            </h2>
-            <div className="max-w-2xl lg:col-span-9">
-              <p className="text-ink-600">{fallsShort.body}</p>
-              <ol className="mt-6 flex flex-col gap-5">
-                {fallsShort.steps.map((step, index) => (
-                  <li key={step.heading} className="grid grid-cols-[2.5rem_1fr] gap-x-3 border-t border-rule pt-4">
-                    <span aria-hidden="true" className="font-serif text-2xl italic leading-none text-accent">
-                      {index + 1}
-                    </span>
-                    <div>
-                      <h3 className="font-serif text-xl font-medium text-ink-900">{step.heading}</h3>
-                      <p className="mt-1 text-ink-600">{step.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-6 border-l-2 border-accent pl-4 text-sm text-ink-600">{fallsShort.clinicalNote}</p>
-              <Link
-                href={fallsShort.link.href}
-                className="group mt-4 inline-flex items-center text-sm font-medium text-ink-900 underline underline-offset-4"
-              >
-                {fallsShort.link.label}
-                <span
-                  aria-hidden="true"
-                  className="ml-1.5 text-accent transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1"
-                >
+          <div className="grid gap-6 border-t-2 border-ink-900 pt-6 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-5">
+              <h2 className="font-serif text-[2rem] font-medium leading-[1.05] tracking-tight text-ink-900 sm:text-[2.75rem]">
+                {fallsShort.heading}
+              </h2>
+              <p className="mt-4 max-w-[46ch] text-ink-600">{fallsShort.body}</p>
+              <LinkButton href={fallsShort.cta.href} variant="primary" className="mt-6">
+                {fallsShort.cta.label}
+                <span aria-hidden="true" className="ml-2">
                   →
                 </span>
-              </Link>
+              </LinkButton>
+            </div>
+            <div className="lg:col-span-7">
+              <div className="bg-paper-muted px-6 py-6 sm:px-8 sm:py-8">
+                <h3 className="font-serif text-xl font-medium text-ink-900">{fallsShort.howHeading}</h3>
+                <ul className="mt-3 flex flex-col gap-2 text-ink-600">
+                  {fallsShort.how.map((item) => (
+                    <li key={item} className="grid grid-cols-[1rem_1fr] gap-x-2">
+                      <span aria-hidden="true" className="text-accent">
+                        ·
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 border-t border-rule pt-5 text-ink-600">{fallsShort.actionsIntro}</p>
+                <ul className="mt-3 flex flex-col gap-2 text-ink-600">
+                  {fallsShort.actions.map((item) => (
+                    <li key={item} className="grid grid-cols-[1rem_1fr] gap-x-2">
+                      <span aria-hidden="true" className="text-accent">
+                        ·
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="mt-6 border-l-2 border-accent pl-4 text-sm text-ink-600">{fallsShort.clinicalNote}</p>
             </div>
           </div>
         </Section>
 
-        {/* Still a draft: a legal qualifier, so the wording stays unchanged */}
+        {/* A standard that grows with us: keeps the legal limits (D-29) */}
         <Section ariaLabel={status.heading} spacing="compact" className="bg-ink-900 text-paper">
           <div className="grid gap-6 sm:grid-cols-2 sm:gap-10 lg:grid-cols-12">
             <h2 className="font-serif text-3xl font-medium leading-tight tracking-tight text-paper sm:text-4xl lg:col-span-5 lg:text-[2.75rem]">
               {status.heading}
             </h2>
             <div className="lg:col-span-7">
-              <p className="text-ink-200">{status.body}</p>
-              <LinkButton href={status.cta.href} variant="inverse" className="mt-6">
+              <p className="text-paper">{status.body}</p>
+              <p className="mt-3 text-sm text-ink-200">{status.limits}</p>
+              <LinkButton href={status.cta.href} variant="outline-inverse" className="mt-6">
                 {status.cta.label}
+                <span aria-hidden="true" className="ml-2">
+                  →
+                </span>
               </LinkButton>
             </div>
           </div>
         </Section>
 
-        {/* Closing: one link for each audience, matching the homepage blocks */}
+        {/* Closing: a colour-blocked panel for each audience */}
         <Section ariaLabel="Join LOTACHI" spacing="compact">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
-            {closingLinks.map((link) => (
-              <a key={link.href} href={link.href} className="group block border-t border-ink-900 pt-4">
-                <span className="inline-flex items-center font-serif text-xl font-medium text-ink-900">
-                  {link.label}
-                  <span
-                    aria-hidden="true"
-                    className="ml-1.5 text-accent transition-transform group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5"
-                  >
-                    →
-                  </span>
-                </span>
-                <p className="mt-1 text-sm text-ink-600">{link.body}</p>
-              </a>
-            ))}
-          </div>
+          <PathwayPanels
+            pathways={[
+              {
+                tone: "berry",
+                eyebrow: "For Chi Chis",
+                heading: "Beauty, within reach.",
+                body: "Discover free and discounted beauty opportunities from providers who agree to this standard. Become a founding Chi Chi.",
+                cta: ctas.chiChi,
+                note: ctas.chiChi.note,
+                photo: { src: "/home/audience-chi-chis.jpg", alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session" },
+              },
+              {
+                tone: "cherry",
+                eyebrow: "For providers",
+                heading: "Your next model starts here.",
+                body: "Agree to the standard and apply for the London founding-provider pilot. Spend less time searching and more time doing what you do best.",
+                cta: ctas.londonPilot,
+                secondary: { label: ctas.international.label, href: ctas.international.href },
+                note: "Provider interest welcomed worldwide.",
+                photo: {
+                  src: "/for-providers/who-independent.jpg",
+                  alt: "A makeup artist smiling at work",
+                },
+              },
+            ]}
+          />
         </Section>
       </main>
       <Footer />

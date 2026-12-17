@@ -8,6 +8,8 @@ import { Footer } from "@/components/Footer";
 import { Section, Eyebrow } from "@/components/ui/Section";
 import { FactsStrip } from "@/components/ui/FactsStrip";
 import { ProviderForm } from "@/components/forms/ProviderForm";
+import { LinkButton } from "@/components/ui/Button";
+import { ctas } from "@/content/global";
 
 export const metadata: Metadata = pageMetadata("/providers", providersPage.metaTitle, providersPage.metaDescription);
 
@@ -43,40 +45,39 @@ export default function ProvidersPage() {
                 <p>{providersPage.pilotFocusNote}</p>
               </div>
 
-              <p className="mt-6 text-sm text-ink-400">
-                Want more detail first?{" "}
-                <Link href="/for-providers" className="text-accent underline underline-offset-2">
-                  Read more for providers
-                </Link>{" "}
-                or see the{" "}
-                <Link href="/faq" className="text-accent underline underline-offset-2">
-                  FAQ
-                </Link>
-                .
-              </p>
-
-              <p className="mt-1 text-sm text-ink-400">
-                Looking for model opportunities instead?{" "}
-                <Link href="/models" className="text-accent underline underline-offset-2">
-                  Join Early Access
-                </Link>
-                .
-              </p>
-
-              <p className="mt-1 text-sm text-ink-400">
-                Manufacturer, distributor or professional brand?{" "}
-                <Link href="/brands#brand-form" className="text-accent underline underline-offset-2">
-                  Explore a partnership
-                </Link>{" "}
-                instead.
-              </p>
+              <div className="mt-8 flex flex-col gap-3 border-t-2 border-ink-900 pt-6">
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink-500">Not what you need?</p>
+                <div className="flex flex-wrap gap-3">
+                  <LinkButton href={ctas.international.href} variant="outline">
+                    {ctas.international.label}
+                  </LinkButton>
+                  <LinkButton href={ctas.brand.href} variant="outline">
+                    {ctas.brand.label}
+                  </LinkButton>
+                </div>
+                <p className="text-sm text-ink-500">
+                  Looking for model opportunities instead?{" "}
+                  <Link href={ctas.chiChi.href} className="font-medium text-accent underline underline-offset-2">
+                    {ctas.chiChi.label}
+                  </Link>
+                  . More detail on{" "}
+                  <Link href="/for-providers" className="font-medium text-accent underline underline-offset-2">
+                    how it works for providers
+                  </Link>{" "}
+                  or in the{" "}
+                  <Link href="/faq" className="font-medium text-accent underline underline-offset-2">
+                    FAQ
+                  </Link>
+                  .
+                </p>
+              </div>
             </div>
 
             <div id="provider-form" className="scroll-mt-24 border-t-2 border-ink-900 bg-white p-6 sm:p-8">
               <FactsStrip items={providersPage.pilotNote.figures} />
               <p className="mt-4 text-sm text-ink-500">{providersPage.pilotNote.constraints}</p>
               <div className="mt-6">
-                <ProviderForm />
+                <ProviderForm programme="london_pilot" />
               </div>
             </div>
           </div>

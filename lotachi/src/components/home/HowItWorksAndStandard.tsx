@@ -1,5 +1,7 @@
 import { howLotachiWorks, modelCareStrip, homepagePartnerLinks } from "@/content/home";
 import { Container } from "../ui/Container";
+import { LinkButton } from "../ui/Button";
+import { PathwayPanels } from "../ui/PathwayPanels";
 
 // The homepage's compact "How it works": three steps, then a one-line
 // Model Care Standard strip (no seal, no roman numerals, no principle
@@ -28,26 +30,16 @@ export function HowItWorksAndStandard() {
             <p className="font-serif text-lg font-medium text-ink-900">{modelCareStrip.heading}</p>
             <p className="mt-1 text-sm text-ink-600">{modelCareStrip.body}</p>
           </div>
-          <a
-            href={modelCareStrip.cta.href}
-            className="shrink-0 text-sm font-semibold text-ink-900 underline-offset-4 hover:underline"
-          >
-            {modelCareStrip.cta.label} →
-          </a>
+          <LinkButton href={modelCareStrip.cta.href} variant="outline" className="shrink-0 self-start sm:self-auto">
+            {modelCareStrip.cta.label}
+            <span aria-hidden="true" className="ml-2">
+              →
+            </span>
+          </LinkButton>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
-          {[homepagePartnerLinks.providers, homepagePartnerLinks.brands].map((link) => (
-            <a key={link.href} href={link.href} className="group block border-t border-ink-900 pt-4">
-              <span className="inline-flex items-center font-serif text-xl font-medium text-ink-900">
-                {link.label}
-                <span aria-hidden="true" className="ml-1.5 text-accent transition-transform group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5">
-                  →
-                </span>
-              </span>
-              <p className="mt-1 text-sm text-ink-600">{link.body}</p>
-            </a>
-          ))}
+        <div className="mt-10">
+          <PathwayPanels pathways={[homepagePartnerLinks.providers, homepagePartnerLinks.brands]} />
         </div>
       </Container>
     </section>

@@ -1,6 +1,7 @@
 // Homepage copy.
 
 import type { OpportunityListing } from "@/types/opportunity";
+import { ctas } from "./global";
 
 export const hero = {
   badge: "Early access · London pilot",
@@ -13,9 +14,11 @@ export const hero = {
   note: "No cost to join, from anywhere.",
   emailLabel: "Email address",
   emailPlaceholder: "you@example.com",
-  ctaJoin: { label: "Join free" },
-  ctaModel: { label: "Join the early access list", href: "/models" },
-  ctaProvider: { label: "Become a founding provider", href: "/providers" },
+  // Canonical CTA labels live in global.ts (ctas). The hero form is the
+  // consumer early-access sign-up, so it uses the Chi Chi label.
+  ctaJoin: { label: ctas.chiChi.label },
+  ctaModel: { label: ctas.chiChi.label, href: ctas.chiChi.href },
+  ctaProvider: { label: ctas.londonPilot.label, href: ctas.londonPilot.href },
   photo: {
     src: "/home/hero-editorial.jpg",
     alt: "Close-up portrait of a woman with deep brown skin and natural coily hair in soft light",
@@ -298,7 +301,7 @@ export const opportunityDiscovery = {
   cardBadge: "Example · not bookable",
   priceLabel: "Model price",
   // Shown when a category filter (wired up in Part 5) matches nothing.
-  emptyState: "No examples for {category} yet. Join free and tell us you're interested.",
+  emptyState: "No examples for {category} yet. Join Early Access and tell us you're interested.",
   expandLabel: "What to expect",
   // Appended to each card's "What to expect" list from the listing data, so
   // every example shows its purpose and requirements (founder decision G).
@@ -453,14 +456,14 @@ export const chiChiDictionary = {
   pluralNote: "plural Chi Chis",
   definitions: ["A member of the LOTACHI community who models treatments for beauty professionals, educators and practitioners in training."],
   quote: "Ask a Chi Chi. She'll know who's doing the treatment, and who's checking it.",
-  cta: { label: "Become a founding Chi Chi", href: "/models" },
+  cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
   // Four equal-size 3:4 portraits, diverse in age and look, every second
   // one offset down on tablet/desktop (see ChiChiDictionary.tsx), 2x2 on
   // mobile.
   photos: [
-    { src: "/home/chichi-portrait-1.jpg", alt: "A Chi Chi laughing during her salon appointment" },
+    { src: "/home/chichi-portrait-studio-short-hair.jpg", alt: "A Chi Chi with short dark hair and red earrings, smiling" },
     { src: "/home/chichi-portrait-2.jpg", alt: "A Chi Chi with long silver hair, smiling warmly" },
-    { src: "/home/chichi-portrait-smiling-studio.jpg", alt: "A Chi Chi with natural hair, smiling broadly" },
+    { src: "/home/chichi-portrait-studio-laughing.jpg", alt: "A Chi Chi in a rust turtleneck, laughing" },
     { src: "/home/chichi-portrait-4.jpg", alt: "A Chi Chi laughing joyfully" },
   ],
 };
@@ -485,16 +488,25 @@ export const modelCareStrip = {
   cta: { label: "Read the standard", href: "/standards" },
 };
 
+// Two colour-blocked conversion panels for the business audiences, replacing
+// the old border-top text links (which read as footer navigation).
 export const homepagePartnerLinks = {
   providers: {
-    label: "For providers",
-    body: "Salons, academies and independent hairdressers: find models for training and portfolio work.",
-    href: "/providers",
+    tone: "cherry" as const,
+    eyebrow: "For providers",
+    heading: "Your next model starts here.",
+    body: "Academies, salons, clinics, hairdressers and independent professionals: find models for training, new services and portfolio work.",
+    cta: { label: ctas.londonPilot.label, href: ctas.londonPilot.href },
+    secondary: { label: ctas.international.label, href: ctas.international.href },
+    note: "Founding-provider pilot in London. Provider interest welcomed worldwide.",
   },
   brands: {
-    label: "For brands",
-    body: "Explore an early partnership.",
-    href: "/brands",
+    tone: "blush" as const,
+    eyebrow: "For brands",
+    heading: "Shape our first brand partnerships.",
+    body: "Manufacturers, distributors and professional beauty brands: explore an early partnership. Early stage, with no live service yet.",
+    cta: { label: ctas.brand.label, href: ctas.brand.href },
+    note: "Partnership enquiries welcomed worldwide.",
   },
 };
 
@@ -509,10 +521,10 @@ export const closingCta = {
   body: "Leave your email and we'll let you know when early access opens near you. This joins our mailing list, no account needed yet.",
   emailLabel: "Email address",
   emailPlaceholder: "you@example.com",
-  ctaLabel: "Join free",
+  ctaLabel: ctas.chiChi.label,
   photo: {
     src: "/home/audience-chi-chis.jpg",
-    alt: "A group of Chi Chis laughing together",
+    alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session",
     width: 1600,
     height: 1200,
   },

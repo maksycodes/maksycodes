@@ -33,25 +33,53 @@ export const siteConfig = {
   },
 };
 
+// One wording per audience action, used everywhere (founder brief, 17 Dec,
+// item 8): consumer registration, London pilot applications, international
+// provider interest and brand partnership enquiries stay distinct.
+export const ctas = {
+  chiChi: { label: "Join Early Access", href: "/models", note: "Free to join, wherever you are." },
+  londonPilot: { label: "Become a Founding Provider", href: "/providers", note: "London pilot. Places are limited." },
+  international: {
+    label: "Register international interest",
+    href: "/providers/international",
+    note: "Providers outside the UK. No pilot place, pricing or dates yet.",
+  },
+  brand: { label: "Discuss a brand partnership", href: "/brands#brand-form" },
+  concern: { label: "Raise a concern", href: "/contact#feedback" },
+};
+
 export const nav = {
-  // Simplified to the approved concept's five-link nav + single CTA.
-  // "Discover" points at a homepage section; the other four keep their
-  // existing dedicated pages (just relabelled). Pages not linked here any
-  // more (About, FAQ, Contact, For Brands) still exist and are reachable
-  // from the footer.
+  // Four page links plus the "For Businesses" menu (replaces "For
+  // partners", founder brief 17 Dec item 4). Pages not linked here (About,
+  // FAQ, Contact) are reachable from the footer.
   links: [
     { label: "Discover", href: "/#explore" },
     { label: "How it works", href: "/how-it-works" },
     { label: "For Models", href: "/for-models" },
     { label: "Model Care Standard", href: "/standards" },
-    { label: "For partners", href: "/for-providers" },
   ],
-  // The header's one CTA (the approved concept's "Join free" button).
-  ctaJoin: { label: "Join free", href: "/models" },
-  // Reused as generic CTA copy elsewhere on the site (e.g. the How It Works
-  // page), independent of what the header itself renders.
-  ctaModel: { label: "Join Early Access", href: "/models" },
-  ctaProvider: { label: "Become a Founding Provider", href: "/providers" },
+  businessMenu: {
+    label: "For Businesses",
+    items: [
+      {
+        label: "Find models",
+        body: "Academies, salons, clinics and independent professionals.",
+        href: "/for-providers",
+      },
+      {
+        label: "Brand partnerships",
+        body: "Manufacturers, distributors and professional brands.",
+        href: "/brands",
+      },
+      {
+        label: "International enquiries",
+        body: "Providers outside the UK: register your interest for your market.",
+        href: "/providers/international",
+      },
+    ],
+  },
+  // The header's one CTA.
+  ctaJoin: ctas.chiChi,
 };
 
 export const footer = {
@@ -71,7 +99,8 @@ export const footer = {
       links: [
         { label: "Join Early Access", href: "/models" },
         { label: "Become a Founding Provider", href: "/providers" },
-        { label: "For Brands", href: "/brands" },
+        { label: "Register international interest", href: "/providers/international" },
+        { label: "Brand partnerships", href: "/brands" },
         { label: "Help shape LOTACHI", href: "/contact#feedback" },
       ],
     },

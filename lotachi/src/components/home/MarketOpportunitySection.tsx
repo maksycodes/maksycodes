@@ -2,6 +2,7 @@
 
 import { opportunityDiscovery, exampleOpportunities, categoryGrid } from "@/content/home";
 import { Container } from "../ui/Container";
+import { ctas } from "@/content/global";
 import { LinkButton } from "../ui/Button";
 import { OpportunityCarousel } from "./OpportunityCarousel";
 import { ExampleOpportunityCard } from "./ExampleOpportunityCard";
@@ -50,8 +51,8 @@ export function MarketOpportunitySection() {
         {items.length === 0 ? (
           <div className="mt-8 max-w-md border border-ink-100 bg-paper-muted p-6">
             <p className="text-ink-600">{opportunityDiscovery.emptyState.replace("{category}", selectedTile?.label ?? "")}</p>
-            <LinkButton href="/models" variant="accent" className="mt-4">
-              Join free
+            <LinkButton href={ctas.chiChi.href} variant="accent" className="mt-4">
+              {ctas.chiChi.label}
             </LinkButton>
           </div>
         ) : (

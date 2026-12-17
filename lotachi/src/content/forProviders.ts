@@ -1,3 +1,5 @@
+import { ctas } from "./global";
+
 export const forProvidersPage = {
   metaTitle: "For Providers: Find Models for Beauty & Training Opportunities",
   metaDescription:
@@ -5,7 +7,7 @@ export const forProvidersPage = {
   eyebrow: "For providers",
   heading: "Find the right models without the chase.",
   lead: "For academies, salons, clinics and independent professionals who need models for training, assessments and portfolio work. Piloting in London.",
-  cta: { label: "Apply for a pilot place", href: "/providers#provider-form" },
+  cta: { label: ctas.londonPilot.label, href: "/providers#provider-form" },
   secondaryCta: { label: "How the pilot works", href: "/how-it-works" },
   pilotBenefits: {
     heading: "What the pilot does for you",
@@ -37,50 +39,73 @@ export const forProvidersPage = {
       },
     ],
   },
-  // Founder decision, 17 Dec: £0 is scoped to the founding-provider pilot,
-  // and no fee structure (fixed, commission or hybrid) is committed to.
+  // Founder wording (D-29), replacing D-28's "Performance-based" figure.
+  // £0 is scoped to the founding-provider pilot. No fee structure (fixed,
+  // commission or hybrid) or rate is committed to: never publish one here.
   pricing: {
-    heading: "No set-up cost for founding providers.",
-    body: "Recruitment fees are agreed before we begin sourcing models. During the pilot, any model treatment fee is paid directly to the provider. Pilot places are limited.",
+    heading: "Find the models you need. Without another subscription.",
+    body: "During our founding-provider pilot, recruitment fees are agreed upfront and linked to successful recruitment. Your existing booking and payment processes remain yours.",
+    constraints: "During the pilot, any model treatment fee is paid directly to the provider. Pilot places are limited.",
     figures: [
-      { value: "£0", caption: "Set-up or subscription in the founding-provider pilot" },
-      { value: "Performance-based", caption: "Recruitment fees" },
+      { value: "£0", caption: "Setup or subscription fees during the pilot" },
+      { value: "Flexible pricing", caption: "Recruitment fees agreed before sourcing begins" },
     ],
-    cta: { label: "Apply for a pilot place", href: "/providers#provider-form" },
+    cta: { label: ctas.londonPilot.label, href: "/providers#provider-form" },
+    international: { lead: "Outside the UK?", label: ctas.international.label, href: ctas.international.href },
   },
+  // Six inclusive categories (D-29). Descriptions are the founder's wording.
+  // Every photo is unique on this page; the four new ones are Pexels photos
+  // with camera data on their Pexels pages (see HANDOVER photo provenance).
   whoItsFor: {
-    heading: "Who it's for",
+    eyebrow: "Who it's for",
+    heading: "Whatever your craft, find your next model.",
     tiles: [
       {
-        label: "Training academies",
-        caption: "Assessments, practicals and demos",
+        label: "Academies & beauty schools",
+        caption: "Practical training, assessments and demonstrations.",
         photo: {
-          src: "/home/audience-providers.jpg",
-          alt: "A beauty professional in a training studio, ready for a practical session",
+          src: "/for-providers/who-academies.jpg",
+          alt: "A trainee practising lash extensions on a training head",
         },
       },
       {
-        label: "Salons & clinics",
-        caption: "Training new and existing staff",
+        label: "Salons, clinics & med spas",
+        caption: "Staff development, new services and specialist treatments.",
         photo: {
-          src: "/home/category-aesthetics.jpg",
-          alt: "A calming facial treatment in a salon setting",
+          src: "/home/opportunity-chemical-peel.jpg",
+          alt: "A skin treatment being applied in a clinic",
         },
       },
       {
         label: "Hairdressers & barbers",
-        caption: "Portfolio and creative work",
+        caption: "Creative work, colour, cutting and portfolio development.",
         photo: {
-          src: "/home/opportunity-balayage.jpg",
-          alt: "A hairdresser applying colour during a cut",
+          src: "/for-providers/who-hair-barbers.jpg",
+          alt: "A barber shaping a client's haircut",
         },
       },
       {
-        label: "Makeup, nails, brows & lashes",
-        caption: "Practice, portfolio and content",
+        label: "Estheticians & beauty therapists",
+        caption: "Facials, skincare services and professional development.",
         photo: {
-          src: "/home/opportunity-biab.jpg",
-          alt: "A nail technician applying gel polish",
+          src: "/home/category-aesthetics.jpg",
+          alt: "A calming facial treatment in a treatment room",
+        },
+      },
+      {
+        label: "Independent beauty professionals",
+        caption: "Makeup, nails, brows, lashes and portfolio work.",
+        photo: {
+          src: "/for-providers/who-independent.jpg",
+          alt: "A makeup artist smiling at work",
+        },
+      },
+      {
+        label: "Educators & trainers",
+        caption: "Masterclasses, workshops and practical demonstrations.",
+        photo: {
+          src: "/for-providers/who-educators.jpg",
+          alt: "An educator giving a makeup demonstration to an audience",
         },
       },
     ],
@@ -104,11 +129,11 @@ export const forProvidersPage = {
     ],
   },
   closing: {
-    heading: "Apply for a pilot place",
+    heading: "Your next model starts here.",
     quote: "Shaped by tutors, academies, clinics, salons and independent professionals.",
     photo: {
       src: "/home/audience-chi-chis.jpg",
-      alt: "A group of Chi Chis laughing together",
+      alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session",
       width: 1600,
       height: 1200,
     },

@@ -36,7 +36,7 @@ export default function FAQPage() {
           emailSource="faq_closing_band"
           photo={{
             src: "/home/audience-chi-chis.jpg",
-            alt: "A group of Chi Chis laughing together",
+            alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session",
             width: 1600,
             height: 1200,
           }}

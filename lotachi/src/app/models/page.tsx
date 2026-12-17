@@ -7,6 +7,8 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Section, Eyebrow } from "@/components/ui/Section";
 import { SocialLinks } from "@/components/SocialLinks";
+import { LinkButton } from "@/components/ui/Button";
+import { ctas } from "@/content/global";
 import { ModelForm } from "@/components/forms/ModelForm";
 
 export const metadata: Metadata = pageMetadata("/models", modelsPage.metaTitle, modelsPage.metaDescription);
@@ -62,13 +64,19 @@ export default function ModelsPage() {
                 .
               </p>
 
-              <p className="mt-1 text-sm text-ink-400">
-                Interested in listing opportunities instead?{" "}
-                <Link href="/providers" className="text-accent underline underline-offset-2">
-                  Become a Founding Provider
-                </Link>
-                .
-              </p>
+              <div className="mt-8 flex flex-col gap-3 border-t-2 border-ink-900 pt-6">
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink-500">
+                  Need models for your business?
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <LinkButton href={ctas.londonPilot.href} variant="outline">
+                    {ctas.londonPilot.label}
+                  </LinkButton>
+                  <LinkButton href={ctas.international.href} variant="outline">
+                    {ctas.international.label}
+                  </LinkButton>
+                </div>
+              </div>
             </div>
 
             <div className="border-t-2 border-ink-900 bg-white p-6 sm:p-8">

@@ -1,3 +1,5 @@
+import { ctas } from "./global";
+
 export const howItWorksPage = {
   metaTitle: "How It Works",
   metaDescription: "How LOTACHI connects model opportunities with the right people.",
@@ -84,21 +86,31 @@ export const howItWorksPage = {
     ],
   },
 
+  // Colour-blocked conversion panels (D-29), replacing two text links.
   whoItsFor: {
     forModels: {
-      heading: "For Chi Chis",
-      href: "/for-models",
+      tone: "berry" as const,
+      eyebrow: "For Chi Chis",
+      heading: "Beauty, within reach.",
+      body: "Discover free and discounted beauty opportunities. Become a founding Chi Chi.",
       items: [
         "Free and discounted treatments",
         "Training sessions and demonstrations",
         "Portfolio and last-minute opportunities",
       ],
-      note: "Availability varies by place and provider, and providers' own requirements apply.",
+      cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
+      secondary: { label: "More for Chi Chis", href: "/for-models" },
+      note: "Free to join, wherever you are. Availability varies by place and provider, and providers' own requirements apply.",
     },
     forProviders: {
-      heading: "For providers",
-      href: "/for-providers",
-      items: ["Academies and colleges", "Salons and clinics", "Independent professionals building a portfolio"],
+      tone: "cherry" as const,
+      eyebrow: "For providers",
+      heading: "Your next model starts here.",
+      body: "Spend less time searching and more time doing what you do best.",
+      items: ["Academies and beauty schools", "Salons, clinics and med spas", "Hairdressers, barbers and independent professionals"],
+      cta: { label: ctas.londonPilot.label, href: ctas.londonPilot.href },
+      secondary: { label: "More for providers", href: "/for-providers" },
+      note: "Founding-provider pilot in London. Provider interest welcomed worldwide.",
     },
   },
 };

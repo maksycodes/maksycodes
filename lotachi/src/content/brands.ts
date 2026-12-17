@@ -34,7 +34,7 @@ export const brandsPage = {
   pilot: {
     heading: "Explore a pilot partnership",
     body: "Our partnership pilot is starting in and around London and Essex, though we're happy to talk to teams anywhere. If you run practical training, demonstrations or workshops, we'd like to hear from you.",
-    cta: { label: "Discuss a partnership", href: "#brand-form" },
+    cta: { label: "Discuss a brand partnership", href: "#brand-form" },
   },
   disclaimer:
     "LOTACHI does not deliver treatments, prescribe medicines or assess clinical suitability. Providers and brands remain responsible for their own clinical assessment, consent, supervision and regulatory compliance.",

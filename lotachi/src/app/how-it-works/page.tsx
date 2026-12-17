@@ -9,6 +9,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { StatusTag } from "@/components/ui/StatusTag";
 import { PhotoBreak } from "@/components/ui/PhotoBreak";
 import { HowItWorksStages } from "@/components/HowItWorksStages";
+import { PathwayPanels } from "@/components/ui/PathwayPanels";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { nav } from "@/content/global";
 
@@ -85,52 +86,7 @@ export default function HowItWorksPage() {
         </Section>
 
         <Section ariaLabel="Who this is for" spacing="compact" className="border-t border-ink-100">
-          <div className="grid gap-10 sm:grid-cols-2 sm:gap-16">
-            <div className="border-t border-ink-900 pt-4">
-              <Link
-                href={howItWorksPage.whoItsFor.forModels.href}
-                className="group inline-flex items-center font-serif text-xl font-medium text-ink-900"
-              >
-                {howItWorksPage.whoItsFor.forModels.heading}
-                <span
-                  aria-hidden="true"
-                  className="ml-1.5 text-accent transition-transform group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5"
-                >
-                  →
-                </span>
-              </Link>
-              <div className="mt-4 divide-y divide-rule border-t border-rule">
-                {howItWorksPage.whoItsFor.forModels.items.map((item) => (
-                  <p key={item} className="py-3 text-sm text-ink-600">
-                    {item}
-                  </p>
-                ))}
-              </div>
-              <p className="mt-4 text-sm text-ink-500">{howItWorksPage.whoItsFor.forModels.note}</p>
-            </div>
-
-            <div className="border-t border-ink-900 pt-4">
-              <Link
-                href={howItWorksPage.whoItsFor.forProviders.href}
-                className="group inline-flex items-center font-serif text-xl font-medium text-ink-900"
-              >
-                {howItWorksPage.whoItsFor.forProviders.heading}
-                <span
-                  aria-hidden="true"
-                  className="ml-1.5 text-accent transition-transform group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5"
-                >
-                  →
-                </span>
-              </Link>
-              <div className="mt-4 divide-y divide-rule border-t border-rule">
-                {howItWorksPage.whoItsFor.forProviders.items.map((item) => (
-                  <p key={item} className="py-3 text-sm text-ink-600">
-                    {item}
-                  </p>
-                ))}
-              </div>
-            </div>
-          </div>
+          <PathwayPanels pathways={[howItWorksPage.whoItsFor.forModels, howItWorksPage.whoItsFor.forProviders]} />
         </Section>
 
         <ClosingCta />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -14,7 +14,36 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [shrunk, setShrunk] = useState(false);
   const [activeHash, setActiveHash] = useState<string | null>(null);
+  const [businessOpen, setBusinessOpen] = useState(false);
+  const businessRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const businessActive = nav.businessMenu.items.some((item) => pathname?.startsWith(item.href));
+
+  // The "For Businesses" disclosure closes on route change, Escape and a
+  // click outside it.
+  useEffect(() => {
+    setBusinessOpen(false);
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!businessOpen) return;
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setBusinessOpen(false);
+        businessRef.current?.querySelector("button")?.focus();
+      }
+    }
+    function handleClick(event: MouseEvent) {
+      if (!businessRef.current?.contains(event.target as Node)) setBusinessOpen(false);
+    }
+    document.addEventListener("keydown", handleKey);
+    document.addEventListener("mousedown", handleClick);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("mousedown", handleClick);
+    };
+  }, [businessOpen]);
 
   // A shadow that appears once the page has actually scrolled: a small,
   // continuous cue distinguishing "at the top" from "scrolled", rather
@@ -94,6 +123,59 @@ export function Nav() {
               {link.label}
             </Link>
           ))}
+
+          <div ref={businessRef} className="relative flex">
+            <button
+              type="button"
+              aria-expanded={businessOpen}
+              aria-controls="business-menu"
+              onClick={() => setBusinessOpen((v) => !v)}
+              className={`inline-flex items-center gap-1 whitespace-nowrap border-b-2 pb-0.5 text-sm font-medium transition-colors ${
+                businessActive ? "border-ink-900 text-ink-900" : "border-transparent text-ink-700 hover:text-ink-900"
+              }`}
+            >
+              {nav.businessMenu.label}
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                aria-hidden="true"
+                className={`transition-transform ${businessOpen ? "rotate-180" : ""}`}
+              >
+                <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </button>
+            {businessOpen && (
+              <div
+                id="business-menu"
+                className="absolute right-0 top-full z-50 mt-4 w-[22rem] border-t-2 border-accent bg-paper p-2 ring-1 ring-ink-100"
+              >
+                <ul>
+                  {nav.businessMenu.items.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => {
+                          setBusinessOpen(false);
+                          trackEvent("nav_click", { label: item.label, group: nav.businessMenu.label });
+                        }}
+                        className="group flex items-start justify-between gap-4 rounded-[2px] p-3 hover:bg-paper-muted focus-visible:bg-paper-muted"
+                      >
+                        <span>
+                          <span className="block font-serif text-lg font-medium text-ink-900">{item.label}</span>
+                          <span className="mt-0.5 block text-sm text-ink-600">{item.body}</span>
+                        </span>
+                        <span aria-hidden="true" className="mt-1 text-accent transition-transform group-hover:translate-x-1">
+                          →
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </nav>
 
         <div className="hidden shrink-0 lg:flex">
@@ -145,6 +227,23 @@ export function Nav() {
                 </Link>
               ))}
             </nav>
+            <div className="border-t border-ink-700 pt-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blush">{nav.businessMenu.label}</p>
+              <ul className="mt-3 flex flex-col gap-1">
+                {nav.businessMenu.items.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="block py-2 text-paper hover:text-blush"
+                    >
+                      <span className="block font-serif text-xl font-medium">{item.label}</span>
+                      <span className="block text-sm text-ink-200">{item.body}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className="flex flex-col gap-3 border-t border-ink-700 pt-6">
               <LinkButton
                 href={nav.ctaJoin.href}

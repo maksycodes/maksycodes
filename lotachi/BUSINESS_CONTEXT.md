@@ -238,7 +238,7 @@ consent, fair cancellation, aftercare, a way to complain, and fair treatment.
 accreditation**.
 **[Open]** Its legal-review status and how it would be enforced across providers. Site copy
 may present it as "our own expectations, not an accreditation". It must not be presented as a
-certified or enforced guarantee. The page itself says "Still a draft, and we'll say so".
+certified or enforced guarantee. The page itself says "A standard that grows with us." and keeps the legal limits (D-29).
 - Plan §10 *proposes* document checks against the standard, and warnings, suspension or removal for
   breaches. Those are subject to solicitor and clinical review, so keep them off the site until then.
 - The "If a provider falls short" text on `/standards` is a placeholder for the founder to write.

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ReactNode } from "react";
 import { EmailCaptureForm } from "../EmailCaptureForm";
 import { LinkButton } from "./Button";
+import { ctas } from "@/content/global";
 
 type Photo = { src: string; alt: string; width: number; height: number };
 
@@ -50,6 +51,7 @@ export function ClosingBand({
                   source={emailSource ?? "closing_band_email_capture"}
                   variant="dark"
                   idPrefix="closing-band"
+                  submitLabel={ctas.chiChi.label}
                   twoStep
                 />
               ) : (

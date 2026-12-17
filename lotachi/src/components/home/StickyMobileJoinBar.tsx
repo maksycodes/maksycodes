@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ctas } from "@/content/global";
 
 // A slim bottom bar, under 720px only, that appears once the hero's email
 // form has scrolled out of view, nudging a visitor back to joining
@@ -69,7 +70,7 @@ export function StickyMobileJoinBar() {
           onClick={handleJoinClick}
           className="inline-flex min-h-[44px] items-center justify-center rounded-[2px] bg-accent px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent-dark"
         >
-          Join free
+          {ctas.chiChi.label}
         </button>
       </div>
     </div>

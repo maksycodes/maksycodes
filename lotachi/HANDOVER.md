@@ -124,15 +124,31 @@ the business is in `BUSINESS_CONTEXT.md`.
       for it to be put right → we restrict their opportunities → we suspend them. A bordered note
       says LOTACHI doesn't investigate clinical negligence or guarantee outcomes, and points to 999 or
       NHS 111 and the provider's professional or regulatory body. **Solicitor review is needed**
-      (the page sits under the "Still a draft" band).
+      (the page sits above the "A standard that grows with us." band; D-29 replaced the ordered steps with "may" language).
     - **Repeated photos removed.**
       - `/about`: the closing band now uses the founder's own `about/founder-story.jpg` instead of
         repeating `rediscovering.jpg`.
       - `/brands`: the photo row uses `home/opportunity-biab.jpg` instead of repeating `hero.jpg`.
       - A scan of 12 routes at 390 and 1440 found no visible repeated image.
-    - **Homepage Chi Chi portraits.** At the founder's request, the third portrait (a serious-looking
-      model) was replaced with `home/chichi-portrait-smiling-studio.jpg`. Source: Pexels photo 16154298
-      (Pexels licence), cropped to 3:4.
+    - **Homepage Chi Chi portraits (D-29).** All four now have dark backgrounds:
+      `chichi-portrait-studio-short-hair.jpg`, `chichi-portrait-2.jpg`,
+      `chichi-portrait-studio-laughing.jpg`, `chichi-portrait-4.jpg`. The earlier
+      `chichi-portrait-smiling-studio.jpg` (Pexels 16154298) was dropped because its Pexels page shows
+      no camera data, so it couldn't be checked as a real photograph.
+    - **`/for-models` gallery (D-29):** `chichi-portrait-2`, `chichi-portrait-3` (restored) and
+      `chichi-portrait-4`. `chichi-portrait-1` is still used on `/models` and `/how-it-works`.
+    - **Photo provenance (new photos, Pexels licence, camera data read from each Pexels page):**
+      | File | Pexels ID | Camera, date |
+      |---|---|---|
+      | `home/chichi-portrait-studio-short-hair.jpg` | 38197025 | Canon EOS 70D, Oct 2023 |
+      | `home/chichi-portrait-studio-laughing.jpg` | 2997544 | Canon EOS 7D, Mar 2019 |
+      | `for-providers/who-academies.jpg` | 18186944 | Canon EOS R6, London, Oct 2021 |
+      | `for-providers/who-hair-barbers.jpg` | 7697320 | Canon 5D Mark IV, Apr 2021 |
+      | `for-providers/who-independent.jpg` | 8031807 | Canon 5D Mark II, May 2021 |
+      | `for-providers/who-educators.jpg` | 35983895 | Sony ILCE-7M3, Jan 2025 |
+
+      Camera data is evidence of a real photograph, not proof. `chichi-portrait-2/3/4` predate this
+      record and their source isn't documented; treat them as unverified.
 
 ### Last verification results (17 Dec)
 
@@ -246,8 +262,8 @@ the business is in `BUSINESS_CONTEXT.md`.
 10. **Centred text.** The FeatureBand on `/brands` is centred, at the founder's earlier request,
     while rebuilt pages follow "no centred body text". Ask before changing it. (`/standards` was
     left-aligned at the founder's request on 17 Dec.)
-11. **Missing photo.** There's no real training-academy or classroom photo. `audience-providers.jpg`
-    stands in for the "Training academies" tile.
+11. **Training-academy photo.** Resolved (D-29): `for-providers/who-academies.jpg` shows lash practice
+    on a training head. There's still no classroom-wide photo.
 12. **Stale docs.**
     - `README.md` still says Inter font, "no photography", no cookie banner and three forms.
     - `PRODUCT.md` has the old palette and London-only scope.

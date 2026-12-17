@@ -62,8 +62,11 @@ export default function ForModelsPage() {
           <PhotoBreak
             ariaLabel="Chi Chis of all ages and looks"
             images={[
-              { src: "/home/chichi-portrait-1.jpg", alt: "A Chi Chi laughing during her salon appointment" },
+              // Founder request (D-29): all three on dark backgrounds. The light
+              // salon portrait (chichi-portrait-1) was removed from this gallery
+              // and the blonde portrait (chichi-portrait-3) restored.
               { src: "/home/chichi-portrait-2.jpg", alt: "A Chi Chi with long silver hair, smiling warmly" },
+              { src: "/home/chichi-portrait-3.jpg", alt: "A Chi Chi with a sleek blonde bob, looking thoughtfully off camera" },
               { src: "/home/chichi-portrait-4.jpg", alt: "A Chi Chi laughing joyfully" },
             ]}
           />
@@ -101,7 +104,7 @@ export default function ForModelsPage() {
           emailSource="for_models_closing_band"
           photo={{
             src: "/home/audience-chi-chis.jpg",
-            alt: "A group of Chi Chis laughing together",
+            alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session",
             width: 1600,
             height: 1200,
           }}

@@ -32,7 +32,14 @@ const PRICING_RESEARCH_VERSION = "2026-12-17";
 // or class-size information that doesn't apply to how they work.
 const ACADEMY_PROVIDER_TYPE = "Training academy or college";
 
-export function ProviderForm() {
+// "london_pilot": the Founding Provider Pilot application on /providers.
+// "international_partner_interest": providers outside the UK registering
+// interest on /providers/international. Same questions and same Formspree
+// form; the programme key keeps the two apart in the data (D-29).
+export type ProviderProgramme = "london_pilot" | "international_partner_interest";
+
+export function ProviderForm({ programme = "london_pilot" }: { programme?: ProviderProgramme }) {
+  const international = programme === "international_partner_interest";
   const [name, setName] = useState("");
   const [stakeholder, setStakeholder] = useState<StakeholderValue>(EMPTY_STAKEHOLDER_VALUE);
   const [organisation, setOrganisation] = useState("");
@@ -124,6 +131,7 @@ export function ProviderForm() {
     try {
       await submitToFormspree(siteConfig.formspree.providerFormId, {
         user_type: "provider",
+        programme,
         name,
         organisation,
         email,
@@ -195,6 +203,9 @@ export function ProviderForm() {
         ? { latitude: firstRow.city.latitude, longitude: firstRow.city.longitude }
         : null,
     );
+    if (international) {
+      return <FormSuccess heading={form.international.successHeading} body={form.international.successBody} />;
+    }
     return (
       <FormSuccess
         heading={inPilotArea ? form.successHeadingPilotArea : form.successHeadingElsewhere}
@@ -565,13 +576,17 @@ export function ProviderForm() {
 
       <FormSection step={4} title="Confirm & consent">
         <div className="flex flex-col gap-3 border-t border-rule pt-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Founding Provider Pilot</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">
+            {international ? form.international.checkboxGroupLabel : "Founding Provider Pilot"}
+          </p>
           <Checkbox id="provider-pilot" checked={pilot} onChange={setPilot}>
-            {form.pilotLabel}
+            {international ? form.international.pilotLabel : form.pilotLabel}
           </Checkbox>
-          <Checkbox id="provider-has-appointments" checked={hasAppointments} onChange={setHasAppointments}>
-            {form.hasAppointmentsLabel}
-          </Checkbox>
+          {!international && (
+            <Checkbox id="provider-has-appointments" checked={hasAppointments} onChange={setHasAppointments}>
+              {form.hasAppointmentsLabel}
+            </Checkbox>
+          )}
         </div>
 
         {state === "error" && (
@@ -581,7 +596,7 @@ export function ProviderForm() {
         )}
 
         <Button type="submit" variant="accent" disabled={state === "submitting"} className="mt-3 sm:self-start">
-          {state === "submitting" ? "Sending…" : form.submitLabel}
+          {state === "submitting" ? "Sending…" : international ? form.international.submitLabel : form.submitLabel}
         </Button>
         <p className="text-xs text-ink-400">
           By submitting, you agree to LOTACHI contacting you about this enquiry. See our{" "}

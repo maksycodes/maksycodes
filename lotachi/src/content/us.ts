@@ -1,3 +1,5 @@
+import { ctas } from "./global";
+
 // /us: a US-facing landing page. Early-stage and honest about it: LOTACHI's
 // pilot is in and around London; this page is a discovery/interest-gathering
 // step for the US, not a claim that a US launch is scheduled. Uses American
@@ -17,13 +19,13 @@ export const usPage = {
   consumer: {
     heading: "Want free or discounted model opportunities?",
     body: "Early access is already open to Chi Chis anywhere in the US. Tell us your state, city and ZIP, what you're interested in, and how to reach you: it helps us gauge US demand and get in touch as opportunities come up near you.",
-    cta: { label: "Join early access", href: "/models" },
+    cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
   },
 
   business: {
     heading: "Cosmetology schools, student salons and med spas",
-    body: "Run practical training, assessments or portfolio work (a cosmetology school, an esthetics program, a student salon, or a med spa working with newly licensed estheticians and injectors)? We'd like to understand how you recruit models today, and what gets in the way.",
-    cta: { label: "Register your interest", href: "/providers" },
+    body: "Run practical training, assessments or portfolio work (a cosmetology school, an esthetics program, a student salon, or a med spa training newly licensed estheticians)? We'd like to understand how you recruit models today, and what gets in the way.",
+    cta: { label: ctas.international.label, href: ctas.international.href },
   },
 
   discovery: {

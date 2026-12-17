@@ -5,6 +5,7 @@ const routes = [
   "/",
   "/models",
   "/providers",
+  "/providers/international",
   "/about",
   "/for-models",
   "/for-providers",
