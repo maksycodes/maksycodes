@@ -292,6 +292,19 @@ editorial direction and asked for stronger conversion design. On the preview bra
    options), laughing (all dark backgrounds, all smiling). The light salon portrait and then the blonde portrait were replaced
    there at the founder's request.
 
+**D-30 · Editorial simplification (18 Dec 2026). PROPOSAL, awaiting the founder's review.** The
+founder asked for a site-wide cut of about 30–40% of the visible copy, with detail moved into the
+FAQ, the Model Care Standard and expandables. This is on the preview branch only; details are in
+`docs/editorial-simplification-2026-12.md`.
+1. Visible copy is down 35% across 13 pages (5,781 → 3,747 words).
+2. `/for-models` is rebuilt as an acquisition page: new hero, "Why become a Chi Chi?", category
+   grid, Now/Pilot/Planned journey, and a Model Care Standard trust section.
+3. "Join Early Access" always means the registration form. The mailing list is labelled "Get
+   updates" and appears only in the home closing band and the footer. The homepage hero no longer
+   takes an email.
+4. The registration forms are stepped on the client side (3/3/2 steps) with the same questions
+   and payload. This is not Request B (HANDOVER §5).
+
 ### Commercial
 
 **D-12 · Providers pay a successful-fill fee only.** *Qualified by D-27 E (17 Dec): the fee

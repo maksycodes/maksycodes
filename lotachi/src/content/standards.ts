@@ -7,7 +7,7 @@ export const standardsPage = {
   eyebrow: "Our standards",
   heading: "The LOTACHI Model Care Standard",
   intro:
-    "What we ask of every provider, written down. It isn't a certification, and we're still reviewing it as the pilot runs.",
+    "What we ask of every provider, written down. Not a certification, and still evolving.",
   moments: [
     {
       heading: "Before you book",
@@ -74,6 +74,7 @@ export const standardsPage = {
     // Never imply LOTACHI investigates clinical negligence or guarantees outcomes.
     body: "If an experience falls short of our Model Care Standard, we want to hear about it. You can raise a concern with LOTACHI, and we will review it within the scope of our marketplace responsibilities.",
     howHeading: "How to raise a concern",
+    actionsHeading: "What we may do",
     how: [
       "Use the contact form and tell us what happened, when, and with which provider.",
       "You don't need proof to raise a concern.",

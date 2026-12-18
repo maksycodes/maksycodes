@@ -10,7 +10,7 @@ export const providersPage = {
   headline: "Become a Founding Provider.",
   body: "Chi Chis are LOTACHI members looking for model opportunities. Whether you're a training academy, a salon or clinic, or an independent hairdresser, barber or beauty professional, our pilot runs in and around London, and we welcome interest from providers anywhere as we plan where to expand next. Tell us about yourself and how you recruit today, and we'll be in touch.",
   pilotFocusNote:
-    "Our pilot runs in and around London, prioritising hair and aesthetics providers. Working in beauty, nails or SPMU, or outside our pilot area? Register now and we'll reach out as the pilot extends to your category or area.",
+    "The London pilot prioritises hair and aesthetics. In another category or area? Register now and we'll be in touch as the pilot grows.",
   pilotNote: {
     heading: "Founding Provider Pilot: no setup or subscription fees.",
     body: "Tell us what you need, and we'll recruit and match Chi Chis for you. Recruitment fees are agreed upfront, linked to successful recruitment, and your booking and payment processes remain yours.",
@@ -155,7 +155,7 @@ export const internationalProvidersPage = {
     "Providers outside the UK can register interest in LOTACHI. We're piloting in London and planning where to expand next. No pilot places, pricing or dates outside the UK yet.",
   eyebrow: "International provider interest",
   headline: "Outside the UK? Register your interest.",
-  body: "Academies, salons, clinics, med spas, hairdressers, barbers, estheticians and independent beauty professionals anywhere can tell us how they recruit models today. Your answers help us decide where LOTACHI goes after the London pilot.",
+  body: "Tell us how you recruit models today. Your answers help us decide where LOTACHI goes after the London pilot.",
   status: [
     { label: "Now", text: "Register your interest from any country." },
     { label: "Pilot", text: "The Founding Provider Pilot runs in and around London only." },

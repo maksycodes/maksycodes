@@ -18,7 +18,7 @@ export default function ProvidersPage() {
     <>
       <Nav />
       <main id="main-content">
-        <Section ariaLabel="Join as a provider" containerClassName="pt-10 sm:pt-14">
+        <Section ariaLabel="Join as a provider" spacing="compact">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
             <div className="lg:sticky lg:top-24 lg:self-start">
               <Eyebrow>{providersPage.eyebrow}</Eyebrow>
@@ -26,9 +26,8 @@ export default function ProvidersPage() {
                 {providersPage.headline}
               </h1>
               <p className="mt-4 max-w-[40ch] text-ink-600">
-                Chi Chis are LOTACHI members looking for model opportunities. Academies, salons, clinics and
-                independent professionals are all welcome. Piloting in London; we&rsquo;re keen to hear from
-                providers anywhere as we plan where to expand next.
+                For academies, salons, clinics and independent professionals. Tell us how you recruit models
+                today.
               </p>
 
               <div className="relative mt-6 aspect-[4/3] w-full overflow-hidden">
@@ -56,19 +55,10 @@ export default function ProvidersPage() {
                   </LinkButton>
                 </div>
                 <p className="text-sm text-ink-500">
-                  Looking for model opportunities instead?{" "}
+                  Looking for model opportunities?{" "}
                   <Link href={ctas.chiChi.href} className="font-medium text-accent underline underline-offset-2">
                     {ctas.chiChi.label}
                   </Link>
-                  . More detail on{" "}
-                  <Link href="/for-providers" className="font-medium text-accent underline underline-offset-2">
-                    how it works for providers
-                  </Link>{" "}
-                  or in the{" "}
-                  <Link href="/faq" className="font-medium text-accent underline underline-offset-2">
-                    FAQ
-                  </Link>
-                  .
                 </p>
               </div>
             </div>

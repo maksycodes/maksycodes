@@ -6,8 +6,6 @@ import { modelsPage } from "@/content/models";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Section, Eyebrow } from "@/components/ui/Section";
-import { SocialLinks } from "@/components/SocialLinks";
-import { LinkButton } from "@/components/ui/Button";
 import { ctas } from "@/content/global";
 import { ModelForm } from "@/components/forms/ModelForm";
 
@@ -18,7 +16,7 @@ export default function ModelsPage() {
     <>
       <Nav />
       <main id="main-content">
-        <Section ariaLabel="Join as a model" containerClassName="pt-10 sm:pt-14">
+        <Section ariaLabel="Join as a model" spacing="compact">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="lg:sticky lg:top-24 lg:self-start">
               <Eyebrow>{modelsPage.eyebrow}</Eyebrow>
@@ -37,23 +35,19 @@ export default function ModelsPage() {
                 />
               </div>
 
-              <div className="mt-6 flex flex-col gap-4 border-t border-rule pt-5 text-sm text-ink-500">
-                <p>{modelsPage.pilotFocusNote}</p>
-                <p>
-                  {modelsPage.note} {modelsPage.privacyNote}
-                </p>
-                <p>{modelsPage.paymentNote}</p>
-                <p>{modelsPage.ageNote}</p>
-              </div>
+              <ul className="mt-6 flex flex-col gap-2 border-t border-rule pt-5 text-sm text-ink-600">
+                {modelsPage.points.map((point) => (
+                  <li key={point} className="grid grid-cols-[1.25rem_1fr]">
+                    <span aria-hidden="true" className="text-accent">
+                      ✓
+                    </span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
 
-              <div className="mt-6 border-t border-rule pt-5">
-                <h2 className="text-sm font-semibold text-ink-900">{modelsPage.social.heading}</h2>
-                <p className="mt-2 text-sm text-ink-600">{modelsPage.social.body}</p>
-                <SocialLinks className="mt-3 [&_a]:border-ink-200 [&_a]:text-ink-600 [&_a:hover]:border-ink-900 [&_a:hover]:text-ink-900" />
-              </div>
-
-              <p className="mt-6 text-sm text-ink-400">
-                Not ready to sign up yet?{" "}
+              <p className="mt-6 text-sm text-ink-500">
+                Not ready yet?{" "}
                 <Link href="/how-it-works" className="text-accent underline underline-offset-2">
                   See how it works
                 </Link>{" "}
@@ -64,27 +58,17 @@ export default function ModelsPage() {
                 .
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 border-t-2 border-ink-900 pt-6">
-                <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink-500">
-                  Need models for your business?
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <LinkButton href={ctas.londonPilot.href} variant="outline">
-                    {ctas.londonPilot.label}
-                  </LinkButton>
-                  <LinkButton href={ctas.international.href} variant="outline">
-                    {ctas.international.label}
-                  </LinkButton>
-                </div>
-              </div>
+              <p className="mt-3 text-sm text-ink-500">
+                Need models for your business?{" "}
+                <Link href={ctas.londonPilot.href} className="text-accent underline underline-offset-2">
+                  {ctas.londonPilot.label}
+                </Link>
+              </p>
             </div>
 
             <div className="border-t-2 border-ink-900 bg-white p-6 sm:p-8">
-              <h2 className="font-serif text-lg font-medium text-ink-900">{modelsPage.formHeading}</h2>
-              <p className="mt-1 text-sm text-ink-500">{modelsPage.formIntro}</p>
-              <div className="mt-6">
-                <ModelForm />
-              </div>
+              <h2 className="sr-only">{modelsPage.formHeading}</h2>
+              <ModelForm />
             </div>
           </div>
         </Section>

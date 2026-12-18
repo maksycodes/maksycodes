@@ -6,7 +6,7 @@ export const forProvidersPage = {
     "LOTACHI is building a marketplace to help training academies, salons, clinics and independent beauty professionals find and manage suitable models, piloting in London, open to interest worldwide.",
   eyebrow: "For providers",
   heading: "Find the right models without the chase.",
-  lead: "For academies, salons, clinics and independent professionals who need models for training, assessments and portfolio work. Piloting in London.",
+  lead: "For academies, salons, clinics and independent professionals who need models. Piloting in London.",
   cta: { label: ctas.londonPilot.label, href: "/providers#provider-form" },
   secondaryCta: { label: "How the pilot works", href: "/how-it-works" },
   pilotBenefits: {
@@ -20,22 +20,22 @@ export const forProvidersPage = {
       {
         number: "01",
         heading: "Fill the hard ones",
-        body: "Specialist and last-minute requirements, without relying only on social posts and mailing lists.",
+        body: "Specialist and last-minute requirements, beyond social posts.",
       },
       {
         number: "02",
         heading: "Ask for exactly who you need",
-        body: "Tell us the hair type, skin type or other traits a session needs, and we match people likely to fit.",
+        body: "Hair type, skin type or other traits. We match people likely to fit.",
       },
       {
         number: "03",
         heading: "Replace a no-show fast",
-        body: "When a model drops out, we help you find someone suitable quickly.",
+        body: "We help you find someone suitable quickly.",
       },
       {
         number: "04",
         heading: "Keep your own system",
-        body: "LOTACHI works alongside your booking system. You tell us what photos or video are for, and attach your aftercare.",
+        body: "LOTACHI works alongside your booking system.",
       },
     ],
   },
@@ -107,24 +107,6 @@ export const forProvidersPage = {
           src: "/for-providers/who-educators.jpg",
           alt: "An educator giving a makeup demonstration to an audience",
         },
-      },
-    ],
-  },
-  comingLater: {
-    label: "Coming later",
-    intro: "Ideas we're exploring with providers. None of these are available yet.",
-    columns: [
-      {
-        heading: "Find models",
-        items: ["Targeted recruitment", "Local model discovery", "Returning-model pools"],
-      },
-      {
-        heading: "Manage opportunities",
-        items: ["Waiting lists and reminders", "Attendance tracking", "Reporting"],
-      },
-      {
-        heading: "Grow your reach",
-        items: ["Multi-location recruitment", "Booking handoffs", "Brand and educator networks"],
       },
     ],
   },

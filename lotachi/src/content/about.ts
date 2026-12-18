@@ -32,7 +32,6 @@ export const aboutPage = {
       "But I knew why I couldn't. I'd convinced myself full-coverage foundation was my only option.",
       "I'd hear other women talk about getting ready with just concealer and lip gloss, and feel a little bitter, not because I didn't want that for them, but because I never believed it was possible for me.",
       "Today, some days I don't wear foundation at all: just concealer, lip gloss and filled-in brows. It sounds small, but after years of believing it wasn't an option, it means a lot.",
-      "That feeling (that something inaccessible might actually be within reach) is a big part of why I'm building LOTACHI.",
     ],
   },
   treatmentStory: {
@@ -53,7 +52,7 @@ export const aboutPage = {
   skinJourney: {
     heading: "The journey, in photos",
     intro:
-      "These are real photos from my own camera roll: not retouched, not taken for a photoshoot. If LOTACHI is going to make beauty more honest, that has to start with my own skin.",
+      "Real photos from my own camera roll, not retouched. If LOTACHI is going to make beauty more honest, that has to start with my own skin.",
     disclaimer:
       "My own skin, before and after two early chemical peels, through to today. One person's experience, not a claim about what any single treatment can do.",
     photos: [
@@ -107,13 +106,11 @@ export const aboutPage = {
     body: [
       "I spent the next year exploring the industry: attending sessions, speaking with professionals, learning how different providers worked. I had wonderful treatments and met talented people, but also ran into unclear pricing, booking difficulties and uncertainty about what to expect.",
       "I started to see an opportunity to build something better, not just for people like me, but for the professionals and educators who depend on finding the right people to train with. As a software engineer, I began thinking about how technology could bring these two communities together.",
-      "And so, LOTACHI was born.",
     ],
   },
   moreThan: {
     heading: "More than discounted beauty",
     body: [
-      "LOTACHI is being built to make beauty opportunities easier to find and more transparent. I want people spending less time searching across platforms and more time finding what suits them, and providers spending less time searching for the right people, and more time doing what they do best.",
       "I want everyone taking part to know exactly what to expect, with transparency and respect at the centre: it's why we wrote the LOTACHI Model Care Standard.",
     ],
     standardCta: { label: "Read the Model Care Standard", href: "/standards" },
@@ -122,18 +119,14 @@ export const aboutPage = {
     eyebrow: "Our vision",
     heading: "A more connected beauty industry.",
     body: [
-      "Our ambition: to become the trusted connection between people seeking beauty opportunities and the professionals, educators and brands that create them.",
-      "Starting with hair, beauty and aesthetics, we want an industry where finding opportunities, finding the right people, and coordinating practical training is simpler for everyone.",
-      "Over time, we aim to build the technology, partnerships and infrastructure this ecosystem needs, with room to grow into other areas of practical training.",
+      "To become the trusted connection between people seeking beauty opportunities and the professionals, educators and brands that create them.",
     ],
   },
   stage: {
     eyebrow: "Where we are today",
     heading: "Building it together.",
     body: [
-      "We're building LOTACHI with the people it's for: through first-hand industry experience, conversations with training providers, and research into how recruitment works today.",
-      "We've written our Model Care Standard, and we're now welcoming founding Chi Chis, providers and prospective brand partners from anywhere in the world, as we prepare our first pilot in and around London.",
-      "LOTACHI is currently in early access. The marketplace is not yet live.",
+      "LOTACHI is in early access, welcoming founding Chi Chis, providers and brand partners worldwide as we prepare our first pilot in and around London. The marketplace isn't live yet.",
     ],
   },
   closing: {

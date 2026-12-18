@@ -1,11 +1,10 @@
-import { ctas } from "./global";
 
 export const howItWorksPage = {
   metaTitle: "How It Works",
   metaDescription: "How LOTACHI connects model opportunities with the right people.",
   eyebrow: "How It Works",
   heading: "From finding a session to aftercare.",
-  intro: "What happens at each step, and what's live today versus still being built.",
+  intro: "What's live today, and what's still being built.",
 
   // The page's status key: a compact three-way legend (not a fourth
   // "intended experience" card: that's the page's overarching narrative,
@@ -49,7 +48,7 @@ export const howItWorksPage = {
       status: "pilot" as const,
       sentence: "The price is confirmed upfront, and any cost goes straight to the provider.",
       todayLabel: "During the pilot:",
-      todayBody: "We make the introduction and the provider confirms with you. Booking inside LOTACHI is planned.",
+      todayBody: "We introduce you and the provider confirms. Booking on LOTACHI is planned.",
     },
     {
       number: "04",
@@ -67,7 +66,7 @@ export const howItWorksPage = {
       status: "planned" as const,
       sentence: "Leave with written aftercare and a way to reach your provider if something comes up.",
       todayLabel: "Not built yet:",
-      todayBody: "Providers will attach aftercare to every booking. Until then, ask your provider for it directly.",
+      todayBody: "Until then, ask your provider for aftercare directly.",
     },
   ],
 
@@ -75,7 +74,7 @@ export const howItWorksPage = {
 
   whatsNext: {
     label: "What's next",
-    intro: "None of this is live yet. What we build depends on what the pilot teaches us.",
+    intro: "None of this is live yet. The pilot decides what comes first.",
     items: [
       { heading: "Opportunity alerts", body: "Hear about matches as they come up." },
       { heading: "Near you", body: "Find what's close, wherever you are." },
@@ -86,31 +85,4 @@ export const howItWorksPage = {
     ],
   },
 
-  // Colour-blocked conversion panels (D-29), replacing two text links.
-  whoItsFor: {
-    forModels: {
-      tone: "berry" as const,
-      eyebrow: "For Chi Chis",
-      heading: "Beauty, within reach.",
-      body: "Discover free and discounted beauty opportunities. Become a founding Chi Chi.",
-      items: [
-        "Free and discounted treatments",
-        "Training sessions and demonstrations",
-        "Portfolio and last-minute opportunities",
-      ],
-      cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
-      secondary: { label: "More for Chi Chis", href: "/for-models" },
-      note: "Free to join, wherever you are. Availability varies by place and provider, and providers' own requirements apply.",
-    },
-    forProviders: {
-      tone: "cherry" as const,
-      eyebrow: "For providers",
-      heading: "Your next model starts here.",
-      body: "Spend less time searching and more time doing what you do best.",
-      items: ["Academies and beauty schools", "Salons, clinics and med spas", "Hairdressers, barbers and independent professionals"],
-      cta: { label: ctas.londonPilot.label, href: ctas.londonPilot.href },
-      secondary: { label: "More for providers", href: "/for-providers" },
-      note: "Founding-provider pilot in London. Provider interest welcomed worldwide.",
-    },
-  },
 };

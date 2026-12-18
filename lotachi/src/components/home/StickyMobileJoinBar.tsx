@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ctas } from "@/content/global";
 
-// A slim bottom bar, under 720px only, that appears once the hero's email
-// form has scrolled out of view, nudging a visitor back to joining
+// A slim bottom bar, under 720px only, that appears once the hero's join
+// buttons have scrolled out of view, nudging a visitor back to joining
 // without following them with anything more insistent. Hidden again once
 // the join band (the bottom-of-page CTA, which has its own email form) is
 // on screen, once someone has actually signed up anywhere on the page, or
@@ -49,12 +50,6 @@ export function StickyMobileJoinBar() {
     };
   }, []);
 
-  function handleJoinClick() {
-    const emailField = document.getElementById("hero-email");
-    emailField?.scrollIntoView({ behavior: "smooth", block: "center" });
-    (emailField as HTMLInputElement | null)?.focus();
-  }
-
   const show = !heroVisible && !joinBandVisible && !signedUp && !menuOpen;
   if (!show) return null;
 
@@ -65,13 +60,12 @@ export function StickyMobileJoinBar() {
     >
       <div className="flex w-full items-center justify-between gap-3">
         <p className="text-sm font-medium text-ink-900">Free to join</p>
-        <button
-          type="button"
-          onClick={handleJoinClick}
+        <Link
+          href={ctas.chiChi.href}
           className="inline-flex min-h-[44px] items-center justify-center rounded-[2px] bg-accent px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent-dark"
         >
           {ctas.chiChi.label}
-        </button>
+        </Link>
       </div>
     </div>
   );

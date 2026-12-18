@@ -20,7 +20,7 @@ export default function InternationalProvidersPage() {
     <>
       <Nav />
       <main id="main-content">
-        <Section ariaLabel="Register international provider interest" containerClassName="pt-10 sm:pt-14">
+        <Section ariaLabel="Register international provider interest" spacing="compact">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
             <div className="lg:sticky lg:top-24 lg:self-start">
               <Eyebrow>{page.eyebrow}</Eyebrow>

@@ -145,32 +145,9 @@ export default function ForProvidersPage() {
           </div>
         </Section>
 
-        <Section ariaLabel={forProvidersPage.comingLater.label} spacing="compact" className="border-t border-ink-100">
-          <div className="flex items-center gap-3">
-            <Eyebrow>{forProvidersPage.comingLater.label}</Eyebrow>
-            <StatusTag status="planned" />
-          </div>
-          <p className="mt-3 max-w-2xl text-ink-600">{forProvidersPage.comingLater.intro}</p>
-
-          <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-3">
-            {forProvidersPage.comingLater.columns.map((column) => (
-              <div key={column.heading}>
-                <h3 className="font-serif text-xl font-medium text-ink-900 sm:text-2xl">{column.heading}</h3>
-                <div className="mt-3 divide-y divide-rule border-t border-rule">
-                  {column.items.map((item) => (
-                    <p key={item} className="py-3 text-sm text-ink-600">
-                      {item}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </Section>
 
         <ClosingBand
           heading={forProvidersPage.closing.heading}
-          variant="cta"
           body={<span className="font-serif italic">{forProvidersPage.closing.quote}</span>}
           cta={{ label: forProvidersPage.cta.label, href: forProvidersPage.cta.href }}
           photo={forProvidersPage.closing.photo}

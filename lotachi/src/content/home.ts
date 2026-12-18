@@ -10,13 +10,16 @@ export const hero = {
   headlineLines: ["Free and", "discounted", "beauty treatments."],
   headlineEmphasisIndex: 1,
   explainer:
-    "Be a model for academies, qualified professionals, independent practitioners, educators and brands. See the price and who's treating you before you go.",
-  note: "No cost to join, from anywhere.",
+    "Be the model for academies, professionals and educators. See the price and who's treating you before you go.",
+  note: "Free to join, 18+. Piloting in London, open worldwide.",
   emailLabel: "Email address",
   emailPlaceholder: "you@example.com",
   // Canonical CTA labels live in global.ts (ctas). The hero form is the
   // consumer early-access sign-up, so it uses the Chi Chi label.
-  ctaJoin: { label: ctas.chiChi.label },
+  // The hero now links to the real early-access registration form (/models)
+  // rather than taking an email: the mailing list is a separate, clearly
+  // labelled ask (closing band and footer).
+  secondary: { label: "How it works", href: "/how-it-works" },
   ctaModel: { label: ctas.chiChi.label, href: ctas.chiChi.href },
   ctaProvider: { label: ctas.londonPilot.label, href: ctas.londonPilot.href },
   photo: {
@@ -82,7 +85,7 @@ export const marketOpportunity = {
   statNumber: 129,
   heading: "129 model spaces. One college. Eight days.",
   intro:
-    "Model opportunities are scattered across websites, social media and private groups. LOTACHI brings them into one place.",
+    "Model opportunities are scattered across social media and private groups. LOTACHI brings them together.",
   sourceNote: "17 to 24 November 2026. Not LOTACHI listings, bookings or confirmed unfilled spaces.",
 };
 
@@ -476,7 +479,7 @@ export const howLotachiWorks = {
   steps: [
     { number: "01", title: "Join free", body: "Tell us what you're curious about." },
     { number: "02", title: "Choose", body: "Price, practitioner and supervision, upfront." },
-    { number: "03", title: "Go", body: "Know what to expect, and who to tell if something's wrong." },
+    { number: "03", title: "Go", body: "Know what to expect, and who to tell." },
   ],
 };
 
@@ -495,18 +498,16 @@ export const homepagePartnerLinks = {
     tone: "cherry" as const,
     eyebrow: "For providers",
     heading: "Your next model starts here.",
-    body: "Academies, salons, clinics, hairdressers and independent professionals: find models for training, new services and portfolio work.",
+    body: "Models for training, new services and portfolio work.",
     cta: { label: ctas.londonPilot.label, href: ctas.londonPilot.href },
     secondary: { label: ctas.international.label, href: ctas.international.href },
-    note: "Founding-provider pilot in London. Provider interest welcomed worldwide.",
   },
   brands: {
     tone: "blush" as const,
     eyebrow: "For brands",
-    heading: "Shape our first brand partnerships.",
-    body: "Manufacturers, distributors and professional beauty brands: explore an early partnership. Early stage, with no live service yet.",
+    heading: "Models for your product training.",
+    body: "For brands running education, demonstrations and launches. Early stage, no live service yet.",
     cta: { label: ctas.brand.label, href: ctas.brand.href },
-    note: "Partnership enquiries welcomed worldwide.",
   },
 };
 
@@ -515,13 +516,15 @@ export const homepagePartnerLinks = {
 // Full treatment preferences stay on the dedicated /models form rather
 // than being crammed in here.
 export const closingCta = {
-  heading: "Free to join, from anywhere.",
-  // Clarifies this is the mailing list (an email capture), not an account
-  // sign-up: "Join free" alone read as a full registration form.
-  body: "Leave your email and we'll let you know when early access opens near you. This joins our mailing list, no account needed yet.",
-  emailLabel: "Email address",
+  // Registration first (the real early-access form at /models); the
+  // mailing list sits underneath as a clearly separate, lighter ask.
+  heading: "Become a Chi Chi.",
+  body: "Free to join, 18+, wherever you are.",
+  cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
+  mailingListLead: "Not ready yet? Get occasional updates by email.",
+  emailLabel: "Email address for updates",
   emailPlaceholder: "you@example.com",
-  ctaLabel: ctas.chiChi.label,
+  mailingListLabel: "Get updates",
   photo: {
     src: "/home/audience-chi-chis.jpg",
     alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session",

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ReactNode } from "react";
-import { EmailCaptureForm } from "../EmailCaptureForm";
 import { LinkButton } from "./Button";
 import { ctas } from "@/content/global";
 
@@ -10,26 +9,22 @@ type Photo = { src: string; alt: string; width: number; height: number };
 // ClosingCta: photo + a dark panel distinct from the footer's own colour
 // (bg-accent-dark, not bg-ink-900: the footer immediately below it is
 // ink-900, and the two need to read as separate blocks, not one).
-// "capture" (consumer pages): email + Join free, same as the homepage.
-// "cta" (provider/brand pages): a single button, no second email ask so
-// soon after a provider-facing form elsewhere on the page.
+// It always ends on one button. Consumer pages default to the early-access
+// registration form (ctas.chiChi); provider and brand pages pass their own
+// `cta`. It no longer takes an email: the mailing list lives in the footer,
+// so "Join Early Access" only ever means the real registration form.
 export function ClosingBand({
   heading,
   body,
   photo,
-  variant = "capture",
-  emailSource,
-  cta,
+  cta = ctas.chiChi,
   children,
 }: {
   heading: string;
   body?: ReactNode;
   photo: Photo;
-  variant?: "capture" | "cta";
-  emailSource?: string;
   cta?: { label: string; href: string };
-  // Extra content after the email form / CTA button, e.g. a second CTA
-  // that doesn't fit this component's single-button "cta" variant.
+  // Extra content after the CTA button, e.g. a second CTA or a note.
   children?: ReactNode;
 }) {
   return (
@@ -46,21 +41,9 @@ export function ClosingBand({
             </h2>
             {body && <p className="mt-3 max-w-xl text-sm text-paper/85">{body}</p>}
             <div className="mt-6 max-w-xl">
-              {variant === "capture" ? (
-                <EmailCaptureForm
-                  source={emailSource ?? "closing_band_email_capture"}
-                  variant="dark"
-                  idPrefix="closing-band"
-                  submitLabel={ctas.chiChi.label}
-                  twoStep
-                />
-              ) : (
-                cta && (
-                  <LinkButton href={cta.href} variant="inverse">
-                    {cta.label}
-                  </LinkButton>
-                )
-              )}
+              <LinkButton href={cta.href} variant="inverse">
+                {cta.label}
+              </LinkButton>
             </div>
             {children}
           </div>

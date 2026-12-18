@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { closingCta } from "@/content/home";
 import { EmailCaptureForm } from "../EmailCaptureForm";
+import { LinkButton } from "../ui/Button";
 
 export function ClosingCta() {
   return (
@@ -22,16 +23,22 @@ export function ClosingCta() {
               {closingCta.heading}
             </h2>
             <p className="mt-3 max-w-xl text-sm text-paper/85">{closingCta.body}</p>
-            <div className="mt-6 max-w-xl">
-              <EmailCaptureForm
-                source="closing_cta_email_capture"
-                emailLabel={closingCta.emailLabel}
-                emailPlaceholder={closingCta.emailPlaceholder}
-                submitLabel={closingCta.ctaLabel}
-                variant="dark"
-                idPrefix="closing-cta"
-                twoStep
-              />
+            <LinkButton href={closingCta.cta.href} variant="inverse" className="mt-6">
+              {closingCta.cta.label}
+            </LinkButton>
+            {/* The mailing list: a separate, lighter ask under the registration CTA. */}
+            <div className="mt-8 max-w-md border-t border-paper/25 pt-5">
+              <p className="text-sm text-paper/85">{closingCta.mailingListLead}</p>
+              <div className="mt-3">
+                <EmailCaptureForm
+                  source="closing_cta_email_capture"
+                  emailLabel={closingCta.emailLabel}
+                  emailPlaceholder={closingCta.emailPlaceholder}
+                  submitLabel={closingCta.mailingListLabel}
+                  variant="dark"
+                  idPrefix="closing-cta"
+                />
+              </div>
             </div>
           </div>
         </div>

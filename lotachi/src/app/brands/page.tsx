@@ -31,14 +31,12 @@ export default function BrandsPage() {
           }}
         />
 
-        <Section ariaLabel="What we help with" containerClassName="pt-10 sm:pt-14">
-          <p className="max-w-[60ch] text-ink-600">{brandsPage.builtAround.body}</p>
-          <div className="mt-8">
-            <EditorialList items={brandsPage.sections} columns={2} />
-          </div>
+        <Section ariaLabel="What we help with" spacing="compact">
+          <EditorialList items={brandsPage.sections} columns={2} />
+          <p className="mt-6 max-w-[60ch] font-serif text-xl italic text-ink-900">{brandsPage.builtAround.body}</p>
         </Section>
 
-        <Section ariaLabel="Brand training in practice" containerClassName="py-10 sm:py-14">
+        <Section ariaLabel="Brand training in practice" spacing="compact" containerClassName="pt-0 sm:pt-0">
           <PhotoBreak
             ariaLabel="Brand training in practice"
             images={[

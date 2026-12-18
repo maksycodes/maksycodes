@@ -1,6 +1,6 @@
 # LOTACHI — Handover
 
-Last updated: 2026-12-17. This file covers where the work stands, what's broken and what comes next.
+Last updated: 2026-12-18. This file covers where the work stands, what's broken and what comes next.
 Read `CLAUDE.md` first. Decisions are in `DECISIONS.md`, design rules are in `DESIGN_SYSTEM.md` and
 the business is in `BUSINESS_CONTEXT.md`.
 
@@ -151,6 +151,22 @@ the business is in `BUSINESS_CONTEXT.md`.
 
       Camera data is evidence of a real photograph, not proof. `chichi-portrait-1/2/4` predate this
       record and their source isn't documented; treat them as unverified.
+
+### Editorial simplification (18 Dec), awaiting review
+
+The founder asked for about 30–40% less copy site-wide. It's on the branch, awaiting review:
+**`docs/editorial-simplification-2026-12.md`** has the page structure, the copy, the numbers and the
+open questions (`DECISIONS.md` D-30, a proposal).
+- Visible copy is down 35% (5,781 → 3,747 words).
+- `/for-models` is rebuilt as an acquisition page. Its hero photo is Pexels 5253943 (Sony ILCE-7M3,
+  Aug 2020), and the makeup tile is Pexels 8031803 (Canon 5D Mark II, May 2021). The old
+  body-contouring hero was removed.
+- "Join Early Access" always goes to `/models`. The mailing list is "Get updates" (home closing
+  band and footer). `ClosingBand` no longer takes an email.
+- The forms are stepped with `useFormSteps` (`src/components/forms/steps.tsx`), on the client side
+  only, with the same payload. Stepped `FormSection`s need the `hidden` *class*, because Tailwind's
+  `flex` overrides the `hidden` attribute.
+- New `Expandable` component (`<details>`, light or dark tone) for detail moved out of the main flow.
 
 ### Last verification results (17 Dec)
 
@@ -451,6 +467,9 @@ Full lists are in `docs/legal-readiness-checklists.md`. These need a UK solicito
 ---
 
 ## 7. Suggested next steps (in order)
+
+**18 Dec:** the editorial simplification (D-30) awaits the founder's review; see
+`docs/editorial-simplification-2026-12.md` §8 for the questions.
 
 **Current status (17 Dec, end of day):** A–H are decided (D-27). The data architecture is approved in
 principle (D-28). Its items 1, 2, 7 and 8 are on the branch. Proposal v2 awaits review before the

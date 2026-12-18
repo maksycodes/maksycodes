@@ -9,7 +9,6 @@ import { PageHero } from "@/components/ui/PageHero";
 import { StatusTag } from "@/components/ui/StatusTag";
 import { PhotoBreak } from "@/components/ui/PhotoBreak";
 import { HowItWorksStages } from "@/components/HowItWorksStages";
-import { PathwayPanels } from "@/components/ui/PathwayPanels";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { nav } from "@/content/global";
 
@@ -72,21 +71,13 @@ export default function HowItWorksPage() {
           </div>
           <p className="mt-3 max-w-2xl text-ink-600">{howItWorksPage.whatsNext.intro}</p>
 
-          <div className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t-2 border-ink-900 pt-5">
             {howItWorksPage.whatsNext.items.map((item) => (
-              <div
-                key={item.heading}
-                className="border-t border-rule py-6 first:border-t-0 first:pt-0 sm:[&:nth-child(-n+2)]:border-t-0 sm:[&:nth-child(-n+2)]:pt-0 lg:[&:nth-child(-n+3)]:border-t-0 lg:[&:nth-child(-n+3)]:pt-0"
-              >
-                <h3 className="font-serif text-[1.375rem] font-medium text-ink-900">{item.heading}</h3>
-                <p className="mt-1 text-sm text-ink-600">{item.body}</p>
-              </div>
+              <li key={item.heading} className="font-serif text-[1.375rem] font-medium text-ink-900">
+                {item.heading}
+              </li>
             ))}
-          </div>
-        </Section>
-
-        <Section ariaLabel="Who this is for" spacing="compact" className="border-t border-ink-100">
-          <PathwayPanels pathways={[howItWorksPage.whoItsFor.forModels, howItWorksPage.whoItsFor.forProviders]} />
+          </ul>
         </Section>
 
         <ClosingCta />

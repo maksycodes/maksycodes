@@ -10,7 +10,7 @@ export const siteConfig = {
   // copy; not used as a competing second headline in the hero.
   descriptor: "A global beauty opportunity marketplace, piloting in London. Early access, open worldwide.",
   description:
-    "Free and discounted hair, beauty, aesthetics, nails and SPMU model opportunities with supervised students, piloting in and around London. No photos required, any age, look or skin type. LOTACHI connects providers with the Chi Chis they need. Early access open worldwide.",
+    "Free and discounted hair, beauty, skincare, makeup, nails and aesthetics model opportunities with academies, educators and qualified professionals, piloting in and around London. Free to join for adults 18+, with no photos needed. Early access open worldwide.",
   emails: {
     general: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@lotachi.com",
     providers: process.env.NEXT_PUBLIC_PROVIDER_EMAIL || "providers@lotachi.com",

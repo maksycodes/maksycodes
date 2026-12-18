@@ -31,9 +31,8 @@ export default function FAQPage() {
         </Section>
 
         <ClosingBand
-          heading="Free to join, from anywhere."
-          body="Leave your email and we'll let you know when early access opens near you. This is just our mailing list, not the model or provider sign-up — nothing else is needed yet."
-          emailSource="faq_closing_band"
+          heading="Become a Chi Chi."
+          body="Free to join, 18+, wherever you are."
           photo={{
             src: "/home/audience-chi-chis.jpg",
             alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session",

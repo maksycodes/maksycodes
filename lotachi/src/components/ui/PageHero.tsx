@@ -18,6 +18,7 @@ export function PageHero({
   secondaryLabel,
   secondaryHref,
   photo,
+  photoShape = "portrait",
 }: {
   eyebrow?: string;
   heading: ReactNode;
@@ -27,6 +28,9 @@ export function PageHero({
   secondaryLabel?: string;
   secondaryHref?: string;
   photo: Photo;
+  // "landscape" keeps a wide group shot whole on phones and tablets (3:2 /
+  // 4:3) instead of the default 4:5 crop, which would cut people out.
+  photoShape?: "portrait" | "landscape";
 }) {
   return (
     <section aria-label={typeof heading === "string" ? heading : eyebrow} className="pt-6 sm:pt-14">
@@ -56,7 +60,11 @@ export function PageHero({
           </div>
         </div>
 
-        <div className="relative aspect-[4/5] w-full overflow-hidden motion-safe:animate-rise-in [animation-delay:120ms] sm:aspect-auto sm:h-[64vh] sm:max-h-[680px]">
+        <div className={`relative w-full overflow-hidden motion-safe:animate-rise-in [animation-delay:120ms] ${
+            photoShape === "landscape"
+              ? "aspect-[3/2] sm:aspect-[4/3] lg:aspect-auto lg:h-[64vh] lg:max-h-[680px]"
+              : "aspect-[4/5] sm:aspect-auto sm:h-[64vh] sm:max-h-[680px]"
+          }`}>
           <Image
             src={photo.src}
             alt={photo.alt}

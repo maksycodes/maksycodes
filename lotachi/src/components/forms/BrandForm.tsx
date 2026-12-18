@@ -9,6 +9,7 @@ import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
 import { Field, TextInput, Textarea, Select, CheckboxGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
 import { Button } from "../ui/Button";
+import { useFormSteps, StepProgress, StepNav, BackLink } from "./steps";
 import {
   LocationRowsField,
   LocationRow,
@@ -22,6 +23,10 @@ import { StakeholderFields, StakeholderValue, EMPTY_STAKEHOLDER_VALUE, validateS
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = brandsPage;
+
+// Progressive completion: two steps. Error keys each step owns:
+const STEP_KEYS = [["organisation", "organisationType", "name", "email", "role", "decisionAuthority", "countriesServed"], ["trainingLocations"]];
+const STEP_TITLES = ["About your organisation", "Your training and interests"];
 
 export function BrandForm() {
   const [organisation, setOrganisation] = useState("");
@@ -46,6 +51,7 @@ export function BrandForm() {
   const [gotcha, setGotcha] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<SubmitState>("idle");
+  const steps = useFormSteps(STEP_KEYS);
   const hasStarted = useRef(false);
 
   function markStarted() {
@@ -54,9 +60,7 @@ export function BrandForm() {
     trackEvent("brand_enquiry_started");
   }
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-
+  function validate() {
     const nextErrors: Record<string, string> = {};
     if (!organisation.trim()) nextErrors.organisation = form.organisationRequiredError;
     if (!organisationType) nextErrors.organisationType = form.organisationTypeRequiredError;
@@ -78,9 +82,30 @@ export function BrandForm() {
       },
       false,
     );
+    return { nextErrors, nextTrainingLocationErrors };
+  }
+
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    const { nextErrors, nextTrainingLocationErrors } = validate();
+    const hasLocationErrors = Object.keys(nextTrainingLocationErrors).length > 0;
+    const all = hasLocationErrors ? { ...nextErrors, trainingLocations: "invalid" } : nextErrors;
+
+    // Before the last step, submitting means "Continue": check this step only.
+    if (!steps.isLast) {
+      const stepErrors = steps.errorsForStep(all);
+      setErrors(stepErrors ?? {});
+      if (!stepErrors) steps.goTo(steps.step + 1);
+      return;
+    }
+
     setTrainingLocationErrors(nextTrainingLocationErrors);
     setErrors(nextErrors);
-    if (Object.keys(nextTrainingLocationErrors).length > 0 || Object.keys(nextErrors).length > 0) return;
+    if (hasLocationErrors || Object.keys(nextErrors).length > 0) {
+      const first = steps.firstStepWithError(all);
+      if (first && first !== steps.step) steps.goTo(first);
+      return;
+    }
 
     setState("submitting");
     try {
@@ -142,7 +167,9 @@ export function BrandForm() {
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
       <Honeypot id="_gotcha-brand" value={gotcha} onChange={setGotcha} />
 
-      <FormSection step={1} title="About your organisation" description="Just enough to understand who you are and get in touch.">
+      <StepProgress step={steps.step} total={steps.total} title={STEP_TITLES[steps.step - 1]} topRef={steps.topRef} />
+
+      <FormSection step={1} title="About your organisation" hidden={steps.step !== 1}>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Organisation name" htmlFor="brand-organisation" required error={errors.organisation}>
             <TextInput
@@ -225,12 +252,15 @@ export function BrandForm() {
             placeholder={form.countriesServedPlaceholder}
           />
         </Field>
+
+        <StepNav step={1} onBack={() => steps.goTo(1)} />
       </FormSection>
 
       <FormSection
         step={2}
         title="Tell us more"
-        description="Optional, and helps us understand your model recruitment needs. You can update this later."
+        description="Optional, and helps us understand your model recruitment needs."
+        hidden={steps.step !== 2}
       >
         <LocationRowsField
           idPrefix="brand-training-location"
@@ -296,7 +326,7 @@ export function BrandForm() {
         </Field>
       </FormSection>
 
-      <FormSection step={3} title="Confirm & consent">
+      <FormSection step={3} title="Confirm" hidden={steps.step !== 2}>
         <Checkbox id="brand-pilot-interest" checked={pilotInterest} onChange={setPilotInterest}>
           {form.pilotInterestLabel}
         </Checkbox>
@@ -307,9 +337,12 @@ export function BrandForm() {
           </FormNotice>
         )}
 
-        <Button type="submit" variant="accent" disabled={state === "submitting"} className="mt-3 sm:self-start">
-          {state === "submitting" ? "Sending…" : form.submitLabel}
-        </Button>
+        <div className="mt-3 flex flex-wrap items-center gap-4">
+          <Button type="submit" variant="accent" disabled={state === "submitting"}>
+            {state === "submitting" ? "Sending…" : form.submitLabel}
+          </Button>
+          <BackLink onBack={() => steps.goTo(1)} />
+        </div>
         <p className="text-xs text-ink-400">
           By submitting, you agree to LOTACHI contacting you about this enquiry. See our{" "}
           <Link href="/privacy" className="underline underline-offset-2">

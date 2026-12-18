@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { hero } from "@/content/home";
-import { EmailCaptureForm } from "../EmailCaptureForm";
+import { LinkButton } from "../ui/Button";
 import { Container } from "../ui/Container";
 
 const INSET_PHOTO_PARALLAX_MAX_PX = 24;
@@ -70,16 +70,15 @@ export function Hero() {
           </h1>
           <p className="mt-4 max-w-[40ch] text-base text-ink-600 sm:text-lg">{hero.explainer}</p>
 
-          <div id="hero-join-form" className="mt-6 max-w-sm scroll-mt-24">
-            <EmailCaptureForm
-              source="hero_email_capture"
-              emailLabel={hero.emailLabel}
-              emailPlaceholder={hero.emailPlaceholder}
-              submitLabel={hero.ctaJoin.label}
-              variant="light"
-              idPrefix="hero"
-              twoStep
-            />
+          {/* Links to the real early-access registration form, not the
+              mailing list. The id is what StickyMobileJoinBar watches. */}
+          <div id="hero-join-form" className="mt-6 flex flex-wrap gap-3">
+            <LinkButton href={hero.ctaModel.href} variant="primary">
+              {hero.ctaModel.label}
+            </LinkButton>
+            <LinkButton href={hero.secondary.href} variant="outline">
+              {hero.secondary.label}
+            </LinkButton>
           </div>
           <p className="mt-4 max-w-[42ch] text-sm text-ink-500">{hero.note}</p>
         </div>

@@ -11,20 +11,31 @@ export function FormSection({
   title,
   description,
   children,
+  hidden,
+  stepped = hidden !== undefined,
 }: {
   step: number;
   title: string;
   description?: string;
   children: ReactNode;
+  // Set by a stepped form (see steps.tsx) on every section but the current
+  // one. The fields stay mounted, so nothing typed is lost between steps.
+  hidden?: boolean;
+  stepped?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-5 border-t border-ink-100 pt-6 first:border-t-0 first:pt-0">
+    <div
+      hidden={hidden}
+      // "hidden" as a class too: Tailwind's "flex" would otherwise override the attribute.
+      className={`${hidden ? "hidden" : "flex"} flex-col gap-5 ${stepped ? "" : "border-t border-ink-100 pt-6 first:border-t-0 first:pt-0"}`}
+    >
+      {/* In a stepped form the progress line above already names the step. */}
       <div>
-        <p className="flex items-baseline gap-2">
+        <p className={`flex items-baseline gap-2 ${stepped ? "sr-only" : ""}`}>
           <span className="font-serif text-base italic text-accent">{String(step).padStart(2, "0")}</span>
           <span className="text-xs font-semibold uppercase tracking-wide text-ink-400">{title}</span>
         </p>
-        {description && <p className="mt-2 text-sm text-ink-500">{description}</p>}
+        {description && <p className={`${stepped ? "" : "mt-2 "}text-sm text-ink-500`}>{description}</p>}
       </div>
       <div className="flex flex-col gap-5">{children}</div>
     </div>

@@ -14,17 +14,17 @@ export const usPage = {
   eyebrow: "United States",
   heading: "Bringing LOTACHI to the US starts with a conversation.",
   intro:
-    "LOTACHI's first pilot is in and around London. We're exploring whether that same idea works in the US too: people finding free or discounted hair, beauty and aesthetics model opportunities, and the cosmetology schools, student salons and med spas who need reliable people to practice on. Nothing's live here yet, but early access is open from anywhere in the US today.",
+    "Our first pilot is in London. We're exploring whether LOTACHI works in the US too. Nothing's live here yet, but early access is open across the US today.",
 
   consumer: {
     heading: "Want free or discounted model opportunities?",
-    body: "Early access is already open to Chi Chis anywhere in the US. Tell us your state, city and ZIP, what you're interested in, and how to reach you: it helps us gauge US demand and get in touch as opportunities come up near you.",
+    body: "Early access is open to Chi Chis anywhere in the US. Every sign-up helps us gauge demand.",
     cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
   },
 
   business: {
     heading: "Cosmetology schools, student salons and med spas",
-    body: "Run practical training, assessments or portfolio work (a cosmetology school, an esthetics program, a student salon, or a med spa training newly licensed estheticians)? We'd like to understand how you recruit models today, and what gets in the way.",
+    body: "Cosmetology schools, esthetics programs, student salons and med spas: tell us how you recruit models today.",
     cta: { label: ctas.international.label, href: ctas.international.href },
   },
 
@@ -32,11 +32,10 @@ export const usPage = {
     eyebrow: "Where this stands",
     heading: "A discovery phase, not a launch date",
     body: [
-      "Alongside the London pilot, we're running a small discovery effort with American cosmetology schools and training providers, comparing recruitment problems, willingness to pay and consumer demand before committing to US operations.",
-      "That means no US pilot city or launch date yet, no US-specific pricing confirmed, and no promise of when, or whether, a dedicated US rollout follows. What we do have is a working early-access form, open to the whole US today, feeding directly into that decision.",
+      "We're talking to US cosmetology schools and training providers before committing to anything. There's no US pilot city, launch date or pricing yet.",
     ],
   },
 
   disclaimer:
-    "LOTACHI doesn't deliver treatments, prescribe medicines or assess clinical suitability. Registering your interest doesn't commit you to anything, and doesn't yet unlock a localized US form: today's form just uses the same country/city fields as the rest of the site.",
+    "LOTACHI doesn't deliver treatments, prescribe medicines or assess clinical suitability. Registering interest doesn't commit you to anything.",
 };

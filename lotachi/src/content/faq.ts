@@ -21,11 +21,15 @@ export const faqPage = {
     },
     {
       question: "What is a model opportunity?",
-      answer: "Our umbrella term for a supervised session run by a provider (training, assessment, demonstration, portfolio or newly-qualified-practitioner work), often free or discounted.",
+      answer: "Our umbrella term for a session run by a provider for training, an assessment, a demonstration, portfolio work or a newly qualified practitioner's practice. It's often free or discounted.",
     },
     {
       question: "Is LOTACHI free to join?",
       answer: "Yes.",
+    },
+    {
+      question: "Is there an age limit?",
+      answer: "Yes. LOTACHI is for adults 18+. You confirm your age when you join, and providers may ask for photo ID when you attend.",
     },
     {
       question: "Are all opportunities free?",
@@ -50,7 +54,7 @@ export const faqPage = {
     },
     {
       question: "Do I need to look a certain way?",
-      answer: "No. Any age, look or skin type can join. Some opportunities may seek a specific hair or skin type, but there's no general appearance requirement.",
+      answer: "No. If you're 18 or over, any look, skin tone or hair type is welcome. Some opportunities may seek a specific hair or skin type, but there's no general appearance requirement.",
     },
     {
       question: "What happens with aftercare after my opportunity?",
@@ -62,7 +66,7 @@ export const faqPage = {
     },
     {
       question: "Who do I pay for an opportunity?",
-      answer: "The provider, directly, if it has a price. LOTACHI doesn't take payment during the pilot.",
+      answer: "During the pilot, the provider, directly, if it has a price. LOTACHI doesn't take payment for opportunities during the pilot. This is a pilot arrangement and may change as LOTACHI develops.",
     },
     {
       question: "Are providers verified?",

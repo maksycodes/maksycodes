@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { aboutPage } from "@/content/about";
 import { Nav } from "@/components/Nav";
@@ -35,7 +36,7 @@ export default function AboutPage() {
         />
 
         {/* The rest of the opening letter, kept in full below the hero */}
-        <Section containerClassName="pt-8 sm:pt-10">
+        <Section spacing="compact" containerClassName="pt-8 sm:pt-10">
           <div className="max-w-[65ch]">
             <p className="text-sm italic text-ink-500">{aboutPage.byline}</p>
             <div className="mt-4 flex flex-col gap-4 text-ink-600">
@@ -47,7 +48,7 @@ export default function AboutPage() {
         </Section>
 
         {/* Rediscovering myself, alongside a recent no-foundation photo */}
-        <Section ariaLabel={aboutPage.rediscovering.heading} className="border-t border-ink-100 bg-paper-muted">
+        <Section spacing="compact" ariaLabel={aboutPage.rediscovering.heading} className="border-t border-ink-100 bg-paper-muted">
           <div className="grid gap-10 md:grid-cols-[1fr,1.2fr] md:items-center md:gap-14">
             <figure>
               <div className="overflow-hidden">
@@ -82,7 +83,7 @@ export default function AboutPage() {
         </Section>
 
         {/* The treatment that started it all, alongside the original video */}
-        <Section ariaLabel={aboutPage.treatmentStory.heading} className="border-t border-ink-100">
+        <Section spacing="compact" ariaLabel={aboutPage.treatmentStory.heading} className="border-t border-ink-100">
           <div className="grid gap-10 md:grid-cols-[1.2fr,1fr] md:items-start md:gap-14">
             <div>
               <h2 className="font-serif text-2xl font-medium italic text-ink-900 sm:text-3xl">
@@ -100,7 +101,7 @@ export default function AboutPage() {
         </Section>
 
         {/* The journey, in photos: a short, curated gallery from Amaka's own camera roll */}
-        <Section ariaLabel={aboutPage.skinJourney.heading} className="border-t border-ink-100 bg-paper-muted">
+        <Section spacing="compact" ariaLabel={aboutPage.skinJourney.heading} className="border-t border-ink-100 bg-paper-muted">
           <div className="max-w-2xl">
             <h2 className="font-serif text-2xl font-medium italic text-ink-900 sm:text-3xl">
               {aboutPage.skinJourney.heading}
@@ -121,7 +122,7 @@ export default function AboutPage() {
         </Section>
 
         {/* Discovering another way */}
-        <Section ariaLabel={aboutPage.discovering.heading} className="border-t border-ink-100">
+        <Section spacing="compact" ariaLabel={aboutPage.discovering.heading} className="border-t border-ink-100">
           <div className="max-w-2xl">
             <h2 className="font-serif text-2xl font-medium italic text-ink-900 sm:text-3xl">
               {aboutPage.discovering.heading}
@@ -135,7 +136,7 @@ export default function AboutPage() {
         </Section>
 
         {/* Turning experience into purpose */}
-        <Section ariaLabel={aboutPage.purpose.heading} className="border-t border-ink-100 bg-paper-muted">
+        <Section spacing="compact" ariaLabel={aboutPage.purpose.heading} className="border-t border-ink-100 bg-paper-muted">
           <div className="max-w-2xl">
             <h2 className="font-serif text-2xl font-medium italic text-ink-900 sm:text-3xl">{aboutPage.purpose.heading}</h2>
             <div className="mt-5 flex flex-col gap-4 text-ink-600">
@@ -150,7 +151,7 @@ export default function AboutPage() {
         </Section>
 
         {/* More than discounted beauty */}
-        <Section ariaLabel={aboutPage.moreThan.heading} className="border-t border-ink-100">
+        <Section spacing="compact" ariaLabel={aboutPage.moreThan.heading} className="border-t border-ink-100">
           <div className="max-w-2xl">
             <h2 className="font-serif text-2xl font-medium italic text-ink-900 sm:text-3xl">{aboutPage.moreThan.heading}</h2>
             <div className="mt-5 flex flex-col gap-4 text-ink-600">
@@ -165,7 +166,7 @@ export default function AboutPage() {
         </Section>
 
         {/* Vision and current stage, towards the end */}
-        <Section ariaLabel="Vision and current stage" className="border-t border-ink-100 bg-paper-muted">
+        <Section spacing="compact" ariaLabel="Vision and current stage" className="border-t border-ink-100 bg-paper-muted">
           <div className="grid gap-10 sm:grid-cols-2 sm:gap-14">
             <div>
               <Eyebrow>{aboutPage.vision.eyebrow}</Eyebrow>
@@ -192,18 +193,15 @@ export default function AboutPage() {
         <ClosingBand
           heading={aboutPage.closing.tagline}
           body={`${aboutPage.closing.body} ${aboutPage.closing.welcome}`}
-          emailSource="about_closing_band"
           photo={aboutPage.closing.photo}
         >
           <p className="mt-4 text-sm italic text-paper/90">{aboutPage.closing.signoff}</p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <LinkButton href={aboutPage.cta.model.href} variant="inverse">
-              {aboutPage.cta.model.label}
-            </LinkButton>
-            <LinkButton href={aboutPage.cta.provider.href} variant="outline-inverse">
+          <p className="mt-5 text-sm text-paper/85">
+            Need models for your business?{" "}
+            <Link href={aboutPage.cta.provider.href} className="font-medium text-paper underline underline-offset-2">
               {aboutPage.cta.provider.label}
-            </LinkButton>
-          </div>
+            </Link>
+          </p>
         </ClosingBand>
       </main>
       <Footer />
