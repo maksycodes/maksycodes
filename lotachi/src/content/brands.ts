@@ -2,45 +2,28 @@ export const brandsPage = {
   metaTitle: "For Brands: Model Recruitment for Professional Education",
   metaDescription: "LOTACHI's model recruitment service for brands delivering practitioner training.",
   eyebrow: "Professional brand partnerships",
-  heading: "Your expertise. Our model network.",
-  intro:
-    "LOTACHI is building model recruitment for beauty brands running practitioner education, product demos and workshops. Early-stage, not live yet — and we never name a brand without their permission.",
+  heading: "Models for your product training, found for you.",
+  intro: "Models for your practitioner education, demonstrations and launches, so your trainers can focus on teaching. Early stage, open to partners worldwide.",
   sections: [
-    {
-      heading: "Training model recruitment",
-      body: "Suitable models for product-specific training, so your team can focus on teaching, not recruiting.",
-    },
-    {
-      heading: "Workshop and event support",
-      body: "Models for demonstrations, masterclasses and launch events, matched to what you're teaching.",
-    },
-    {
-      heading: "Last-minute replacement recruitment",
-      body: "Support when a model cancels close to a session, so you don't have to reschedule.",
-    },
-    {
-      heading: "Multi-location recruitment",
-      body: "Recruiting across more than one training location, as your programme reaches more cities.",
-    },
-    {
-      heading: "Practitioner network support",
-      body: "Helping practitioners who've completed your training keep access to suitable models afterwards.",
-    },
+    { heading: "Training models", body: "Matched to what you're teaching." },
+    { heading: "Demonstrations and launches", body: "Models for masterclasses, workshops and events." },
+    { heading: "Last-minute cover", body: "When a model cancels close to a session." },
+    { heading: "Every location", body: "Recruiting wherever your programme runs." },
+    { heading: "Practitioner network", body: "Helping the practitioners you train keep finding models." },
   ],
   builtAround: {
-    heading: "Built around your existing operations",
-    body: "LOTACHI sits alongside the recruitment, booking and training processes you already run — we're asking you to try the recruiting, not adopt new software, before we've shown it works.",
+    heading: "It fits how you already train",
+    body: "Works alongside how you already recruit, book and train. No new software.",
   },
   pilot: {
     heading: "Explore a pilot partnership",
-    body: "LOTACHI's partnership pilot is starting in and around London and Essex, with conversations welcome from anywhere in the world. If you run practical training, demonstrations or workshops, we'd like to hear from your team.",
-    cta: { label: "Discuss a partnership", href: "#brand-form" },
+    body: "Starting in and around London and Essex. Happy to talk to teams anywhere.",
+    cta: { label: "Discuss a brand partnership", href: "#brand-form" },
   },
   disclaimer:
-    "LOTACHI does not deliver treatments, prescribe medicines or assess clinical suitability. Providers and brands remain responsible for their own clinical assessment, consent, supervision and regulatory compliance.",
+    "LOTACHI doesn't deliver treatments, prescribe medicines or assess clinical suitability. Providers and brands remain responsible for their own clinical assessment, consent, supervision and regulatory compliance.",
   formHeading: "Brand Partnership Enquiry",
-  formIntro:
-    "Tell us about your organisation and we'll be in touch. These are interests to explore, not services we're confirming we can deliver.",
+  formIntro: "Tell us about your organisation. This explores interest; it doesn't confirm a service.",
   form: {
     organisationTypeOptions: ["Manufacturer", "Distributor", "Professional brand", "Other"],
     organisationTypeRequiredError: "Please select your organisation type.",
@@ -59,7 +42,7 @@ export const brandsPage = {
     countriesServedPlaceholder: "Start typing a country",
     trainingLocationsHeading: "Training and event locations",
     trainingLocationsIntro:
-      "If different from the markets above, add the towns or cities where you actually run training, demonstrations or events. Optional — add as many as apply.",
+      "If different from the markets above, add the towns or cities where you actually run training, demonstrations or events. Optional: add as many as apply.",
     categoryOptions: ["Hair", "Beauty", "Aesthetics", "Nails", "SPMU", "Skincare", "Equipment / devices", "Other"],
     educationTypeOptions: [
       "Practical training workshops",
@@ -89,9 +72,12 @@ export const brandsPage = {
     // Two variants, same pattern as the model and provider forms: the pilot
     // area gets told the timing is useful, everyone else gets told their
     // enquiry is international demand signal. See BrandForm.tsx.
-    successHeadingPilotArea: "Thank you — we've received your partnership enquiry.",
+    successHeadingPilotArea: "Thank you, we've received your partnership enquiry.",
     successBodyPilotArea: "Our pilot operates in and around London, so the timing helps. We'll be in touch as the programme develops.",
-    successHeadingElsewhere: "Thank you for your interest from outside our pilot area.",
-    successBodyElsewhere: "Your enquiry helps us understand international demand and where to take the programme next. We'll be in touch.",
+    // Founder decision C (17 Dec): "International Partner Interest", kept
+    // distinct from the London founding-provider pilot. No place, pricing
+    // or dates are offered.
+    successHeadingElsewhere: "Thank you. We've registered your international partner interest.",
+    successBodyElsewhere: "London is our first operational market, so this isn't a pilot place or an offer. Your details help us plan where LOTACHI goes next, and we'll be in touch.",
   },
 };

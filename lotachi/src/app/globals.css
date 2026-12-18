@@ -21,3 +21,64 @@
     @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-paper;
   }
 }
+
+/* A faint paper-grain texture over the whole page. Fixed and
+   pointer-events: none so it never blocks a click or visually sits in
+   front of interactive content; only CookieConsent (z-50) and the
+   mobile menu share this stacking context, and this is a translucent
+   multiply-blend texture, not a solid layer, so neither is obscured. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .10 0 0 0 0 .13 .55 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+}
+
+/* Route transitions (see components/ViewTransitions.tsx): the default
+   cross-fade stays, with a slight upward shift added as the new page
+   settles into place. The header isn't singled out: it renders
+   identically across routes, so its "before"/"after" snapshots overlap
+   and the cross-fade is invisible on it; only the content that actually
+   changed appears to move. */
+@keyframes view-transition-settle-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-new(root) {
+  animation-name: view-transition-settle-in;
+}
+
+/* The header (see components/Nav.tsx) is given its own named transition
+   group precisely so it's excluded from the cross-fade above: it swaps
+   instantly rather than animating, so it reads as staying put even though
+   it technically remounts on every route change. */
+::view-transition-group(site-header),
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

@@ -5,7 +5,7 @@ export class FormNotConfiguredError extends Error {}
 // Submits a form payload to a Formspree endpoint. Formspree form IDs are not
 // secret (they identify a public submission endpoint, the same way a mailto
 // address does), so it's safe to read them from a NEXT_PUBLIC_ env var and
-// call this directly from the browser — no server route or API key needed.
+// call this directly from the browser: no server route or API key needed.
 export async function submitToFormspree(formId: string, data: Record<string, unknown>) {
   if (!formId) {
     throw new FormNotConfiguredError("Formspree form ID is not configured.");

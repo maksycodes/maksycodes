@@ -9,6 +9,7 @@ import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
 import { Field, TextInput, Textarea, Select, CheckboxGroup, RadioGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
 import { Button } from "../ui/Button";
+import { useFormSteps, StepProgress, StepNav, BackLink } from "./steps";
 import { LocationRowsField, LocationRow, EMPTY_LOCATION_ROW, rowIsComplete, validateLocationRows } from "./LocationFields";
 import {
   StakeholderFields,
@@ -18,11 +19,33 @@ import {
   buildStakeholderPayload,
 } from "./StakeholderFields";
 import { isLikelyPilotArea } from "@/lib/location";
+import { CURRENCY_OPTIONS, currencyLabel, defaultCurrencyForCountry } from "@/lib/currency";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = providersPage;
+const pricing = form.pricingResearch;
+// Bump when the pricing-research questions change, so answers can be
+// interpreted against the wording that was shown.
+const PRICING_RESEARCH_VERSION = "2026-12-17";
+// Only the academy/college type runs scheduled classes with cohorts, so
+// only that type is asked class-size and training-schedule questions;
+// independent professionals aren't asked for irrelevant course-schedule
+// or class-size information that doesn't apply to how they work.
+const ACADEMY_PROVIDER_TYPE = "Training academy or college";
 
-export function ProviderForm() {
+// "london_pilot": the Founding Provider Pilot application on /providers.
+// "international_partner_interest": providers outside the UK registering
+// interest on /providers/international. Same questions and same Formspree
+// form; the programme key keeps the two apart in the data (D-29).
+export type ProviderProgramme = "london_pilot" | "international_partner_interest";
+
+// Progressive completion: three steps. The optional pricing research and
+// the confirmation share the last one. Error keys each step owns:
+const STEP_KEYS = [["name", "organisation", "email", "role", "decisionAuthority", "locations"], [], ["priceRange"]];
+const STEP_TITLES = ["About you and your business", "How you recruit models", "Pricing and confirm"];
+
+export function ProviderForm({ programme = "london_pilot" }: { programme?: ProviderProgramme }) {
+  const international = programme === "international_partner_interest";
   const [name, setName] = useState("");
   const [stakeholder, setStakeholder] = useState<StakeholderValue>(EMPTY_STAKEHOLDER_VALUE);
   const [organisation, setOrganisation] = useState("");
@@ -40,8 +63,15 @@ export function ProviderForm() {
   const [volume, setVolume] = useState("");
   const [requirementsNext30Days, setRequirementsNext30Days] = useState("");
   const [urgentHardToFillValue, setUrgentHardToFillValue] = useState("");
-  const [successfulFillFeeInterest, setSuccessfulFillFeeInterest] = useState("");
-  const [successfulFillFeeRange, setSuccessfulFillFeeRange] = useState("");
+  const [chargesModels, setChargesModels] = useState("");
+  const [priceCurrency, setPriceCurrency] = useState("");
+  const [priceCurrencyOther, setPriceCurrencyOther] = useState("");
+  const [priceFrom, setPriceFrom] = useState("");
+  const [priceTo, setPriceTo] = useState("");
+  const [feeCovers, setFeeCovers] = useState("");
+  const [feeInterest, setFeeInterest] = useState("");
+  const [feeStructure, setFeeStructure] = useState("");
+  const [premium, setPremium] = useState("");
   const [nextTrainingDates, setNextTrainingDates] = useState("");
   const [purposes, setPurposes] = useState<string[]>([]);
   const [purposesOther, setPurposesOther] = useState("");
@@ -57,7 +87,14 @@ export function ProviderForm() {
   const [gotcha, setGotcha] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<SubmitState>("idle");
+  const steps = useFormSteps(STEP_KEYS);
   const hasStarted = useRef(false);
+  const isAcademyType = providerType === ACADEMY_PROVIDER_TYPE;
+  // Preselect the currency from the first location's country until the
+  // provider picks one themselves.
+  const firstCountryCode = locationRows.find((row) => row.country)?.country?.code ?? "";
+  const effectiveCurrency = priceCurrency || defaultCurrencyForCountry(firstCountryCode);
+  const chargesModelsAnswered = chargesModels !== "" && chargesModels !== pricing.noChargeOption;
 
   function markStarted() {
     if (hasStarted.current) return;
@@ -75,33 +112,54 @@ export function ProviderForm() {
     trackEvent("short_notice_selected", { context: "provider", frequency: next });
   }
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-
+  function validate() {
     const nextErrors: Record<string, string> = {};
     if (!name.trim()) nextErrors.name = "Please enter your name.";
     if (!organisation.trim()) nextErrors.organisation = "Please enter your organisation.";
     if (!email.trim()) nextErrors.email = "Please enter your email address.";
     else if (!EMAIL_PATTERN.test(email)) nextErrors.email = "Please enter a valid email address.";
     Object.assign(nextErrors, validateStakeholder(stakeholder));
+    if (priceFrom && priceTo && Number(priceTo) < Number(priceFrom)) nextErrors.priceRange = pricing.priceRangeError;
 
     const nextLocationErrors = validateLocationRows(locationRows, {
       locationRequiredError: form.locationRequiredError,
       countryRequiredError: locationFieldsCopy.countryRequiredError,
       cityRequiredError: locationFieldsCopy.cityRequiredError,
     });
+    return { nextErrors, nextLocationErrors };
+  }
+
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    const { nextErrors, nextLocationErrors } = validate();
+    const hasLocationErrors = Object.keys(nextLocationErrors).length > 0;
+    // Location rows keep their own error state; a marker key ties them to step 1.
+    const all = hasLocationErrors ? { ...nextErrors, locations: "invalid" } : nextErrors;
+
+    // Before the last step, submitting means "Continue": check this step only.
+    if (!steps.isLast) {
+      const stepErrors = steps.errorsForStep(all);
+      setErrors(stepErrors ?? {});
+      setLocationErrors(steps.step === 1 ? nextLocationErrors : {});
+      if (!stepErrors) steps.goTo(steps.step + 1);
+      return;
+    }
+
     setLocationErrors(nextLocationErrors);
-    if (Object.keys(nextLocationErrors).length > 0) return;
+    setErrors(nextErrors);
+    if (hasLocationErrors || Object.keys(nextErrors).length > 0) {
+      const first = steps.firstStepWithError(all);
+      if (first && first !== steps.step) steps.goTo(first);
+      return;
+    }
 
     const completeRows = locationRows.filter(rowIsComplete);
-
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
 
     setState("submitting");
     try {
       await submitToFormspree(siteConfig.formspree.providerFormId, {
         user_type: "provider",
+        programme,
         name,
         organisation,
         email,
@@ -128,8 +186,19 @@ export function ProviderForm() {
         model_volume: volume,
         model_requirements_next_30_days: requirementsNext30Days,
         urgent_hard_to_fill_value: urgentHardToFillValue,
-        successful_fill_fee_interest: successfulFillFeeInterest,
-        successful_fill_fee_range: successfulFillFeeRange,
+        // Optional pricing research. The old key successful_fill_fee_interest
+        // is kept for continuity with earlier submissions; the £ range
+        // question was retired, so its key is sent empty.
+        successful_fill_fee_interest: feeInterest,
+        successful_fill_fee_range: null,
+        pricing_research_version: PRICING_RESEARCH_VERSION,
+        charges_models: chargesModels,
+        model_price_currency: chargesModelsAnswered ? (effectiveCurrency === "Other" ? priceCurrencyOther.trim().toUpperCase() : effectiveCurrency) : "",
+        model_price_from: chargesModelsAnswered && priceFrom !== "" ? Number(priceFrom) : null,
+        model_price_to: chargesModelsAnswered && priceTo !== "" ? Number(priceTo) : null,
+        model_fee_covers: chargesModelsAnswered ? feeCovers : "",
+        recruitment_fee_structure_preference: feeStructure,
+        urgent_specialist_premium: premium,
         next_training_dates: nextTrainingDates,
         purposes,
         purposes_other: purposesOther,
@@ -162,6 +231,9 @@ export function ProviderForm() {
         ? { latitude: firstRow.city.latitude, longitude: firstRow.city.longitude }
         : null,
     );
+    if (international) {
+      return <FormSuccess heading={form.international.successHeading} body={form.international.successBody} />;
+    }
     return (
       <FormSuccess
         heading={inPilotArea ? form.successHeadingPilotArea : form.successHeadingElsewhere}
@@ -174,7 +246,9 @@ export function ProviderForm() {
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
       <Honeypot id="_gotcha-provider" value={gotcha} onChange={setGotcha} />
 
-      <FormSection step={1} title="About you & your business" description="Just enough to add you to the network and get in touch.">
+      <StepProgress step={steps.step} total={steps.total} title={STEP_TITLES[steps.step - 1]} topRef={steps.topRef} />
+
+      <FormSection step={1} title="About you & your business" hidden={steps.step !== 1}>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Name" htmlFor="provider-name" required error={errors.name}>
             <TextInput
@@ -280,12 +354,15 @@ export function ProviderForm() {
           onChange={setStakeholder}
           errors={{ role: errors.role, decisionAuthority: errors.decisionAuthority }}
         />
+
+        <StepNav step={1} onBack={() => steps.goTo(1)} />
       </FormSection>
 
       <FormSection
         step={2}
-        title="What you're looking for"
-        description="Helps us match you to suitable models. You can update this later."
+        title="How you recruit models"
+        description="Every question here is optional, and helps us match you to suitable models."
+        hidden={steps.step !== 2}
       >
         <CheckboxGroup
           legend="Categories"
@@ -297,21 +374,25 @@ export function ProviderForm() {
           onOtherChange={setCategoriesOther}
         />
 
-        <RadioGroup
-          legend="How many training days do you run per month?"
-          name="trainingDays"
-          options={form.trainingDaysOptions}
-          value={trainingDays}
-          onChange={setTrainingDays}
-        />
+        {isAcademyType && (
+          <>
+            <RadioGroup
+              legend="How many training days do you run per month?"
+              name="trainingDays"
+              options={form.trainingDaysOptions}
+              value={trainingDays}
+              onChange={setTrainingDays}
+            />
 
-        <RadioGroup
-          legend="Roughly how many trainees per session?"
-          name="traineesPerSession"
-          options={form.traineesPerSessionOptions}
-          value={traineesPerSession}
-          onChange={setTraineesPerSession}
-        />
+            <RadioGroup
+              legend="Roughly how many trainees per session?"
+              name="traineesPerSession"
+              options={form.traineesPerSessionOptions}
+              value={traineesPerSession}
+              onChange={setTraineesPerSession}
+            />
+          </>
+        )}
 
         <RadioGroup
           legend="Approximately how many models do you need per month?"
@@ -337,31 +418,17 @@ export function ProviderForm() {
           onChange={setUrgentHardToFillValue}
         />
 
-        <RadioGroup
-          legend="If LOTACHI recruited a suitable Chi Chi who attended, would you pay a successful-fill fee?"
-          name="successfulFillFeeInterest"
-          options={form.successfulFillFeeInterestOptions}
-          value={successfulFillFeeInterest}
-          onChange={setSuccessfulFillFeeInterest}
-        />
-
-        <RadioGroup
-          legend="For a verified successful attendance, which fee range would feel reasonable? (optional)"
-          name="successfulFillFeeRange"
-          options={form.successfulFillFeeRangeOptions}
-          value={successfulFillFeeRange}
-          onChange={setSuccessfulFillFeeRange}
-        />
-
-        <Field label={form.nextTrainingDatesLabel} htmlFor="provider-next-training-dates" optional>
-          <TextInput
-            id="provider-next-training-dates"
-            name="nextTrainingDates"
-            placeholder="e.g. every Tuesday, or specific dates if you have them"
-            value={nextTrainingDates}
-            onChange={(e) => setNextTrainingDates(e.target.value)}
-          />
-        </Field>
+        {isAcademyType && (
+          <Field label={form.nextTrainingDatesLabel} htmlFor="provider-next-training-dates" optional>
+            <TextInput
+              id="provider-next-training-dates"
+              name="nextTrainingDates"
+              placeholder="e.g. every Tuesday, or specific dates if you have them"
+              value={nextTrainingDates}
+              onChange={(e) => setNextTrainingDates(e.target.value)}
+            />
+          </Field>
+        )}
 
         <CheckboxGroup
           legend="What do you usually need models for?"
@@ -384,7 +451,7 @@ export function ProviderForm() {
         </Field>
 
         <RadioGroup
-          legend="Do you ever struggle to fill appointments?"
+          legend="Do you ever struggle to fill model opportunities?"
           name="fillDifficulty"
           options={form.fillDifficultyOptions}
           value={fillDifficulty}
@@ -422,17 +489,139 @@ export function ProviderForm() {
         <Field label="What is the biggest challenge you currently face when finding or managing models?" htmlFor="provider-challenge" optional>
           <TextInput id="provider-challenge" name="challenge" value={challenge} onChange={(e) => setChallenge(e.target.value)} />
         </Field>
+
+        <StepNav step={2} onBack={() => steps.goTo(1)} />
       </FormSection>
 
-      <FormSection step={3} title="Confirm & consent">
-        <div className="flex flex-col gap-3 rounded-lg bg-paper-muted p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Founding Provider Pilot</p>
+      <FormSection step={3} title={pricing.title} description={pricing.description} hidden={steps.step !== 3}>
+        {/* Collapsed by default so registration stays short; opening it
+            keeps every answer optional. */}
+        <details className="group" open={Boolean(errors.priceRange) || undefined}>
+          <summary className="cursor-pointer list-none text-sm font-medium text-accent-dark marker:content-none">
+            <span className="border-b border-accent-dark/40">{pricing.toggleLabel}</span>
+            <span aria-hidden="true" className="ml-1 inline-block transition-transform group-open:rotate-90">
+              →
+            </span>
+          </summary>
+          <div className="mt-6 flex flex-col gap-5">
+            <RadioGroup
+              legend={pricing.chargesModelsLegend}
+              name="chargesModels"
+              options={pricing.chargesModelsOptions}
+              value={chargesModels}
+              onChange={setChargesModels}
+            />
+
+            {chargesModelsAnswered && (
+              <>
+                <fieldset className="flex flex-col">
+                  <legend className="text-sm font-medium text-ink-900">{pricing.priceRangeLegend}</legend>
+                  <p className="mt-1 text-sm text-ink-500">{pricing.priceRangeHint}</p>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                    <Field label={pricing.currencyLabel} htmlFor="provider-price-currency">
+                      <Select
+                        id="provider-price-currency"
+                        name="priceCurrency"
+                        value={effectiveCurrency}
+                        onChange={(e) => setPriceCurrency(e.target.value)}
+                      >
+                        <option value="">Select…</option>
+                        {CURRENCY_OPTIONS.map((code) => (
+                          <option key={code} value={code}>
+                            {currencyLabel(code)}
+                          </option>
+                        ))}
+                        <option value="Other">Other</option>
+                      </Select>
+                      {effectiveCurrency === "Other" && (
+                        <TextInput
+                          className="mt-3"
+                          name="priceCurrencyOther"
+                          maxLength={3}
+                          placeholder="e.g. THB"
+                          aria-label={pricing.currencyOtherLabel}
+                          value={priceCurrencyOther}
+                          onChange={(e) => setPriceCurrencyOther(e.target.value)}
+                        />
+                      )}
+                    </Field>
+                    <Field label={pricing.priceFromLabel} htmlFor="provider-price-from">
+                      <TextInput
+                        id="provider-price-from"
+                        name="priceFrom"
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        step="any"
+                        value={priceFrom}
+                        onChange={(e) => setPriceFrom(e.target.value)}
+                      />
+                    </Field>
+                    <Field label={pricing.priceToLabel} htmlFor="provider-price-to" error={errors.priceRange}>
+                      <TextInput
+                        id="provider-price-to"
+                        name="priceTo"
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        step="any"
+                        value={priceTo}
+                        onChange={(e) => setPriceTo(e.target.value)}
+                      />
+                    </Field>
+                  </div>
+                </fieldset>
+
+                <RadioGroup
+                  legend={pricing.feeCoversLegend}
+                  name="feeCovers"
+                  options={pricing.feeCoversOptions}
+                  value={feeCovers}
+                  onChange={setFeeCovers}
+                />
+              </>
+            )}
+
+            <RadioGroup
+              legend={pricing.feeInterestLegend}
+              name="feeInterest"
+              options={pricing.feeInterestOptions}
+              value={feeInterest}
+              onChange={setFeeInterest}
+            />
+
+            <RadioGroup
+              legend={pricing.feeStructureLegend}
+              name="feeStructure"
+              options={pricing.feeStructureOptions}
+              value={feeStructure}
+              onChange={setFeeStructure}
+            />
+
+            <RadioGroup
+              legend={pricing.premiumLegend}
+              name="premium"
+              options={pricing.premiumOptions}
+              value={premium}
+              onChange={setPremium}
+            />
+          </div>
+        </details>
+      </FormSection>
+
+      <FormSection step={4} title="Confirm" hidden={steps.step !== 3}>
+        <div className="flex flex-col gap-3 border-t border-rule pt-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">
+            {international ? form.international.checkboxGroupLabel : "Founding Provider Pilot"}
+          </p>
           <Checkbox id="provider-pilot" checked={pilot} onChange={setPilot}>
-            {form.pilotLabel}
+            {international ? form.international.pilotLabel : form.pilotLabel}
           </Checkbox>
-          <Checkbox id="provider-has-appointments" checked={hasAppointments} onChange={setHasAppointments}>
-            {form.hasAppointmentsLabel}
-          </Checkbox>
+          {!international && (
+            <Checkbox id="provider-has-appointments" checked={hasAppointments} onChange={setHasAppointments}>
+              {form.hasAppointmentsLabel}
+            </Checkbox>
+          )}
         </div>
 
         {state === "error" && (
@@ -441,9 +630,12 @@ export function ProviderForm() {
           </FormNotice>
         )}
 
-        <Button type="submit" variant="accent" disabled={state === "submitting"} className="mt-3 sm:self-start">
-          {state === "submitting" ? "Sending…" : form.submitLabel}
-        </Button>
+        <div className="mt-3 flex flex-wrap items-center gap-4">
+          <Button type="submit" variant="accent" disabled={state === "submitting"}>
+            {state === "submitting" ? "Sending…" : international ? form.international.submitLabel : form.submitLabel}
+          </Button>
+          <BackLink onBack={() => steps.goTo(2)} />
+        </div>
         <p className="text-xs text-ink-400">
           By submitting, you agree to LOTACHI contacting you about this enquiry. See our{" "}
           <Link href="/privacy" className="underline underline-offset-2">

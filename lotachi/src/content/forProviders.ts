@@ -1,94 +1,123 @@
+import { ctas } from "./global";
+
 export const forProvidersPage = {
-  metaTitle: "For Providers: Find Models for Training Academy Sessions",
+  metaTitle: "For Providers: Find Models for Beauty & Training Opportunities",
   metaDescription:
-    "How LOTACHI is being built to help training providers, piloting in London and welcoming interest worldwide, find and manage suitable models.",
+    "LOTACHI is building a marketplace to help training academies, salons, clinics and independent beauty professionals find and manage suitable models, piloting in London, open to interest worldwide.",
   eyebrow: "For providers",
-  heading: "Built around how providers actually work.",
-  intro:
-    "LOTACHI is an early-stage, global marketplace helping training providers reach Chi Chis (LOTACHI members seeking model opportunities) for training, assessments, demonstrations and portfolio work. Our pilot runs with providers in and around London, shaped by conversations with tutors, academies and clinics about how model recruitment and practical-session logistics work today.",
-  sections: [
-    {
-      heading: "Fill difficult, specialist and last-minute requirements",
-      body: "We're building LOTACHI to help fill difficult, specialist and last-minute requirements, without relying only on social posts, mailing lists and manual outreach.",
+  heading: "Find the right models without the chase.",
+  lead: "For academies, salons, clinics and independent professionals who need models. Piloting in London.",
+  cta: { label: ctas.londonPilot.label, href: "/providers#provider-form" },
+  secondaryCta: { label: "How the pilot works", href: "/how-it-works" },
+  pilotBenefits: {
+    heading: "What the pilot does for you",
+    note: "All available during the London pilot.",
+    photo: {
+      src: "/home/opportunity-independent-hairdresser.jpg",
+      alt: "A hairdresser cutting a client's hair in a plant-filled studio",
     },
-    {
-      heading: "Reach a wider pool, without replacing your booking system",
-      body: "Reach a wider pool of suitable models without replacing your existing booking system; LOTACHI sits alongside it, not instead of it.",
-    },
-    {
-      heading: "Be specific about who you're looking for",
-      body: "During the pilot, tell us the hair types, skin types or other characteristics a session needs, so we match people likely to fit, rather than guessing from appearance.",
-    },
-    {
-      heading: "Be clear about photos, video and aftercare",
-      body: "Set out what any photos or video are for, and whether consent is needed separately from the treatment. Once booking exists, you'll attach your own written aftercare and contact details to each booking.",
-    },
-    {
-      heading: "Reach people outside your existing database",
-      body: "We're building LOTACHI to help you reach beyond your current customer list and social following.",
-    },
-    {
-      heading: "Recruit last-minute replacements",
-      body: "When a model drops out, LOTACHI aims to help you reach suitable people quickly, instead of starting your search from scratch.",
-    },
-    {
-      heading: "A pool of returning models: planned",
-      body: "Keeping track of people who've been a good fit, so you can invite them back, is part of the direction we're exploring.",
-    },
-    {
-      heading: "Reduce repetitive admin",
-      body: "LOTACHI aims to cut the time spent re-posting the same requirement across group chats and social channels.",
-    },
-    {
-      heading: "Future matching and workflow tools",
-      body: "As LOTACHI develops, we're exploring tools to help manage interest, bookings and replacements more systematically.",
-    },
-  ],
-  pilot: {
-    heading: "Founding Provider Pilot: no subscription, fee only after verified attendance.",
-    body: "No subscription, no set-up cost. Tell us what you need; we recruit and match Chi Chis for you. A successful-fill fee applies only once a recruited Chi Chi has attended and you've confirmed it, set out in a short pilot agreement beforehand, and may differ for urgent or hard-to-fill requirements.",
-    constraints:
-      "Chi Chis pay you directly for any priced opportunity; LOTACHI doesn't handle payments during the pilot. Pilot places are limited, and platform-wide pricing will be set later, based on what we learn.",
-    cta: { label: "Join the Founding Provider Pilot", href: "/providers#provider-form" },
-  },
-  builtWith: {
-    heading: "Built with real conversations, not guesswork",
-    body: "Built with input from tutors, academies, clinics, salons and real models. We don't name individuals or organisations without their permission, but LOTACHI's direction is shaped directly by them.",
-  },
-  vision: {
-    eyebrow: "The wider direction",
-    heading: "Where LOTACHI is heading",
-    intro:
-      "LOTACHI is designed to complement the booking and practice-management systems you already use, not replace them. The themes below are potential capabilities we're exploring, subject to commercial validation, not available software today.",
-    themes: [
+    items: [
       {
-        heading: "Find models",
-        body: "Reach the right models faster, including at short notice, without extra manual outreach.",
-        tags: ["Targeted recruitment", "Last-minute replacements", "Local model discovery", "Recruitment coordination"],
+        number: "01",
+        heading: "Fill the hard ones",
+        body: "Specialist and last-minute requirements, beyond social posts.",
       },
       {
-        heading: "Manage opportunities",
-        body: "Keep sessions organised from interest through to attendance, alongside the tools you already use.",
-        tags: [
-          "Optional booking management",
-          "Waiting lists",
-          "Automated reminders",
-          "Attendance tracking",
-          "Cancellation management",
-          "Reporting",
-        ],
+        number: "02",
+        heading: "Ask for exactly who you need",
+        body: "Hair type, skin type or other traits. We match people likely to fit.",
       },
       {
-        heading: "Grow your reach",
-        body: "Extend how, and where, your opportunities reach potential models.",
-        tags: [
-          "Opportunity distribution",
-          "Booking handoffs",
-          "Complementary integrations",
-          "Multi-location recruitment",
-          "Professional brand and practitioner networks",
-        ],
+        number: "03",
+        heading: "Replace a no-show fast",
+        body: "We help you find someone suitable quickly.",
+      },
+      {
+        number: "04",
+        heading: "Keep your own system",
+        body: "LOTACHI works alongside your booking system.",
       },
     ],
+  },
+  // Founder wording (D-29), replacing D-28's "Performance-based" figure.
+  // £0 is scoped to the founding-provider pilot. No fee structure (fixed,
+  // commission or hybrid) or rate is committed to: never publish one here.
+  pricing: {
+    heading: "Find the models you need. Without another subscription.",
+    body: "During our founding-provider pilot, recruitment fees are agreed upfront and linked to successful recruitment. Your existing booking and payment processes remain yours.",
+    constraints: "During the pilot, any model treatment fee is paid directly to the provider. Pilot places are limited.",
+    figures: [
+      { value: "£0", caption: "Setup or subscription fees during the pilot" },
+      { value: "Flexible pricing", caption: "Recruitment fees agreed before sourcing begins" },
+    ],
+    cta: { label: ctas.londonPilot.label, href: "/providers#provider-form" },
+    international: { lead: "Outside the UK?", label: ctas.international.label, href: ctas.international.href },
+  },
+  // Six inclusive categories (D-29). Descriptions are the founder's wording.
+  // Every photo is unique on this page; the four new ones are Pexels photos
+  // with camera data on their Pexels pages (see HANDOVER photo provenance).
+  whoItsFor: {
+    eyebrow: "Who it's for",
+    heading: "Whatever your craft, find your next model.",
+    tiles: [
+      {
+        label: "Academies & beauty schools",
+        caption: "Practical training, assessments and demonstrations.",
+        photo: {
+          src: "/for-providers/who-academies.jpg",
+          alt: "A trainee practising lash extensions on a training head",
+        },
+      },
+      {
+        label: "Salons, clinics & med spas",
+        caption: "Staff development, new services and specialist treatments.",
+        photo: {
+          src: "/home/opportunity-chemical-peel.jpg",
+          alt: "A skin treatment being applied in a clinic",
+        },
+      },
+      {
+        label: "Hairdressers & barbers",
+        caption: "Creative work, colour, cutting and portfolio development.",
+        photo: {
+          src: "/for-providers/who-hair-barbers.jpg",
+          alt: "A barber shaping a client's haircut",
+        },
+      },
+      {
+        label: "Estheticians & beauty therapists",
+        caption: "Facials, skincare services and professional development.",
+        photo: {
+          src: "/home/category-aesthetics.jpg",
+          alt: "A calming facial treatment in a treatment room",
+        },
+      },
+      {
+        label: "Independent beauty professionals",
+        caption: "Makeup, nails, brows, lashes and portfolio work.",
+        photo: {
+          src: "/for-providers/who-independent.jpg",
+          alt: "A makeup artist smiling at work",
+        },
+      },
+      {
+        label: "Educators & trainers",
+        caption: "Masterclasses, workshops and practical demonstrations.",
+        photo: {
+          src: "/for-providers/who-educators.jpg",
+          alt: "An educator giving a makeup demonstration to an audience",
+        },
+      },
+    ],
+  },
+  closing: {
+    heading: "Your next model starts here.",
+    quote: "Shaped by tutors, academies, clinics, salons and independent professionals.",
+    photo: {
+      src: "/home/audience-chi-chis.jpg",
+      alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session",
+      width: 1600,
+      height: 1200,
+    },
   },
 };

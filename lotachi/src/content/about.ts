@@ -2,7 +2,8 @@ export const aboutPage = {
   metaTitle: "Our Story",
   metaDescription: "Why Amaka Ananti founded LOTACHI, in her own words.",
   eyebrow: "Our story",
-  heading: "Beauty should be more accessible.",
+  headingBefore: "Beauty should be more ",
+  headingEmphasis: "accessible.",
   byline: "By Amaka Ananti, Founder of LOTACHI",
   photo: {
     src: "/about/founder-stage.jpg",
@@ -11,9 +12,9 @@ export const aboutPage = {
     height: 720,
   },
   intro: [
-    "I've loved beauty for as long as I can remember — from makeup tutorials on YouTube to becoming a professional makeup artist, always a source of creativity and joy.",
+    "I've loved beauty for as long as I can remember. From YouTube tutorials to working as a professional makeup artist, it's always been a source of joy.",
     "But my relationship with my own skin was much more complicated.",
-    "I'd struggled with acne and post-inflammatory hyperpigmentation since my teenage years. Both of my parents had acne well into adulthood, so I'd accepted that clear skin might never be mine.",
+    "I'd struggled with acne and hyperpigmentation since my teens. Both my parents had acne well into adulthood, so I'd accepted that clear skin might never be mine.",
   ],
   rediscovering: {
     heading: "Rediscovering myself",
@@ -29,16 +30,15 @@ export const aboutPage = {
       "“I can't wear that sort of foundation,” I told her.",
       "“Of course you can,” she replied.",
       "But I knew why I couldn't. I'd convinced myself full-coverage foundation was my only option.",
-      "I remember hearing other women talk about getting ready with just concealer and lip gloss, and sometimes felt a little bitter — not because I didn't want that for them, but because I never believed it was possible for me too.",
-      "Today, there are days I don't wear foundation at all — just concealer, lip gloss and lightly filled-in brows. It sounds small, but after years of believing it wasn't an option, it means a lot.",
-      "That feeling — that something inaccessible might actually be within reach — is a big part of why I'm building LOTACHI.",
+      "I'd hear other women talk about getting ready with just concealer and lip gloss, and feel a little bitter, not because I didn't want that for them, but because I never believed it was possible for me.",
+      "Today, some days I don't wear foundation at all: just concealer, lip gloss and filled-in brows. It sounds small, but after years of believing it wasn't an option, it means a lot.",
     ],
   },
   treatmentStory: {
     heading: "The treatment that started it all",
     body: [
-      "When my friend Kara recommended a chemical peel, I saved up and gave it a try. I was over the moon with the results — for the first time in a long time, I felt hopeful about my skin.",
-      "But paying full price for professional treatments regularly wasn't affordable for me, so I began looking for more accessible alternatives — a search that would eventually lead to LOTACHI.",
+      "When my friend Kara recommended a chemical peel, I saved up and tried it. The results amazed me: for the first time in a long time, I felt hopeful about my skin.",
+      "But paying full price for it regularly wasn't affordable for me, so I started looking for more accessible alternatives, a search that eventually led to LOTACHI.",
     ],
     video: {
       url: "https://www.tiktok.com/@amakalabs/video/7367149339409403169",
@@ -52,7 +52,7 @@ export const aboutPage = {
   skinJourney: {
     heading: "The journey, in photos",
     intro:
-      "These are real photos from my own camera roll — not retouched, not taken for a photoshoot. If LOTACHI is going to make beauty more honest, that has to start with my own skin.",
+      "Real photos from my own camera roll, not retouched. If LOTACHI is going to make beauty more honest, that has to start with my own skin.",
     disclaimer:
       "My own skin, before and after two early chemical peels, through to today. One person's experience, not a claim about what any single treatment can do.",
     photos: [
@@ -66,7 +66,7 @@ export const aboutPage = {
       {
         src: "/about/skin-journey-2.jpg",
         alt: "Amaka at a beauty treatment clinic, before her second chemical peel appointment.",
-        caption: "My before picture ahead of my second appointment, so before my second chemical peel.",
+        caption: "My before picture ahead of my second chemical peel.",
         width: 675,
         height: 900,
       },
@@ -96,24 +96,22 @@ export const aboutPage = {
   discovering: {
     heading: "Discovering another way",
     body: [
-      "I was fortunate enough to receive some complimentary aesthetic treatments in exchange for creating content. I was grateful, but I knew it wasn't a solution available to everyone.",
-      "Then I discovered beauty and aesthetics training academies: places offering free or discounted treatments while supporting students in practical training, many of them already experienced professionals building new skills.",
-      "I loved the concept — an opportunity for both sides to benefit. But I was nervous too, with questions about supervision, qualifications, pricing and aftercare. And finding these opportunities wasn't easy — scattered across Instagram pages, WhatsApp groups, mailing lists and individual websites, with no single place to look.",
+      "I was fortunate enough to get some complimentary aesthetic treatments in exchange for creating content. I was grateful, but knew it wasn't a solution available to everyone.",
+      "Then I discovered beauty and aesthetics training academies: places offering free or discounted treatments to support students' practical training, many of them already experienced professionals building new skills.",
+      "I loved the idea: a chance for both sides to benefit. But I had questions too: about supervision, qualifications, pricing and aftercare. And finding these opportunities wasn't easy, scattered across Instagram pages, WhatsApp groups, mailing lists and individual websites, with no single place to look.",
     ],
   },
   purpose: {
     heading: "Turning experience into purpose",
     body: [
-      "I spent the following year exploring the industry: attending sessions, speaking with professionals, learning how different providers worked. I had wonderful treatments and met talented people, but also found unclear pricing, booking difficulties and uncertainty about what to expect.",
-      "I began to see an opportunity to create something better — not just for people like me, but for the professionals and educators who depend on finding the right people to train with. As a software engineer, I started thinking about how technology could bring these two communities together.",
-      "And so, LOTACHI was born.",
+      "I spent the next year exploring the industry: attending sessions, speaking with professionals, learning how different providers worked. I had wonderful treatments and met talented people, but also ran into unclear pricing, booking difficulties and uncertainty about what to expect.",
+      "I started to see an opportunity to build something better, not just for people like me, but for the professionals and educators who depend on finding the right people to train with. As a software engineer, I began thinking about how technology could bring these two communities together.",
     ],
   },
   moreThan: {
     heading: "More than discounted beauty",
     body: [
-      "LOTACHI is being built to make beauty opportunities easier to discover and more transparent. I want people to spend less time searching across platforms and more time finding experiences that suit their interests and budget — and providers to spend less time searching for the right people, and more time doing what they do best.",
-      "I want everyone taking part to know exactly what to expect, with transparency and respect at the centre. That's also why we wrote the LOTACHI Model Care Standard.",
+      "I want everyone taking part to know exactly what to expect, with transparency and respect at the centre: it's why we wrote the LOTACHI Model Care Standard.",
     ],
     standardCta: { label: "Read the Model Care Standard", href: "/standards" },
   },
@@ -121,25 +119,30 @@ export const aboutPage = {
     eyebrow: "Our vision",
     heading: "A more connected beauty industry.",
     body: [
-      "Our ambition is to become the trusted connection between people seeking beauty opportunities and the professionals, educators and brands that create them.",
-      "Starting with hair, beauty and aesthetics, we envision an industry where discovering opportunities, finding the right people and coordinating practical training is simpler for everyone.",
-      "Over time, LOTACHI aims to develop the technology, partnerships and infrastructure to support this ecosystem, with the potential to extend into other areas of practical training.",
+      "To become the trusted connection between people seeking beauty opportunities and the professionals, educators and brands that create them.",
     ],
   },
   stage: {
     eyebrow: "Where we are today",
     heading: "Building it together.",
     body: [
-      "We're building LOTACHI with the people it's designed to serve — through first-hand industry experience, conversations with training providers, and research into how recruitment works today.",
-      "We've written our Model Care Standard and are now welcoming founding Chi Chis, providers and prospective brand partners from anywhere in the world, as we prepare for our initial pilot in and around London.",
-      "LOTACHI is currently in early access. The marketplace is not yet live.",
+      "LOTACHI is in early access, welcoming founding Chi Chis, providers and brand partners worldwide as we prepare our first pilot in and around London. The marketplace isn't live yet.",
     ],
   },
   closing: {
-    body: "Beauty and self-care mean different things to different people. For me, it became part of reconnecting with myself — and my hope is that LOTACHI makes that a little easier for others too.",
-    tagline: "Discover treatments. Find your next opportunity. Save on beauty.",
+    body: "Beauty and self-care mean different things to different people. For me, it became part of reconnecting with myself, and my hope is that LOTACHI makes that a little easier for others too.",
+    tagline: "Discover model opportunities. Find your next one. Save on beauty.",
     welcome: "Welcome to LOTACHI.",
-    signoff: "Amaka Ananti — Founder, LOTACHI",
+    signoff: "Amaka Ananti, Founder, LOTACHI",
+    // The founder's own portrait, beside the founder's sign-off. Previously this band
+    // reused the "rediscovering" photo from earlier on the page (17 Dec:
+    // remove repeated photography).
+    photo: {
+      src: "/about/founder-story.jpg",
+      alt: "Amaka Ananti, founder of LOTACHI, standing beside a display of pink blossom",
+      width: 952,
+      height: 1188,
+    },
   },
   cta: {
     model: { label: "Join Early Access", href: "/models" },

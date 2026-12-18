@@ -3,7 +3,7 @@ export const faqPage = {
   metaDescription:
     "Answers to common questions from Chi Chis and training providers about LOTACHI model opportunities, piloting in London and open worldwide.",
   eyebrow: "FAQ",
-  heading: "Common questions",
+  heading: "Questions we get asked",
   modelsHeading: "For Chi Chis",
   providersHeading: "For providers",
   models: [
@@ -13,31 +13,35 @@ export const faqPage = {
     },
     {
       question: "Is LOTACHI only for people in London?",
-      answer: "No — it's global, piloting first in and around London. Early access is open everywhere; registering from elsewhere helps us plan where we expand next.",
+      answer: "No, it's global, piloting first in and around London. Early access is open everywhere, and registering from elsewhere helps us plan where we expand next.",
     },
     {
       question: "What is a Chi Chi?",
-      answer: "Anyone in the LOTACHI community looking for a model opportunity. You become the model for a specific opportunity once matched or booked.",
+      answer: "Anyone in the LOTACHI community looking for a model opportunity: you become the model for a specific one once matched or booked.",
     },
     {
       question: "What is a model opportunity?",
-      answer: "Our umbrella term for a supervised session run by a provider — training, assessment, demonstration, portfolio or newly-qualified-practitioner work — often free or discounted.",
+      answer: "Our umbrella term for a session run by a provider for training, an assessment, a demonstration, portfolio work or a newly qualified practitioner's practice. It's often free or discounted.",
     },
     {
       question: "Is LOTACHI free to join?",
       answer: "Yes.",
     },
     {
-      question: "Are all appointments free?",
+      question: "Is there an age limit?",
+      answer: "Yes. LOTACHI is for adults 18+. You confirm your age when you join, and providers may ask for photo ID when you attend.",
+    },
+    {
+      question: "Are all opportunities free?",
       answer: "No. Some are free, others discounted or priced at a 'model rate' set by the provider.",
     },
     {
       question: "Can I choose what I am interested in?",
-      answer: "Yes — select your categories when you join, and we'll aim to only send relevant opportunities.",
+      answer: "Yes, select your categories when you join, and we'll aim to only send relevant opportunities.",
     },
     {
       question: "What information will providers see?",
-      answer: "Only what's relevant to an opportunity you've expressed interest in — never shared with providers you haven't engaged with.",
+      answer: "Only what's relevant to an opportunity you've shown interest in, never shared with providers you haven't engaged with.",
     },
     {
       question: "Who decides if I am suitable?",
@@ -46,27 +50,27 @@ export const faqPage = {
     {
       question: "Will I be asked to be photographed or filmed?",
       answer:
-        "Only if a specific opportunity involves it — portfolio or content work, for example. The listing discloses this upfront and asks for your consent separately from the treatment itself; you're never assumed to agree, and you never have to apply for an opportunity that doesn't suit you.",
+        "Only if a specific opportunity involves it, portfolio or content work, for example. The listing discloses this upfront and asks for your consent separately from the session itself; you're never assumed to agree, and you never have to apply for something that doesn't suit you.",
     },
     {
       question: "Do I need to look a certain way?",
-      answer: "No. Any age, look or skin type can join. An individual opportunity may seek a specific hair or skin type, but there's no general appearance requirement to join.",
+      answer: "No. If you're 18 or over, any look, skin tone or hair type is welcome. Some opportunities may seek a specific hair or skin type, but there's no general appearance requirement.",
     },
     {
-      question: "What happens with aftercare after my appointment?",
-      answer: "Once bookings exist, the provider's written aftercare is attached and stays accessible, with a clear way to contact them if you have a concern.",
+      question: "What happens with aftercare after my opportunity?",
+      answer: "Once bookings exist, the provider's written aftercare is attached and stays accessible, with a clear way to reach them if you have a concern.",
     },
     {
       question: "What if I have had previous treatments?",
-      answer: "We don't ask detailed treatment history at sign-up — only when a specific opportunity needs it.",
+      answer: "We don't ask detailed treatment history at sign-up, only when a specific opportunity needs it.",
     },
     {
       question: "Who do I pay for an opportunity?",
-      answer: "The provider, directly, if it has a price. LOTACHI doesn't take payment for treatments during the pilot.",
+      answer: "During the pilot, the provider, directly, if it has a price. LOTACHI doesn't take payment for opportunities during the pilot. This is a pilot arrangement and may change as LOTACHI develops.",
     },
     {
       question: "Are providers verified?",
-      answer: "Verification may be introduced or expanded as LOTACHI develops — we'll always be clear about what checks, if any, have been carried out.",
+      answer: "Verification may be introduced or expanded as LOTACHI develops. We'll always be clear about what checks, if any, have been carried out.",
     },
     {
       question: "What happens if I cancel?",
@@ -84,23 +88,23 @@ export const faqPage = {
     },
     {
       question: "Do you only work with providers in London?",
-      answer: "Our initial pilot is in and around London, where we expect the first matches. We welcome interest from anywhere — it helps us plan where LOTACHI expands next.",
+      answer: "Our pilot is in and around London, where we expect the first matches. We welcome interest from anywhere: it helps us plan where LOTACHI expands next.",
     },
     {
       question: "Does LOTACHI replace our existing booking software?",
-      answer: "No. LOTACHI helps you find and reach suitable models, not replace your booking or practice-management system.",
+      answer: "No. Keep the booking system you already use; LOTACHI works next to it.",
     },
     {
-      question: "Can we use LOTACHI only for difficult-to-fill or last-minute appointments?",
-      answer: "Yes — many providers find it most useful for the sessions hardest to fill through existing channels. Tell us how often you need last-minute models on the sign-up form.",
+      question: "Can we use LOTACHI only for difficult-to-fill or last-minute opportunities?",
+      answer: "Yes, many providers find it most useful for the sessions hardest to fill through existing channels. Tell us how often you need last-minute models on the sign-up form.",
     },
     {
       question: "Can we specify eligibility criteria, like hair or skin type?",
-      answer: "Yes. Set requirements for a given opportunity — including the characteristics a session needs — and LOTACHI will show these where relevant.",
+      answer: "Yes. Set requirements for a given opportunity (the characteristics a session needs) and LOTACHI will show these where relevant.",
     },
     {
       question: "How do photos, video and aftercare work?",
-      answer: "You disclose what photos or video are for and ask for that consent separately from the treatment. Once bookings exist, you attach your own written aftercare and contact details — LOTACHI doesn't generate this content for you.",
+      answer: "You disclose what photos or video are for, and ask for that consent separately from the session. Once bookings exist, you attach your own written aftercare and contact details. LOTACHI doesn't write this for you.",
     },
     {
       question: "Can we invite returning models?",
@@ -109,7 +113,9 @@ export const faqPage = {
     {
       question: "How much will it cost, and who pays whom?",
       answer:
-        "No subscription or set-up cost. A successful-fill fee applies only once a LOTACHI-recruited Chi Chi has attended and you've confirmed it, set out in a short pilot agreement beforehand and may differ for standard versus urgent requirements. Chi Chis pay you directly for any priced opportunity — LOTACHI doesn't handle treatment payments during the pilot. Pilot places are limited; wider-platform pricing will be set separately.",
+        // Founder decision E (17 Dec): neutral wording. Don't commit LOTACHI to
+        // a fee structure, and don't claim it will never take a commission.
+        "Recruitment fees are agreed with you before we begin sourcing models, in a short pilot agreement. During the pilot, Chi Chis pay you directly for any priced session, and that payment doesn't go through LOTACHI. Pilot places are limited.",
     },
   ],
 };

@@ -5,12 +5,12 @@
 export const siteConfig = {
   name: "LOTACHI",
   domain: "lotachi.com",
-  tagline: "Free and discounted treatments, open to everyone.",
+  tagline: "Free and discounted model opportunities, open to everyone.",
   // Concise brand descriptor for metadata, social sharing and footer/About
-  // copy — not used as a competing second headline in the hero.
+  // copy; not used as a competing second headline in the hero.
   descriptor: "A global beauty opportunity marketplace, piloting in London. Early access, open worldwide.",
   description:
-    "Free and discounted hair, beauty, aesthetics, nails and SPMU treatments from supervised students, piloting in and around London. No photos required, any age, look or skin type. LOTACHI connects providers with the Chi Chis they need. Early access open worldwide.",
+    "Free and discounted hair, beauty, skincare, makeup, nails and aesthetics model opportunities with academies, educators and qualified professionals, piloting in and around London. Free to join for adults 18+, with no photos needed. Early access open worldwide.",
   emails: {
     general: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@lotachi.com",
     providers: process.env.NEXT_PUBLIC_PROVIDER_EMAIL || "providers@lotachi.com",
@@ -33,24 +33,53 @@ export const siteConfig = {
   },
 };
 
+// One wording per audience action, used everywhere (founder brief, 17 Dec,
+// item 8): consumer registration, London pilot applications, international
+// provider interest and brand partnership enquiries stay distinct.
+export const ctas = {
+  chiChi: { label: "Join Early Access", href: "/models", note: "Free to join, wherever you are." },
+  londonPilot: { label: "Become a Founding Provider", href: "/providers", note: "London pilot. Places are limited." },
+  international: {
+    label: "Register international interest",
+    href: "/providers/international",
+    note: "Providers outside the UK. No pilot place, pricing or dates yet.",
+  },
+  brand: { label: "Discuss a brand partnership", href: "/brands#brand-form" },
+  concern: { label: "Raise a concern", href: "/contact#feedback" },
+};
+
 export const nav = {
+  // Four page links plus the "For Businesses" menu (replaces "For
+  // partners", founder brief 17 Dec item 4). Pages not linked here (About,
+  // FAQ, Contact) are reachable from the footer.
   links: [
-    { label: "For Chi Chis", href: "/for-models" },
-    { label: "For Providers", href: "/for-providers" },
-    { label: "For Brands", href: "/brands" },
-    { label: "How It Works", href: "/how-it-works" },
-    { label: "Our Standards", href: "/standards" },
-    { label: "About", href: "/about" },
-    { label: "FAQ", href: "/faq" },
-    { label: "Contact", href: "/contact" },
+    { label: "Discover", href: "/#explore" },
+    { label: "How it works", href: "/how-it-works" },
+    { label: "For Models", href: "/for-models" },
+    { label: "Model Care Standard", href: "/standards" },
   ],
-  ctaModel: { label: "Join Early Access", href: "/models" },
-  ctaProvider: { label: "Become a Founding Provider", href: "/providers" },
-  // The desktop pill nav has limited width — these shorter forms keep both
-  // buttons on one line. The mobile menu (full-width, stacked) uses the
-  // full ctaModel/ctaProvider labels above.
-  ctaModelShort: { label: "Join Early Access", href: "/models" },
-  ctaProviderShort: { label: "Founding Provider", href: "/providers" },
+  businessMenu: {
+    label: "For Businesses",
+    items: [
+      {
+        label: "Find models",
+        body: "Academies, salons, clinics and independent professionals.",
+        href: "/for-providers",
+      },
+      {
+        label: "Brand partnerships",
+        body: "Manufacturers, distributors and professional brands.",
+        href: "/brands",
+      },
+      {
+        label: "International enquiries",
+        body: "Providers outside the UK: register your interest for your market.",
+        href: "/providers/international",
+      },
+    ],
+  },
+  // The header's one CTA.
+  ctaJoin: ctas.chiChi,
 };
 
 export const footer = {
@@ -70,7 +99,8 @@ export const footer = {
       links: [
         { label: "Join Early Access", href: "/models" },
         { label: "Become a Founding Provider", href: "/providers" },
-        { label: "For Brands", href: "/brands" },
+        { label: "Register international interest", href: "/providers/international" },
+        { label: "Brand partnerships", href: "/brands" },
         { label: "Help shape LOTACHI", href: "/contact#feedback" },
       ],
     },
@@ -91,7 +121,9 @@ export const footer = {
     body: "Get occasional updates as LOTACHI develops. No spam.",
     placeholder: "Your email address",
     submitLabel: "Subscribe",
-    successMessage: "Thanks — you're subscribed.",
+    // Founder decision B (17 Dec): 1,000 sign-ups is an indicative demand
+    // signal, not a launch promise.
+    successMessage: "Thanks, you're subscribed. Every sign-up near you helps show there's demand: around 1,000 in an area is a strong signal for us. Share LOTACHI with friends nearby.",
   },
   copyright: `© ${new Date().getFullYear()} LOTACHI. All rights reserved.`,
   status: "LOTACHI is in early access, piloting in London. The marketplace is not yet live.",

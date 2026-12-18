@@ -2,25 +2,41 @@ import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/content/global";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/home/Hero";
+import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { MarketOpportunitySection } from "@/components/home/MarketOpportunitySection";
+import { OpportunityFilterProvider } from "@/components/home/OpportunityFilterContext";
+import { StatBand } from "@/components/home/StatBand";
+import { ChiChiDictionary } from "@/components/home/ChiChiDictionary";
+import { HowItWorksAndStandard } from "@/components/home/HowItWorksAndStandard";
+import { ClosingCta } from "@/components/home/ClosingCta";
+import { StickyMobileJoinBar } from "@/components/home/StickyMobileJoinBar";
 import { Footer } from "@/components/Footer";
 
 export const metadata = pageMetadata("/", `${siteConfig.name}: ${siteConfig.tagline}`, siteConfig.description);
 
-// The audience split, how-it-works/standards teaser and founder/closing CTA
-// previously lived here too, but are no longer shown on the homepage at any
-// breakpoint — all of that content stays live and reachable from the nav
-// (For Chi Chis, For Providers, How It Works, Our Standards, About) and the
-// footer's own links, just not repeated on the home page itself.
+// The shorter homepage: hero, category discovery, three example
+// opportunities, a compact stat band, the Chi Chi dictionary section, a
+// compact how-it-works (steps + Model Care Standard strip + provider/brand
+// links), and a closing join band. The separate four-tile "For partners"
+// section is retired: its two destinations now live as the link blocks
+// inside HowItWorksAndStandard.
 export default function Home() {
   return (
     <>
       <Nav />
       <main id="main-content">
         <Hero />
-        <MarketOpportunitySection />
+        <OpportunityFilterProvider>
+          <CategoryGrid />
+          <MarketOpportunitySection />
+        </OpportunityFilterProvider>
+        <StatBand />
+        <ChiChiDictionary />
+        <HowItWorksAndStandard />
+        <ClosingCta />
       </main>
-      <Footer />
+      <Footer showNewsletter={false} />
+      <StickyMobileJoinBar />
     </>
   );
 }

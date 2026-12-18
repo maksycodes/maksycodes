@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { siteConfig } from "@/content/global";
 
 // One shared branded preview image for every page that doesn't define its
-// own opengraph-image — Next.js cascades a root-level file like this to
+// own opengraph-image: Next.js cascades a root-level file like this to
 // every nested route. Built with ImageResponse so it's generated at
 // request time rather than needing a static asset; the logo itself is
 // read from disk and embedded as a data URI, so this never depends on an
@@ -19,7 +19,7 @@ export default async function Image() {
   // wordmark's typography is a custom logotype, not a web font, so
   // ImageResponse's built-in fallback font couldn't reproduce it. Reusing
   // this asset also keeps the image's content compact and centered with
-  // generous safe margin on every side — messaging apps generate their own
+  // generous safe margin on every side: messaging apps generate their own
   // small preview thumbnail from this image by cropping it (not scaling to
   // fit), often quite aggressively towards a square, so a tight crop still
   // shows the complete logo instead of a cut-off sentence or half a mark.

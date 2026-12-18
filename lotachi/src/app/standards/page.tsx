@@ -1,46 +1,179 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { standardsPage } from "@/content/standards";
+import { ctas } from "@/content/global";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Section } from "@/components/ui/Section";
-import { Badge } from "@/components/ui/Badge";
+import { PageHero } from "@/components/ui/PageHero";
 import { LinkButton } from "@/components/ui/Button";
+import { PathwayPanels } from "@/components/ui/PathwayPanels";
+import { Expandable } from "@/components/ui/Expandable";
 
 export const metadata: Metadata = pageMetadata("/standards", standardsPage.metaTitle, standardsPage.metaDescription);
 
+// Number the commitments 01-08 across the moments, in reading order.
+function numberedMoments() {
+  let n = 0;
+  return standardsPage.moments.map((moment) => ({
+    ...moment,
+    commitments: moment.commitments.map((c) => ({ ...c, number: String(++n).padStart(2, "0") })),
+  }));
+}
+
+// Row-major grids only (never column-flow), so DOM order and visual order
+// both run 01 -> 08.
+const commitmentGrid: Record<number, string> = {
+  1: "grid-cols-1",
+  2: "grid-cols-1 sm:grid-cols-2",
+  3: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+};
+
 export default function StandardsPage() {
+  const moments = numberedMoments();
+  const { fallsShort, status } = standardsPage;
+
   return (
     <>
       <Nav />
       <main id="main-content">
-        <Section ariaLabel="Our standards" watermark>
-          <div className="max-w-2xl">
-            <Badge tone="accent">{standardsPage.eyebrow}</Badge>
-            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
-              {standardsPage.heading}
-            </h1>
-            <p className="mt-5 text-ink-600">{standardsPage.intro}</p>
-          </div>
+        <PageHero
+          eyebrow={standardsPage.eyebrow}
+          heading={standardsPage.heading}
+          lead={standardsPage.intro}
+          ctaLabel={ctas.chiChi.label}
+          ctaHref={ctas.chiChi.href}
+          secondaryLabel={ctas.londonPilot.label}
+          secondaryHref={ctas.londonPilot.href}
+          photo={{
+            src: "/home/opportunity-independent-hairdresser.jpg",
+            alt: "An independent hairdresser working with a client, representing the providers LOTACHI's standards apply to",
+            width: 1600,
+            height: 2400,
+          }}
+        />
 
-          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {standardsPage.principles.map((principle) => (
-              <div key={principle.heading} className="rounded-2xl border border-ink-100 bg-white p-6 shadow-sm">
-                <h2 className="font-semibold text-ink-900">{principle.heading}</h2>
-                <p className="mt-2 text-sm text-ink-600">{principle.body}</p>
+        {/* 1. The eight commitments, grouped by moment */}
+        <Section ariaLabel="The eight commitments" spacing="compact">
+          <h2 className="sr-only">The eight commitments</h2>
+          <div className="flex flex-col gap-10 sm:gap-12">
+            {moments.map((moment) => (
+              <div
+                key={moment.heading}
+                data-moment-row
+                className="grid gap-6 border-t-2 border-ink-900 pt-6 lg:grid-cols-12 lg:gap-10"
+              >
+                <div className="lg:col-span-3">
+                  <h3 className="font-serif text-[1.75rem] font-medium leading-tight text-ink-900 sm:text-[2rem]">
+                    {moment.heading}
+                  </h3>
+                </div>
+                <ol className={`grid gap-8 lg:col-span-9 ${commitmentGrid[moment.commitments.length]}`}>
+                  {moment.commitments.map((c) => (
+                    <li key={c.number} data-commitment={c.number}>
+                      <span aria-hidden="true" className="block font-serif text-3xl italic leading-none text-accent">
+                        {c.number}
+                      </span>
+                      <h4 className="mt-3 font-serif text-2xl font-medium leading-snug text-ink-900">
+                        <span className="sr-only">{c.number}. </span>
+                        {c.heading}
+                      </h4>
+                      <p className="mt-2 text-ink-600">{c.body}</p>
+                    </li>
+                  ))}
+                </ol>
               </div>
             ))}
           </div>
         </Section>
 
-        <Section ariaLabel="Where this stands today" className="border-t border-ink-100 bg-ink-900 text-paper">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-semibold tracking-tight">{standardsPage.status.heading}</h2>
-            <p className="mt-3 text-ink-200">{standardsPage.status.body}</p>
-            <LinkButton href={standardsPage.status.cta.href} variant="inverse" className="mt-6">
-              {standardsPage.status.cta.label}
-            </LinkButton>
+        {/* 2. When something isn't right: concern reporting. Possible actions
+            are "may" language only; no established escalation sequence. */}
+        <Section ariaLabel={fallsShort.heading} spacing="compact" className="pt-0 sm:pt-0">
+          <div className="grid gap-6 border-t-2 border-ink-900 pt-6 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-5">
+              <h2 className="font-serif text-[2rem] font-medium leading-[1.05] tracking-tight text-ink-900 sm:text-[2.75rem]">
+                {fallsShort.heading}
+              </h2>
+              <p className="mt-4 max-w-[46ch] text-ink-600">{fallsShort.body}</p>
+              <LinkButton href={fallsShort.cta.href} variant="primary" className="mt-6">
+                {fallsShort.cta.label}
+                <span aria-hidden="true" className="ml-2">
+                  →
+                </span>
+              </LinkButton>
+            </div>
+            <div className="lg:col-span-7">
+              {/* The detail sits behind two expandables; the clinical note stays visible. */}
+              <div className="border-b border-ink-200">
+                <Expandable summary={fallsShort.howHeading}>
+                  <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-accent">
+                    {fallsShort.how.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </Expandable>
+                <Expandable summary={fallsShort.actionsHeading}>
+                  <p>{fallsShort.actionsIntro}</p>
+                  <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 marker:text-accent">
+                    {fallsShort.actions.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </Expandable>
+              </div>
+              <p className="mt-6 border-l-2 border-accent pl-4 text-sm text-ink-600">{fallsShort.clinicalNote}</p>
+            </div>
           </div>
+        </Section>
+
+        {/* A standard that grows with us: keeps the legal limits (D-29) */}
+        <Section ariaLabel={status.heading} spacing="compact" className="bg-ink-900 text-paper">
+          <div className="grid gap-6 sm:grid-cols-2 sm:gap-10 lg:grid-cols-12">
+            <h2 className="font-serif text-3xl font-medium leading-tight tracking-tight text-paper sm:text-4xl lg:col-span-5 lg:text-[2.75rem]">
+              {status.heading}
+            </h2>
+            <div className="lg:col-span-7">
+              <p className="text-paper">{status.body}</p>
+              <p className="mt-3 text-sm text-ink-200">{status.limits}</p>
+              <LinkButton href={status.cta.href} variant="outline-inverse" className="mt-6">
+                {status.cta.label}
+                <span aria-hidden="true" className="ml-2">
+                  →
+                </span>
+              </LinkButton>
+            </div>
+          </div>
+        </Section>
+
+        {/* Closing: a colour-blocked panel for each audience */}
+        <Section ariaLabel="Join LOTACHI" spacing="compact">
+          <PathwayPanels
+            pathways={[
+              {
+                tone: "berry",
+                eyebrow: "For Chi Chis",
+                heading: "Beauty, within reach.",
+                body: "Free and discounted beauty, from providers who agree to this standard.",
+                cta: ctas.chiChi,
+                note: ctas.chiChi.note,
+                photo: { src: "/home/audience-chi-chis.jpg", alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session" },
+              },
+              {
+                tone: "cherry",
+                eyebrow: "For providers",
+                heading: "Your next model starts here.",
+                body: "Agree to the standard and apply for the London pilot.",
+                cta: ctas.londonPilot,
+                secondary: { label: ctas.international.label, href: ctas.international.href },
+                note: "Provider interest welcomed worldwide.",
+                photo: {
+                  src: "/for-providers/who-independent.jpg",
+                  alt: "A makeup artist smiling at work",
+                },
+              },
+            ]}
+          />
         </Section>
       </main>
       <Footer />

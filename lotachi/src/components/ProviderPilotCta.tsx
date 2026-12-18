@@ -15,7 +15,7 @@ export function ProviderPilotCta({
   href?: string;
   placement: string;
   className?: string;
-  // Pass "inverse" when this sits on a dark (bg-ink-900) surface — the
+  // Pass "inverse" when this sits on a dark (bg-ink-900) surface; the
   // default solid style would otherwise be invisible against it.
   variant?: "accent" | "inverse";
 }) {

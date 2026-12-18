@@ -1,5 +1,5 @@
 // Generic UI chrome for the shared location components (LocationFields.tsx)
-// — placeholders, validation messages and button labels that read the same
+// (placeholders, validation messages and button labels that read the same
 // wherever a country/city combobox appears, regardless of which form it's
 // in. Each form's own content file still owns the field's heading/intro
 // text, since what the rows actually represent differs by form (a

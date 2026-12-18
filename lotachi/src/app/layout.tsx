@@ -1,28 +1,26 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Instrument_Sans, Bodoni_Moda } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/content/global";
 import { UtmCapture } from "@/components/UtmCapture";
 import { GA4Loader } from "@/components/GA4Loader";
 import { CookieConsent } from "@/components/CookieConsent";
+import { ViewTransitions } from "@/components/ViewTransitions";
 
-// Body/UI typeface: a humanist grotesk with more character than a default
-// system sans (distinctive single-storey "a", open apertures) while
-// staying highly legible at small sizes. Kept in the same CSS variable as
-// before so every existing font-sans usage sitewide picks it up unchanged.
-const instrumentSans = Hanken_Grotesk({
+// Body/UI typeface, per the approved editorial concept's design system.
+// Kept in the same CSS variable as before so every existing font-sans
+// usage sitewide picks it up unchanged.
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-instrument-sans",
   display: "swap",
 });
 
-// Display serif: a literary, slightly warm serif designed for clarity at
-// both display and text sizes, with a genuine italic — more legible than
-// Fraunces' ink-trap detailing at small sizes, while still reading as
-// distinctive rather than a generic book serif. Same CSS variable as
-// before, so every existing font-serif usage sitewide picks it up.
-const fraunces = Newsreader({
+// Display serif: Bodoni Moda, with a genuine italic used for one emphasis
+// word per headline. Same CSS variable as before, so every existing
+// font-serif usage sitewide picks it up.
+const fraunces = Bodoni_Moda({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   style: ["normal", "italic"],
@@ -53,9 +51,13 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
   icons: {
+    // The SVG is the main favicon: it swaps the ring to ivory in dark mode.
+    // favicon.ico (16/32/48, on an ivory tile so it stays legible on dark
+    // tab bars) is the fallback for browsers without SVG favicons. Its
+    // sizes must not be "any", or Chrome picks it over the SVG.
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon.svg", type: "image/svg+xml" },
     ],
     apple: "/apple-touch-icon.png",
   },
@@ -64,7 +66,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" className={`${instrumentSans.variable} ${fraunces.variable}`}>
-      <body className="font-sans">
+      <body className="font-sans grain">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink-900 focus:px-4 focus:py-2 focus:text-paper"
@@ -72,11 +74,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <UtmCapture />
+        <ViewTransitions />
 
         {/*
           GA4Loader only injects the GA4 script once analytics consent is
           actually granted (stored from a prior visit, or granted live via
-          CookieConsent below) — see components/GA4Loader.tsx and
+          CookieConsent below); see components/GA4Loader.tsx and
           lib/consent.ts. Nothing Google-related loads before that, not even
           a cookieless ping.
         */}

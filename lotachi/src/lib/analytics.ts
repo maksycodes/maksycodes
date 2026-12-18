@@ -4,7 +4,7 @@
 //
 // GA4 is NOT active until you set NEXT_PUBLIC_GA4_MEASUREMENT_ID (see
 // .env.example). With no ID set, no gtag script is loaded and no request
-// ever reaches Google — trackEvent() just logs to the console in
+// ever reaches Google: trackEvent() just logs to the console in
 // development so event names/payloads can be sanity-checked early.
 //
 // When you DO set a real Measurement ID, GA4 is wired up with Google's
@@ -12,7 +12,7 @@
 // src/app/layout.tsx). That means no analytics cookies are set, and no
 // data reaches GA4, until something calls
 // `window.gtag('consent', 'update', { analytics_storage: 'granted' })`.
-// This site does not yet have a cookie-consent banner to do that — add one
+// This site does not yet have a cookie-consent banner to do that: add one
 // before relying on GA4 data, to stay compliant with UK PECR/GDPR. See
 // README.md "Analytics & UTM tracking" for the full explanation.
 
@@ -35,7 +35,7 @@ const STORAGE_KEY = "lotachi_utm_params";
 // Captures utm_* query params (e.g. a TikTok, Instagram, Facebook, LinkedIn
 // or email campaign link like /models?utm_source=tiktok&utm_campaign=launch)
 // on first load and persists them for the session, so they can be attached
-// to both Formspree submissions and GA4 conversion events later — even if
+// to both Formspree submissions and GA4 conversion events later, even if
 // the visitor lands on one page and converts on another.
 export function captureUtmParams(): void {
   if (typeof window === "undefined") return;
@@ -51,7 +51,7 @@ export function captureUtmParams(): void {
     try {
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(found));
     } catch {
-      // sessionStorage unavailable (e.g. private browsing) — safe to skip.
+      // sessionStorage unavailable (e.g. private browsing): safe to skip.
     }
   }
 }
@@ -67,8 +67,8 @@ export function getUtmParams(): UtmParams {
 }
 
 // The conversion/engagement events this site actively tracks. Extra ad-hoc
-// event names (e.g. "nav_click") are still allowed — see the `string & {}`
-// fallback below — but these are the ones GA4 dashboards/funnels should be
+// event names (e.g. "nav_click") are still allowed (see the `string & {}`
+// fallback below), but these are the ones GA4 dashboards/funnels should be
 // built around.
 export type AnalyticsEvent =
   | "model_signup_started"
@@ -100,7 +100,7 @@ export function trackEvent(event: AnalyticsEvent, payload: Record<string, unknow
 }
 
 // Called on every client-side route change (see components/GA4PageView.tsx)
-// since GA4's automatic page_view only fires once, on initial script load —
+// since GA4's automatic page_view only fires once, on initial script load:
 // the Next.js App Router doesn't reload the page on internal navigation, so
 // without this, only the very first page a visitor lands on gets counted.
 export function pageview(url: string): void {

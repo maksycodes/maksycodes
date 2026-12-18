@@ -1,22 +1,60 @@
 // Homepage copy.
 
 import type { OpportunityListing } from "@/types/opportunity";
+import { ctas } from "./global";
 
 export const hero = {
-  headlineLines: ["Free and discounted treatments."],
-  explainer: "Hair, beauty and aesthetics treatments, with clear pricing and who's treating you always disclosed.",
-  // Shortened from a longer version that repeated "join"/"anywhere" twice.
-  // The fuller inclusion message (no photos, any age/look/skin type) stays
-  // live on /models and the FAQ; this just needs to not block the fold.
-  note: "Free to join, from anywhere. Piloting first in London.",
-  ctaModel: { label: "Join the early access list", href: "/models" },
-  ctaProvider: { label: "Become a founding provider", href: "/providers" },
+  badge: "Early access · London pilot",
+  // The middle line ("discounted") is rendered in italic as the one
+  // emphasis word per the approved concept's type system.
+  headlineLines: ["Free and", "discounted", "beauty treatments."],
+  headlineEmphasisIndex: 1,
+  explainer:
+    "Be the model for academies, professionals and educators. See the price and who's treating you before you go.",
+  note: "Free to join, 18+. Piloting in London, open worldwide.",
+  emailLabel: "Email address",
+  emailPlaceholder: "you@example.com",
+  // Canonical CTA labels live in global.ts (ctas). The hero form is the
+  // consumer early-access sign-up, so it uses the Chi Chi label.
+  // The hero now links to the real early-access registration form (/models)
+  // rather than taking an email: the mailing list is a separate, clearly
+  // labelled ask (closing band and footer).
+  secondary: { label: "How it works", href: "/how-it-works" },
+  ctaModel: { label: ctas.chiChi.label, href: ctas.chiChi.href },
+  ctaProvider: { label: ctas.londonPilot.label, href: ctas.londonPilot.href },
   photo: {
     src: "/home/hero-editorial.jpg",
-    alt: "An aspirational editorial beauty portrait of a woman in natural light",
-    width: 2000,
-    height: 3000,
+    alt: "Close-up portrait of a woman with deep brown skin and natural coily hair in soft light",
+    width: 949,
+    height: 1400,
   },
+  // Layered inset over the main photo's bottom-left corner, desktop only:
+  // the exact pairing from the approved brand-design concept.
+  insetPhoto: {
+    src: "/home/hero-inset-silver-bob.jpg",
+    alt: "A woman with a sleek silver-blonde bob against a deep red backdrop",
+    width: 394,
+    height: 517,
+  },
+};
+
+// "Explore by treatment" category grid: a browsing entry point, and
+// (Part 5) also the filter for the example cards below. `opportunityCategory`
+// maps each visual tile to the taxonomy exampleOpportunities actually uses
+// (Hair, Beauty, Aesthetics, Nails, SPMU, Massage; see categoryOptions in
+// src/content/models.ts, which doesn't yet list Massage separately): "Skin"
+// tiles to "Beauty" (the chemical-peel example) and "Lashes & brows" tiles
+// to "SPMU" (the lash lift & tint example is a brow/lash treatment).
+export const categoryGrid = {
+  heading: "Explore by treatment",
+  items: [
+    { slug: "hair", label: "Hair", opportunityCategory: "Hair", image: { src: "/home/category-hair.jpg", alt: "A stylist blow-drying a client's curly hair against a pink backdrop", width: 463, height: 463 } },
+    { slug: "skin", label: "Skin", opportunityCategory: "Beauty", image: { src: "/home/category-skin.jpg", alt: "A client reclined wearing a sheet face mask during a skin treatment", width: 450, height: 450 } },
+    { slug: "nails", label: "Nails", opportunityCategory: "Nails", image: { src: "/home/category-nails.jpg", alt: "A nail technician's gloved hands resting over a client's freshly polished red nails", width: 450, height: 450 } },
+    { slug: "massage", label: "Massage", opportunityCategory: "Massage", image: { src: "/home/category-massage.jpg", alt: "A therapist's hands giving a client a back massage", width: 600, height: 600 } },
+    { slug: "lashes-brows", label: "Lashes & brows", opportunityCategory: "SPMU", image: { src: "/home/category-lashes-brows.jpg", alt: "A technician applying lash extensions with tweezers", width: 797, height: 1200 } },
+    { slug: "aesthetics", label: "Aesthetics", opportunityCategory: "Aesthetics", image: { src: "/home/category-aesthetics.jpg", alt: "A client reclined receiving a supervised facial treatment", width: 1200, height: 800 } },
+  ],
 };
 
 export const founderHome = {
@@ -33,59 +71,57 @@ export const founderHome = {
 
 // Kept as `whereWeAre` (rather than folded into the two blocks below) only
 // because SignupCounter.tsx imports `whereWeAre.signupCountTemplate`
-// directly and is deliberately left untouched — it's real, live
+// directly and is deliberately left untouched, it's real, live
 // Vercel-Blob-backed functionality, not a mockup.
 export const whereWeAre = {
   signupCountTemplate: "{count} Chi Chis have joined early access",
 };
 
-// "Where we are right now" content: the existing market evidence
-// (MarketOpportunitySection.tsx) and LOTACHI's own current progress
-// (StatusAudienceSection.tsx). `stats` is an array (not
-// three hardcoded fields) specifically so swapping in real traction
-// metrics later is a one-line data change.
-// Condensed to a single statement rather than a three-number stat row: the
-// figures tell a useful story about supply, but "one London training
-// college advertised 129 model spaces across 36 sessions in eight days" is
-// easier to read as one sentence than as three disconnected numbers.
+// The homepage's one compact stat band. `statNumber` is kept separate from
+// `heading` (rather than parsed out of the string) so the count-up effect
+// in Part 6 has an exact number to animate to, while `heading` stays the
+// single source of truth for the text, including for no-JS/screen readers.
 export const marketOpportunity = {
-  eyebrow: "The opportunity is already here",
-  heading: "Scattered. Not for long.",
-  intro: "Model opportunities live across websites, social media and private groups. LOTACHI brings them into one place.",
-  statement: "One London training college advertised 129 model spaces across 36 sessions in eight days.",
+  statNumber: 129,
+  heading: "129 model spaces. One college. Eight days.",
+  intro:
+    "Model opportunities are scattered across social media and private groups. LOTACHI brings them together.",
   sourceNote: "17 to 24 November 2026. Not LOTACHI listings, bookings or confirmed unfilled spaces.",
 };
 
 export const whereWeAreToday = {
   eyebrow: "Where we are today",
   heading: "Building something better, together.",
-  body: "We're building a global community around beauty opportunities — join us and help shape what's next.",
+  body: "We're building a global community around beauty opportunities: join us and help shape what's next.",
   checklist: [
-    "Early-access registrations — worldwide",
-    "Founding provider enquiries — worldwide",
-    "Brand partnership enquiries — worldwide",
-    "Initial pilot — in and around London",
+    "Early-access registrations: worldwide",
+    "Founding provider enquiries: worldwide",
+    "Brand partnership enquiries: worldwide",
+    "Initial pilot: in and around London",
   ],
   disclosure: "Free to join. Open worldwide. Initial pilot in and around London.",
   // Reuses the real hero CTA rather than inventing a new destination.
   cta: hero.ctaModel,
   // Deliberately no traction numbers here yet (registered Chi Chis, active
   // providers, placements, brand partnerships). This block is laid out so
-  // a stats row can be added here once those are real and non-zero — see
+  // a stats row can be added here once those are real and non-zero, see
   // StatusAudienceSection.tsx.
 };
 
-// Illustrative only — not live opportunities. Every card using this data
-// must be labelled "Illustrative example — not a live listing" in the UI.
+// Illustrative only, not live opportunities. No comparison "normal"
+// prices: invented reference prices are a DMCC Act 2024 risk, so
+// comparablePrice stays null until a real provider supplies a genuine one.
+// Every card using this data
+// must be labelled "Illustrative example: not a live listing" in the UI.
 // Shaped to the OpportunityListing type (src/types/opportunity.ts) so the
 // cards demonstrate the transparency a real listing is designed to provide.
 // At least one example per launch category (Hair, Beauty, Aesthetics,
-// Nails, SPMU) — six in total, filling two full rows in the grid.
-// Titles follow a consistent "[context] — [specific treatment]" pattern —
-// naming the actual technique (e.g. "Russian lip filler", "BIAB") rather
-// than a generic category description. `subcategory` carries that same
-// specific treatment type; for Beauty/Aesthetics this is also what would
-// let Skin become its own top-level category later if volume justifies it.
+// Nails, SPMU).
+// Titles follow a consistent "[context]: [specific treatment]" pattern,
+// naming the actual technique (e.g. "BIAB") rather than a generic category
+// description. `subcategory` carries that same specific treatment type;
+// for Beauty/Aesthetics this is also what would let Skin become its own
+// top-level category later if volume justifies it.
 export const exampleOpportunities: OpportunityListing[] = [
   {
     id: "example-hair-urgent-colour",
@@ -98,7 +134,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Supervised throughout by a qualified tutor",
     priceType: "Free",
     modelPrice: "Free",
-    comparablePrice: "£85–£120 at standard salon rate",
+    comparablePrice: null,
     durationMinutes: 180,
     eligibility: ["Hair not chemically coloured within the last 4 weeks"],
     modelCharacteristicsSought: "Looking for a range of hair types and lengths, ask if you're unsure whether yours fits",
@@ -118,7 +154,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Supervised throughout by a qualified tutor",
     priceType: "Discounted",
     modelPrice: "£15",
-    comparablePrice: "£70 standard clinic rate",
+    comparablePrice: null,
     durationMinutes: 60,
     eligibility: ["Full consultation carried out before anything proceeds", "No active skin infections in the treatment area"],
     modelCharacteristicsSought: null,
@@ -126,26 +162,6 @@ export const exampleOpportunities: OpportunityListing[] = [
     aftercareProvided: true,
     cancellationPolicy: "At least 24 hours' notice requested",
     notice: "This week",
-  },
-  {
-    id: "example-aesthetics-lip-filler",
-    category: "Aesthetics",
-    subcategory: "Russian lip filler",
-    title: "Discounted training session: Russian lip filler",
-    location: "London",
-    reason: "Training",
-    performedBy: "Aesthetics practitioner in training",
-    supervision: "Supervised throughout by a qualified aesthetics tutor",
-    priceType: "Discounted",
-    modelPrice: "£40",
-    comparablePrice: "£180 standard clinic rate",
-    durationMinutes: 45,
-    eligibility: ["Full consultation carried out before anything proceeds", "Not currently pregnant or breastfeeding"],
-    modelCharacteristicsSought: null,
-    media: { photosOrVideoTaken: true, usage: ["Clinical notes", "Training records"], faceIdentifiable: true, requiresSeparateConsent: true },
-    aftercareProvided: true,
-    cancellationPolicy: "At least 24 hours' notice requested",
-    notice: "Flexible dates",
   },
   {
     id: "example-aesthetics-microneedling",
@@ -158,7 +174,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Supervised throughout by a qualified aesthetics tutor",
     priceType: "Discounted",
     modelPrice: "£25",
-    comparablePrice: "£120 standard clinic rate",
+    comparablePrice: null,
     durationMinutes: 60,
     eligibility: ["Full consultation carried out before anything proceeds", "No active skin infections or recent sunburn in the treatment area"],
     modelCharacteristicsSought: null,
@@ -178,7 +194,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Salon owner available on-site throughout",
     priceType: "Discounted",
     modelPrice: "£20",
-    comparablePrice: "£45 standard salon price",
+    comparablePrice: null,
     durationMinutes: 60,
     eligibility: ["No known nail or skin conditions affecting the treatment area"],
     modelCharacteristicsSought: null,
@@ -187,6 +203,70 @@ export const exampleOpportunities: OpportunityListing[] = [
     cancellationPolicy: "Please give at least 24 hours' notice",
     notice: "Next 2 weeks",
   },
+  {
+    id: "example-hair-independent-portfolio",
+    category: "Hair",
+    subcategory: "Creative colour",
+    title: "Portfolio session: creative colour from an independent hairdresser",
+    location: "London",
+    reason: "Portfolio",
+    performedBy: "Independent, self-employed hairdresser",
+    supervision: "Independently delivered; no academy, clinic or employer oversight",
+    priceType: "Discounted",
+    modelPrice: "£20",
+    comparablePrice: null,
+    durationMinutes: 90,
+    eligibility: ["Hair not chemically treated within the last 2 weeks"],
+    modelCharacteristicsSought: "Looking for a range of hair lengths and textures for portfolio variety",
+    media: { photosOrVideoTaken: true, usage: ["Portfolio", "Social media"], faceIdentifiable: true, requiresSeparateConsent: true },
+    aftercareProvided: true,
+    cancellationPolicy: "At least 24 hours' notice requested",
+    notice: "Flexible dates",
+  },
+  {
+    id: "example-spmu-lash-lift",
+    category: "SPMU",
+    subcategory: "Lash lift & tint",
+    title: "Portfolio session: lash lift and tint",
+    location: "London",
+    reason: "Portfolio",
+    performedBy: "Newly qualified SPMU practitioner",
+    supervision: "Working independently as a newly qualified practitioner; academy remains available for support",
+    priceType: "Free",
+    modelPrice: "Free",
+    comparablePrice: null,
+    durationMinutes: 60,
+    eligibility: ["No active eye infections", "No lash extensions currently worn"],
+    modelCharacteristicsSought: "Looking for a range of lash lengths and skin tones for portfolio variety",
+    media: { photosOrVideoTaken: true, usage: ["Portfolio", "Social media"], faceIdentifiable: true, requiresSeparateConsent: true },
+    aftercareProvided: true,
+    cancellationPolicy: "At least 24 hours' notice requested",
+    notice: "Flexible dates",
+  },
+  {
+    id: "example-massage-wood-therapy",
+    category: "Massage",
+    subcategory: "Wood therapy",
+    title: "Discounted training session: wood therapy massage",
+    location: "London",
+    reason: "Training",
+    performedBy: "Massage therapy student",
+    supervision: "Supervised throughout by a qualified tutor",
+    priceType: "Discounted",
+    modelPrice: "£25",
+    comparablePrice: null,
+    durationMinutes: 60,
+    eligibility: ["No known circulatory conditions or recent injuries in the treatment area", "Not currently pregnant"],
+    modelCharacteristicsSought: null,
+    media: { photosOrVideoTaken: true, usage: ["Training records"], faceIdentifiable: false, requiresSeparateConsent: true },
+    aftercareProvided: true,
+    cancellationPolicy: "At least 24 hours' notice requested",
+    notice: "This week",
+  },
+  // TODO: founder/photo to confirm, needs a genuine nanoblading reference
+  // photo (a blade tool creating hair-stroke marks) before this is added to
+  // opportunityDiscovery.items below; the lash-lift photo above was
+  // previously mislabelled as nanoblading and has been corrected.
   {
     id: "example-spmu-portfolio-brows",
     category: "SPMU",
@@ -198,7 +278,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     supervision: "Working independently as a newly qualified practitioner; academy remains available for support",
     priceType: "Free",
     modelPrice: "Free",
-    comparablePrice: "£150–£250 typical studio rate",
+    comparablePrice: null,
     durationMinutes: 120,
     eligibility: ["Not currently pregnant or breastfeeding", "No previous SPMU in the treatment area"],
     modelCharacteristicsSought: "Looking for a range of brow shapes and skin tones for portfolio variety",
@@ -214,22 +294,47 @@ export const exampleOpportunities: OpportunityListing[] = [
 // photography before public launch if the founder wants original imagery.
 export const opportunityDiscovery = {
   eyebrow: "A preview of the LOTACHI experience",
-  // Deliberately not "Your next discovery" or "Browse" — these are
+  // Deliberately not "Your next discovery" or "Browse": these are
   // illustrative examples, not a bookable listings feed.
-  heading: "Example opportunities",
-  moreLink: { label: "Find out more", href: "/how-it-works" },
-  // Sits directly beneath the examples, right where a visitor would be
-  // asking exactly this about a £40 treatment: who performs it and what
-  // supervision applies. Links to the full standard rather than repeating
-  // it, since supervision level varies by listing (student vs newly
-  // qualified practitioner) and can't be guaranteed as a blanket claim.
-  standardsLink: { label: "See who'll perform your treatment and what supervision applies", href: "/standards" },
-  // Four of the six exampleOpportunities above, matched to the four photos
-  // sourced for this section. Deliberately not all free (one is £40): an
-  // all-free preview read as unrealistic in review.
+  heading: "What an opportunity looks like",
+  // Bold lead-in + plain rest, matching the shorter homepage's helper-text
+  // pattern used across this rebuild.
+  subheading: "Illustrative examples.",
+  subheadingRest: "Nothing here can be booked yet.",
+  cardBadge: "Example · not bookable",
+  priceLabel: "Model price",
+  // Shown when a category filter (wired up in Part 5) matches nothing.
+  emptyState: "No examples for {category} yet. Join Early Access and tell us you're interested.",
+  expandLabel: "What to expect",
+  // Appended to each card's "What to expect" list from the listing data, so
+  // every example shows its purpose and requirements (founder decision G).
+  purposeLabel: "Purpose",
+  requirementsLabel: "Requirements",
+  // Five of the exampleOpportunities above, matched to the photos sourced
+  // for this section. Deliberately not all free (one is £20): an all-free
+  // preview read as unrealistic in review. Includes one
+  // independently-delivered opportunity alongside the academy-based
+  // examples, so an independent professional sees themselves represented,
+  // not only training academies and clinics. Covers all five launch
+  // categories at least once. Only the first three show by default, the
+  // rest stay in this array so the category filter (Part 5) has something
+  // to reveal.
+  //
+  // `metaLine` condenses the old two-row "Performed by" / "Supervision"
+  // fields into the single line the shorter card design now shows.
   items: [
     {
       opportunityId: "example-beauty-chemical-peel",
+      metaLine: "Beauty therapy student · tutor present",
+      // "What happens" line is illustrative placeholder copy. TODO: founder
+      // to confirm or rewrite once a real chemical-peel example is sourced.
+      // Duration and supervision lines are the real exampleOpportunities
+      // fields, just in longer form.
+      whatToExpect: [
+        "Session length: about 1 hour.",
+        "A tutor stays with you throughout and checks in before, during and after.",
+        "What happens: a consultation and patch test, then the peel applied in stages with time to settle between each.",
+      ],
       image: {
         src: "/home/opportunity-chemical-peel.jpg",
         alt: "A Chi Chi receiving a supervised chemical peel treatment",
@@ -239,6 +344,13 @@ export const opportunityDiscovery = {
     },
     {
       opportunityId: "example-hair-urgent-colour",
+      metaLine: "Final-year student · educator present",
+      // Placeholder "what happens" line. TODO: founder to confirm wording.
+      whatToExpect: [
+        "Session length: about 3 hours.",
+        "An educator supervises the whole appointment.",
+        "What happens: a colour consultation, then correction work in sections, with breaks built in.",
+      ],
       image: {
         src: "/home/opportunity-balayage.jpg",
         alt: "A Chi Chi receiving a supervised balayage colour application",
@@ -247,31 +359,185 @@ export const opportunityDiscovery = {
       },
     },
     {
-      opportunityId: "example-aesthetics-microneedling",
+      opportunityId: "example-nails-newly-qualified",
+      metaLine: "Newly qualified technician · salon owner on-site",
+      // Placeholder "what happens" line. TODO: founder to confirm wording.
+      whatToExpect: [
+        "Session length: about 1 hour.",
+        "The salon owner is on-site for the whole appointment.",
+        "What happens: nail prep, then BIAB gel applied and shaped to your preferred length.",
+      ],
       image: {
-        src: "/home/opportunity-microneedling.jpg",
-        alt: "A Chi Chi receiving a supervised microneedling treatment with a professional pen device",
-        width: 1200,
-        height: 1800,
+        src: "/home/opportunity-biab.jpg",
+        alt: "A nail technician applying BIAB gel polish to a client's nails",
+        width: 1120,
+        height: 1400,
       },
     },
     {
-      opportunityId: "example-aesthetics-lip-filler",
+      opportunityId: "example-hair-independent-portfolio",
+      metaLine: "Independent hairdresser · no academy oversight",
+      // Placeholder "what happens" line. TODO: founder to confirm wording.
+      whatToExpect: [
+        "Session length: about 1.5 hours.",
+        "Delivered independently: no academy or clinic oversight.",
+        "What happens: a consultation on the look you're both going for, then the colour work itself.",
+      ],
       image: {
-        src: "/home/opportunity-lip-filler.jpg",
-        alt: "A Chi Chi receiving a supervised Russian lip filler treatment from a gloved practitioner",
-        width: 1323,
+        src: "/home/opportunity-independent-hairdresser.jpg",
+        alt: "An independent hairdresser cutting a client's hair in a cosy, independent salon setting",
+        width: 1333,
+        height: 2000,
+      },
+    },
+    {
+      opportunityId: "example-spmu-lash-lift",
+      metaLine: "Newly qualified practitioner · academy support available",
+      // Placeholder "what happens" line. TODO: founder to confirm wording.
+      whatToExpect: [
+        "Session length: about 1 hour.",
+        "A newly qualified practitioner, with academy support available if needed.",
+        "What happens: a patch test, then the lift and tint applied and timed in stages.",
+      ],
+      image: {
+        src: "/home/opportunity-lash-lift.jpg",
+        alt: "A supervised SPMU practitioner performing a lash lift and tint",
+        width: 1120,
+        height: 1400,
+      },
+    },
+    {
+      opportunityId: "example-massage-wood-therapy",
+      metaLine: "Massage therapy student · tutor present",
+      // Placeholder "what happens" line. TODO: founder to confirm wording.
+      whatToExpect: [
+        "Session length: about 1 hour.",
+        "A qualified massage tutor supervises throughout.",
+        "What happens: a consultation, then wood therapy massage applied to the treatment area in sections.",
+      ],
+      image: {
+        src: "/home/opportunity-wood-therapy.jpg",
+        alt: "A Chi Chi receiving a supervised wood therapy massage",
+        width: 1717,
+        height: 2576,
+      },
+    },
+    {
+      // Previously missing from this list entirely, the Aesthetics tile
+      // had a matching exampleOpportunities entry all along, but with no
+      // item here it always hit the empty state instead of showing it.
+      opportunityId: "example-aesthetics-microneedling",
+      metaLine: "Aesthetics practitioner in training · tutor present",
+      // Placeholder "what happens" line. TODO: founder to confirm wording.
+      whatToExpect: [
+        "Session length: about 1 hour.",
+        "A qualified aesthetics tutor supervises throughout.",
+        "What happens: a consultation and patch test, then microneedling applied in sections.",
+      ],
+      image: {
+        src: "/home/opportunity-microneedling.jpg",
+        alt: "A Chi Chi receiving a supervised microneedling treatment",
+        width: 1200,
         height: 1800,
       },
     },
   ],
 };
 
+// "Meet the Chi Chis" dictionary-style section. Kept aspirational and
+// inclusive rather than clinical: the definition describes a role (someone
+// who models treatments), not an appearance, age or look, consistent with
+// the site-wide rule that joining never implies any particular appearance.
+// No middle dot in `word`: it clashed visually with the dots on the two
+// "i"s at the large display size this renders at.
+export const chiChiDictionary = {
+  eyebrow: "Meet the Chi Chis",
+  dictionaryLabel: "The LOTACHI dictionary",
+  word: "Chi Chi",
+  ipa: "/ˈtʃiː tʃiː/",
+  partOfSpeech: "noun",
+  pluralNote: "plural Chi Chis",
+  definitions: ["A member of the LOTACHI community who models treatments for beauty professionals, educators and practitioners in training."],
+  quote: "Ask a Chi Chi. She'll know who's doing the treatment, and who's checking it.",
+  cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
+  // Four equal-size 3:4 portraits, diverse in age and look, every second
+  // one offset down on tablet/desktop (see ChiChiDictionary.tsx), 2x2 on
+  // mobile.
+  photos: [
+    { src: "/home/chichi-portrait-studio-short-hair.jpg", alt: "A Chi Chi with short dark hair and red earrings, smiling" },
+    { src: "/home/chichi-portrait-2.jpg", alt: "A Chi Chi with long silver hair, smiling warmly" },
+    { src: "/home/chichi-portrait-studio-laughing.jpg", alt: "A Chi Chi in a rust turtleneck, laughing" },
+    { src: "/home/chichi-portrait-4.jpg", alt: "A Chi Chi laughing joyfully" },
+  ],
+};
+
+// The homepage's compact "How it works": three steps, a one-line Model
+// Care Standard strip (no seal, no numerals, no principle list, the full
+// standard lives at /standards), then two link blocks to the two other
+// audiences (providers, brands).
+export const howLotachiWorks = {
+  steps: [
+    { number: "01", title: "Join free", body: "Tell us what you're curious about." },
+    { number: "02", title: "Choose", body: "Price, practitioner and supervision, upfront." },
+    { number: "03", title: "Go", body: "Know what to expect, and who to tell." },
+  ],
+};
+
+export const modelCareStrip = {
+  // Pilot-scoped on purpose: no providers are live yet (founder decision,
+  // 17 Dec: an existing, evolving written policy, not an accreditation).
+  heading: "A written standard every pilot provider agrees to.",
+  body: "Our own expectations, still evolving. Not an accreditation.",
+  cta: { label: "Read the standard", href: "/standards" },
+};
+
+// Two colour-blocked conversion panels for the business audiences, replacing
+// the old border-top text links (which read as footer navigation).
+export const homepagePartnerLinks = {
+  providers: {
+    tone: "cherry" as const,
+    eyebrow: "For providers",
+    heading: "Your next model starts here.",
+    body: "Models for training, new services and portfolio work.",
+    cta: { label: ctas.londonPilot.label, href: ctas.londonPilot.href },
+    secondary: { label: ctas.international.label, href: ctas.international.href },
+  },
+  brands: {
+    tone: "blush" as const,
+    eyebrow: "For brands",
+    heading: "Models for your product training.",
+    body: "For brands running education, demonstrations and launches. Early stage, no live service yet.",
+    cta: { label: ctas.brand.label, href: ctas.brand.href },
+  },
+};
+
+
+// Closing CTA: email + button only, no city field and no body paragraph.
+// Full treatment preferences stay on the dedicated /models form rather
+// than being crammed in here.
+export const closingCta = {
+  // Registration first (the real early-access form at /models); the
+  // mailing list sits underneath as a clearly separate, lighter ask.
+  heading: "Become a Chi Chi.",
+  body: "Free to join, 18+, wherever you are.",
+  cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
+  mailingListLead: "Not ready yet? Get occasional updates by email.",
+  emailLabel: "Email address for updates",
+  emailPlaceholder: "you@example.com",
+  mailingListLabel: "Get updates",
+  photo: {
+    src: "/home/audience-chi-chis.jpg",
+    alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session",
+    width: 1600,
+    height: 1200,
+  },
+};
+
 export const beautyMeetsOpportunity = {
   heading: "For beauty explorers. For providers.",
   // "Chi Chi" isn't introduced until visitors already understand the role
   // (the hero already says "as a treatment model"), so this intro and both
-  // card titles below describe the role in plain terms first — the
+  // card titles below describe the role in plain terms first, the
   // community name can still appear further down the page once it has a
   // clear meaning attached to it.
   subheading: "Want free or discounted treatments? Run training or clinical sessions? This is for you.",
@@ -312,25 +578,13 @@ export const howItWorksTeaser = {
   moreLink: { label: "See the full picture", href: "/how-it-works" },
 };
 
-// Heading/body text for these four cards is pulled directly from
-// standardsPage.principles (src/content/standards.ts) by the component, not
-// duplicated here, so the homepage teaser can never drift from the full
-// standard. intro below is adapted from standardsPage.intro.
-export const modelCareStandardTeaser = {
-  eyebrow: "Our standards",
-  heading: "Beauty opportunities. Without the guesswork.",
-  intro: "Our own standard for how providers we recruit should treat Chi Chis — not an independent certification.",
-  principleHeadings: ["Transparent pricing", "Clear disclosure", "Informed, separate consent", "A way to complain"],
-  moreLink: { label: "Read the full standard", href: "/standards" },
-};
-
 // Adapted from brandsPage.intro/pilot (src/content/brands.ts): framed as an
 // invitation to a founding pilot, not an established service. No traction or
 // partnership claims beyond what brandsPage itself already states.
 export const brandsTeaser = {
   eyebrow: "Professional brand partnerships",
   heading: "Your expertise. Our model network.",
-  body: "Inviting a small number of beauty brands and manufacturers to shape our first recruitment partnerships — early-stage, no live service yet.",
+  body: "Inviting a small number of beauty brands and manufacturers to shape our first recruitment partnerships, early-stage, no live service yet.",
   cta: { label: "Explore partnerships", href: "/brands" },
 };
 
