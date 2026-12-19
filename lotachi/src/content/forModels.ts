@@ -8,11 +8,12 @@ import { ctas } from "./global";
 // - Clinical responsibility sits with the provider. LOTACHI's role is the
 //   marketplace: the standard, the information shared and provider participation.
 // - No prescription-only medicines named or implied in the categories.
-// - Category tiles are examples, not live listings.
+// - Category tiles are examples, not live listings, and come from the shared
+//   taxonomy.
 export const forModelsPage = {
   metaTitle: "Become a Chi Chi: Free and Discounted Beauty Model Opportunities",
   metaDescription:
-    "Free to join for adults 18+. Be the model for free and discounted hair, beauty, skincare, makeup, nails and aesthetics sessions with academies, educators and qualified professionals.",
+    "Free to join for adults 18+. Be the model for free and discounted hair, skincare, makeup, nails, lashes, brows, aesthetics and massage sessions with academies, educators and qualified professionals.",
 
   hero: {
     eyebrow: "For models",
@@ -27,12 +28,16 @@ export const forModelsPage = {
 
   why: {
     heading: "Why join LOTACHI?",
-    intro: "Joining LOTACHI means becoming a Chi Chi, part of a movement of people who want to feel good for less.",
+    intro: "Joining makes you a Chi Chi: part of a community that wants to feel good for less.",
+    // The founder's four core benefits (audit, 19 Dec), without decorative numbering.
     items: [
-      { number: "01", heading: "Try something new for less", body: "Free or reduced model prices, set by the provider." },
-      { number: "02", heading: "Help someone grow", body: "Students, qualified professionals, artists and educators all need real people." },
-      { number: "03", heading: "Know before you say yes", body: "Price, practitioner and supervision, shared upfront." },
-      { number: "04", heading: "Choose what suits you", body: "Pick your categories. You never have to accept." },
+      { heading: "Discover beauty opportunities for less", body: "Free or reduced model prices, set by the provider." },
+      { heading: "Know what to expect before agreeing", body: "Price, practitioner and supervision, shared upfront." },
+      { heading: "Choose opportunities that interest you", body: "Pick your categories. You never have to accept." },
+      {
+        heading: "Support professionals as they grow",
+        body: "Help students and qualified professionals develop their skills, services and portfolios.",
+      },
     ],
   },
 
@@ -43,35 +48,12 @@ export const forModelsPage = {
     body: "Adults 18+ of every skin tone, hair texture, size, gender and background. No particular look needed.",
   },
 
+  // Category tiles come from the shared taxonomy (src/content/taxonomy.ts),
+  // so the nine categories match the homepage and both registration forms.
+  // Each tile goes straight to the join form with that category preselected.
   opportunities: {
     heading: "From hair to aesthetics.",
-    note: "Examples, not live listings.",
-    categories: [
-      {
-        label: "Hair",
-        image: { src: "/home/category-hair.jpg", alt: "A stylist blow-drying a client's curly hair against a pink backdrop", position: "50% 50%" },
-      },
-      {
-        label: "Beauty",
-        image: { src: "/home/category-lashes-brows.jpg", alt: "A technician applying lash extensions with tweezers", position: "50% 40%" },
-      },
-      {
-        label: "Skincare",
-        image: { src: "/home/category-skin.jpg", alt: "A client reclined wearing a sheet face mask during a skin treatment", position: "50% 50%" },
-      },
-      {
-        label: "Makeup",
-        image: { src: "/for-models/opportunity-makeup.jpg", alt: "A makeup artist brushing highlighter onto a client's cheek", position: "30% 50%" },
-      },
-      {
-        label: "Nails",
-        image: { src: "/home/category-nails.jpg", alt: "A nail technician's gloved hands resting over a client's freshly polished red nails", position: "50% 50%" },
-      },
-      {
-        label: "Aesthetics",
-        image: { src: "/home/category-aesthetics.jpg", alt: "A client reclined receiving a supervised facial treatment", position: "60% 50%" },
-      },
-    ],
+    note: "Pick one to start your registration. Examples, not live listings.",
   },
 
   journey: {
@@ -85,7 +67,7 @@ export const forModelsPage = {
         heading: "Attend",
         body: "If there's a price, you pay the provider, not LOTACHI. A pilot arrangement that may change.",
       },
-      { status: "planned" as const, heading: "Browse and book on LOTACHI", body: "" },
+      { status: "planned" as const, heading: "Browse and book on LOTACHI", body: "Not built yet." },
     ],
     link: { label: "How it works in detail", href: "/how-it-works" },
   },
@@ -135,6 +117,8 @@ export const forModelsPage = {
   },
 
   faqHeading: "Questions Chi Chis ask",
+  // The three questions most Chi Chis ask first. Everything else is on /faq,
+  // so nothing is kept here that the page doesn't show.
   faqs: [
     {
       question: "Do I get paid?",
@@ -142,77 +126,14 @@ export const forModelsPage = {
         "No. Being a Chi Chi means receiving a service, often free or discounted, not getting paid. This can vary by opportunity, so always check what's on offer.",
     },
     {
-      question: "Do I need to be photographed?",
+      question: "Will providers take photos or video of me?",
       answer:
-        "No. You never need photos to join. Some opportunities (portfolio or content work) may involve them, but that's always disclosed upfront, with separate consent. You're never assumed to agree.",
-    },
-    {
-      question: "Do I need to look a certain way?",
-      answer:
-        "No. If you're 18 or over, any look, skin tone or hair type is welcome. Some opportunities look for specific hair or skin types (the provider decides that for their own listing), but there's no general requirement to join.",
-    },
-    {
-      question: "Are opportunities free?",
-      answer:
-        "Not always. 'Free' means no charge. 'Discounted' or 'model price' means a reduced rate, because the session is part of training, a portfolio or a demonstration. The provider sets the terms.",
-    },
-    {
-      question: "Who performs the treatment/service?",
-      answer:
-        "It varies. It could be a student or trainee, a newly qualified professional, an experienced professional adding a service or building a portfolio, or an educator running a demonstration. The provider should tell you which before you agree.",
+        "Only if the provider tells you upfront and you agree separately, apart from agreeing to the session itself. They should say what any photos are for and whether your face would be identifiable. You never need photos to join.",
     },
     {
       question: "Are trainees supervised?",
       answer:
         "Supervision is the provider's responsibility. Under our Model Care Standard, they should tell you before you agree whether the person treating you is supervised, by whom and in what role. If it isn't clear, ask, and don't go ahead until you're comfortable.",
-    },
-    {
-      question: "How do I know if I am suitable?",
-      answer:
-        "The provider assesses suitability for their own opportunity, not LOTACHI. Each opportunity can have its own requirements, such as hair length or skin type, and you might get follow-up questions once you show interest.",
-    },
-    {
-      question: "Can I book multiple opportunities?",
-      answer:
-        "Online booking is planned, not built yet. During the pilot you can take part in more than one opportunity, subject to each provider's availability.",
-    },
-    {
-      question: "What if I need to cancel?",
-      answer:
-        "Each provider sets their own cancellation policy. Check the opportunity's details and let them know as early as you can. Some opportunities come up at short notice, so you can tell us how much notice works for you when you join.",
-    },
-    {
-      question: "Can I join if I only want hair opportunities?",
-      answer: "Yes. Pick just the categories you're interested in, and we'll aim to only send relevant opportunities.",
-    },
-    {
-      question: "Will I have to provide photos when I sign up?",
-      answer: "Not at this early-access stage. Some opportunities may ask for photos later, only where relevant.",
-    },
-    {
-      question: "Will providers take photos or video of me during my opportunity?",
-      answer:
-        "Only if the provider tells you upfront and you agree separately, apart from agreeing to the session itself. They should say what any photos are for (training records, portfolio, social media) and whether your face would be identifiable.",
-    },
-    {
-      question: "How do I get aftercare or support after my opportunity?",
-      answer:
-        "Aftercare comes from your provider, who should explain it before the session and give you a way to reach them about any concern with the treatment. If you have a concern about how a provider behaved on LOTACHI, you can also raise it with us.",
-    },
-    {
-      question: "Can providers say what hair or skin type they're looking for?",
-      answer:
-        "Yes. A provider can state what they're looking for (a hair or skin type, say) so you can see if an opportunity's a likely fit before you apply.",
-    },
-    {
-      question: "Do I pay LOTACHI for an opportunity?",
-      answer:
-        "Not during the pilot. If an opportunity has a price, you pay the provider directly, and LOTACHI doesn't take payment for opportunities. This is a pilot arrangement and may change as LOTACHI develops.",
-    },
-    {
-      question: "Who do I pay?",
-      answer:
-        "During the pilot, you pay the provider directly if there's a price. LOTACHI doesn't take payment for opportunities during the pilot. This arrangement may change as LOTACHI develops.",
     },
   ],
 

@@ -23,6 +23,15 @@
 // record; do not wire it back into public rendering without removing the
 // content first.
 
+// Shown as "Last updated" on every legal page. Change it whenever the wording
+// of any document here changes. (The layout used to print the current month
+// on every visit, which wasn't a true last-updated date.)
+export const LEGAL_LAST_UPDATED = "19 December 2026";
+
+// Each document's `summary` is a plain-English digest of its own text, for
+// the "In short" box at the top of the page. It must never say more than the
+// full text does. Solicitor review: confirm each summary is accurate.
+
 export const legalReviewNotice =
   "This is an early-stage placeholder, written in plain English for LOTACHI's pre-launch site. It is not final legal advice: a UK-qualified solicitor should review this document, and in particular every section marked \"Solicitor review recommended\" below, before public launch.";
 
@@ -32,6 +41,14 @@ export const privacyPolicy = {
   heading: "Privacy Policy",
   intro:
     "This policy explains what personal data LOTACHI collects through this website today, why, and what choices you have. LOTACHI is an early-stage two-sided marketplace connecting prospective models with independent training providers, academies, salons, clinics, educators and practitioners. LOTACHI does not itself provide any treatment or training service.",
+  summary: [
+    "We collect what you type into our forms, plus basic technical data our hosting provider logs.",
+    "We don't ask for medical or treatment history, photos or video.",
+    "Google Analytics only runs if it's switched on and you accept analytics cookies.",
+    "We don't share early-access details with providers at this stage.",
+    "Formspree and our hosting provider process data for us; some processing may happen outside the UK.",
+    "You can ask to see, correct or delete your data, or withdraw consent, at any time.",
+  ],
   sections: [
     {
       heading: "Who we are",
@@ -42,9 +59,11 @@ export const privacyPolicy = {
       heading: "The personal data we collect today",
       body: "We only collect what you give us directly through our forms. Depending on which one you submit, this may include:",
       list: [
-        "Model early-access/waitlist form: first name, email, mobile number (optional), postcode, travel radius, category interests, availability, shortest notice you'd need, openness to free or discounted pricing, and how you heard about LOTACHI (optional). We don't ask detailed suitability or treatment questions at sign-up.",
-        "Provider network/pilot form: name, job title, organisation, email, phone, website or social link, location(s), provider type, categories, training days per month, trainees per session, model volume needed, model requirements expected in the next 30 days, upcoming training dates, purpose, hardest-to-fill requirement, fill-difficulty, last-minute cancellation frequency, how you currently source models, your current recruitment process, your biggest challenge, pilot interest, whether you currently have opportunities LOTACHI could help fill, your views on a successful-fill fee and what a reasonable fee range would be, and how valuable help with urgent or hard-to-fill requirements would be.",
-        "General contact form: name, email, the reason you selected, and your message.",
+        "Model early-access form: first name, email, mobile number (optional), country, town or city and region, postcode (optional), other areas you'd travel to and how far, category interests, availability, shortest notice you'd need, openness to free or discounted pricing, how you heard about LOTACHI (optional), your confirmation that you're 18 or over, your acknowledgement of this policy, and whether you'd like LOTACHI news (optional). We don't ask suitability, health or treatment questions at sign-up.",
+        "Provider form: name, organisation or trading name, email, phone, website or social link, your role and whether you make recruitment decisions, location(s), provider type, categories, training days per month and trainees per session (training providers), whether you already use a model coordinator or pool, model volume needed, upcoming training dates, purpose, hardest-to-fill requirement, fill difficulty, last-minute need, how you currently source models, your current recruitment process, your biggest challenge, pilot interest, whether you have opportunities LOTACHI could help fill, optional answers about pricing (what you charge models, your views on a successful-fill fee and a reasonable fee range, and whether you'd take part in pricing research), your acknowledgement of this policy, and whether you'd like LOTACHI news (optional).",
+        "Brand form: organisation, website, organisation type, your name and email, countries served and training locations, location, categories, education types, partnership interests, current arrangements, challenges, pilot interest, your acknowledgement of this policy, and whether you'd like LOTACHI news (optional).",
+        "Colleague contact (provider and brand forms, optional): if you choose to give us a colleague's work name, email and role, we use it once to introduce LOTACHI.",
+        "General contact form: name, email, the enquiry type you selected, and your message.",
         "Footer email capture: your email address only.",
       ],
     },
@@ -69,7 +88,7 @@ export const privacyPolicy = {
         "Legitimate interests: for operating and improving the waitlists and enquiry process, and for keeping the site secure. We only rely on this where it doesn't override your own rights and interests.",
         "Legal obligation: where we're required to use or disclose data by law, for example in response to a regulator.",
       ],
-      flag: "Confirm the lawful basis for each specific processing activity with a data-protection specialist before launch: in particular, whether requiring the marketing-contact checkbox as a condition of joining the model waitlist should instead be framed as legitimate interests rather than consent, given consent must be freely given.",
+      flag: "Confirm the lawful basis for each specific processing activity with a data-protection specialist before launch. Since 19 Dec 2026 the forms no longer require a marketing checkbox: they ask for a required privacy acknowledgement, show a notice that we'll email about the person's own registration or enquiry (proposed basis: legitimate interests), and offer an unticked, optional news opt-in (consent). Confirm this split, and the basis for contacting a colleague whose details a provider or brand gives us.",
     },
     {
       heading: "Marketing consent",
@@ -132,6 +151,13 @@ export const termsOfUse = {
   heading: "Website Terms of Use",
   intro:
     "These terms apply to your use of lotachi.com. Three distinct parties appear throughout this document: LOTACHI (the platform operator), Models (people using the site to discover or express interest in model opportunities), and Providers (independent training academies, colleges, clinics, salons, educators and practitioners who are not employees, agents or representatives of LOTACHI).",
+  summary: [
+    "LOTACHI is an early-access website: no bookings or payments yet.",
+    "Sending a form doesn't create a contract, booking, membership or partnership.",
+    "LOTACHI is for adults 18+, by self-declaration today.",
+    "Nothing on this site is medical, clinical, financial or legal advice.",
+    "Treatments are the provider's responsibility, not LOTACHI's.",
+  ],
   sections: [
     {
       heading: "What LOTACHI currently does",
@@ -200,6 +226,14 @@ export const providerTerms = {
   heading: "Provider Pilot / Provider Terms",
   intro:
     "These terms apply to independent training providers, academies, colleges, clinics, salons, educators and practitioners taking part in the LOTACHI Founding Provider Pilot, and will extend to providers listing live opportunities once that functionality exists. Providers are independent businesses or individuals, not employees, agents or representatives of LOTACHI.",
+  summary: [
+    "You're responsible for the accuracy of what you tell us and, later, what you list.",
+    "You confirm your qualifications and insurance, and show evidence if we reasonably ask.",
+    "Consultation, suitability, consent, supervision, the treatment and aftercare are your responsibility.",
+    "You ask for photo and video consent separately from treatment consent.",
+    "Pilot fees, if any, are agreed in a separate written pilot agreement before we recruit.",
+    "We may suspend or remove a provider who breaches these terms or creates a safety risk.",
+  ],
   sections: [
     {
       heading: "Accuracy of your information and listings",
@@ -281,6 +315,11 @@ export const cookiePolicy = {
   heading: "Cookie Policy",
   intro:
     "This site shows a cookie banner on your first visit, asking which of the categories below you're happy for us to use. You can change your answer at any time using the \"Cookie settings\" link in the footer.",
+  summary: [
+    "Analytics cookies are off until you accept them.",
+    "No marketing or advertising cookies or pixels are used today.",
+    "Change your choice any time with \"Cookie settings\" in the footer.",
+  ],
   sections: [
     {
       heading: "Strictly necessary",
@@ -313,6 +352,12 @@ export const safetyDisclaimer = {
   slug: "safety",
   metaTitle: "Safety & Marketplace Disclaimer",
   heading: "Safety & Marketplace Disclaimer",
+  summary: [
+    "LOTACHI doesn't provide treatments or decide whether one suits you.",
+    "Providers are responsible for assessment, consent, treatment, supervision and aftercare.",
+    "LOTACHI doesn't currently guarantee that providers are verified.",
+    "In an emergency, contact emergency services, not LOTACHI.",
+  ],
   sections: [
     {
       heading: "LOTACHI's role",
@@ -332,7 +377,7 @@ export const safetyDisclaimer = {
     },
     {
       heading: "Emergencies and urgent concerns",
-      body: "LOTACHI is not a medical or emergency service and does not monitor this site for urgent issues. If you have an urgent or emergency concern, contact the relevant emergency or healthcare services directly (999 or 111 in the UK), not LOTACHI.",
+      body: "LOTACHI is not a medical or emergency service and does not monitor this site for urgent issues. If you have an urgent or emergency concern, contact the relevant emergency or healthcare services directly (999 or 111 in the UK, 911 in the US, or your local emergency number elsewhere), not LOTACHI.",
     },
     {
       heading: "The limits of this disclaimer",

@@ -83,8 +83,7 @@ export function HowItWorksStages({ stages, note }: { stages: Stage[]; note: stri
               }}
               className={`scroll-mt-24 py-10 first:pt-0 sm:py-12 ${index > 0 ? "border-t border-rule" : ""}`}
             >
-              <span className="font-serif text-4xl italic text-accent">{stage.number}</span>
-              <div className="mt-2 flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <h3
                   ref={(el) => {
                     headingRefs.current[stage.id] = el;

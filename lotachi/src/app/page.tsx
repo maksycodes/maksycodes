@@ -5,7 +5,6 @@ import { Hero } from "@/components/home/Hero";
 import { CategoryExplorer } from "@/components/home/CategoryExplorer";
 import { MarketOpportunitySection } from "@/components/home/MarketOpportunitySection";
 import { OpportunityFilterProvider } from "@/components/home/OpportunityFilterContext";
-import { StatBand } from "@/components/home/StatBand";
 import { ChiChiDictionary } from "@/components/home/ChiChiDictionary";
 import { HowItWorksAndStandard } from "@/components/home/HowItWorksAndStandard";
 import { ClosingCta } from "@/components/home/ClosingCta";
@@ -14,12 +13,13 @@ import { Footer } from "@/components/Footer";
 
 export const metadata = pageMetadata("/", `${siteConfig.name}: ${siteConfig.tagline}`, siteConfig.description);
 
-// The shorter homepage: hero, category discovery, three example
-// opportunities, a compact stat band, the Chi Chi dictionary section, a
+// The shorter homepage: hero, the category explorer, illustrative example
+// opportunities, the Chi Chi dictionary section, a
 // compact how-it-works (steps + Model Care Standard strip + provider/brand
 // links), and a closing join band. The separate four-tile "For partners"
 // section is retired: its two destinations now live as the link blocks
-// inside HowItWorksAndStandard.
+// inside HowItWorksAndStandard. The 129-spaces market stat moved to
+// /for-providers, where it's evidence for the audience it's about.
 export default function Home() {
   return (
     <>
@@ -30,7 +30,6 @@ export default function Home() {
           <CategoryExplorer />
           <MarketOpportunitySection />
         </OpportunityFilterProvider>
-        <StatBand />
         <ChiChiDictionary />
         <HowItWorksAndStandard />
         <ClosingCta />

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { forModelsPage as page } from "@/content/forModels";
 import { ctas } from "@/content/global";
+import { treatmentCategories } from "@/content/taxonomy";
+import { categoryExplorer } from "@/content/home";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Section, Eyebrow } from "@/components/ui/Section";
@@ -17,21 +19,13 @@ import { LinkButton } from "@/components/ui/Button";
 
 export const metadata: Metadata = pageMetadata("/for-models", page.metaTitle, page.metaDescription);
 
-// The questions most Chi Chis ask first. The rest stay on /faq, via the
-// "See all questions" link, rather than being repeated here.
-const MINI_FAQ_QUESTIONS = [
-  "Do I get paid?",
-  "Who do I pay?",
-  "Will providers take photos or video of me during my opportunity?",
-  "Are trainees supervised?",
-];
+// Tile photos are shared with the homepage explorer, so each category has one
+// image site-wide.
+const categoryImages = new Map(categoryExplorer.items.map((item) => [item.id, item.image]));
 
 const serifHeading = "font-serif text-3xl font-medium tracking-tight sm:text-4xl";
 
 export default function ForModelsPage() {
-  const miniFaqs = page.faqs
-    .filter((item) => MINI_FAQ_QUESTIONS.includes(item.question))
-    .sort((a, b) => MINI_FAQ_QUESTIONS.indexOf(a.question) - MINI_FAQ_QUESTIONS.indexOf(b.question));
   const { care } = page;
 
   return (
@@ -65,15 +59,19 @@ export default function ForModelsPage() {
               {page.why.heading}
             </h2>
             <p className="mt-3 max-w-2xl text-ink-700">{page.why.intro}</p>
-            <ol className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
               {page.why.items.map((item) => (
-                <li key={item.heading} className="border-t border-ink-900/25 pt-4">
-                  <span className="font-serif text-xl italic text-accent-dark">{item.number}</span>
-                  <h3 className="mt-2 font-serif text-xl font-medium text-ink-900">{item.heading}</h3>
+                <li key={item.heading} className="border-t-2 border-ink-900 pt-4">
+                  <h3 className="font-serif text-xl font-medium leading-snug text-ink-900">{item.heading}</h3>
                   <p className="mt-1.5 text-sm text-ink-700">{item.body}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
+            <div className="mt-8">
+              <LinkButton href={page.cta.href} variant="primary">
+                {page.cta.label}
+              </LinkButton>
+            </div>
           </div>
         </section>
 
@@ -109,22 +107,36 @@ export default function ForModelsPage() {
             <h2 className={`${serifHeading} text-ink-900`}>{page.opportunities.heading}</h2>
             <p className="text-sm text-ink-500">{page.opportunities.note}</p>
           </div>
-          <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-3 lg:gap-x-6">
-            {page.opportunities.categories.map((category) => (
-              <li key={category.label}>
-                <div className="relative aspect-square overflow-hidden sm:aspect-[4/3]">
-                  <Image
-                    src={category.image.src}
-                    alt={category.image.alt}
-                    fill
-                    sizes="(min-width: 1024px) 30vw, 50vw"
-                    className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.04]"
-                    style={{ objectPosition: category.image.position }}
-                  />
-                </div>
-                <h3 className="mt-3 font-serif text-xl font-medium text-ink-900">{category.label}</h3>
-              </li>
-            ))}
+          <ul className="mt-8 grid grid-cols-3 gap-x-3 gap-y-5 sm:gap-x-4 lg:gap-x-6">
+            {treatmentCategories.map((category) => {
+              const image = categoryImages.get(category.id);
+              return (
+                <li key={category.id}>
+                  <Link
+                    href={`/models?interest=${category.id}#join-form`}
+                    className="group block focus-visible:outline-none"
+                  >
+                    <div className="relative aspect-square overflow-hidden rounded-[2px] bg-paper-muted ring-accent ring-offset-2 group-focus-visible:ring-2 sm:aspect-[4/3]">
+                      {image && (
+                        <Image
+                          src={image.src}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1024px) 30vw, 33vw"
+                          className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
+                        />
+                      )}
+                    </div>
+                    <h3 className="mt-2 font-serif text-sm font-medium leading-snug text-ink-900 group-hover:text-accent sm:mt-3 sm:text-xl">
+                      {category.label}
+                      <span aria-hidden="true" className="ml-1 hidden text-accent sm:inline">
+                        →
+                      </span>
+                    </h3>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </Section>
 
@@ -141,17 +153,14 @@ export default function ForModelsPage() {
             </Link>
           </div>
           <ol className="mt-8 grid border-t-2 border-ink-900 sm:grid-cols-2 lg:grid-cols-5">
-            {page.journey.steps.map((step, index) => (
+            {page.journey.steps.map((step) => (
               <li
                 key={step.heading}
                 className="border-b border-rule py-5 sm:pr-6 lg:border-b-0 lg:border-r lg:px-5 lg:first:pl-0 lg:last:border-r-0"
               >
-                <div className="flex items-center gap-3">
-                  <span className="font-serif text-lg italic text-accent">{String(index + 1).padStart(2, "0")}</span>
-                  <StatusTag status={step.status} />
-                </div>
+                <StatusTag status={step.status} />
                 <h3 className="mt-3 font-serif text-lg font-medium leading-snug text-ink-900">{step.heading}</h3>
-                {step.body && <p className="mt-1.5 text-sm text-ink-600">{step.body}</p>}
+                <p className="mt-1.5 text-sm text-ink-600">{step.body}</p>
               </li>
             ))}
           </ol>
@@ -217,7 +226,7 @@ export default function ForModelsPage() {
                 </span>
               </Link>
             </div>
-            <FAQAccordion items={miniFaqs} />
+            <FAQAccordion items={page.faqs} />
           </div>
         </Section>
 

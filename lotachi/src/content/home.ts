@@ -5,14 +5,14 @@ import { ctas } from "./global";
 import type { CategoryId } from "./taxonomy";
 
 export const hero = {
-  badge: "Early access · London pilot",
+  badge: "Early access · London & Essex pilot",
   // The middle line ("discounted") is rendered in italic as the one
   // emphasis word per the approved concept's type system.
   headlineLines: ["Free and", "discounted", "beauty treatments."],
   headlineEmphasisIndex: 1,
   explainer:
-    "Be the model for academies, professionals and educators. See the price and who's treating you before you go.",
-  note: "Free to join, 18+. Piloting in London, open worldwide.",
+    "Become a model for academies, qualified professionals, independent practitioners, educators and brands. Early access is open now; booking through LOTACHI is planned.",
+  note: "Free to join, 18+. Piloting in and around London and Essex. Registration open worldwide; joining doesn't guarantee a launch near you.",
   emailLabel: "Email address",
   emailPlaceholder: "you@example.com",
   // Canonical CTA labels live in global.ts (ctas). The hero form is the
@@ -28,14 +28,6 @@ export const hero = {
     alt: "Close-up portrait of a woman with deep brown skin and natural coily hair in soft light",
     width: 949,
     height: 1400,
-  },
-  // Layered inset over the main photo's bottom-left corner, desktop only:
-  // the exact pairing from the approved brand-design concept.
-  insetPhoto: {
-    src: "/home/hero-inset-silver-bob.jpg",
-    alt: "A woman with a sleek silver-blonde bob against a deep red backdrop",
-    width: 394,
-    height: 517,
   },
 };
 
@@ -91,18 +83,6 @@ export const whereWeAre = {
   signupCountTemplate: "{count} Chi Chis have joined early access",
 };
 
-// The homepage's one compact stat band. `statNumber` is kept separate from
-// `heading` (rather than parsed out of the string) so the count-up effect
-// in Part 6 has an exact number to animate to, while `heading` stays the
-// single source of truth for the text, including for no-JS/screen readers.
-export const marketOpportunity = {
-  statNumber: 129,
-  heading: "129 model spaces. One college. Eight days.",
-  intro:
-    "Model opportunities are scattered across social media and private groups. LOTACHI brings them together.",
-  sourceNote: "17 to 24 November 2026. Not LOTACHI listings, bookings or confirmed unfilled spaces.",
-};
-
 export const whereWeAreToday = {
   eyebrow: "Where we are today",
   heading: "Building something better, together.",
@@ -111,9 +91,9 @@ export const whereWeAreToday = {
     "Early-access registrations: worldwide",
     "Founding provider enquiries: worldwide",
     "Brand partnership enquiries: worldwide",
-    "Initial pilot: in and around London",
+    "Initial pilot: in and around London and Essex",
   ],
-  disclosure: "Free to join. Open worldwide. Initial pilot in and around London.",
+  disclosure: "Free to join. Open worldwide. Initial pilot in and around London and Essex.",
   // Reuses the real hero CTA rather than inventing a new destination.
   cta: hero.ctaModel,
   // Deliberately no traction numbers here yet (registered Chi Chis, active
@@ -491,11 +471,15 @@ export const chiChiDictionary = {
 // standard lives at /standards), then two link blocks to the two other
 // audiences (providers, brands).
 export const howLotachiWorks = {
+  heading: "How it works",
+  // Status-tagged instead of numbered (founder brief, 19 Dec: no decorative
+  // numbering), so the difference between now, pilot and planned is plain.
   steps: [
-    { number: "01", title: "Join free", body: "Tell us what you're curious about." },
-    { number: "02", title: "Choose", body: "Price, practitioner and supervision, upfront." },
-    { number: "03", title: "Go", body: "Know what to expect, and who to tell." },
+    { status: "now" as const, title: "Join early access", body: "Tell us what you'd like to try and where you are." },
+    { status: "pilot" as const, title: "Get matched", body: "In London and Essex, we match people to opportunities by hand." },
+    { status: "planned" as const, title: "Book through LOTACHI", body: "Browse and book, with the price and supervision shown upfront." },
   ],
+  link: { label: "See how it works", href: "/how-it-works" },
 };
 
 export const modelCareStrip = {
@@ -509,20 +493,23 @@ export const modelCareStrip = {
 // Two colour-blocked conversion panels for the business audiences, replacing
 // the old border-top text links (which read as footer navigation).
 export const homepagePartnerLinks = {
+  eyebrow: "For businesses",
+  heading: "Need models? Building a brand?",
   providers: {
     tone: "cherry" as const,
     eyebrow: "For providers",
     heading: "Your next model starts here.",
-    body: "Models for training, new services and portfolio work.",
+    body: "For independent professionals, salons, clinics, academies and educators. No setup or subscription fees during the pilot.",
     cta: { label: ctas.londonPilot.label, href: ctas.londonPilot.href },
-    secondary: { label: ctas.international.label, href: ctas.international.href },
+    secondary: { label: "Outside the UK? Register interest", href: ctas.international.href },
   },
   brands: {
-    tone: "blush" as const,
+    tone: "berry" as const,
     eyebrow: "For brands",
-    heading: "Models for your product training.",
-    body: "For brands running education, demonstrations and launches. Early stage, no live service yet.",
+    heading: "Connect with the people who shape beauty.",
+    body: "Models for professional education, practitioner networks and sponsored experiences. Early stage: no partnerships in place yet.",
     cta: { label: ctas.brand.label, href: ctas.brand.href },
+    secondary: { label: "See the four areas", href: "/brands#partnership-areas" },
   },
 };
 
@@ -607,5 +594,5 @@ export const brandsTeaser = {
 // hero.ctaProvider rather than duplicating the same href/label pair.
 export const finalCta = {
   headline: "Your next beauty opportunity starts here.",
-  disclosure: "LOTACHI is in early access and not yet trading. Join from anywhere as we pilot in London.",
+  disclosure: "LOTACHI is in early access and not yet trading. Join from anywhere as we pilot in London and Essex.",
 };

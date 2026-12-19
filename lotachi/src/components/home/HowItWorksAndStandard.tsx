@@ -2,28 +2,36 @@ import { howLotachiWorks, modelCareStrip, homepagePartnerLinks } from "@/content
 import { Container } from "../ui/Container";
 import { LinkButton } from "../ui/Button";
 import { PathwayPanels } from "../ui/PathwayPanels";
+import { StatusTag } from "../ui/StatusTag";
 
-// The homepage's compact "How it works": three steps, then a one-line
-// Model Care Standard strip (no seal, no roman numerals, no principle
-// list (those live at /standards), then two link blocks to the other two
-// audiences. Replaces the old two-panel "How it works + Model Care
-// Standard" layout and the separate four-tile "For partners" section.
+// The homepage's compact "How it works": three status-tagged steps (no
+// decorative numbering), a one-line Model Care Standard strip, then two
+// colour-blocked panels for the business audiences (providers, brands).
 export function HowItWorksAndStandard() {
   return (
-    <section aria-label="How LOTACHI works" className="border-t border-ink-100">
+    <section aria-labelledby="how-it-works-heading" className="border-t border-ink-100">
       <Container className="py-10 sm:py-14">
-        {/* grid (not flex) + items-start so each step's heading lines up
-            on the same row regardless of how many lines its body wraps
-            to. */}
-        <div className="grid grid-cols-1 items-start gap-8 sm:grid-cols-3 sm:gap-10">
-          {howLotachiWorks.steps.map((step) => (
-            <div key={step.number} className="flex flex-col items-start">
-              <span className="font-serif text-4xl italic text-accent">{step.number}</span>
-              <h3 className="mt-2 font-serif text-xl font-medium text-ink-900">{step.title}</h3>
-              <p className="mt-1 text-sm text-ink-600">{step.body}</p>
-            </div>
-          ))}
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="how-it-works-heading" className="font-serif text-3xl font-medium text-ink-900 sm:text-4xl">
+            {howLotachiWorks.heading}
+          </h2>
+          <a
+            href={howLotachiWorks.link.href}
+            className="text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+          >
+            {howLotachiWorks.link.label}
+            <span aria-hidden="true"> →</span>
+          </a>
         </div>
+        <ol className="mt-6 grid grid-cols-1 items-start gap-6 border-t border-rule pt-6 sm:grid-cols-3 sm:gap-10">
+          {howLotachiWorks.steps.map((step) => (
+            <li key={step.title} className="flex flex-col items-start">
+              <StatusTag status={step.status} />
+              <h3 className="mt-3 font-serif text-xl font-medium text-ink-900">{step.title}</h3>
+              <p className="mt-1 text-sm text-ink-600">{step.body}</p>
+            </li>
+          ))}
+        </ol>
 
         <div className="mt-10 flex flex-col gap-3 bg-paper-muted p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
@@ -38,8 +46,12 @@ export function HowItWorksAndStandard() {
           </LinkButton>
         </div>
 
-        <div className="mt-10">
-          <PathwayPanels pathways={[homepagePartnerLinks.providers, homepagePartnerLinks.brands]} />
+        <div className="mt-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">{homepagePartnerLinks.eyebrow}</p>
+          <h2 className="mt-2 font-serif text-3xl font-medium text-ink-900 sm:text-4xl">{homepagePartnerLinks.heading}</h2>
+          <div className="mt-6">
+            <PathwayPanels headingLevel={3} pathways={[homepagePartnerLinks.providers, homepagePartnerLinks.brands]} />
+          </div>
         </div>
       </Container>
     </section>

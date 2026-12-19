@@ -8,21 +8,11 @@ import { Section } from "@/components/ui/Section";
 import { PageHero } from "@/components/ui/PageHero";
 import { LinkButton } from "@/components/ui/Button";
 import { PathwayPanels } from "@/components/ui/PathwayPanels";
-import { Expandable } from "@/components/ui/Expandable";
 
 export const metadata: Metadata = pageMetadata("/standards", standardsPage.metaTitle, standardsPage.metaDescription);
 
-// Number the commitments 01-08 across the moments, in reading order.
-function numberedMoments() {
-  let n = 0;
-  return standardsPage.moments.map((moment) => ({
-    ...moment,
-    commitments: moment.commitments.map((c) => ({ ...c, number: String(++n).padStart(2, "0") })),
-  }));
-}
-
 // Row-major grids only (never column-flow), so DOM order and visual order
-// both run 01 -> 08.
+// match.
 const commitmentGrid: Record<number, string> = {
   1: "grid-cols-1",
   2: "grid-cols-1 sm:grid-cols-2",
@@ -30,7 +20,7 @@ const commitmentGrid: Record<number, string> = {
 };
 
 export default function StandardsPage() {
-  const moments = numberedMoments();
+  const { moments } = standardsPage;
   const { fallsShort, status } = standardsPage;
 
   return (
@@ -53,10 +43,15 @@ export default function StandardsPage() {
           }}
         />
 
-        {/* 1. The eight commitments, grouped by moment */}
+        {/* The eight commitments, grouped by moment */}
         <Section ariaLabel="The eight commitments" spacing="compact">
-          <h2 className="sr-only">The eight commitments</h2>
-          <div className="flex flex-col gap-10 sm:gap-12">
+          <div className="grid gap-3 lg:grid-cols-12 lg:gap-10">
+            <h2 className="font-serif text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl lg:col-span-5">
+              Eight commitments.
+            </h2>
+            <p className="max-w-[52ch] text-ink-600 lg:col-span-7 lg:self-end">{standardsPage.scope}</p>
+          </div>
+          <div className="mt-8 flex flex-col gap-10 sm:gap-12">
             {moments.map((moment) => (
               <div
                 key={moment.heading}
@@ -67,65 +62,85 @@ export default function StandardsPage() {
                   <h3 className="font-serif text-[1.75rem] font-medium leading-tight text-ink-900 sm:text-[2rem]">
                     {moment.heading}
                   </h3>
+                  <p className="mt-1 text-sm text-ink-500">{moment.note}</p>
                 </div>
-                <ol className={`grid gap-8 lg:col-span-9 ${commitmentGrid[moment.commitments.length]}`}>
+                <ul className={`grid gap-8 lg:col-span-9 ${commitmentGrid[moment.commitments.length]}`}>
                   {moment.commitments.map((c) => (
-                    <li key={c.number} data-commitment={c.number}>
-                      <span aria-hidden="true" className="block font-serif text-3xl italic leading-none text-accent">
-                        {c.number}
-                      </span>
-                      <h4 className="mt-3 font-serif text-2xl font-medium leading-snug text-ink-900">
-                        <span className="sr-only">{c.number}. </span>
-                        {c.heading}
-                      </h4>
+                    <li key={c.heading} data-commitment className="border-l-2 border-accent pl-4">
+                      <h4 className="font-serif text-2xl font-medium leading-snug text-ink-900">{c.heading}</h4>
                       <p className="mt-2 text-ink-600">{c.body}</p>
                     </li>
                   ))}
-                </ol>
+                </ul>
               </div>
             ))}
           </div>
         </Section>
 
-        {/* 2. When something isn't right: concern reporting. Possible actions
-            are "may" language only; no established escalation sequence. */}
-        <Section ariaLabel={fallsShort.heading} spacing="compact" className="pt-0 sm:pt-0">
-          <div className="grid gap-6 border-t-2 border-ink-900 pt-6 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-5">
-              <h2 className="font-serif text-[2rem] font-medium leading-[1.05] tracking-tight text-ink-900 sm:text-[2.75rem]">
-                {fallsShort.heading}
-              </h2>
-              <p className="mt-4 max-w-[46ch] text-ink-600">{fallsShort.body}</p>
-              <LinkButton href={fallsShort.cta.href} variant="primary" className="mt-6">
-                {fallsShort.cta.label}
-                <span aria-hidden="true" className="ml-2">
-                  →
-                </span>
-              </LinkButton>
-            </div>
-            <div className="lg:col-span-7">
-              {/* The detail sits behind two expandables; the clinical note stays visible. */}
-              <div className="border-b border-ink-200">
-                <Expandable group="falls-short" summary={fallsShort.howHeading}>
-                  <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-accent">
-                    {fallsShort.how.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Expandable>
-                <Expandable group="falls-short" summary={fallsShort.actionsHeading}>
-                  <p>{fallsShort.actionsIntro}</p>
-                  <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 marker:text-accent">
-                    {fallsShort.actions.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Expandable>
+        {/* When something isn't right: concern reporting, colour-blocked so
+            the route to raise a concern is the most visible thing after the
+            commitments. Possible actions are "may" language only; there's
+            no established escalation sequence. */}
+        <section
+          id={fallsShort.id}
+          aria-labelledby="concerns-heading"
+          className="scroll-mt-24 bg-blush-light"
+        >
+          <div className="mx-auto w-full max-w-content px-6 py-12 sm:px-8 sm:py-16">
+            <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-5">
+                <h2
+                  id="concerns-heading"
+                  className="font-serif text-[2rem] font-medium leading-[1.05] tracking-tight text-ink-900 sm:text-[2.75rem]"
+                >
+                  {fallsShort.heading}
+                </h2>
               </div>
-              <p className="mt-6 border-l-2 border-accent pl-4 text-sm text-ink-600">{fallsShort.clinicalNote}</p>
+              <div className="lg:col-span-7">
+                <p className="max-w-[52ch] text-ink-700">{fallsShort.body}</p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+                  <LinkButton href={fallsShort.cta.href} variant="accent">
+                    {fallsShort.cta.label}
+                    <span aria-hidden="true" className="ml-2">
+                      →
+                    </span>
+                  </LinkButton>
+                  <p className="text-sm text-ink-700">{fallsShort.ctaNote}</p>
+                </div>
+              </div>
+            </div>
+
+            <ul className="mt-10 grid gap-x-8 gap-y-8 border-t border-ink-900/20 pt-8 sm:grid-cols-2 lg:grid-cols-3">
+              {fallsShort.blocks.map((block) => (
+                <li key={block.heading}>
+                  <h3 className="font-serif text-xl font-medium text-ink-900">{block.heading}</h3>
+                  {"body" in block && block.body && <p className="mt-2 text-sm text-ink-700">{block.body}</p>}
+                  {"intro" in block && block.intro && <p className="mt-2 text-sm text-ink-700">{block.intro}</p>}
+                  {"items" in block && block.items && (
+                    <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-sm text-ink-700 marker:text-accent">
+                      {block.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-10 bg-ink-900 p-6 text-paper sm:p-8">
+              <h3 className="font-serif text-xl font-medium sm:text-2xl">{fallsShort.emergency.heading}</h3>
+              <p className="mt-1 text-ink-200">{fallsShort.emergency.body}</p>
+              <dl className="mt-5 grid gap-4 sm:grid-cols-3">
+                {fallsShort.emergency.regions.map((region) => (
+                  <div key={region.label} className="border-t border-paper/25 pt-3">
+                    <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-blush">{region.label}</dt>
+                    <dd className="mt-1 text-sm text-paper">{region.body}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
-        </Section>
+        </section>
 
         {/* A standard that grows with us: keeps the legal limits (D-29) */}
         <Section ariaLabel={status.heading} spacing="compact" className="bg-ink-900 text-paper">
@@ -163,7 +178,7 @@ export default function StandardsPage() {
                 tone: "cherry",
                 eyebrow: "For providers",
                 heading: "Your next model starts here.",
-                body: "Agree to the standard and apply for the London pilot.",
+                body: "Agree to the standard and apply for the London and Essex pilot.",
                 cta: ctas.londonPilot,
                 secondary: { label: ctas.international.label, href: ctas.international.href },
                 note: "Provider interest welcomed worldwide.",

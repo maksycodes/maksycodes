@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { faqPage } from "@/content/faq";
 import { Nav } from "@/components/Nav";
@@ -20,13 +21,16 @@ export default function FAQPage() {
             {faqPage.heading}
           </h1>
 
-          <div className="mt-12">
-            <GroupedFAQ
-              groups={[
-                { label: faqPage.modelsHeading, items: faqPage.models },
-                { label: faqPage.providersHeading, items: faqPage.providers },
-              ]}
-            />
+          <p className="mt-3 text-ink-600">
+            Can&rsquo;t find an answer?{" "}
+            <Link href="/contact" className="font-medium text-accent underline underline-offset-4">
+              Ask us on the Contact page
+            </Link>
+            .
+          </p>
+
+          <div className="mt-10">
+            <GroupedFAQ groups={faqPage.groups} contentsLabel={faqPage.contentsLabel} />
           </div>
         </Section>
 
