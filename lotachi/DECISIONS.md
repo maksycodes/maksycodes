@@ -438,7 +438,9 @@ nowhere. They now filter the example opportunities (`CategoryGrid.tsx`, as butto
 
 **D-24 · Branch `editorial-art-direction` (PR #28).** "Don't merge or deploy to production; push to the
 branch and summarise for review." Test the **full registration journey** before any production deploy.
-The founder asked Claude to watch PR #28 for CI and review comments.
+The founder asked Claude to watch PR #28 for CI and review comments. **Closed out by D-36:** PR #28 was merged
+and deployed on 19 Dec on the founder's instruction. The rule itself (no merge or production
+deploy without explicit approval) still applies to all new work.
 
 **D-25 · Forms submit to Formspree, and there's no database.** Every submission carries `user_type`,
 UTM fields and a `_gotcha` honeypot. The founder said "don't change the storage destination" (Request B
@@ -498,6 +500,12 @@ for detail (progressive disclosure), on the preview branch only. Mobile page hei
   `#opportunity-types`, `#photos-and-video`.
 - **Sitewide:** the footer's link columns sit two across on phones; the cookie-choices button moves
   above the homepage's mobile join bar instead of covering its button.
+
+**D-36 · PR #28 merged and deployed (19 Dec 2026).** On the founder's explicit instruction ("Merge
+and deploy the changes"), PR #28 (`editorial-art-direction`, everything from D-02 to D-35) was
+merged into `main` (`0ed0cab`) and deployed to lotachi.com. This was before the full registration
+journey test the founder had asked for (D-24), so that test is now owed on production
+(`HANDOVER.md` §7). The previous production deployment (`de7c884`) is the rollback point.
 
 ---
 
