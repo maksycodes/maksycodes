@@ -12,7 +12,7 @@ export function GroupedFAQ({ groups }: { groups: Group[] }) {
       {groups.map((group) => (
         <div key={group.label}>
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">{group.label}</p>
-          <FAQAccordion items={group.items} />
+          <FAQAccordion items={group.items} group="faq" />
         </div>
       ))}
     </div>

@@ -1,24 +1,32 @@
+"use client";
+
 import { ReactNode } from "react";
+import { closeOtherDetails } from "@/lib/accordion";
 
 // A single expandable section (native <details>): the place for detail
 // that used to sit open on the page as paragraphs. Same plus/rotate
 // affordance as FAQAccordion, so the two read as one pattern. "dark" is
-// for an ink-900 (black cherry) surface.
+// for an ink-900 (black cherry) surface. Expandables that share a `group`
+// act as one accordion: opening one closes the others.
 export function Expandable({
   summary,
   children,
   tone = "light",
   defaultOpen = false,
+  group,
 }: {
   summary: string;
   children: ReactNode;
   tone?: "light" | "dark";
   defaultOpen?: boolean;
+  group?: string;
 }) {
   const dark = tone === "dark";
   return (
     <details
       open={defaultOpen}
+      data-accordion={group}
+      onToggle={group ? (e) => closeOtherDetails(e.currentTarget, group) : undefined}
       className={`group border-t py-4 ${dark ? "border-ink-700" : "border-ink-200"}`}
     >
       <summary

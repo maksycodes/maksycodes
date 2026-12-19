@@ -1,18 +1,26 @@
 "use client";
 
+import { useId } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { closeOtherDetails } from "@/lib/accordion";
 
 type FaqItem = { question: string; answer: string };
 
-export function FAQAccordion({ items }: { items: FaqItem[] }) {
+// Only one answer is open at a time. Lists that share a `group` (e.g. the
+// columns of GroupedFAQ) act as one accordion.
+export function FAQAccordion({ items, group }: { items: FaqItem[]; group?: string }) {
+  const ownGroup = useId();
+  const accordion = group ?? ownGroup;
   return (
     <div className="flex flex-col divide-y divide-ink-200 border-t border-b border-ink-200">
       {items.map((item) => (
         <details
           key={item.question}
           className="group py-5"
+          data-accordion={accordion}
           onToggle={(e) => {
-            if ((e.target as HTMLDetailsElement).open) {
+            closeOtherDetails(e.currentTarget, accordion);
+            if (e.currentTarget.open) {
               trackEvent("faq_interaction", { question: item.question });
             }
           }}

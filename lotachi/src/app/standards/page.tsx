@@ -106,14 +106,14 @@ export default function StandardsPage() {
             <div className="lg:col-span-7">
               {/* The detail sits behind two expandables; the clinical note stays visible. */}
               <div className="border-b border-ink-200">
-                <Expandable summary={fallsShort.howHeading}>
+                <Expandable group="falls-short" summary={fallsShort.howHeading}>
                   <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-accent">
                     {fallsShort.how.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
                 </Expandable>
-                <Expandable summary={fallsShort.actionsHeading}>
+                <Expandable group="falls-short" summary={fallsShort.actionsHeading}>
                   <p>{fallsShort.actionsIntro}</p>
                   <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 marker:text-accent">
                     {fallsShort.actions.map((item) => (

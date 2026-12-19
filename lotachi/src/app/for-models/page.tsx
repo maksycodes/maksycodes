@@ -179,7 +179,7 @@ export default function ForModelsPage() {
               <p className="mt-6 max-w-[48ch] text-sm text-paper">{care.yourPart}</p>
             </div>
             <div className="border-b border-ink-700 lg:self-center">
-              <Expandable tone="dark" summary={care.disclosure.summary}>
+              <Expandable tone="dark" group="care" summary={care.disclosure.summary}>
                 <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-blush">
                   {care.disclosure.items.map((item) => (
                     <li key={item}>{item}</li>
@@ -187,7 +187,7 @@ export default function ForModelsPage() {
                 </ul>
                 <p className="mt-3 text-paper">{care.disclosure.note}</p>
               </Expandable>
-              <Expandable tone="dark" summary={care.responsibilities.summary}>
+              <Expandable tone="dark" group="care" summary={care.responsibilities.summary}>
                 <div className="grid gap-6 sm:grid-cols-2">
                   {[care.responsibilities.provider, care.responsibilities.lotachi].map((col) => (
                     <div key={col.heading}>
