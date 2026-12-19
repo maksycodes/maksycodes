@@ -19,6 +19,7 @@ export function PageHero({
   secondaryHref,
   photo,
   photoShape = "portrait",
+  photoPosition,
 }: {
   eyebrow?: string;
   heading: ReactNode;
@@ -31,6 +32,9 @@ export function PageHero({
   // "landscape" keeps a wide group shot whole on phones and tablets (3:2 /
   // 4:3) instead of the default 4:5 crop, which would cut people out.
   photoShape?: "portrait" | "landscape";
+  // CSS object-position for the crop, e.g. "60% center", when the default
+  // centred crop cuts a face out on narrow screens.
+  photoPosition?: string;
 }) {
   return (
     <section aria-label={typeof heading === "string" ? heading : eyebrow} className="pt-6 sm:pt-14">
@@ -72,6 +76,7 @@ export function PageHero({
             priority
             sizes="(min-width: 640px) 55vw, 100vw"
             className="object-cover"
+            style={photoPosition ? { objectPosition: photoPosition } : undefined}
           />
         </div>
       </div>

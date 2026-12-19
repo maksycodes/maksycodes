@@ -148,7 +148,7 @@ the business is in `BUSINESS_CONTEXT.md`.
       | `for-providers/who-hair-barbers.jpg` | 7697320 | Canon 5D Mark IV, Apr 2021 |
       | `for-providers/who-independent.jpg` | 8031807 | Canon 5D Mark II, May 2021 |
       | `for-providers/who-educators.jpg` | 35983895 | Sony ILCE-7M3, Jan 2025 |
-      | `brands/hero.jpg` (19 Dec, founder chose this over a more colourful photo) | 5177991 | Sony ILCE-7M3, Aug 2020 |
+      | `brands/hero.jpg` (19 Dec, founder's choice, replacing a more colourful photo; `photoPosition="55% center"` keeps both faces in the phone crop) | 7446917 | Canon EOS 5D Mark III, Mar 2021 |
 
       Camera data is evidence of a real photograph, not proof. `chichi-portrait-1/2/4` predate this
       record and their source isn't documented; treat them as unverified.
