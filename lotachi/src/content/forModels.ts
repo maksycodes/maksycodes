@@ -95,7 +95,7 @@ export const forModelsPage = {
     headingBefore: "Your care, ",
     headingEmphasis: "written down",
     headingAfter: ".",
-    intro: "Every pilot provider agrees to our written standard. It's not an accreditation, and it's still evolving.",
+    intro: "Every pilot provider agrees to our written standard.",
     disclosure: {
       summary: "What a provider should tell you before you agree",
       items: [
