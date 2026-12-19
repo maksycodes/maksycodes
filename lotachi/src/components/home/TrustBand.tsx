@@ -6,6 +6,7 @@ import { Container } from "../ui/Container";
 // Who is behind LOTACHI, and the standard providers agree to: two short
 // statements side by side, each linking to the full page (/about,
 // /standards). Replaces the separate founder strip and Model Care strip.
+// Phones show the founder only.
 function MoreLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
@@ -33,7 +34,9 @@ export function TrustBand() {
           </div>
         </div>
 
-        <div className="border-t border-ink-100 pt-8 sm:border-t-0 sm:pl-10 sm:pt-0">
+        {/* Hidden on phones at the founder's request (19 Dec); the standard
+            stays one tap away in the footer and the About us menu. */}
+        <div className="hidden sm:block sm:pl-10">
           <h2 className="font-serif text-2xl font-medium leading-snug text-ink-900">{modelCareStrip.heading}</h2>
           <p className="mt-2 text-sm text-ink-600">{modelCareStrip.body}</p>
           <MoreLink href={modelCareStrip.cta.href} label={modelCareStrip.cta.label} />

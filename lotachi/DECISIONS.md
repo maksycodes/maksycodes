@@ -487,6 +487,8 @@ for detail (progressive disclosure), on the preview branch only. Mobile page hei
 - **Chi Chi:** headword, pronunciation, the founder's definition, four portraits, "Become a Chi
   Chi". The usage notes and quote were dropped (their points are in the hero and the photo note).
 - **Trust band:** founder (→ `/about`, unchanged) and the Model Care Standard (→ `/standards`).
+  At the founder's request the Standard block is hidden on phones (under 640px); it stays in the
+  footer and the About us menu.
 - **For businesses:** one dark band, two pathways (providers, brands), same pricing and
   "no partnerships yet" wording.
 - **Closing band** (also on `/how-it-works`): registration CTA, the worldwide demand message, a
