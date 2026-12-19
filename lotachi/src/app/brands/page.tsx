@@ -62,7 +62,7 @@ export default function BrandsPage() {
               </h2>
               <p className="mt-4 max-w-[40ch] text-ink-600">{brandsPage.formIntro}</p>
             </div>
-            <div className="border-t-2 border-ink-900 bg-white p-6 sm:p-8 lg:col-span-8">
+            <div className="border-t-2 border-ink-900 bg-white p-6 sm:p-8 lg:col-span-8 lg:self-start">
               <BrandForm />
             </div>
           </div>
