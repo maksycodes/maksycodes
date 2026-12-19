@@ -70,7 +70,7 @@ three steps, closing.
 1. **Hero** (new, camera-verified photo of three women laughing): "Try something new in beauty,
    *for less*." / "Be the model for free and discounted hair, beauty, skincare, makeup, nails and
    aesthetics sessions. Free to join for adults 18+." Buttons: Join Early Access, See how it works.
-2. **Why become a Chi Chi?** Four short benefits on the blush band: Try something new for less ·
+2. **Why join LOTACHI?** "Joining LOTACHI means becoming a Chi Chi, part of our community of models." Four short benefits on the blush band: Try something new for less ·
    Help someone grow · Know before you say yes · Choose what suits you.
 3. **Every Chi Chi is *welcome*.** One inclusion line beside the three dark-background portraits.
 4. **From hair to aesthetics.** Six category tiles (Hair, Beauty, Skincare, Makeup, Nails,

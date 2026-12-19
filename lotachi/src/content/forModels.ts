@@ -15,7 +15,7 @@ export const forModelsPage = {
     "Free to join for adults 18+. Be the model for free and discounted hair, beauty, skincare, makeup, nails and aesthetics sessions with academies, educators and qualified professionals.",
 
   hero: {
-    eyebrow: "Become a Chi Chi",
+    eyebrow: "For models",
     headingBefore: "Try something new in beauty, ",
     headingEmphasis: "for less",
     headingAfter: ".",
@@ -26,7 +26,8 @@ export const forModelsPage = {
   },
 
   why: {
-    heading: "Why become a Chi Chi?",
+    heading: "Why join LOTACHI?",
+    intro: "Joining LOTACHI means becoming a Chi Chi, part of our community of models.",
     items: [
       { number: "01", heading: "Try something new for less", body: "Free or reduced model prices, set by the provider." },
       { number: "02", heading: "Help someone grow", body: "Students, qualified professionals, artists and educators all need real people." },

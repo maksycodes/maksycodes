@@ -58,12 +58,13 @@ export default function ForModelsPage() {
 
         <div className="h-10 sm:h-14" aria-hidden="true" />
 
-        {/* Why become a Chi Chi: the community moment, so it takes the blush band. */}
+        {/* Why join LOTACHI: the community moment, so it takes the blush band. */}
         <section aria-labelledby="why-heading" className="bg-blush">
           <div className="mx-auto w-full max-w-content px-6 py-12 sm:px-8 sm:py-16">
             <h2 id="why-heading" className={`${serifHeading} text-ink-900`}>
               {page.why.heading}
             </h2>
+            <p className="mt-3 max-w-2xl text-ink-700">{page.why.intro}</p>
             <ol className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
               {page.why.items.map((item) => (
                 <li key={item.heading} className="border-t border-ink-900/25 pt-4">
