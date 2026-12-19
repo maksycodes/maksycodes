@@ -27,7 +27,7 @@ export const forModelsPage = {
 
   why: {
     heading: "Why join LOTACHI?",
-    intro: "Joining LOTACHI means becoming a Chi Chi, part of our community of models.",
+    intro: "Joining LOTACHI means becoming a Chi Chi, part of a movement of people who want to feel good for less.",
     items: [
       { number: "01", heading: "Try something new for less", body: "Free or reduced model prices, set by the provider." },
       { number: "02", heading: "Help someone grow", body: "Students, qualified professionals, artists and educators all need real people." },
