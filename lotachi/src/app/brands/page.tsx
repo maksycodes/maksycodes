@@ -25,7 +25,7 @@ export default function BrandsPage() {
           ctaHref={brandsPage.pilot.cta.href}
           photo={{
             src: "/brands/hero.jpg",
-            alt: "A makeup educator applying brow product to a model during a training session",
+            alt: "A makeup artist shaping a model's brows in a bright studio",
             width: 1600,
             height: 1140,
           }}
