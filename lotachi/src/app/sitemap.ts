@@ -10,6 +10,8 @@ const routes = [
   "/for-models",
   "/for-providers",
   "/brands",
+  "/us",
+  "/us/providers",
   "/how-it-works",
   "/standards",
   "/faq",

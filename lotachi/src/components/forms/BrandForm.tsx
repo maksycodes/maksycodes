@@ -3,6 +3,7 @@
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/content/global";
+import { CONSENT_VERSION } from "@/lib/consentVersion";
 import { TAXONOMY_VERSION, categoryIdsFromLabels, otherCategoryLabel } from "@/content/taxonomy";
 import { brandsPage } from "@/content/brands";
 import { locationFieldsCopy } from "@/content/locationFieldsCopy";
@@ -26,7 +27,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = brandsPage;
 
 // Progressive completion: two steps. Error keys each step owns:
-const STEP_KEYS = [["organisation", "organisationType", "name", "email", "role", "decisionAuthority", "countriesServed"], ["trainingLocations"]];
+const STEP_KEYS = [["organisation", "organisationType", "name", "email", "role", "decisionAuthority", "countriesServed"], ["trainingLocations", "privacyAck"]];
 const STEP_TITLES = ["About your organisation", "Your training and interests"];
 
 export function BrandForm() {
@@ -49,6 +50,8 @@ export function BrandForm() {
   const [currentArrangements, setCurrentArrangements] = useState("");
   const [challenges, setChallenges] = useState("");
   const [pilotInterest, setPilotInterest] = useState(false);
+  const [privacyAck, setPrivacyAck] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [gotcha, setGotcha] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<SubmitState>("idle");
@@ -70,6 +73,7 @@ export function BrandForm() {
     else if (!EMAIL_PATTERN.test(email)) nextErrors.email = "Please enter a valid email address.";
     if (countriesServed.length === 0) nextErrors.countriesServed = form.countriesServedRequiredError;
     Object.assign(nextErrors, validateStakeholder(stakeholder));
+    if (!privacyAck) nextErrors.privacyAck = form.privacyAckRequiredError;
 
     // Training/event locations are optional discovery, not required, but a
     // half-filled row (a country with no city, or vice versa) still isn't a
@@ -135,13 +139,17 @@ export function BrandForm() {
         category_ids: categoryIdsFromLabels(categories),
         taxonomy_version: TAXONOMY_VERSION,
         categories_other: categoriesOther,
-        education_types: educationTypes,
+        education_types: organisationType === form.consumerBrandOption ? [] : educationTypes,
         education_types_other: educationTypesOther,
         partnership_interests: partnershipInterests,
         partnership_interests_other: partnershipInterestsOther,
         current_arrangements: currentArrangements,
         challenges,
         pilot_interest: pilotInterest,
+        privacy_acknowledged: privacyAck,
+        service_emails_notice_shown: true,
+        marketing_opt_in: marketingOptIn,
+        consent_version: CONSENT_VERSION,
         _gotcha: gotcha,
         ...getUtmParams(),
       });
@@ -295,6 +303,7 @@ export function BrandForm() {
           onOtherChange={setCategoriesOther}
         />
 
+        {organisationType !== form.consumerBrandOption && (
         <CheckboxGroup
           legend="Types of practitioner education you deliver"
           name="educationTypes"
@@ -304,9 +313,10 @@ export function BrandForm() {
           otherValue={educationTypesOther}
           onOtherChange={setEducationTypesOther}
         />
+        )}
 
         <CheckboxGroup
-          legend="What are you interested in exploring with LOTACHI?"
+          legend={form.partnershipInterestsLegend}
           name="partnershipInterests"
           options={form.partnershipInterestOptions}
           values={partnershipInterests}
@@ -331,9 +341,27 @@ export function BrandForm() {
       </FormSection>
 
       <FormSection step={3} title="Confirm" hidden={steps.step !== 2}>
-        <Checkbox id="brand-pilot-interest" checked={pilotInterest} onChange={setPilotInterest}>
-          {form.pilotInterestLabel}
-        </Checkbox>
+        <div className="flex flex-col gap-3">
+          <Checkbox id="brand-pilot-interest" checked={pilotInterest} onChange={setPilotInterest}>
+            {form.pilotInterestLabel}
+          </Checkbox>
+          <Checkbox id="brand-privacy" checked={privacyAck} onChange={setPrivacyAck} required>
+            I&apos;ve read the{" "}
+            <Link href="/privacy" className="text-accent underline underline-offset-2">
+              Privacy Policy
+            </Link>
+            , which explains how LOTACHI uses these details.
+          </Checkbox>
+          {errors.privacyAck && (
+            <p role="alert" className="-mt-2 text-sm text-red-700">
+              {errors.privacyAck}
+            </p>
+          )}
+          <p className="border-l-2 border-rule pl-3 text-sm text-ink-600">{form.serviceEmailsNotice}</p>
+          <Checkbox id="brand-marketing" checked={marketingOptIn} onChange={setMarketingOptIn}>
+            {form.marketingLabel}
+          </Checkbox>
+        </div>
 
         {state === "error" && (
           <FormNotice tone="error">
@@ -347,13 +375,6 @@ export function BrandForm() {
           </Button>
           <BackLink onBack={() => steps.goTo(1)} />
         </div>
-        <p className="text-xs text-ink-400">
-          By submitting, you agree to LOTACHI contacting you about this enquiry. See our{" "}
-          <Link href="/privacy" className="underline underline-offset-2">
-            Privacy Policy
-          </Link>
-          .
-        </p>
       </FormSection>
     </form>
   );

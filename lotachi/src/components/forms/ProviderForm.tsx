@@ -275,7 +275,7 @@ export function ProviderForm({
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
       <Honeypot id="_gotcha-provider" value={gotcha} onChange={setGotcha} />
 
-      <StepProgress step={steps.step} total={steps.total} title={STEP_TITLES[steps.step - 1]} topRef={steps.topRef} />
+      <StepProgress step={steps.step} total={steps.total} title={(us ? form.us.stepTitles : STEP_TITLES)[steps.step - 1]} topRef={steps.topRef} />
 
       <FormSection step={1} title="About you & your business" hidden={steps.step !== 1}>
         <fieldset className="flex flex-col">
@@ -346,7 +346,7 @@ export function ProviderForm({
         </div>
 
         <Field
-          label={isIndividual ? form.tradingNameLabel : form.organisationLabel}
+          label={isIndividual ? form.tradingNameLabel : us ? form.us.organisationLabel : form.organisationLabel}
           htmlFor="provider-org"
           required={!isIndividual}
           optional={isIndividual}
@@ -403,7 +403,7 @@ export function ProviderForm({
           onChange={setLocationRows}
           errors={locationErrors}
           heading="Operating or training location(s)"
-          intro={form.locationsIntro}
+          intro={us ? form.us.locationsIntro : form.locationsIntro}
           countryPlaceholder={locationFieldsCopy.countryPlaceholder}
           cityNotListedLabel={locationFieldsCopy.cityNotListedLabel}
           cityManualPlaceholder={locationFieldsCopy.cityManualPlaceholder}

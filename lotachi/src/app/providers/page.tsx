@@ -25,10 +25,7 @@ export default function ProvidersPage() {
               <h1 className="mt-3 font-serif text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
                 {providersPage.headline}
               </h1>
-              <p className="mt-4 max-w-[40ch] text-ink-600">
-                For academies, salons, clinics and independent professionals. Tell us how you recruit models
-                today.
-              </p>
+              <p className="mt-4 max-w-[44ch] text-ink-600">{providersPage.body}</p>
 
               <div className="relative mt-6 aspect-[4/3] w-full overflow-hidden">
                 <Image

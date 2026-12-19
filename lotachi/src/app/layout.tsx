@@ -29,6 +29,7 @@ const fraunces = Bodoni_Moda({
 });
 
 const siteUrl = `https://${siteConfig.domain}`;
+const isNonProductionDeployment = process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,6 +38,10 @@ export const metadata: Metadata = {
     template: `%s: ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  // Vercel previews send an X-Robots-Tag: noindex header; this is a second,
+  // in-page guard. Keyed on "preview"/"development" rather than "not
+  // production", so production can never be noindexed by a missing variable.
+  robots: isNonProductionDeployment ? { index: false, follow: false } : undefined,
   openGraph: {
     title: `${siteConfig.name}: ${siteConfig.tagline}`,
     description: siteConfig.description,

@@ -76,6 +76,11 @@ export const nav = {
         body: "Providers outside the UK: register your interest for your market.",
         href: "/providers/international",
       },
+      {
+        label: "LOTACHI in the US",
+        body: "We're exploring the US. Schools, salons and professionals can register interest.",
+        href: "/us",
+      },
     ],
   },
   // The header's one CTA.
@@ -101,6 +106,8 @@ export const footer = {
         { label: "Become a Founding Provider", href: "/providers" },
         { label: "Register international interest", href: "/providers/international" },
         { label: "Brand partnerships", href: "/brands" },
+        { label: "LOTACHI in the US", href: "/us" },
+        { label: "Raise a concern", href: "/contact?reason=concern#contact-form" },
         { label: "Help shape LOTACHI", href: "/contact?reason=feedback#contact-form" },
       ],
     },

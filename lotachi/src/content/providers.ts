@@ -6,21 +6,22 @@ import { categoryLabels } from "./taxonomy";
 export const providersPage = {
   metaTitle: "Become a Founding Provider: Find Models for Your Opportunities",
   metaDescription:
-    "Become a LOTACHI Founding Provider: no setup or subscription fees during the London pilot, and recruitment fees agreed before we begin sourcing models.",
+    "Become a LOTACHI Founding Provider: no setup or subscription fees during the London and Essex pilot, and any recruitment fee agreed in writing before recruitment begins.",
   eyebrow: "Founding provider pilot",
   headline: "Become a Founding Provider.",
-  body: "Chi Chis are LOTACHI members looking for model opportunities. Whether you're a training academy, a salon or clinic, or an independent hairdresser, barber or beauty professional, our pilot runs in and around London, and we welcome interest from providers anywhere as we plan where to expand next. Tell us about yourself and how you recruit today, and we'll be in touch.",
+  body: "For independent hairdressers, barbers and beauty professionals, salons, clinics, academies and educators. No salon, academy or company needed. Tell us how you recruit models today.",
   pilotFocusNote:
-    "The London pilot prioritises hair and aesthetics. In another category or area? Register now and we'll be in touch as the pilot grows.",
+    "The London and Essex pilot starts with hair and aesthetics. In another category or area? Register now and we'll be in touch as the pilot grows.",
   pilotNote: {
     heading: "Founding Provider Pilot: no setup or subscription fees.",
-    body: "Tell us what you need, and we'll recruit and match Chi Chis for you. Recruitment fees are agreed upfront, linked to successful recruitment, and your booking and payment processes remain yours.",
-    // Founder wording, 17 Dec. Don't commit to a fee structure or rate.
+    body: "Tell us what you need, and we'll look for suitable Chi Chis for you. Any recruitment fee is agreed in writing before recruitment begins, and your booking and payment processes remain yours.",
+    // Founder wording (17 Dec), with "in writing" (19 Dec). Don't commit to
+    // a fee structure or rate.
     constraints:
-      "Recruitment fees are agreed before we begin sourcing models. During the pilot, any model treatment fee is paid directly to the provider. Pilot places are limited.",
+      "Any recruitment fee is agreed with you in writing before recruitment begins. During the pilot, any model treatment fee is paid directly to you. Pilot places are limited.",
     figures: [
       { value: "£0", caption: "Setup or subscription fees during the pilot" },
-      { value: "Flexible pricing", caption: "Recruitment fees agreed before sourcing begins" },
+      { value: "In writing", caption: "Any recruitment fee, agreed before recruitment begins" },
     ],
     cta: { label: ctas.londonPilot.label, href: "#provider-form" },
   },
@@ -49,6 +50,12 @@ export const providersPage = {
     providerTypeLegend: "Which best describes you?",
     providerTypeRequiredError: "Please choose the option that fits you best.",
     organisationLabel: "Organisation name",
+    // American spelling on /us/providers.
+    us: {
+      organisationLabel: "Organization name",
+      locationsIntro: "Add one or more places you work or train from. Organizations with several locations can add them all.",
+      stepTitles: ["About you and your business", "How you find models", "Pricing and confirm"],
+    },
     tradingNameLabel: "Business or trading name, if you use one",
     coordinatorLegend: "Do you already have a model coordinator or a pool of models you call on?",
     coordinatorOptions: ["Yes, a model coordinator", "Yes, a pool or list of models", "Both", "No"],
@@ -165,23 +172,23 @@ export const providersPage = {
       submitLabel: ctas.international.label,
       successHeading: "Thanks for registering your interest.",
       successBody:
-        "Your details help us understand where providers need models. LOTACHI isn't operating outside our London pilot yet, so there's nothing to book or pay for. We'll be in touch if we explore your market.",
+        "Your details help us understand where providers need models. LOTACHI isn't operating outside our London and Essex pilot yet, so there's nothing to book or pay for. We'll be in touch if we explore your market.",
     },
   },
 };
 
 // /providers/international: providers outside the UK. Honest status only:
-// LOTACHI is piloting in London and is not operating in other markets.
+// LOTACHI is piloting in London and Essex and is not operating in other markets.
 export const internationalProvidersPage = {
   metaTitle: "International Provider Interest: Register for Your Market",
   metaDescription:
-    "Providers outside the UK can register interest in LOTACHI. We're piloting in London and planning where to expand next. No pilot places, pricing or dates outside the UK yet.",
+    "Providers outside the UK can register interest in LOTACHI. We're piloting in London and Essex and planning where to expand next. No pilot places, pricing or dates outside the UK yet.",
   eyebrow: "International provider interest",
   headline: "Outside the UK? Register your interest.",
-  body: "Tell us how you recruit models today. Your answers help us decide where LOTACHI goes after the London pilot.",
+  body: "Tell us how you recruit models today. Your answers help us decide where LOTACHI goes after the London and Essex pilot. Registering is an expression of interest, not a launch commitment.",
   status: [
     { label: "Now", text: "Register your interest from any country." },
-    { label: "Pilot", text: "The Founding Provider Pilot runs in and around London only." },
+    { label: "Pilot", text: "The Founding Provider Pilot runs in and around London and Essex only." },
     { label: "Not yet", text: "No pilot places, pricing or launch dates outside the UK." },
   ],
   ukNote: "Based in the UK?",

@@ -58,15 +58,37 @@ export default function ForProvidersPage() {
 
               <div className="mt-8 border-t-2 border-ink-900">
                 {forProvidersPage.pilotBenefits.items.map((item) => (
-                  <div key={item.number} className="border-t border-rule py-7 first:border-t-0">
-                    <span className="font-serif text-3xl italic text-accent sm:text-4xl">{item.number}</span>
-                    <h3 className="mt-2 font-serif text-[1.75rem] font-medium leading-tight text-ink-900">
+                  <div key={item.heading} className="border-t border-rule py-6 first:border-t-0">
+                    <h3 className="font-serif text-[1.75rem] font-medium leading-tight text-ink-900">
                       {item.heading}
                     </h3>
                     <p className="mt-2 text-ink-600">{item.body}</p>
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* Two colour blocks side by side: the market problem (the stat,
+            moved here from the homepage) and the founder's model
+            coordinator message. */}
+        <Section ariaLabel={forProvidersPage.coordinator.heading} spacing="compact" containerClassName="!px-0 sm:!px-8">
+          <div className="grid lg:grid-cols-2">
+            <div className="bg-blush px-6 py-10 sm:px-10 sm:py-12">
+              <p className="font-serif text-ink-900">
+                <span className="block text-7xl font-medium leading-none sm:text-8xl">{forProvidersPage.marketStat.value}</span>
+                <span className="mt-2 block text-2xl font-medium leading-tight sm:text-3xl">{forProvidersPage.marketStat.heading}</span>
+              </p>
+              <p className="mt-4 max-w-md text-ink-700">{forProvidersPage.marketStat.body}</p>
+              <p className="mt-3 text-xs text-ink-600">{forProvidersPage.marketStat.sourceNote}</p>
+            </div>
+            <div className="bg-paper-muted px-6 py-10 sm:px-10 sm:py-12">
+              <h2 className="font-serif text-2xl font-medium leading-tight tracking-tight text-ink-900 sm:text-3xl">
+                {forProvidersPage.coordinator.heading}
+              </h2>
+              <p className="mt-4 max-w-md text-lg text-ink-900">{forProvidersPage.coordinator.body}</p>
+              <p className="mt-3 max-w-md text-ink-600">{forProvidersPage.coordinator.note}</p>
             </div>
           </div>
         </Section>
@@ -115,6 +137,7 @@ export default function ForProvidersPage() {
           <h2 className="mt-3 max-w-2xl font-serif text-4xl font-medium leading-[1.05] tracking-tight text-ink-900 sm:text-5xl">
             {forProvidersPage.whoItsFor.heading}
           </h2>
+          <p className="mt-4 max-w-xl text-ink-600">{forProvidersPage.whoItsFor.note}</p>
           <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10">
             {forProvidersPage.whoItsFor.tiles.map((tile) => (
               <div key={tile.label} className="border-t-2 border-ink-900 pt-3">
@@ -133,15 +156,6 @@ export default function ForProvidersPage() {
                 <p className="mt-1.5 text-sm text-ink-600 sm:text-base">{tile.caption}</p>
               </div>
             ))}
-          </div>
-          <div className="mt-10 flex flex-col gap-4 bg-blush px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <p className="font-serif text-xl font-medium text-ink-900 sm:text-2xl">Recruiting models in or around London?</p>
-            <LinkButton href={forProvidersPage.cta.href} variant="primary" className="shrink-0 self-start sm:self-auto">
-              {forProvidersPage.cta.label}
-              <span aria-hidden="true" className="ml-2">
-                →
-              </span>
-            </LinkButton>
           </div>
         </Section>
 
