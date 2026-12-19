@@ -518,7 +518,7 @@ export const homepagePartnerLinks = {
 export const closingCta = {
   // Registration first (the real early-access form at /models); the
   // mailing list sits underneath as a clearly separate, lighter ask.
-  heading: "Become a Chi Chi.",
+  heading: "Join the movement. Become a Chi\u00a0Chi.",
   body: "Free to join, 18+, wherever you are.",
   cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
   mailingListLead: "Not ready yet? Get occasional updates by email.",

@@ -36,7 +36,7 @@ export function ClosingBand({
 
         <div className="bg-accent-dark text-paper">
           <div className="px-6 py-12 sm:px-10 sm:py-16 lg:px-14">
-            <h2 className="max-w-xl font-serif text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+            <h2 className="max-w-xl text-balance font-serif text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
               {heading}
             </h2>
             {body && <p className="mt-3 max-w-xl text-sm text-paper/85">{body}</p>}

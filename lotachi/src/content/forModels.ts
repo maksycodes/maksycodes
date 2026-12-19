@@ -216,7 +216,7 @@ export const forModelsPage = {
   ],
 
   closing: {
-    heading: "Become a Chi Chi.",
+    heading: "Join the movement. Become a Chi\u00a0Chi.",
     body: "Register for early access and tell us what you'd like to try.",
     note: "Free to join, for adults 18+, wherever you are.",
   },

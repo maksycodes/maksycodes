@@ -63,7 +63,7 @@ three steps, closing.
 - The provider and brand panels are cut to one line each. Brands: "Models for your product
   training." / "For brands running education, demonstrations and launches. Early stage, no live
   service yet."
-- Closing: "Become a Chi Chi." The registration button comes first. Below it, a separate,
+- Closing: "Join the movement. Become a Chi Chi." The registration button comes first. Below it, a separate,
   clearly labelled mailing-list box ("Not ready yet? Get occasional updates by email.").
 
 ### `/for-models` (rebuilt as an acquisition page)
@@ -84,7 +84,7 @@ three steps, closing.
    clinical duties and LOTACHI's marketplace duties side by side). It also has the medical-help
    line (999 / NHS 111) and the buttons "Read the standard" and "Raise a concern".
 7. **Four key FAQs** plus "See all questions".
-8. **Closing:** "Become a Chi Chi." This now goes to the real registration form, not the mailing
+8. **Closing:** "Join the movement. Become a Chi Chi." This now goes to the real registration form, not the mailing
    list.
 
 Fixes from the acquisition brief: the age wording is 18+ everywhere, the copy no longer reads as

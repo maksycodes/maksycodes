@@ -31,7 +31,7 @@ export default function FAQPage() {
         </Section>
 
         <ClosingBand
-          heading="Become a Chi Chi."
+          heading={"Join the movement. Become a Chi\u00a0Chi."}
           body="Free to join, 18+, wherever you are."
           photo={{
             src: "/home/audience-chi-chis.jpg",
