@@ -95,7 +95,7 @@ student-led only, and direct payment is qualified as a pilot arrangement.
   intro, and a 20-plus-field form on one screen.
 - After: "Join Early Access." / "Free for adults 18+. Tell us what you'd like to try, and we'll let
   you know about opportunities near you." Then three tick points:
-  - "Piloting in and around London. Register from anywhere."
+  - "Our first stop is London. Sign up from anywhere to show us where to launch next."
   - "No photos or suitability questions at sign-up."
   - "During the pilot, any price is paid to the provider directly."
 - Then the form, in three steps (§6).
