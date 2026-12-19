@@ -10,7 +10,7 @@ export const modelsPage = {
   // Three short reassurances replace four paragraphs of notes. The detail
   // (age checks, suitability questions, payment) lives in the FAQ.
   points: [
-    "Piloting in and around London. Register from anywhere.",
+    "Our first stop is London. Sign up from anywhere to show us where to launch next.",
     "No photos or suitability questions at sign-up.",
     "During the pilot, any price is paid to the provider directly.",
   ],
