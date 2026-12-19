@@ -3,6 +3,8 @@
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/content/global";
+import { CONSENT_VERSION } from "@/lib/consentVersion";
+import { TAXONOMY_VERSION, categoryIdsFromLabels, otherCategoryLabel } from "@/content/taxonomy";
 import { providersPage } from "@/content/providers";
 import { locationFieldsCopy } from "@/content/locationFieldsCopy";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
@@ -27,25 +29,31 @@ const pricing = form.pricingResearch;
 // Bump when the pricing-research questions change, so answers can be
 // interpreted against the wording that was shown.
 const PRICING_RESEARCH_VERSION = "2026-12-17";
-// Only the academy/college type runs scheduled classes with cohorts, so
-// only that type is asked class-size and training-schedule questions;
-// independent professionals aren't asked for irrelevant course-schedule
-// or class-size information that doesn't apply to how they work.
-const ACADEMY_PROVIDER_TYPE = "Training academy or college";
+type ProviderTypeId = (typeof form.providerTypes)[number]["id"];
 
 // "london_pilot": the Founding Provider Pilot application on /providers.
 // "international_partner_interest": providers outside the UK registering
 // interest on /providers/international. Same questions and same Formspree
 // form; the programme key keeps the two apart in the data (D-29).
 export type ProviderProgramme = "london_pilot" | "international_partner_interest";
+// "us": /us/providers. Same form and programme as international interest,
+// with US terms in the provider types and a `market` tag in the data.
+export type ProviderFormVariant = "default" | "us";
 
 // Progressive completion: three steps. The optional pricing research and
 // the confirmation share the last one. Error keys each step owns:
-const STEP_KEYS = [["name", "organisation", "email", "role", "decisionAuthority", "locations"], [], ["priceRange"]];
+const STEP_KEYS = [["providerType", "name", "organisation", "email", "role", "decisionAuthority", "locations"], [], ["priceRange", "privacyAck"]];
 const STEP_TITLES = ["About you and your business", "How you recruit models", "Pricing and confirm"];
 
-export function ProviderForm({ programme = "london_pilot" }: { programme?: ProviderProgramme }) {
+export function ProviderForm({
+  programme = "london_pilot",
+  variant = "default",
+}: {
+  programme?: ProviderProgramme;
+  variant?: ProviderFormVariant;
+}) {
   const international = programme === "international_partner_interest";
+  const us = variant === "us";
   const [name, setName] = useState("");
   const [stakeholder, setStakeholder] = useState<StakeholderValue>(EMPTY_STAKEHOLDER_VALUE);
   const [organisation, setOrganisation] = useState("");
@@ -54,7 +62,7 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
   const [website, setWebsite] = useState("");
   const [locationRows, setLocationRows] = useState<LocationRow[]>([EMPTY_LOCATION_ROW]);
   const [locationErrors, setLocationErrors] = useState<Record<number, string>>({});
-  const [providerType, setProviderType] = useState("");
+  const [providerType, setProviderType] = useState<ProviderTypeId | "">("");
   const [providerTypeOther, setProviderTypeOther] = useState("");
   const [categories, setCategories] = useState<string[]>([]);
   const [categoriesOther, setCategoriesOther] = useState("");
@@ -82,6 +90,10 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
   const [sourcesOther, setSourcesOther] = useState("");
   const [currentProcess, setCurrentProcess] = useState("");
   const [challenge, setChallenge] = useState("");
+  const [coordinator, setCoordinator] = useState("");
+  const [pricingResearchInterest, setPricingResearchInterest] = useState(false);
+  const [privacyAck, setPrivacyAck] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [pilot, setPilot] = useState(false);
   const [hasAppointments, setHasAppointments] = useState(false);
   const [gotcha, setGotcha] = useState("");
@@ -89,7 +101,12 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
   const [state, setState] = useState<SubmitState>("idle");
   const steps = useFormSteps(STEP_KEYS);
   const hasStarted = useRef(false);
-  const isAcademyType = providerType === ACADEMY_PROVIDER_TYPE;
+  const typeKind = form.providerTypes.find((t) => t.id === providerType)?.kind;
+  // Individuals work for themselves: no organisation, role or "who approves
+  // partnerships" questions. Only training providers get class questions.
+  const isIndividual = typeKind === "individual" || typeKind === "training_individual";
+  const isTrainingProvider = typeKind === "training" || typeKind === "training_individual";
+  const typeLabel = (t: (typeof form.providerTypes)[number]) => (us ? t.usLabel : t.label);
   // Preselect the currency from the first location's country until the
   // provider picks one themselves.
   const firstCountryCode = locationRows.find((row) => row.country)?.country?.code ?? "";
@@ -114,11 +131,13 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
 
   function validate() {
     const nextErrors: Record<string, string> = {};
+    if (!providerType) nextErrors.providerType = form.providerTypeRequiredError;
     if (!name.trim()) nextErrors.name = "Please enter your name.";
-    if (!organisation.trim()) nextErrors.organisation = "Please enter your organisation.";
+    if (!isIndividual && !organisation.trim()) nextErrors.organisation = "Please enter your organisation.";
     if (!email.trim()) nextErrors.email = "Please enter your email address.";
     else if (!EMAIL_PATTERN.test(email)) nextErrors.email = "Please enter a valid email address.";
-    Object.assign(nextErrors, validateStakeholder(stakeholder));
+    if (!isIndividual) Object.assign(nextErrors, validateStakeholder(stakeholder));
+    if (!privacyAck) nextErrors.privacyAck = form.privacyAckRequiredError;
     if (priceFrom && priceTo && Number(priceTo) < Number(priceFrom)) nextErrors.priceRange = pricing.priceRangeError;
 
     const nextLocationErrors = validateLocationRows(locationRows, {
@@ -160,12 +179,13 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
       await submitToFormspree(siteConfig.formspree.providerFormId, {
         user_type: "provider",
         programme,
+        market: us ? "US" : "",
         name,
         organisation,
         email,
         phone,
         website,
-        ...buildStakeholderPayload(stakeholder),
+        ...(isIndividual ? {} : buildStakeholderPayload(stakeholder)),
         locations: completeRows.map((row) => ({
           country_code: row.country?.code ?? "",
           country_name: row.country?.name ?? "",
@@ -178,11 +198,15 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
           city_selection_method: row.city.selectionMethod || null,
         })),
         provider_type: providerType,
+        provider_type_label: form.providerTypes.find((t) => t.id === providerType)?.label ?? "",
         provider_type_other: providerTypeOther,
         categories,
+        category_ids: categoryIdsFromLabels(categories),
+        taxonomy_version: TAXONOMY_VERSION,
         categories_other: categoriesOther,
-        training_days_per_month: trainingDays,
-        trainees_per_session: traineesPerSession,
+        training_days_per_month: isTrainingProvider ? trainingDays : "",
+        trainees_per_session: isTrainingProvider ? traineesPerSession : "",
+        model_coordinator_or_pool: coordinator,
         model_volume: volume,
         model_requirements_next_30_days: requirementsNext30Days,
         urgent_hard_to_fill_value: urgentHardToFillValue,
@@ -199,7 +223,7 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
         model_fee_covers: chargesModelsAnswered ? feeCovers : "",
         recruitment_fee_structure_preference: feeStructure,
         urgent_specialist_premium: premium,
-        next_training_dates: nextTrainingDates,
+        next_training_dates: isTrainingProvider ? nextTrainingDates : "",
         purposes,
         purposes_other: purposesOther,
         hardest_to_fill: hardestToFill,
@@ -210,6 +234,11 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
         current_process: currentProcess,
         biggest_challenge: challenge,
         pilot_interest: pilot,
+        pricing_research_interest: pricingResearchInterest,
+        privacy_acknowledged: privacyAck,
+        service_emails_notice_shown: true,
+        marketing_opt_in: marketingOptIn,
+        consent_version: CONSENT_VERSION,
         has_appointments_to_fill: hasAppointments,
         _gotcha: gotcha,
         ...getUtmParams(),
@@ -249,6 +278,60 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
       <StepProgress step={steps.step} total={steps.total} title={STEP_TITLES[steps.step - 1]} topRef={steps.topRef} />
 
       <FormSection step={1} title="About you & your business" hidden={steps.step !== 1}>
+        <fieldset className="flex flex-col">
+          <legend className="text-sm font-medium text-ink-900">
+            {form.providerTypeLegend}
+            <span aria-hidden="true" className="text-accent">
+              {" "}
+              *
+            </span>
+          </legend>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {form.providerTypes.map((t) => {
+              const checked = providerType === t.id;
+              return (
+                <label
+                  key={t.id}
+                  htmlFor={`provider-type-${t.id}`}
+                  className={`flex min-h-[44px] cursor-pointer flex-col justify-center rounded-[2px] border px-4 py-2.5 text-sm transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent has-[:focus-visible]:ring-offset-2 ${
+                    checked ? "border-ink-900 bg-ink-900 text-paper" : "border-[#CDBDB3] bg-paper text-ink-700 hover:border-ink-400"
+                  }`}
+                >
+                  <input
+                    id={`provider-type-${t.id}`}
+                    type="radio"
+                    name="providerType"
+                    value={t.id}
+                    checked={checked}
+                    onChange={() => {
+                      setProviderType(t.id);
+                      markStarted();
+                    }}
+                    className="sr-only"
+                  />
+                  <span className="font-medium">{typeLabel(t)}</span>
+                  {"hint" in t && <span className={`mt-0.5 text-xs ${checked ? "text-paper/80" : "text-ink-500"}`}>{t.hint}</span>}
+                </label>
+              );
+            })}
+          </div>
+          {providerType === "other" && (
+            <TextInput
+              className="mt-3"
+              name="providerTypeOther"
+              placeholder="Please tell us briefly"
+              aria-label="Provider type: please describe"
+              value={providerTypeOther}
+              onChange={(e) => setProviderTypeOther(e.target.value)}
+            />
+          )}
+          {errors.providerType && (
+            <p role="alert" className="mt-2 text-sm text-red-700">
+              {errors.providerType}
+            </p>
+          )}
+        </fieldset>
+
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Name" htmlFor="provider-name" required error={errors.name}>
             <TextInput
@@ -262,7 +345,13 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
           </Field>
         </div>
 
-        <Field label="Organisation / provider name" htmlFor="provider-org" required error={errors.organisation}>
+        <Field
+          label={isIndividual ? form.tradingNameLabel : form.organisationLabel}
+          htmlFor="provider-org"
+          required={!isIndividual}
+          optional={isIndividual}
+          error={errors.organisation}
+        >
           <TextInput
             id="provider-org"
             name="organisation"
@@ -326,34 +415,15 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
           removeLabel={locationFieldsCopy.removeLocationLabel}
         />
 
-        <Field label="Provider type" htmlFor="provider-type" optional>
-          <Select id="provider-type" name="providerType" value={providerType} onChange={(e) => setProviderType(e.target.value)}>
-            <option value="">Select…</option>
-            {form.providerTypeOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </Select>
-          {providerType === "Other" && (
-            <TextInput
-              className="mt-3"
-              name="providerTypeOther"
-              placeholder="Please specify"
-              aria-label="Provider type: please specify &quot;Other&quot;"
-              value={providerTypeOther}
-              onChange={(e) => setProviderTypeOther(e.target.value)}
-            />
-          )}
-        </Field>
-
-        <StakeholderFields
-          idPrefix="provider"
-          roleOptions={form.roleOptions}
-          value={stakeholder}
-          onChange={setStakeholder}
-          errors={{ role: errors.role, decisionAuthority: errors.decisionAuthority }}
-        />
+        {providerType && !isIndividual && (
+          <StakeholderFields
+            idPrefix="provider"
+            roleOptions={form.roleOptions}
+            value={stakeholder}
+            onChange={setStakeholder}
+            errors={{ role: errors.role, decisionAuthority: errors.decisionAuthority }}
+          />
+        )}
 
         <StepNav step={1} onBack={() => steps.goTo(1)} />
       </FormSection>
@@ -368,13 +438,14 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
           legend="Categories"
           name="categories"
           options={form.categoryOptions}
+          otherOption={otherCategoryLabel}
           values={categories}
           onChange={handleCategoriesChange}
           otherValue={categoriesOther}
           onOtherChange={setCategoriesOther}
         />
 
-        {isAcademyType && (
+        {isTrainingProvider && (
           <>
             <RadioGroup
               legend="How many training days do you run per month?"
@@ -418,7 +489,7 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
           onChange={setUrgentHardToFillValue}
         />
 
-        {isAcademyType && (
+        {isTrainingProvider && (
           <Field label={form.nextTrainingDatesLabel} htmlFor="provider-next-training-dates" optional>
             <TextInput
               id="provider-next-training-dates"
@@ -475,6 +546,17 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
           otherValue={sourcesOther}
           onOtherChange={setSourcesOther}
         />
+
+        <div className="flex flex-col gap-2">
+          <RadioGroup
+            legend={form.coordinatorLegend}
+            name="coordinator"
+            options={form.coordinatorOptions}
+            value={coordinator}
+            onChange={setCoordinator}
+          />
+          <p className="text-sm text-ink-500">{form.coordinatorNote}</p>
+        </div>
 
         <Field label="Briefly describe how model recruitment works for you today" htmlFor="provider-current-process" optional>
           <Textarea
@@ -622,6 +704,28 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
               {form.hasAppointmentsLabel}
             </Checkbox>
           )}
+          <Checkbox id="provider-pricing-research" checked={pricingResearchInterest} onChange={setPricingResearchInterest}>
+            {form.pricingResearchInterestLabel}
+          </Checkbox>
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-rule pt-4">
+          <Checkbox id="provider-privacy" checked={privacyAck} onChange={setPrivacyAck} required>
+            I&apos;ve read the{" "}
+            <Link href="/privacy" className="text-accent underline underline-offset-2">
+              Privacy Policy
+            </Link>
+            , which explains how LOTACHI uses these details.
+          </Checkbox>
+          {errors.privacyAck && (
+            <p role="alert" className="-mt-2 text-sm text-red-700">
+              {errors.privacyAck}
+            </p>
+          )}
+          <p className="border-l-2 border-rule pl-3 text-sm text-ink-600">{form.serviceEmailsNotice}</p>
+          <Checkbox id="provider-marketing" checked={marketingOptIn} onChange={setMarketingOptIn}>
+            {form.marketingLabel}
+          </Checkbox>
         </div>
 
         {state === "error" && (
@@ -636,13 +740,6 @@ export function ProviderForm({ programme = "london_pilot" }: { programme?: Provi
           </Button>
           <BackLink onBack={() => steps.goTo(2)} />
         </div>
-        <p className="text-xs text-ink-400">
-          By submitting, you agree to LOTACHI contacting you about this enquiry. See our{" "}
-          <Link href="/privacy" className="underline underline-offset-2">
-            Privacy Policy
-          </Link>
-          .
-        </p>
       </FormSection>
     </form>
   );

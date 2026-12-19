@@ -8,9 +8,9 @@ export const siteConfig = {
   tagline: "Free and discounted model opportunities, open to everyone.",
   // Concise brand descriptor for metadata, social sharing and footer/About
   // copy; not used as a competing second headline in the hero.
-  descriptor: "A global beauty opportunity marketplace, piloting in London. Early access, open worldwide.",
+  descriptor: "A global beauty opportunity platform, piloting in London and Essex. Early access open worldwide.",
   description:
-    "Free and discounted hair, beauty, skincare, makeup, nails and aesthetics model opportunities with academies, educators and qualified professionals, piloting in and around London. Free to join for adults 18+, with no photos needed. Early access open worldwide.",
+    "Free and discounted hair, beauty, skincare, makeup, nails and aesthetics model opportunities with academies, educators and qualified professionals, piloting in and around London and Essex. Free to join for adults 18+, with no photos needed. Early access open worldwide.",
   emails: {
     general: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@lotachi.com",
     providers: process.env.NEXT_PUBLIC_PROVIDER_EMAIL || "providers@lotachi.com",
@@ -38,7 +38,7 @@ export const siteConfig = {
 // provider interest and brand partnership enquiries stay distinct.
 export const ctas = {
   chiChi: { label: "Join Early Access", href: "/models", note: "Free to join, wherever you are." },
-  londonPilot: { label: "Become a Founding Provider", href: "/providers", note: "London pilot. Places are limited." },
+  londonPilot: { label: "Become a Founding Provider", href: "/providers", note: "London and Essex pilot. Places are limited." },
   international: {
     label: "Register international interest",
     href: "/providers/international",
@@ -126,5 +126,5 @@ export const footer = {
     successMessage: "Thanks, you're subscribed. Every sign-up near you helps show there's demand: around 1,000 in an area is a strong signal for us. Share LOTACHI with friends nearby.",
   },
   copyright: `© ${new Date().getFullYear()} LOTACHI. All rights reserved.`,
-  status: "LOTACHI is in early access, piloting in London. The marketplace is not yet live.",
+  status: "LOTACHI is in early access, piloting in and around London and Essex. Marketplace booking is planned, not live.",
 };

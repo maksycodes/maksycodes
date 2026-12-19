@@ -1,6 +1,7 @@
 "use client";
 
-import { opportunityDiscovery, exampleOpportunities, categoryGrid } from "@/content/home";
+import { opportunityDiscovery, exampleOpportunities } from "@/content/home";
+import { categoryById, CategoryId } from "@/content/taxonomy";
 import { Container } from "../ui/Container";
 import { ctas } from "@/content/global";
 import { LinkButton } from "../ui/Button";
@@ -16,15 +17,15 @@ import { useOpportunityFilter } from "./OpportunityFilterContext";
 const DEFAULT_VISIBLE = 3;
 
 export function MarketOpportunitySection() {
-  const { selectedSlug } = useOpportunityFilter();
-  const selectedTile = categoryGrid.items.find((item) => item.slug === selectedSlug) ?? null;
+  const { selectedSlug, select } = useOpportunityFilter();
+  const selectedTile = selectedSlug ? { id: selectedSlug, label: categoryById(selectedSlug as CategoryId).label } : null;
 
   const items =
     selectedTile === null
       ? opportunityDiscovery.items.slice(0, DEFAULT_VISIBLE)
       : opportunityDiscovery.items.filter((item) => {
           const opportunity = exampleOpportunities.find((entry) => entry.id === item.opportunityId);
-          return opportunity?.category === selectedTile.opportunityCategory;
+          return opportunity?.categoryId === selectedTile.id;
         });
 
   const announcement =
@@ -42,6 +43,18 @@ export function MarketOpportunitySection() {
         </h2>
         <p className="mt-2 text-sm text-ink-600">
           <span className="font-semibold text-ink-900">{opportunityDiscovery.subheading}</span> {opportunityDiscovery.subheadingRest}
+          {selectedTile && (
+            <>
+              {" "}
+              <button
+                type="button"
+                onClick={() => select(null)}
+                className="font-medium text-accent underline underline-offset-2 hover:text-accent-dark"
+              >
+                {opportunityDiscovery.showAllLabel}
+              </button>
+            </>
+          )}
         </p>
 
         <p role="status" aria-live="polite" className="sr-only">

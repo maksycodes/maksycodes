@@ -1,3 +1,5 @@
+import type { CategoryId } from "@/content/taxonomy";
+
 // Shared types describing what a real LOTACHI opportunity listing, and a
 // completed booking's aftercare, are designed to hold once the platform is
 // live. Nothing on the current site reads live data against these types;
@@ -60,14 +62,12 @@ export type BookingAftercare = {
 
 export type OpportunityListing = {
   id: string;
-  // One of LOTACHI's five launch categories: Hair, Beauty, Aesthetics,
-  // Nails, SPMU.
-  category: string;
-  // Optional treatment type within that category (e.g. "Chemical peel",
-  // "Facial", "Laser/IPL"). Skin-related treatments sit under Beauty or
-  // Aesthetics as a subcategory for now: this field is what would let
-  // Skin become its own top-level category later if volume justifies it,
-  // without a data migration.
+  // A parent category from the shared treatment taxonomy
+  // (src/content/taxonomy.ts). Display labels come from there.
+  categoryId: CategoryId;
+  // Optional treatment type within that category (e.g. "Chemical peel").
+  // Free text for illustrative examples; real listings would use a
+  // subcategory id from the taxonomy.
   subcategory?: string;
   title: string;
   location: string;

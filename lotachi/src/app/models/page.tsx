@@ -66,7 +66,7 @@ export default function ModelsPage() {
               </p>
             </div>
 
-            <div className="border-t-2 border-ink-900 bg-white p-6 sm:p-8 lg:self-start">
+            <div id="join-form" className="scroll-mt-24 border-t-2 border-ink-900 bg-white p-6 sm:p-8 lg:self-start">
               <h2 className="sr-only">{modelsPage.formHeading}</h2>
               <ModelForm />
             </div>

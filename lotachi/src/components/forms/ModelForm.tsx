@@ -1,7 +1,9 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/content/global";
+import { TAXONOMY_VERSION, categoryIdsFromLabels, otherCategoryLabel, treatmentCategories } from "@/content/taxonomy";
+import { CONSENT_VERSION } from "@/lib/consentVersion";
 import { modelsPage } from "@/content/models";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
@@ -27,7 +29,7 @@ const { form } = modelsPage;
 const STEP_KEYS = [
   ["firstName", "email", "country", "city"],
   ["travel", "categories", "availability", "minimumNotice", "priceInterest"],
-  ["ageConfirmed", "consent", "privacyAck"],
+  ["ageConfirmed", "privacyAck"],
 ];
 const STEP_TITLES = ["About you", "What you'd like", "Confirm"];
 
@@ -48,7 +50,7 @@ export function ModelForm() {
   const [heardAboutUs, setHeardAboutUs] = useState("");
   const [heardAboutUsOther, setHeardAboutUsOther] = useState("");
   const [ageConfirmed, setAgeConfirmed] = useState(false);
-  const [consent, setConsent] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [privacyAck, setPrivacyAck] = useState(false);
   const [gotcha, setGotcha] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -56,6 +58,14 @@ export function ModelForm() {
   const hasStarted = useRef(false);
   const hasCapturedLocation = useRef(false);
   const steps = useFormSteps(STEP_KEYS);
+
+  // Arriving from the homepage category explorer (/models?interest=<id>)
+  // preselects that category. Read once on mount; the visitor can untick it.
+  useEffect(() => {
+    const interest = new URLSearchParams(window.location.search).get("interest");
+    const match = treatmentCategories.find((c) => c.id === interest);
+    if (match) setCategories((current) => (current.includes(match.label) ? current : [...current, match.label]));
+  }, []);
 
   function markStarted() {
     if (hasStarted.current) return;
@@ -104,7 +114,6 @@ export function ModelForm() {
     if (!minimumNotice) nextErrors.minimumNotice = form.minimumNoticeRequiredError;
     if (!priceInterest) nextErrors.priceInterest = form.priceInterestRequiredError;
     if (!ageConfirmed) nextErrors.ageConfirmed = "Please confirm you're 18 or over to join.";
-    if (!consent) nextErrors.consent = "Please confirm you'd like to hear from us.";
     if (!privacyAck) nextErrors.privacyAck = "Please confirm you've read the Privacy Policy.";
     return nextErrors;
   }
@@ -155,6 +164,8 @@ export function ModelForm() {
         })),
         travel_distance: travel,
         categories,
+        category_ids: categoryIdsFromLabels(categories),
+        taxonomy_version: TAXONOMY_VERSION,
         categories_other: categoriesOther,
         availability,
         minimum_notice: minimumNotice,
@@ -162,8 +173,12 @@ export function ModelForm() {
         heard_about_us: heardAboutUs,
         heard_about_us_other: heardAboutUsOther,
         age_confirmed: ageConfirmed,
-        consent,
+        // Replaces the old single `consent` field (see
+        // docs/data-architecture/consent-and-forms.md for the mapping).
         privacy_acknowledged: privacyAck,
+        service_emails_notice_shown: true,
+        marketing_opt_in: marketingOptIn,
+        consent_version: CONSENT_VERSION,
         _gotcha: gotcha,
         ...getUtmParams(),
       });
@@ -318,6 +333,7 @@ export function ModelForm() {
           legend="Categories interested in"
           name="categories"
           options={form.categoryOptions}
+          otherOption={otherCategoryLabel}
           values={categories}
           onChange={handleCategoriesChange}
           required
@@ -385,27 +401,24 @@ export function ModelForm() {
             </p>
           )}
 
-          <Checkbox id="model-consent" checked={consent} onChange={setConsent} required>
-            {form.consentLabel}
-          </Checkbox>
-          {errors.consent && (
-            <p role="alert" className="-mt-2 text-sm text-red-700">
-              {errors.consent}
-            </p>
-          )}
-
           <Checkbox id="model-privacy" checked={privacyAck} onChange={setPrivacyAck} required>
-            I&apos;ve read and accept the{" "}
+            I&apos;ve read the{" "}
             <Link href="/privacy" className="text-accent underline underline-offset-2">
               Privacy Policy
             </Link>
-            .
+            , which explains how LOTACHI uses my details.
           </Checkbox>
           {errors.privacyAck && (
             <p role="alert" className="-mt-2 text-sm text-red-700">
               {errors.privacyAck}
             </p>
           )}
+
+          <p className="border-l-2 border-rule pl-3 text-sm text-ink-600">{form.serviceEmailsNotice}</p>
+
+          <Checkbox id="model-marketing" checked={marketingOptIn} onChange={setMarketingOptIn}>
+            {form.marketingLabel}
+          </Checkbox>
         </div>
 
         {state === "error" && (

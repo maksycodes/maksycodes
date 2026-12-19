@@ -1,7 +1,7 @@
 export const faqPage = {
   metaTitle: "FAQ: Model Opportunities & Becoming a Provider",
   metaDescription:
-    "Answers to common questions from Chi Chis and training providers about LOTACHI model opportunities, piloting in London and open worldwide.",
+    "Answers to common questions from Chi Chis and training providers about LOTACHI model opportunities, piloting in London and Essex and open worldwide.",
   eyebrow: "FAQ",
   heading: "Questions we get asked",
   modelsHeading: "For Chi Chis",

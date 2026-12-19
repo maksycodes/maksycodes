@@ -2,6 +2,7 @@
 
 import type { OpportunityListing } from "@/types/opportunity";
 import { ctas } from "./global";
+import type { CategoryId } from "./taxonomy";
 
 export const hero = {
   badge: "Early access · London pilot",
@@ -38,23 +39,36 @@ export const hero = {
   },
 };
 
-// "Explore by treatment" category grid: a browsing entry point, and
-// (Part 5) also the filter for the example cards below. `opportunityCategory`
-// maps each visual tile to the taxonomy exampleOpportunities actually uses
-// (Hair, Beauty, Aesthetics, Nails, SPMU, Massage; see categoryOptions in
-// src/content/models.ts, which doesn't yet list Massage separately): "Skin"
-// tiles to "Beauty" (the chemical-peel example) and "Lashes & brows" tiles
-// to "SPMU" (the lash lift & tint example is a brow/lash treatment).
-export const categoryGrid = {
-  heading: "Explore by treatment",
+// The homepage category explorer (founder brief, 19 Dec, item 3): all nine
+// parent categories from the shared taxonomy (src/content/taxonomy.ts),
+// each opening a short panel with what to expect and a link into early
+// access with that category preselected. Nothing here implies a live
+// opportunity: the panel always says so.
+export const categoryExplorer = {
+  eyebrow: "Explore by treatment",
+  heading: "What would you like to try?",
+  intro: "Choose a treatment type to see what opportunities usually involve.",
+  offeredByLabel: "Usually offered by",
+  // Shown for every category: the transparency every listing is designed to give.
+  promise: "Before you agree, you'll see the price, who's treating you and who's supervising.",
+  status: "Early access only. Nothing is bookable yet.",
+  // {category} is replaced with the category label, lower-cased.
+  joinLabel: "Join early access",
+  joinHint: "We'll preselect {category} for you.",
+  exampleLabel: "See an illustrative example",
+  // Images are 1:1 tiles. The three added on 19 Dec are listed in HANDOVER's
+  // photo provenance table.
   items: [
-    { slug: "hair", label: "Hair", opportunityCategory: "Hair", image: { src: "/home/category-hair.jpg", alt: "A stylist blow-drying a client's curly hair against a pink backdrop", width: 463, height: 463 } },
-    { slug: "skin", label: "Skin", opportunityCategory: "Beauty", image: { src: "/home/category-skin.jpg", alt: "A client reclined wearing a sheet face mask during a skin treatment", width: 450, height: 450 } },
-    { slug: "nails", label: "Nails", opportunityCategory: "Nails", image: { src: "/home/category-nails.jpg", alt: "A nail technician's gloved hands resting over a client's freshly polished red nails", width: 450, height: 450 } },
-    { slug: "massage", label: "Massage", opportunityCategory: "Massage", image: { src: "/home/category-massage.jpg", alt: "A therapist's hands giving a client a back massage", width: 600, height: 600 } },
-    { slug: "lashes-brows", label: "Lashes & brows", opportunityCategory: "SPMU", image: { src: "/home/category-lashes-brows.jpg", alt: "A technician applying lash extensions with tweezers", width: 797, height: 1200 } },
-    { slug: "aesthetics", label: "Aesthetics", opportunityCategory: "Aesthetics", image: { src: "/home/category-aesthetics.jpg", alt: "A client reclined receiving a supervised facial treatment", width: 1200, height: 800 } },
-  ],
+    { id: "hair_barbering", image: { src: "/home/category-hair.jpg", alt: "A stylist blow-drying a client's curly hair against a pink backdrop", width: 463, height: 463 } },
+    { id: "skincare_facials", image: { src: "/home/category-skin.jpg", alt: "A client reclined wearing a sheet face mask during a skin treatment", width: 450, height: 450 } },
+    { id: "makeup", image: { src: "/home/category-makeup.jpg", alt: "A makeup artist brushing highlighter onto a client's cheek", width: 800, height: 800 } },
+    { id: "nails", image: { src: "/home/category-nails.jpg", alt: "A nail technician's gloved hands resting over a client's freshly polished red nails", width: 450, height: 450 } },
+    { id: "lashes_brows", image: { src: "/home/category-lashes-brows.jpg", alt: "A technician applying lash extensions with tweezers", width: 797, height: 1200 } },
+    { id: "aesthetics", image: { src: "/home/category-aesthetics.jpg", alt: "A client reclined receiving a supervised skin treatment", width: 1200, height: 800 } },
+    { id: "permanent_makeup", image: { src: "/home/category-permanent-makeup.jpg", alt: "A gloved practitioner mapping a client's brows before a permanent makeup treatment", width: 800, height: 800 } },
+    { id: "massage_body", image: { src: "/home/category-massage.jpg", alt: "A therapist's hands giving a client a back massage", width: 600, height: 600 } },
+    { id: "other_beauty_wellness", image: { src: "/home/category-other-wellness.jpg", alt: "A woman with braids relaxing with gold under-eye patches", width: 800, height: 800 } },
+  ] as { id: CategoryId; image: { src: string; alt: string; width: number; height: number } }[],
 };
 
 export const founderHome = {
@@ -125,7 +139,7 @@ export const whereWeAreToday = {
 export const exampleOpportunities: OpportunityListing[] = [
   {
     id: "example-hair-urgent-colour",
-    category: "Hair",
+    categoryId: "hair_barbering",
     subcategory: "Balayage",
     title: "Urgent training session: balayage colour correction",
     location: "London",
@@ -145,7 +159,7 @@ export const exampleOpportunities: OpportunityListing[] = [
   },
   {
     id: "example-beauty-chemical-peel",
-    category: "Beauty",
+    categoryId: "skincare_facials",
     subcategory: "Chemical peel",
     title: "Discounted training session: chemical peel",
     location: "London",
@@ -165,7 +179,7 @@ export const exampleOpportunities: OpportunityListing[] = [
   },
   {
     id: "example-aesthetics-microneedling",
-    category: "Aesthetics",
+    categoryId: "aesthetics",
     subcategory: "Microneedling",
     title: "Discounted training session: microneedling",
     location: "London",
@@ -185,7 +199,7 @@ export const exampleOpportunities: OpportunityListing[] = [
   },
   {
     id: "example-nails-newly-qualified",
-    category: "Nails",
+    categoryId: "nails",
     subcategory: "BIAB",
     title: "Newly qualified practitioner: BIAB application on hands",
     location: "London",
@@ -205,7 +219,7 @@ export const exampleOpportunities: OpportunityListing[] = [
   },
   {
     id: "example-hair-independent-portfolio",
-    category: "Hair",
+    categoryId: "hair_barbering",
     subcategory: "Creative colour",
     title: "Portfolio session: creative colour from an independent hairdresser",
     location: "London",
@@ -225,7 +239,7 @@ export const exampleOpportunities: OpportunityListing[] = [
   },
   {
     id: "example-spmu-lash-lift",
-    category: "SPMU",
+    categoryId: "lashes_brows",
     subcategory: "Lash lift & tint",
     title: "Portfolio session: lash lift and tint",
     location: "London",
@@ -245,7 +259,7 @@ export const exampleOpportunities: OpportunityListing[] = [
   },
   {
     id: "example-massage-wood-therapy",
-    category: "Massage",
+    categoryId: "massage_body",
     subcategory: "Wood therapy",
     title: "Discounted training session: wood therapy massage",
     location: "London",
@@ -269,7 +283,7 @@ export const exampleOpportunities: OpportunityListing[] = [
   // previously mislabelled as nanoblading and has been corrected.
   {
     id: "example-spmu-portfolio-brows",
-    category: "SPMU",
+    categoryId: "permanent_makeup",
     subcategory: "Nanoblading",
     title: "Portfolio session: nanobladed brows",
     location: "London",
@@ -302,6 +316,7 @@ export const opportunityDiscovery = {
   subheading: "Illustrative examples.",
   subheadingRest: "Nothing here can be booked yet.",
   cardBadge: "Example · not bookable",
+  showAllLabel: "Show all examples",
   priceLabel: "Model price",
   // Shown when a category filter (wired up in Part 5) matches nothing.
   emptyState: "No examples for {category} yet. Join Early Access and tell us you're interested.",

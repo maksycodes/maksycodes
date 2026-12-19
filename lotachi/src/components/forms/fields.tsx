@@ -106,6 +106,7 @@ export function CheckboxGroup({
   required,
   otherValue,
   onOtherChange,
+  otherOption = "Other",
 }: {
   legend: string;
   name: string;
@@ -120,6 +121,9 @@ export function CheckboxGroup({
   // with no way to say what it means.
   otherValue?: string;
   onOtherChange?: (value: string) => void;
+  // The option that reveals the free-text field, when it isn't "Other"
+  // (e.g. the taxonomy's "Other beauty and wellness").
+  otherOption?: string;
 }) {
   function toggle(option: string) {
     if (values.includes(option)) {
@@ -129,7 +133,7 @@ export function CheckboxGroup({
     }
   }
 
-  const showOther = onOtherChange && values.includes("Other");
+  const showOther = onOtherChange && values.includes(otherOption);
 
   return (
     <fieldset className="flex flex-col">
@@ -143,7 +147,7 @@ export function CheckboxGroup({
         )}
       </legend>
       {hint && <p className="mt-1 text-sm text-ink-500">{hint}</p>}
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div className="mt-3 flex flex-wrap gap-2.5">
         {options.map((option) => {
           const id = `${name}-${option.replace(/\s+/g, "-").toLowerCase()}`;
           const checked = values.includes(option);
@@ -176,7 +180,7 @@ export function CheckboxGroup({
           className="mt-3"
           name={`${name}Other`}
           placeholder="Please specify"
-          aria-label={`${legend}: please specify "Other"`}
+          aria-label={`${legend}: please specify "${otherOption}"`}
           value={otherValue ?? ""}
           onChange={(e) => onOtherChange(e.target.value)}
         />
@@ -201,6 +205,7 @@ export function RadioGroup({
   required,
   otherValue,
   onOtherChange,
+  otherOption = "Other",
 }: {
   legend: string;
   name: string;
@@ -215,8 +220,11 @@ export function RadioGroup({
   // with no way to say what it means.
   otherValue?: string;
   onOtherChange?: (value: string) => void;
+  // The option that reveals the free-text field, when it isn't "Other"
+  // (e.g. the taxonomy's "Other beauty and wellness").
+  otherOption?: string;
 }) {
-  const showOther = onOtherChange && value === "Other";
+  const showOther = onOtherChange && value === otherOption;
 
   return (
     <fieldset className="flex flex-col">
@@ -230,7 +238,7 @@ export function RadioGroup({
         )}
       </legend>
       {hint && <p className="mt-1 text-sm text-ink-500">{hint}</p>}
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div className="mt-3 flex flex-wrap gap-2.5">
         {options.map((option) => {
           const id = `${name}-${option.replace(/\s+/g, "-").toLowerCase()}`;
           const checked = value === option;
@@ -263,7 +271,7 @@ export function RadioGroup({
           className="mt-3"
           name={`${name}Other`}
           placeholder="Please specify"
-          aria-label={`${legend}: please specify "Other"`}
+          aria-label={`${legend}: please specify "${otherOption}"`}
           value={otherValue ?? ""}
           onChange={(e) => onOtherChange(e.target.value)}
         />

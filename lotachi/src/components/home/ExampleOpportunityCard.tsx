@@ -1,3 +1,4 @@
+import { categoryById } from "@/content/taxonomy";
 import Image from "next/image";
 import { opportunityDiscovery, exampleOpportunities } from "@/content/home";
 
@@ -33,7 +34,7 @@ export function ExampleOpportunityCard({ item }: { item: Item }) {
       </div>
       <div className="flex flex-1 flex-col gap-1 pt-3">
         <p className="text-xs font-semibold uppercase tracking-[0.04em] text-accent-dark">
-          {opportunity.category} · {opportunity.location}
+          {categoryById(opportunity.categoryId).label} · {opportunity.location}
         </p>
         <h3 className="line-clamp-2 font-serif text-base font-medium leading-snug text-ink-900">{opportunity.title}</h3>
         <p className="mt-2 border-t border-ink-100 pt-2 text-sm text-ink-600">{item.metaLine}</p>

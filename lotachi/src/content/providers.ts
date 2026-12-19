@@ -1,4 +1,5 @@
 import { ctas } from "./global";
+import { categoryLabels } from "./taxonomy";
 
 // Provider sign-up page copy and form field options.
 
@@ -24,17 +25,35 @@ export const providersPage = {
     cta: { label: ctas.londonPilot.label, href: "#provider-form" },
   },
   form: {
-    // Drives ProviderForm.tsx's conditional onboarding: academy-style class
-    // questions (training days, trainees per session, next training dates)
-    // only show for the first option, so independent professionals aren't
-    // asked for irrelevant class-size or course-schedule information.
-    providerTypeOptions: [
-      "Training academy or college",
-      "Salon or clinic",
-      "Independent hairdresser, barber or beauty professional",
-      "Independent educator or trainer",
-      "Other",
-    ],
+    // "Which best describes you?" drives the whole form (founder brief,
+    // 19 Dec, item 9): individuals aren't asked for an organisation, a role
+    // or who approves partnerships, and only training providers are asked
+    // about training days, class sizes and course dates. Ids are stored;
+    // labels can change. `usLabel` is used on /us/providers. Historical
+    // labels map to these ids in docs/data-architecture/consent-and-forms.md.
+    providerTypes: [
+      { id: "independent_hair", label: "Independent hairdresser or barber", usLabel: "Independent hairstylist or barber", kind: "individual" },
+      {
+        id: "independent_beauty",
+        label: "Self-employed beauty professional",
+        usLabel: "Independent beauty professional",
+        hint: "Therapists, estheticians, makeup artists, nail, lash and brow technicians",
+        kind: "individual",
+      },
+      { id: "aesthetics_practitioner", label: "Aesthetics practitioner", usLabel: "Aesthetics practitioner", kind: "individual" },
+      { id: "salon_clinic", label: "Salon, clinic or spa", usLabel: "Salon, clinic or med spa", kind: "organisation" },
+      { id: "academy", label: "Academy, college or training school", usLabel: "Cosmetology or esthetics school, or academy", kind: "training" },
+      { id: "educator", label: "Educator or trainer", usLabel: "Educator or trainer", kind: "training_individual" },
+      { id: "other", label: "Something else", usLabel: "Something else", kind: "organisation" },
+    ] as const,
+    providerTypeLegend: "Which best describes you?",
+    providerTypeRequiredError: "Please choose the option that fits you best.",
+    organisationLabel: "Organisation name",
+    tradingNameLabel: "Business or trading name, if you use one",
+    coordinatorLegend: "Do you already have a model coordinator or a pool of models you call on?",
+    coordinatorOptions: ["Yes, a model coordinator", "Yes, a pool or list of models", "Both", "No"],
+    coordinatorNote:
+      "LOTACHI complements what you already have: an extra way to reach models when you need them, not a replacement for your team, model pool, WhatsApp groups or booking system.",
     // Shown for "Your role"; see the shared stakeholderFields content
     // (src/content/stakeholder.ts) for the rest of this block's copy,
     // reused identically by the brand partnership form.
@@ -47,7 +66,7 @@ export const providersPage = {
       "Marketing manager",
       "Other",
     ],
-    categoryOptions: ["Hair", "Beauty", "Aesthetics", "Nails", "SPMU", "Other"],
+    categoryOptions: categoryLabels,
     trainingDaysOptions: ["1 day/month", "2–4 days/month", "5–10 days/month", "More than 10 days/month", "Varies a lot"],
     traineesPerSessionOptions: ["1–5", "6–15", "16–30", "30+"],
     volumeOptions: [
@@ -121,7 +140,11 @@ export const providersPage = {
       "Other",
     ],
     nextTrainingDatesLabel: "Any training dates in the next 3–6 months you can share?",
-    pilotLabel: "I'd be interested in participating in an early LOTACHI pilot.",
+    pilotLabel: "I'd be interested in taking part in the Founding Provider Pilot.",
+    pricingResearchInterestLabel: "I'm happy to be contacted for a short pricing research conversation.",
+    privacyAckRequiredError: "Please confirm you've read the Privacy Policy.",
+    serviceEmailsNotice: "We'll use your details to reply to you and about the pilot. We won't add you to anything else unless you tick below.",
+    marketingLabel: "Send me occasional LOTACHI news and updates (optional).",
     hasAppointmentsLabel: "I have real model opportunities LOTACHI could help fill during the pilot.",
     // Generic location-field copy (placeholders, button labels) lives in
     // the shared locationFieldsCopy content, reused by BrandForm too.

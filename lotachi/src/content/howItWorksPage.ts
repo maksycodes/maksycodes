@@ -10,12 +10,12 @@ export const howItWorksPage = {
   // "intended experience" card: that's the page's overarching narrative,
   // carried by this heading/intro instead). Reused by each stage below.
   statusLegend: {
-    disclosure: "Early access is open worldwide. The pilot runs in and around London. The marketplace is not yet live.",
+    disclosure: "Early access is open worldwide. The pilot runs in and around London and Essex. Marketplace booking is planned, not live.",
   },
 
   stageLegend: [
     { status: "now" as const, body: "Available today." },
-    { status: "pilot" as const, body: "Being tested by hand with our founding community in London." },
+    { status: "pilot" as const, body: "Being tested by hand with our founding community in London and Essex." },
     { status: "planned" as const, body: "Not built yet." },
   ],
 

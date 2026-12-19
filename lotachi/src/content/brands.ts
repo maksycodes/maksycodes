@@ -1,3 +1,5 @@
+import { categoryLabels } from "./taxonomy";
+
 export const brandsPage = {
   metaTitle: "For Brands: Model Recruitment for Professional Education",
   metaDescription: "LOTACHI's model recruitment service for brands delivering practitioner training.",
@@ -43,7 +45,7 @@ export const brandsPage = {
     trainingLocationsHeading: "Training and event locations",
     trainingLocationsIntro:
       "If different from the markets above, add the towns or cities where you actually run training, demonstrations or events. Optional: add as many as apply.",
-    categoryOptions: ["Hair", "Beauty", "Aesthetics", "Nails", "SPMU", "Skincare", "Equipment / devices", "Other"],
+    categoryOptions: categoryLabels,
     educationTypeOptions: [
       "Practical training workshops",
       "Product demonstrations",

@@ -177,6 +177,7 @@ export function CityField({
   notListedLabel,
   manualPlaceholder,
   searchAgainLabel,
+  regionLabel = "State, county or region (optional)",
   error,
 }: {
   id: string;
@@ -186,6 +187,7 @@ export function CityField({
   notListedLabel: string;
   manualPlaceholder?: string;
   searchAgainLabel: string;
+  regionLabel?: string;
   error?: string;
 }) {
   if (value.selectionMethod === "manual") {
@@ -197,9 +199,22 @@ export function CityField({
           autoComplete="address-level2"
           placeholder={manualPlaceholder}
           value={value.city}
-          onChange={(e) => onChange({ ...EMPTY_CITY_VALUE, city: e.target.value, selectionMethod: "manual" })}
+          onChange={(e) => onChange({ ...EMPTY_CITY_VALUE, region: value.region, city: e.target.value, selectionMethod: "manual" })}
           className="w-full rounded-[2px] border border-[#CDBDB3] bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           aria-invalid={Boolean(error)}
+        />
+        {/* Typed places have no gazetteer region, so ask for it as its own
+            optional value rather than letting it run into the city name. */}
+        <label htmlFor={`${id}-region`} className="mt-2 text-xs font-medium text-ink-700">
+          {regionLabel}
+        </label>
+        <input
+          id={`${id}-region`}
+          name={`${id}-region`}
+          autoComplete="address-level1"
+          value={value.region ?? ""}
+          onChange={(e) => onChange({ ...value, region: e.target.value || null, selectionMethod: "manual" })}
+          className="w-full rounded-[2px] border border-[#CDBDB3] bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         />
         <button
           type="button"

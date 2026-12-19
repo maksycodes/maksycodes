@@ -172,8 +172,11 @@ export function Combobox({
                   highlighted === index ? "bg-paper-muted text-ink-900" : "text-ink-700"
                 }`}
               >
+                {/* The comma is real text, not spacing, so the option reads
+                    "Atlanta, Georgia, United States" to screen readers and
+                    when copied, not "AtlantaGeorgia, United States". */}
                 <span>{option.label}</span>
-                {option.sublabel && <span className="ml-2 text-ink-400">{option.sublabel}</span>}
+                {option.sublabel && <span className="text-ink-400">, {option.sublabel}</span>}
               </li>
             ))}
           {manualOptionLabel && (

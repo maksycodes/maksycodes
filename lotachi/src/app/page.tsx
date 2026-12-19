@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/content/global";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/home/Hero";
-import { CategoryGrid } from "@/components/home/CategoryGrid";
+import { CategoryExplorer } from "@/components/home/CategoryExplorer";
 import { MarketOpportunitySection } from "@/components/home/MarketOpportunitySection";
 import { OpportunityFilterProvider } from "@/components/home/OpportunityFilterContext";
 import { StatBand } from "@/components/home/StatBand";
@@ -27,7 +27,7 @@ export default function Home() {
       <main id="main-content">
         <Hero />
         <OpportunityFilterProvider>
-          <CategoryGrid />
+          <CategoryExplorer />
           <MarketOpportunitySection />
         </OpportunityFilterProvider>
         <StatBand />

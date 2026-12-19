@@ -78,7 +78,7 @@ export const forModelsPage = {
     heading: "How it works.",
     steps: [
       { status: "now" as const, heading: "Join early access", body: "Free, from anywhere." },
-      { status: "pilot" as const, heading: "We match you by hand", body: "In and around London." },
+      { status: "pilot" as const, heading: "We match you by hand", body: "In and around London and Essex." },
       { status: "pilot" as const, heading: "See the details, then decide", body: "Price, practitioner and supervision first." },
       {
         status: "pilot" as const,

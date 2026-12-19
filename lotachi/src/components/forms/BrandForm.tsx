@@ -3,6 +3,7 @@
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/content/global";
+import { TAXONOMY_VERSION, categoryIdsFromLabels, otherCategoryLabel } from "@/content/taxonomy";
 import { brandsPage } from "@/content/brands";
 import { locationFieldsCopy } from "@/content/locationFieldsCopy";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
@@ -131,6 +132,8 @@ export function BrandForm() {
           city_selection_method: row.city.selectionMethod || null,
         })),
         categories,
+        category_ids: categoryIdsFromLabels(categories),
+        taxonomy_version: TAXONOMY_VERSION,
         categories_other: categoriesOther,
         education_types: educationTypes,
         education_types_other: educationTypesOther,
@@ -285,6 +288,7 @@ export function BrandForm() {
           legend="Product, treatment or equipment categories"
           name="categories"
           options={form.categoryOptions}
+          otherOption={otherCategoryLabel}
           values={categories}
           onChange={setCategories}
           otherValue={categoriesOther}

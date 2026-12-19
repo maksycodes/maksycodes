@@ -107,7 +107,7 @@ export function StakeholderFields({
       />
 
       {showAdditionalContactSection && (
-        <div className="flex flex-col gap-3 rounded-xl border border-ink-100 bg-paper-muted p-4">
+        <div className="flex flex-col gap-3 rounded-[2px] border border-rule bg-paper-muted p-4">
           <div>
             <p className="text-sm font-medium text-ink-900">{stakeholderFields.additionalContactHeading}</p>
             <p className="mt-1 text-sm text-ink-600">{stakeholderFields.additionalContactIntro}</p>
@@ -151,6 +151,7 @@ export function StakeholderFields({
                   onChange={(e) => onChange({ ...value, additionalContactEmail: e.target.value })}
                 />
               </Field>
+              <p className="text-xs text-ink-600 sm:col-span-2">{stakeholderFields.additionalContactPrivacyNote}</p>
             </div>
           )}
 
