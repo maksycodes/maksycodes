@@ -11,16 +11,16 @@ import { ctas } from "./global";
 // - Category tiles are examples, not live listings, and come from the shared
 //   taxonomy.
 export const forModelsPage = {
-  metaTitle: "Become a Chi Chi: Free and Discounted Beauty Model Opportunities",
+  metaTitle: "Become a LOTACHI Model: Free and Discounted Beauty Treatments",
   metaDescription:
-    "Free to join for adults 18+. Be the model for free and discounted hair, skincare, makeup, nails, lashes, brows, aesthetics and massage sessions with academies, educators and qualified professionals.",
+    "Free to register for adults 18+, with no modelling experience needed. Be the treatment model for free and discounted hair, skincare, makeup, nails, lashes, brows, aesthetics and massage sessions with academies, educators and qualified professionals.",
 
   hero: {
     eyebrow: "For models",
     headingBefore: "Try something new in beauty, ",
     headingEmphasis: "for less",
     headingAfter: ".",
-    lead: "Be the treatment model for free and discounted hair, beauty, skincare, makeup, nails and aesthetics sessions. No modelling experience or particular look needed. Free to join for adults 18+.",
+    lead: "Be the treatment model for free and discounted hair, beauty, skincare, makeup, nails and aesthetics sessions. No modelling experience or particular look needed. Free to register for adults 18+.",
     secondaryLabel: "See how it works",
     secondaryHref: "#journey",
     photoAlt: "Three Chi Chis with different hair textures and skin tones, laughing together with their arms around each other",
@@ -59,7 +59,7 @@ export const forModelsPage = {
   journey: {
     heading: "How it works.",
     steps: [
-      { status: "now" as const, heading: "Join early access", body: "Free, from anywhere." },
+      { status: "now" as const, heading: "Register as a model", body: "Free, from anywhere. It doesn't book a treatment." },
       { status: "pilot" as const, heading: "We match you by hand", body: "In and around London and Essex." },
       { status: "pilot" as const, heading: "See the details, then decide", body: "Price, practitioner and supervision first." },
       {
@@ -67,7 +67,7 @@ export const forModelsPage = {
         heading: "Attend",
         body: "If there's a price, you pay the provider, not LOTACHI. A pilot arrangement that may change.",
       },
-      { status: "planned" as const, heading: "Browse and book on LOTACHI", body: "Not built yet." },
+      { status: "planned" as const, heading: "Browse and book on LOTACHI", body: "The marketplace is in development." },
     ],
     link: { label: "How it works in detail", href: "/how-it-works" },
   },
@@ -144,9 +144,11 @@ export const forModelsPage = {
 
   closing: {
     heading: "Join the movement. Become a Chi\u00a0Chi.",
-    body: "Register for early access and tell us what you'd like to try.",
-    note: "Free to join, for adults 18+, wherever you are.",
+    body: "Register as a LOTACHI model and tell us what you'd like to try.",
+    note: "Free to register, for adults 18+, wherever you are. The more people register in an area, the more it helps us prioritise it, alongside provider availability and operational readiness.",
   },
 
   cta: ctas.chiChi,
+  // Used once "Chi Chi" has been introduced on the page (the closing band).
+  ctaCommunity: ctas.chiChiCommunity,
 };

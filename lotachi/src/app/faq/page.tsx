@@ -1,3 +1,4 @@
+import { ctas } from "@/content/global";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
@@ -36,7 +37,8 @@ export default function FAQPage() {
 
         <ClosingBand
           heading={"Join the movement. Become a Chi\u00a0Chi."}
-          body="Free to join, 18+, wherever you are."
+          body="Free to register, 18+, wherever you are."
+          cta={ctas.chiChiCommunity}
           photo={{
             src: "/home/audience-chi-chis.jpg",
             alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session",

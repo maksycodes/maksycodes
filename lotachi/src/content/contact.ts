@@ -34,7 +34,7 @@ export const contactPage = {
     provider: { text: "Ready to apply? The Founding Provider form asks the right questions.", link: { label: "Become a Founding Provider", href: "/providers#provider-form" } },
     international: { text: "Providers outside the UK can register interest in their market.", link: { label: "Register international interest", href: "/providers/international" } },
     brand_partnership: { text: "The partnership form captures what you'd like to explore.", link: { label: "Discuss a brand partnership", href: "/brands#brand-form" } },
-    model: { text: "To join early access, use the sign-up form.", link: { label: "Join Early Access", href: "/models" } },
+    model: { text: "To register as a treatment model, use the registration form.", link: { label: "Become a LOTACHI Model", href: "/models" } },
     privacy_request: {
       text: "Ask to see, correct or delete the details we hold about you. Unsubscribing only stops emails; deleting removes your details. We may need to confirm it's you.",
       link: { label: "Read the Privacy Policy", href: "/privacy" },

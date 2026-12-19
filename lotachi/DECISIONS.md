@@ -444,6 +444,32 @@ The founder asked Claude to watch PR #28 for CI and review comments.
 UTM fields and a `_gotcha` honeypot. The founder said "don't change the storage destination" (Request B
 brief). See P-06 for the conflict that creates.
 
+**D-34 · Photo disclosures, registration wording and wellness proposal (19 Dec 2026).** On the
+preview branch only:
+- **Photos and video.** The "Photos: sometimes/often/usually" labels were ambiguous. The homepage
+  "Why free or discounted?" section now opens with an "About photos and video" panel (purposes:
+  private consultation, treatment records, assessment, teaching, portfolio, public content; many
+  opportunities involve none; the provider should explain purpose, visibility and whether it's
+  optional; agreeing to a treatment never means agreeing to photos). Each card has a purpose-based
+  "Photos and video" line instead of a frequency. Structured disclosure fields for future listings
+  are in `docs/media-consent-standard.md` (purpose, visibility, required or optional, separate
+  consent). This refines D-10 and D-33.
+- **Consumer CTA.** "Join Early Access" becomes **"Become a LOTACHI Model"** (`ctas.chiChi`) in the
+  nav, hero, footer, forms and pages. **"Become a Chi Chi"** (`ctas.chiChiCommunity`) is used only
+  where Chi Chi has already been explained (homepage dictionary and closing band, `/for-models`,
+  FAQ closing band). Copy now separates three things: **model registration** (open worldwide),
+  the **London and Essex pilot** (manual matching) and the **LOTACHI marketplace** (in development,
+  not live). Registering books nothing and guarantees nothing. Outside the pilot: more registrations
+  in an area help LOTACHI prioritise it, alongside provider availability and operational readiness.
+- **Optional updates.** The model form's single unticked box now covers marketplace updates and
+  expansion to the person's area; `CONSENT_VERSION` is `2026-12-19b`. The legal pages still say
+  "waitlist" and "early access" pending the solicitor. Formspree autoresponse emails are set up
+  outside the repo and need the same wording change by the founder.
+- **Wellness and allied health.** Physiotherapy, sports massage, rehabilitation and podiatry are a
+  **proposal only**: `docs/proposals/wellness-allied-health-expansion.md`. Not advertised, no
+  clinical recruitment. The pilot stays on its approved categories. The taxonomy gained a `domain`
+  field (beauty, wellness, reserved allied_health) so future categories need no redesign.
+
 ---
 
 ## Part B — Proposals, hypotheses and superseded ideas (not decided)

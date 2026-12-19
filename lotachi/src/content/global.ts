@@ -8,9 +8,9 @@ export const siteConfig = {
   tagline: "Free and discounted model opportunities, open to everyone.",
   // Concise brand descriptor for metadata, social sharing and footer/About
   // copy; not used as a competing second headline in the hero.
-  descriptor: "A global beauty opportunity platform, piloting in London and Essex. Early access open worldwide.",
+  descriptor: "A global beauty opportunity platform, piloting in London and Essex. Model registration open worldwide.",
   description:
-    "Free and discounted hair, beauty, skincare, makeup, nails and aesthetics model opportunities with academies, educators and qualified professionals, piloting in and around London and Essex. Free to join for adults 18+, with no photos needed. Early access open worldwide.",
+    "Free and discounted hair, beauty, skincare, makeup, nails and aesthetics model opportunities with academies, educators and qualified professionals, piloting in and around London and Essex. Free to register as a LOTACHI model for adults 18+, with no photos needed. Registration is open worldwide; the marketplace is in development.",
   emails: {
     general: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@lotachi.com",
     providers: process.env.NEXT_PUBLIC_PROVIDER_EMAIL || "providers@lotachi.com",
@@ -36,8 +36,13 @@ export const siteConfig = {
 // One wording per audience action, used everywhere (founder brief, 17 Dec,
 // item 8): consumer registration, London pilot applications, international
 // provider interest and brand partnership enquiries stay distinct.
+// Consumer CTA (19 Dec): "Join Early Access" implied access to a working
+// marketplace. People are registering as treatment models, so the primary
+// CTA is "Become a LOTACHI Model". Once a section has introduced "Chi Chi",
+// it can use chiChiCommunity ("Become a Chi Chi") instead.
 export const ctas = {
-  chiChi: { label: "Join Early Access", href: "/models", note: "Free to join, wherever you are." },
+  chiChi: { label: "Become a LOTACHI Model", href: "/models", note: "Free to register, wherever you are." },
+  chiChiCommunity: { label: "Become a Chi Chi", href: "/models" },
   londonPilot: { label: "Become a Founding Provider", href: "/providers", note: "London and Essex pilot. Places are limited." },
   international: {
     label: "Register international interest",
@@ -110,7 +115,7 @@ export const footer = {
     {
       heading: "Get involved",
       links: [
-        { label: "Join Early Access", href: "/models" },
+        { label: "Become a LOTACHI Model", href: "/models" },
         { label: "Become a Founding Provider", href: "/providers" },
         { label: "Register international interest", href: "/providers/international" },
         { label: "Brand partnerships", href: "/brands" },
@@ -141,5 +146,5 @@ export const footer = {
     successMessage: "Thanks, you're subscribed. Every sign-up near you helps show there's demand: around 1,000 in an area is a strong signal for us. Share LOTACHI with friends nearby.",
   },
   copyright: `© ${new Date().getFullYear()} LOTACHI. All rights reserved.`,
-  status: "LOTACHI is in early access, piloting in and around London and Essex. Marketplace booking is planned, not live.",
+  status: "Model registration is open worldwide. We're piloting in and around London and Essex, and the LOTACHI marketplace is in development, not live.",
 };

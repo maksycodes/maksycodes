@@ -6,7 +6,7 @@ import { LegalPageLayout } from "@/components/LegalPageLayout";
 export const metadata: Metadata = pageMetadata(
   "/terms",
   termsOfUse.metaTitle,
-  "Terms of use for the LOTACHI early-access website.",
+  "Terms of use for the LOTACHI website.",
 );
 
 export default function TermsPage() {

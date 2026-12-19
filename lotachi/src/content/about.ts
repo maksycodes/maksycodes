@@ -126,7 +126,7 @@ export const aboutPage = {
     eyebrow: "Where we are today",
     heading: "Building it together.",
     body: [
-      "LOTACHI is in early access, welcoming Chi Chis, providers and brands worldwide while we pilot in and around London and Essex. Booking through LOTACHI is planned, not live yet.",
+      "Chi Chis, providers and brands can register with LOTACHI from anywhere while we pilot in and around London and Essex. The LOTACHI marketplace is in development, not live yet.",
     ],
   },
   closing: {
@@ -145,7 +145,7 @@ export const aboutPage = {
     },
   },
   cta: {
-    model: { label: "Join Early Access", href: "/models" },
+    model: { label: "Become a LOTACHI Model", href: "/models" },
     provider: { label: "Become a Founding Provider", href: "/providers" },
   },
 };

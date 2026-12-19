@@ -50,6 +50,13 @@ the business is in `BUSINESS_CONTEXT.md`.
   forms end to end, including Formspree delivery and the sign-up counter). Merge and production
   deploy happen only on the founder's explicit instruction.
 
+- **Photo disclosures and registration wording (19 Dec, D-34).** Homepage "About photos and
+  video" panel plus purpose-based lines on the four opportunity cards; consumer CTA is now "Become a
+  LOTACHI Model" ("Become a Chi Chi" once the term is explained); copy separates model registration,
+  the London and Essex pilot and the in-development marketplace; `CONSENT_VERSION` is `2026-12-19b`.
+  **Founder to do:** update Formspree autoresponse emails to the new wording. Wellness/allied-health
+  expansion is a proposal only (`docs/proposals/wellness-allied-health-expansion.md`).
+
 - **First-time visitor pass (19 Dec, D-33).** Homepage hero explains the marketplace and treatment
   modelling, with "no experience or particular look needed"; a new "Why would a treatment be free or
   discounted?" section with four photo examples (`OpportunityTypes.tsx`); the founder's Chi Chi

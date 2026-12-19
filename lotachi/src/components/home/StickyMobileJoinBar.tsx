@@ -59,7 +59,7 @@ export function StickyMobileJoinBar() {
       style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
     >
       <div className="flex w-full items-center justify-between gap-3">
-        <p className="text-sm font-medium text-ink-900">Free to join</p>
+        <p className="text-sm font-medium text-ink-900">Free to register</p>
         <Link
           href={ctas.chiChi.href}
           className="inline-flex min-h-[44px] items-center justify-center rounded-[2px] bg-accent px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent-dark"

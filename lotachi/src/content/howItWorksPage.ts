@@ -10,7 +10,7 @@ export const howItWorksPage = {
   // "intended experience" card: that's the page's overarching narrative,
   // carried by this heading/intro instead). Reused by each stage below.
   statusLegend: {
-    disclosure: "Early access is open worldwide. The pilot runs in and around London and Essex. Marketplace booking is planned, not live.",
+    disclosure: "Model registration is open worldwide. In our London and Essex pilot, we match models with providers by hand. The LOTACHI marketplace is in development, not live.",
   },
 
   stageLegend: [

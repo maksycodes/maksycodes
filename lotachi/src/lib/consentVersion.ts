@@ -3,4 +3,4 @@
 // wording the person saw. Bump it whenever a consent label, the privacy
 // notice wording on a form, or the Privacy Policy changes materially, and
 // note the change in docs/data-architecture/consent-and-forms.md.
-export const CONSENT_VERSION = "2026-12-19";
+export const CONSENT_VERSION = "2026-12-19b";

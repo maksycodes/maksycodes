@@ -85,3 +85,24 @@ targeted contact until the person confirms (see §5).
 - Never reuse or rename an id. Add new ids; retire old ones with a mapping entry.
 - Bump `TAXONOMY_VERSION` whenever ids change (labels alone don't need a bump).
 - Aesthetics subcategories must never name, imply or price a prescription-only medicine.
+
+## 7. Adding future categories (19 Dec 2026)
+
+The taxonomy is built to grow without a redesign:
+
+- **Domains.** Every category has a `domain`: `beauty` (the seven beauty categories), `wellness`
+  (massage and body, other beauty and wellness) or `allied_health` (reserved, unused). Forms,
+  analytics and the database can filter by domain.
+- **New parent categories** get a new permanent id, a `domain`, a `TAXONOMY_VERSION` bump and the
+  founder's sign-off. Existing ids never change.
+- **Gating.** A category that isn't approved for public use should be added with an explicit
+  inactive flag (to be introduced with the first such category) and filtered out of
+  `categoryLabels`, the homepage and listings. None exists yet.
+- **Database.** `core.consumer_interest.category` and the provider/brand `categories` arrays store
+  ids as text, so new ids need no schema change. When the backend is built, add a reference table,
+  for example `ref.treatment_category (id text primary key, domain text, label text,
+  governance text check (governance in ('standard','clinical')), active boolean, introduced_in text)`,
+  and validate stored ids against it.
+- **Clinical categories** (physiotherapy, podiatry, rehabilitation) are a proposal only:
+  `docs/proposals/wellness-allied-health-expansion.md`. They would need their own consent and
+  health-data handling before any category is activated.

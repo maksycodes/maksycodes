@@ -21,7 +21,7 @@ export const faqPage = {
         {
           question: "What is LOTACHI?",
           answer:
-            "A marketplace being built for free and discounted beauty model opportunities. You get a treatment free or discounted by being the treatment model for a beauty professional, academy, educator or brand. It's in early access: booking through LOTACHI is planned, not live.",
+            "A marketplace being built for free and discounted beauty model opportunities. You get a treatment free or discounted by being the treatment model for a beauty professional, academy, educator or brand. Model registration is open now; the marketplace itself is in development, so nothing can be booked through LOTACHI yet.",
         },
         {
           question: "What is a Chi Chi?",
@@ -47,6 +47,11 @@ export const faqPage = {
           question: "Who performs the treatment?",
           answer:
             "It varies: a student or trainee, a newly qualified professional, an experienced professional adding a service or building a portfolio, or an educator running a demonstration. The provider should tell you which before you agree.",
+        },
+        {
+          question: "What happens when I register?",
+          answer:
+            "You become part of LOTACHI's treatment model community and tell us what you'd like to try. In London and Essex, we match registered models with providers by hand; elsewhere, your registration shows us where interest is growing. Registering doesn't book a treatment, guarantee an opportunity or give you access to a live marketplace. If you opt in, we'll also send updates on the marketplace and tell you when LOTACHI expands to your area.",
         },
         {
           question: "Can I choose what I'm interested in?",
@@ -124,7 +129,7 @@ export const faqPage = {
         {
           question: "Is LOTACHI only for people in London?",
           answer:
-            "No. Our pilot is in and around London and Essex, where we expect the first matches. Early access is open worldwide, and registering from elsewhere shows us where demand is. It isn't a promise of a launch near you.",
+            "No. Our pilot is in and around London and Essex, where we expect the first matches. Registration is open worldwide, and the more people register in an area, the more it helps us prioritise it, alongside provider availability and operational readiness. It isn't a promise of a launch near you.",
         },
         {
           question: "Is LOTACHI launching in the US?",

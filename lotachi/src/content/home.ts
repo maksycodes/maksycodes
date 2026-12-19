@@ -5,7 +5,7 @@ import { ctas } from "./global";
 import type { CategoryId } from "./taxonomy";
 
 export const hero = {
-  badge: "Early access · London & Essex pilot",
+  badge: "Model registration open · London & Essex pilot",
   // The middle line ("discounted") is rendered in italic as the one
   // emphasis word per the approved concept's type system.
   headlineLines: ["Free and", "discounted", "beauty treatments."],
@@ -16,8 +16,8 @@ export const hero = {
     "LOTACHI is a new marketplace for beauty model opportunities. You get a treatment free or discounted by being the treatment model for a beauty professional, academy, educator or brand.",
   // Shown as a prominent row under the explainer: the two worries a
   // first-time visitor has about the word "model".
-  reassurances: ["No modelling experience needed", "No particular look required", "Free to join, 18+"],
-  note: "Early access is open now; the marketplace is in development. Piloting in London and Essex, open worldwide, with no promise of a launch near you.",
+  reassurances: ["No modelling experience needed", "No particular look required", "Free to register, 18+"],
+  note: "Register from anywhere. We're piloting in London and Essex while the marketplace is in development. Registering doesn't book a treatment or guarantee an opportunity.",
   emailLabel: "Email address",
   emailPlaceholder: "you@example.com",
   // Canonical CTA labels live in global.ts (ctas). The hero form is the
@@ -49,33 +49,47 @@ export const opportunityTypes = {
   heading: "Why would a treatment be free or discounted?",
   intro:
     "Beauty professionals need real people to work on. When you're their treatment model, you give your time, and the treatment is free or at a reduced model price.",
+  // Shown above the cards (consumer feedback, 19 Dec): the bare frequency
+  // tags ("Photos: sometimes") needed the explanation first. Never implies
+  // photos are automatically public, or that agreeing to a treatment is
+  // agreeing to photos.
+  mediaPanel: {
+    heading: "About photos and video",
+    body: "Some opportunities involve photos or video. They might be for a private consultation, treatment records, an assessment, teaching, a portfolio or public content. Many opportunities don't involve any.",
+    points: [
+      "Before you agree, the provider should tell you what any photos are for, who will see them and whether they're optional.",
+      "Agreeing to a treatment never means agreeing to photos. That's always a separate choice.",
+    ],
+  },
+  // Each card says what photos or video are usually for in that kind of
+  // opportunity, if there are any at all.
+  mediaLabel: "Photos and video",
   items: [
     {
       label: "Practical training",
       body: "Students and trainees practise what they're learning, usually with a qualified tutor supervising.",
-      photos: "Photos: sometimes",
+      media: "If any are taken, usually for training records or an assessment by the tutor.",
       image: { src: "/for-providers/hero.jpg", alt: "A gloved practitioner working on a client's brows in a bright studio", width: 1350, height: 900 },
     },
     {
       label: "Professional development",
       body: "Qualified professionals practise a new technique or service before offering it to paying clients.",
-      photos: "Photos: sometimes",
+      media: "If any are taken, often private before-and-after records for the professional.",
       image: { src: "/for-providers/who-hair-barbers.jpg", alt: "A barber in an apron trimming an older client's beard", width: 900, height: 1200 },
     },
     {
       label: "Demonstrations",
       body: "Educators and brands show a technique or product, sometimes in front of a small audience of professionals.",
-      photos: "Photos: often",
+      media: "The audience watches live. Any filming, for teaching or promotion, should be explained and agreed separately.",
       image: { src: "/for-providers/who-educators.jpg", alt: "An educator demonstrating a makeup technique on a model in front of a seated audience", width: 900, height: 1200 },
     },
     {
       label: "Portfolio and content",
       body: "Professionals build a portfolio or make content to show their work.",
-      photos: "Photos: usually",
+      media: "Photos are usually the point, and may be shared publicly, but only with your separate agreement.",
       image: { src: "/for-providers/who-independent.jpg", alt: "A smiling makeup artist working with a brush", width: 900, height: 1200 },
     },
   ],
-  photoNote: "Photo and video needs vary by opportunity, and you're always told before you agree.",
   status: "Examples of the opportunities LOTACHI is being built for. Nothing is bookable yet.",
 };
 
@@ -91,9 +105,9 @@ export const categoryExplorer = {
   offeredByLabel: "Usually offered by",
   // Shown for every category: the transparency every listing is designed to give.
   promise: "Before you agree, you'll see the price, who's treating you and who's supervising.",
-  status: "Early access only. Nothing is bookable yet.",
+  status: "Examples only. Nothing is bookable yet.",
   // {category} is replaced with the category label, lower-cased.
-  joinLabel: "Join early access",
+  joinLabel: "Become a LOTACHI Model",
   joinHint: "We'll preselect {category} for you.",
   exampleLabel: "See an illustrative example",
   // Images are 1:1 tiles. The three added on 19 Dec are listed in HANDOVER's
@@ -126,7 +140,7 @@ export const founderHome = {
 // directly and is deliberately left untouched, it's real, live
 // Vercel-Blob-backed functionality, not a mockup.
 export const whereWeAre = {
-  signupCountTemplate: "{count} Chi Chis have joined early access",
+  signupCountTemplate: "{count} people have registered as LOTACHI models",
 };
 
 export const whereWeAreToday = {
@@ -134,7 +148,7 @@ export const whereWeAreToday = {
   heading: "Building something better, together.",
   body: "We're building a global community around beauty opportunities: join us and help shape what's next.",
   checklist: [
-    "Early-access registrations: worldwide",
+    "Model registrations: worldwide",
     "Founding provider enquiries: worldwide",
     "Brand partnership enquiries: worldwide",
     "Initial pilot: in and around London and Essex",
@@ -345,7 +359,7 @@ export const opportunityDiscovery = {
   showAllLabel: "Show all examples",
   priceLabel: "Model price",
   // Shown when a category filter (wired up in Part 5) matches nothing.
-  emptyState: "No examples for {category} yet. Join Early Access and tell us you're interested.",
+  emptyState: "No examples for {category} yet. Register as a LOTACHI model and tell us you're interested.",
   expandLabel: "What to expect",
   // Appended to each card's "What to expect" list from the listing data, so
   // every example shows its purpose and requirements (founder decision G).
@@ -510,7 +524,8 @@ export const chiChiDictionary = {
     { label: "Photos vary", body: "Some opportunities involve photos or video, many don't. You're told before you agree, and media consent is separate from treatment consent." },
   ],
   quote: "Ask a Chi Chi. She'll know who's doing the treatment, and who's checking it.",
-  cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
+  // The dictionary has just defined "Chi Chi", so it can use the community CTA.
+  cta: { label: ctas.chiChiCommunity.label, href: ctas.chiChiCommunity.href },
   // Four equal-size 3:4 portraits, diverse in age and look, every second
   // one offset down on tablet/desktop (see ChiChiDictionary.tsx), 2x2 on
   // mobile.
@@ -531,9 +546,9 @@ export const howLotachiWorks = {
   // Status-tagged instead of numbered (founder brief, 19 Dec: no decorative
   // numbering), so the difference between now, pilot and planned is plain.
   steps: [
-    { status: "now" as const, title: "Join early access", body: "Tell us what you'd like to try and where you are." },
+    { status: "now" as const, title: "Register as a model", body: "Tell us what you'd like to try and where you are." },
     { status: "pilot" as const, title: "Get matched", body: "In London and Essex, we match people to opportunities by hand." },
-    { status: "planned" as const, title: "Book through LOTACHI", body: "Browse and book, with the price and supervision shown upfront." },
+    { status: "planned" as const, title: "The LOTACHI marketplace", body: "In development: browse and book, with the price and supervision shown upfront." },
   ],
   link: { label: "See how it works", href: "/how-it-works" },
 };
@@ -577,8 +592,8 @@ export const closingCta = {
   // Registration first (the real early-access form at /models); the
   // mailing list sits underneath as a clearly separate, lighter ask.
   heading: "Join the movement. Become a Chi\u00a0Chi.",
-  body: "Free to join, 18+, wherever you are.",
-  cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
+  body: "Free to register, 18+, wherever you are. The more people register in an area, the more it helps us prioritise it, alongside provider availability and operational readiness.",
+  cta: { label: ctas.chiChiCommunity.label, href: ctas.chiChiCommunity.href },
   mailingListLead: "Not ready yet? Get occasional updates by email.",
   emailLabel: "Email address for updates",
   emailPlaceholder: "you@example.com",
@@ -650,5 +665,5 @@ export const brandsTeaser = {
 // hero.ctaProvider rather than duplicating the same href/label pair.
 export const finalCta = {
   headline: "Your next beauty opportunity starts here.",
-  disclosure: "LOTACHI is in early access and not yet trading. Join from anywhere as we pilot in London and Essex.",
+  disclosure: "LOTACHI is registering models and not yet trading. Register from anywhere as we pilot in London and Essex.",
 };

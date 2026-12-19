@@ -3,20 +3,23 @@
 import { categoryLabels } from "./taxonomy";
 
 export const modelsPage = {
-  metaTitle: "Join Early Access: Model Opportunities",
+  metaTitle: "Become a LOTACHI Model: Register for Beauty Model Opportunities",
   metaDescription:
-    "Join Early Access from anywhere to hear about free, discounted and other model opportunities in hair, skincare, makeup, nails, lashes and brows, aesthetics and more.",
-  eyebrow: "Early access, open worldwide",
-  headline: "Join Early Access.",
-  body: "Free for adults 18+, with no modelling experience or particular look needed. Tell us what you'd like to try, and we'll let you know about opportunities near you.",
+    "Register free (18+) from anywhere to become a LOTACHI treatment model and hear about free and discounted opportunities in hair, skincare, makeup, nails, lashes and brows, aesthetics and more.",
+  eyebrow: "Model registration, open worldwide",
+  headline: "Become a LOTACHI Model.",
+  body: "Free for adults 18+, with no modelling experience or particular look needed. Tell us what you'd like to try, and we'll let you know if a relevant opportunity comes up.",
   // Three short reassurances replace four paragraphs of notes. The detail
   // (age checks, suitability questions, payment) lives in the FAQ.
+  // Registration, the pilot and the marketplace are three different things
+  // (founder brief, 19 Dec), so each point names which one it's about.
   points: [
-    "Our pilot is in and around London and Essex. Sign up from anywhere: it shows us where demand is, but isn't a promise of a launch near you.",
-    "No photos or suitability questions at sign-up.",
-    "During the pilot, if a session has a price, you pay the provider, not LOTACHI.",
+    "Registering makes you part of LOTACHI's treatment model community. It doesn't book a treatment or guarantee an opportunity.",
+    "In our London and Essex pilot, we match registered models with providers by hand. Elsewhere, the more people register in an area, the more it helps us prioritise it, alongside provider availability and operational readiness.",
+    "The LOTACHI marketplace, where you'll be able to browse and book, is in development.",
+    "No photos or suitability questions at sign-up. During the pilot, if a session has a price, you pay the provider, not LOTACHI.",
   ],
-  formHeading: "Chi Chi Early Access",
+  formHeading: "Model registration",
   form: {
     travelOptions: ["Up to 3 miles", "Up to 5 miles", "Up to 10 miles", "Further, if it's worth it", "Open to any distance"],
     // The shared treatment taxonomy (src/content/taxonomy.ts).
@@ -50,17 +53,22 @@ export const modelsPage = {
     // There is deliberately no sponsored or advertising consent: that would
     // be a new kind of processing, asked separately if it's ever approved.
     serviceEmailsNotice:
-      "Joining means we'll email you about your registration and about opportunities that match what you've told us. Every email lets you stop them.",
-    marketingLabel: "Also send me occasional LOTACHI news and updates (optional).",
-    submitLabel: "Join Early Access",
+      "Registering means we'll email you about your registration and about opportunities that match what you've told us. Every email lets you stop them.",
+    // One optional, unticked opt-in covers both kinds of update the founder
+    // listed (19 Dec): marketplace progress and expansion to your area.
+    marketingLabel: "Also send me occasional updates on the LOTACHI marketplace, and tell me when LOTACHI expands to my area (optional).",
+    submitLabel: "Become a LOTACHI Model",
     // Two variants: the pilot area gets told they're in it, everyone else
     // gets told their registration is demand signal for where LOTACHI goes
     // next. See ModelForm.tsx and lib/location.ts for the pilot-area check.
-    successHeadingPilotArea: "You're on the LOTACHI early-access list.",
-    successBodyPilotArea: "We'll contact you when relevant opportunities become available near you.",
-    successHeadingElsewhere: "Thanks for joining from outside our pilot area.",
+    // Neither variant implies an appointment, a guaranteed opportunity or a
+    // working marketplace.
+    successHeadingPilotArea: "You're registered as a LOTACHI model.",
+    successBodyPilotArea:
+      "Welcome to the community. In London and Essex we match models with providers by hand, so we'll email you if a relevant opportunity comes up near you. Registering doesn't book a treatment or guarantee an opportunity.",
+    successHeadingElsewhere: "You're registered as a LOTACHI model.",
     successBodyElsewhere:
-      "Your registration helps us understand demand beyond London and Essex, and where LOTACHI goes next. We'll be in touch as things develop in your area.",
+      "Welcome to the community, and thank you for registering from outside our London and Essex pilot. The more people register in an area, the more it helps us prioritise it, alongside provider availability and operational readiness. If you opted in, we'll let you know when LOTACHI expands to your area.",
     errorMessage: "Something went wrong sending your details. Please try again, or email us directly at",
   },
 };

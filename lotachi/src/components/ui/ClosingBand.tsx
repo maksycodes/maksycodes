@@ -9,10 +9,10 @@ type Photo = { src: string; alt: string; width: number; height: number };
 // ClosingCta: photo + a dark panel distinct from the footer's own colour
 // (bg-accent-dark, not bg-ink-900: the footer immediately below it is
 // ink-900, and the two need to read as separate blocks, not one).
-// It always ends on one button. Consumer pages default to the early-access
-// registration form (ctas.chiChi); provider and brand pages pass their own
-// `cta`. It no longer takes an email: the mailing list lives in the footer,
-// so "Join Early Access" only ever means the real registration form.
+// It always ends on one button. Consumer pages default to the model
+// registration form (ctas.chiChi, "Become a LOTACHI Model"); pages that have
+// introduced "Chi Chi" pass ctas.chiChiCommunity; provider and brand pages
+// pass their own `cta`. The mailing list lives in the footer.
 export function ClosingBand({
   heading,
   body,

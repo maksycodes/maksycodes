@@ -1,4 +1,4 @@
-# Consent and form fields (version 2026-12-19)
+# Consent and form fields (version 2026-12-19b)
 
 Source of truth for the version string: `src/lib/consentVersion.ts` (`CONSENT_VERSION`).
 
@@ -16,11 +16,18 @@ is a proposal pending solicitor review (see `docs/legal-data-governance-audit-20
 | Optional news and updates | No | **Unticked** | `marketing_opt_in: true/false` | Consent (PECR for email marketing) |
 | 18+ confirmation (model form only) | Yes | Unticked | `age_confirmed: true` | Self-declaration, not verification |
 | Pricing research (provider form only) | No | Unticked | `pricing_research_interest` | Consent to be invited to research |
-| Version of all the above | n/a | n/a | `consent_version: "2026-12-19"` | n/a |
+| Version of all the above | n/a | n/a | `consent_version: "2026-12-19b"` | n/a |
 
 **Deliberately not added:** any wording about future sponsored experiences, advertising or
 "LOTACHI Audiences". The founder's brief said not to collect consent for those yet. They need
 separate, specific, opt-in wording reviewed by a solicitor before they exist.
+
+### Version history
+
+| Version | Change |
+|---|---|
+| `2026-12-19` | Consent split into the elements above (preview only; never on production). |
+| `2026-12-19b` | Model form: the optional box now reads "Also send me occasional updates on the LOTACHI marketplace, and tell me when LOTACHI expands to my area (optional)." One unticked box covers both kinds of update; splitting them is a founder/solicitor choice. Other forms unchanged. |
 
 ## 2. Legacy mapping
 

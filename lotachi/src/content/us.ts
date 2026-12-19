@@ -27,7 +27,7 @@ export const usPage = {
   status: {
     heading: "Where things stand",
     rows: [
-      { status: "now" as const, text: "Anyone in the US can join early access or register provider interest." },
+      { status: "now" as const, text: "Anyone in the US can register as a LOTACHI model or register provider interest." },
       { status: "exploring" as const, text: "Whether LOTACHI works in the US, and where it could start." },
       { status: "planned" as const, text: "A US pilot, only if the interest is there. No city, date, pricing or operations are confirmed." },
     ],
@@ -51,7 +51,7 @@ export const usPage = {
 
   consumer: {
     heading: "Want free or discounted beauty treatments?",
-    body: "Join early access from anywhere in the US. It's free, 18+, and shows us where people want LOTACHI.",
+    body: "Register as a LOTACHI model from anywhere in the US. It's free, 18+, and the more people register in an area, the more it helps us prioritise it, alongside provider availability and operational readiness.",
     cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
   },
   business: {

@@ -32,6 +32,15 @@ export type CategoryId =
 
 export type Subcategory = { id: string; label: string };
 
+// Which part of the business a category belongs to. Every current category
+// is beauty or wellness. "allied_health" is reserved for a possible future
+// expansion (physiotherapy, podiatry and similar), which is a proposal only
+// (docs/proposals/wellness-allied-health-expansion.md) and needs founder
+// approval plus the regulatory work listed there before any category uses
+// it. Kept on each category so forms, analytics and the database can filter
+// or gate by domain without a redesign.
+export type CategoryDomain = "beauty" | "wellness" | "allied_health";
+
 export type TreatmentCategory = {
   id: CategoryId;
   label: string;
@@ -41,6 +50,7 @@ export type TreatmentCategory = {
   // Who typically offers this kind of opportunity. Plain description, not a
   // claim that any named provider is involved.
   typicalProviders: string;
+  domain: CategoryDomain;
   subcategories: Subcategory[];
 };
 
@@ -50,6 +60,7 @@ export const treatmentCategories: TreatmentCategory[] = [
     label: "Hair and barbering",
     summary: "Cuts, colour, styling, braids and barbering, from students and qualified stylists building skills and portfolios.",
     typicalProviders: "Hair academies, salons, barbers and independent stylists",
+    domain: "beauty",
     subcategories: [
       { id: "cut_style", label: "Cut and style" },
       { id: "colour", label: "Colour" },
@@ -64,6 +75,7 @@ export const treatmentCategories: TreatmentCategory[] = [
     label: "Skincare and facials",
     summary: "Facials, peels and skin treatments, usually with a consultation first.",
     typicalProviders: "Beauty schools, skin clinics, therapists and estheticians",
+    domain: "beauty",
     subcategories: [
       { id: "facials", label: "Facials" },
       { id: "chemical_peels", label: "Chemical peels" },
@@ -76,6 +88,7 @@ export const treatmentCategories: TreatmentCategory[] = [
     label: "Makeup",
     summary: "Bridal, editorial and everyday looks for artists building their portfolios.",
     typicalProviders: "Makeup academies and makeup artists",
+    domain: "beauty",
     subcategories: [
       { id: "bridal", label: "Bridal" },
       { id: "editorial", label: "Editorial and photoshoot" },
@@ -87,6 +100,7 @@ export const treatmentCategories: TreatmentCategory[] = [
     label: "Nails",
     summary: "Manicures, pedicures, gels and nail art from technicians in training or newly qualified.",
     typicalProviders: "Nail schools, salons and nail technicians",
+    domain: "beauty",
     subcategories: [
       { id: "manicure_pedicure", label: "Manicure and pedicure" },
       { id: "gel_biab", label: "Gel and builder gel" },
@@ -99,6 +113,7 @@ export const treatmentCategories: TreatmentCategory[] = [
     label: "Lashes and brows",
     summary: "Lash lifts, extensions, tints and brow shaping, often with a patch test first (a small test for any reaction).",
     typicalProviders: "Lash and brow academies and technicians",
+    domain: "beauty",
     subcategories: [
       { id: "lash_lift_tint", label: "Lash lift and tint" },
       { id: "lash_extensions", label: "Lash extensions" },
@@ -110,6 +125,7 @@ export const treatmentCategories: TreatmentCategory[] = [
     label: "Aesthetics",
     summary: "Non-surgical skin treatments, such as microneedling, with a consultation first. Suitability is always the practitioner's decision.",
     typicalProviders: "Aesthetics training providers, clinics and qualified practitioners",
+    domain: "beauty",
     subcategories: [
       { id: "microneedling", label: "Microneedling" },
       { id: "laser_light", label: "Laser and light-based treatments" },
@@ -122,6 +138,7 @@ export const treatmentCategories: TreatmentCategory[] = [
     label: "Permanent makeup",
     summary: "Brows, lips and liner by practitioners in training or building portfolios. Usually a longer commitment.",
     typicalProviders: "Permanent makeup academies and practitioners",
+    domain: "beauty",
     subcategories: [
       { id: "brows", label: "Brows" },
       { id: "lips", label: "Lips" },
@@ -133,6 +150,7 @@ export const treatmentCategories: TreatmentCategory[] = [
     label: "Massage and body treatments",
     summary: "Relaxing and therapeutic treatments from therapists in training or adding new services.",
     typicalProviders: "Massage schools, spas and therapists",
+    domain: "wellness",
     subcategories: [
       { id: "massage", label: "Massage" },
       { id: "body_treatments", label: "Body treatments" },
@@ -144,6 +162,7 @@ export const treatmentCategories: TreatmentCategory[] = [
     label: "Other beauty and wellness",
     summary: "Something else? Tell us what you'd like to try when you join.",
     typicalProviders: "Beauty and wellness professionals of all kinds",
+    domain: "wellness",
     subcategories: [],
   },
 ];

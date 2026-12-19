@@ -68,8 +68,8 @@ export default function ForModelsPage() {
               ))}
             </ul>
             <div className="mt-8">
-              <LinkButton href={page.cta.href} variant="primary">
-                {page.cta.label}
+              <LinkButton href={page.ctaCommunity.href} variant="primary">
+                {page.ctaCommunity.label}
               </LinkButton>
             </div>
           </div>
@@ -234,7 +234,7 @@ export default function ForModelsPage() {
         <ClosingBand
           heading={page.closing.heading}
           body={page.closing.body}
-          cta={page.cta}
+          cta={page.ctaCommunity}
           photo={{
             src: "/home/audience-chi-chis.jpg",
             alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session",
