@@ -50,6 +50,12 @@ the business is in `BUSINESS_CONTEXT.md`.
   forms end to end, including Formspree delivery and the sign-up counter). Merge and production
   deploy happen only on the founder's explicit instruction.
 
+- **Concise homepage (19 Dec, D-35).** Homepage cut to hero, why-free, explore (chips plus three
+  examples), Chi Chi, trust band, businesses band and closing band: about 42% shorter on mobile.
+  The opportunity-type cards and full photo panel moved to `/how-it-works`. Retired components:
+  `CategoryExplorer`, `MarketOpportunitySection`, `OpportunityFilterContext`, `FounderStrip`,
+  `HowItWorksAndStandard`.
+
 - **Photo disclosures and registration wording (19 Dec, D-34).** Homepage "About photos and
   video" panel plus purpose-based lines on the four opportunity cards; consumer CTA is now "Become a
   LOTACHI Model" ("Become a Chi Chi" once the term is explained); copy separates model registration,

@@ -51,6 +51,18 @@ export function StickyMobileJoinBar() {
   }, []);
 
   const show = !heroVisible && !joinBandVisible && !signedUp && !menuOpen;
+
+  // Floating controls (the cookie-choices button) read this to sit above
+  // the bar instead of covering its button.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (show) root.dataset.stickyBar = "on";
+    else delete root.dataset.stickyBar;
+    return () => {
+      delete root.dataset.stickyBar;
+    };
+  }, [show]);
+
   if (!show) return null;
 
   return (

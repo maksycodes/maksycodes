@@ -16,7 +16,7 @@ export function ExampleOpportunityCard({ item }: { item: Item }) {
 
   return (
     <div className="flex flex-col">
-      <div className="relative aspect-[4/5] w-full overflow-hidden">
+      <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[4/5]">
         <Image
           src={item.image.src}
           alt={item.image.alt}

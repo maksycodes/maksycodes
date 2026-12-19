@@ -470,6 +470,33 @@ preview branch only:
   clinical recruitment. The pilot stays on its approved categories. The taxonomy gained a `domain`
   field (beauty, wellness, reserved allied_health) so future categories need no redesign.
 
+
+**D-35 · Concise homepage (19 Dec 2026).** The founder: the mobile homepage was too long because
+feedback had been answered by adding content. The homepage now introduces LOTACHI and links out
+for detail (progressive disclosure), on the preview branch only. Mobile page height went from
+10,764px to 6,250px (−42%); desktop (1440) from 7,292px to 4,336px (−41%); main-content words from
+889 to 519. Sections, in order:
+- **Hero:** shorter explainer, "No modelling experience needed · Any look · Free to register, 18+",
+  one CTA plus a "How it works" link, and the pre-launch status (marketplace in development, London
+  and Essex pilot, registering books nothing and guarantees nothing).
+- **Why free or discounted?** Two sentences and a one-line photo reassurance (media consent is
+  separate from treatment consent), linking to `/how-it-works#opportunity-types`.
+- **Explore:** the nine categories as compact chips with thumbnails. No panel shows until a
+  category is tapped; tap again or Close to hide it. Three illustrative examples, labelled "Example ·
+  not bookable", filtered by the chosen category.
+- **Chi Chi:** headword, pronunciation, the founder's definition, four portraits, "Become a Chi
+  Chi". The usage notes and quote were dropped (their points are in the hero and the photo note).
+- **Trust band:** founder (→ `/about`, unchanged) and the Model Care Standard (→ `/standards`).
+- **For businesses:** one dark band, two pathways (providers, brands), same pricing and
+  "no partnerships yet" wording.
+- **Closing band** (also on `/how-it-works`): registration CTA, the worldwide demand message, a
+  now / pilot / in-development list, and the mailing list behind a disclosure.
+- **Moved to `/how-it-works`:** the four opportunity-type cards and the full "About photos and
+  video" panel (D-34), replacing that page's decorative photo strip. Anchors:
+  `#opportunity-types`, `#photos-and-video`.
+- **Sitewide:** the footer's link columns sit two across on phones; the cookie-choices button moves
+  above the homepage's mobile join bar instead of covering its button.
+
 ---
 
 ## Part B — Proposals, hypotheses and superseded ideas (not decided)

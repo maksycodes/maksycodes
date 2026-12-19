@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Section, Eyebrow } from "@/components/ui/Section";
 import { PageHero } from "@/components/ui/PageHero";
 import { StatusTag } from "@/components/ui/StatusTag";
-import { PhotoBreak } from "@/components/ui/PhotoBreak";
+import { OpportunityTypes } from "@/components/OpportunityTypes";
 import { HowItWorksStages } from "@/components/HowItWorksStages";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { nav } from "@/content/global";
@@ -53,16 +53,10 @@ export default function HowItWorksPage() {
           <HowItWorksStages stages={howItWorksPage.stages} note={howItWorksPage.note} />
         </Section>
 
-        <Section ariaLabel="Chi Chis and providers on LOTACHI" spacing="compact" className="border-t border-ink-100">
-          <PhotoBreak
-            ariaLabel="Chi Chis and providers on LOTACHI"
-            images={[
-              { src: "/home/chichi-portrait-1.jpg", alt: "A Chi Chi laughing during her salon appointment" },
-              { src: "/for-providers/hero.jpg", alt: "A practitioner applying a brow treatment to a client in a professional studio" },
-              { src: "/home/chichi-portrait-4.jpg", alt: "A Chi Chi laughing joyfully" },
-            ]}
-          />
-        </Section>
+        {/* Moved from the homepage (19 Dec): the four kinds of opportunity
+            and the full photo and video explanation. Replaces the decorative
+            photo break, which would have repeated one of these photos. */}
+        <OpportunityTypes />
 
         <Section ariaLabel="What's next" spacing="compact" className="border-t border-ink-100">
           <div className="flex items-center gap-3">

@@ -27,8 +27,8 @@ export function Footer({
 }) {
   return (
     <footer className="border-t border-ink-100 bg-ink-900 text-paper">
-      <Container className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="sm:col-span-2 lg:col-span-2">
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:gap-12 sm:py-14 lg:grid-cols-5">
+        <div className="col-span-2 lg:col-span-2">
           <Image
             src="/brand/lotachi-horizontal-white.png"
             alt={siteConfig.name}

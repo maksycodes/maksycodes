@@ -82,13 +82,14 @@ export function CookieConsent() {
     // Icon-only and no wider than the 44px touch-target floor: a text
     // pill ("Cookies") is wide enough to still clip a long link on some
     // narrow-viewport pages; this stays clear of everything by being as
-    // narrow as it can legitimately be.
+    // narrow as it can legitimately be. While the homepage's mobile join bar
+    // shows (html[data-sticky-bar=on]), it moves up to sit above the bar.
     return (
       <button
         type="button"
         onClick={() => setExpanded(true)}
         aria-label="Cookie choices: tap to accept, reject or manage"
-        className="fixed bottom-3 right-3 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-ink-200 bg-white shadow-lg transition-colors hover:border-ink-400 motion-safe:animate-rise-in sm:bottom-4 sm:right-4"
+        className="fixed bottom-3 right-3 z-50 flex h-11 w-11 [html[data-sticky-bar=on]_&]:bottom-[5.25rem] items-center justify-center rounded-full border border-ink-200 bg-white shadow-lg transition-colors hover:border-ink-400 motion-safe:animate-rise-in sm:bottom-4 sm:right-4"
       >
         <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
       </button>
