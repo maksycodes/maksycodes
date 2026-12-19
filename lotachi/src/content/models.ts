@@ -12,7 +12,7 @@ export const modelsPage = {
   points: [
     "Our first stop is London. Sign up from anywhere to show us where to launch next.",
     "No photos or suitability questions at sign-up.",
-    "During the pilot, any price is paid to the provider directly.",
+    "During the pilot, if a session has a price, you pay the provider, not LOTACHI.",
   ],
   formHeading: "Chi Chi Early Access",
   form: {

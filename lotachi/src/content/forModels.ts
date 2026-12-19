@@ -82,7 +82,7 @@ export const forModelsPage = {
       {
         status: "pilot" as const,
         heading: "Attend",
-        body: "Any price is paid to the provider directly during the pilot. This may change.",
+        body: "If there's a price, you pay the provider, not LOTACHI. A pilot arrangement that may change.",
       },
       { status: "planned" as const, heading: "Browse and book on LOTACHI", body: "" },
     ],

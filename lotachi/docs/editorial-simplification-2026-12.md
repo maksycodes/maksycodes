@@ -97,7 +97,7 @@ student-led only, and direct payment is qualified as a pilot arrangement.
   you know about opportunities near you." Then three tick points:
   - "Our first stop is London. Sign up from anywhere to show us where to launch next."
   - "No photos or suitability questions at sign-up."
-  - "During the pilot, any price is paid to the provider directly."
+  - "During the pilot, if a session has a price, you pay the provider, not LOTACHI."
 - Then the form, in three steps (§6).
 - A wrong line was removed: "LOTACHI never takes payment" conflicted with D-27 E.
 
