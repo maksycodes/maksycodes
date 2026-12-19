@@ -178,7 +178,7 @@ export default function ForModelsPage() {
               </div>
               <p className="mt-6 max-w-[48ch] text-sm text-paper">{care.yourPart}</p>
             </div>
-            <div className="border-b border-ink-700 lg:self-start">
+            <div className="border-b border-ink-700 lg:self-center">
               <Expandable tone="dark" summary={care.disclosure.summary}>
                 <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-blush">
                   {care.disclosure.items.map((item) => (
