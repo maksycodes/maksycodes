@@ -131,7 +131,6 @@ export const forModelsPage = {
       note: "LOTACHI doesn't diagnose, judge suitability, treat or investigate clinical negligence.",
     },
     yourPart: "Before any treatment, tell the provider about recent treatments, medicines or skin conditions, even if they don't ask.",
-    medical: "Hurt or unwell after a treatment? Get medical help first (999, or NHS 111 in the UK), then tell the provider.",
     primaryCta: { label: "Read the standard", href: "/standards" },
   },
 

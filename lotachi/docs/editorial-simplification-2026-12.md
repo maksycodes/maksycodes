@@ -81,11 +81,13 @@ three steps, closing.
    expandables: "What a provider should tell you before you agree" (who treats you and their stage,
    supervision and whether the supervisor is in the room, full price, photo or video use with
    separate consent, cancellation and aftercare) and "Who's responsible for what" (the provider's
-   clinical duties and LOTACHI's marketplace duties side by side). It also has the medical-help
-   line (999 / NHS 111) and the buttons "Read the standard" and "Raise a concern". Above the
-  medical line: "Before any treatment, tell the provider about recent treatments, medicines or skin
-  conditions, even if they don't ask." The FAQ answer "What if I have had previous treatments?" says
-  the same. LOTACHI never asks for treatment history, so no health data is collected.
+   clinical duties and LOTACHI's marketplace duties side by side). It also has the buttons "Read
+   the standard" and "Raise a concern", and one line: "Before any treatment, tell the provider about
+   recent treatments, medicines or skin conditions, even if they don't ask." The FAQ answer "What if
+   I have had previous treatments?" says the same. LOTACHI never asks for treatment history, so no
+   health data is collected. The accreditation caveat and the medical-help line (999 / NHS 111) were
+   moved off this page at the founder's request: the caveat is on `/standards`, and the medical line
+   is on `/standards` and in the FAQ aftercare answer.
 7. **Four key FAQs** plus "See all questions".
 8. **Closing:** "Join the movement. Become a Chi Chi." This now goes to the real registration form, not the mailing
    list.

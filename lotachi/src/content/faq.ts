@@ -58,7 +58,7 @@ export const faqPage = {
     },
     {
       question: "What happens with aftercare after my opportunity?",
-      answer: "Once bookings exist, the provider's written aftercare is attached and stays accessible, with a clear way to reach them if you have a concern.",
+      answer: "Aftercare comes from the provider, and you can contact them with any concern. If you're hurt or unwell after a treatment, get medical help first (999, or NHS 111 in the UK), then tell the provider. Once bookings exist, the provider's written aftercare will be attached to your booking.",
     },
     {
       question: "What if I have had previous treatments?",
