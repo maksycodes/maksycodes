@@ -21,11 +21,22 @@ export const faqPage = {
         {
           question: "What is LOTACHI?",
           answer:
-            "A beauty opportunity platform. We're starting with a marketplace that connects people who'd like to be models with the academies, professionals, educators and brands that need them. It's in early access: booking through LOTACHI is planned, not live.",
+            "A marketplace being built for free and discounted beauty model opportunities. You get a treatment free or discounted by being the treatment model for a beauty professional, academy, educator or brand. It's in early access: booking through LOTACHI is planned, not live.",
         },
         {
           question: "What is a Chi Chi?",
-          answer: "Anyone in the LOTACHI community looking for a model opportunity. You become the model for a specific one once you're matched.",
+          answer:
+            "A member of the LOTACHI community who accesses beauty opportunities by becoming a treatment model for beauty professionals, educators or brands. You don't need to be a fashion or commercial model.",
+        },
+        {
+          question: "What does a treatment model do?",
+          answer:
+            "You're the person who receives the treatment. You go along at the agreed time, answer the provider's consultation questions honestly, and follow their aftercare advice. Some opportunities also involve photos or video, but only with your separate agreement.",
+        },
+        {
+          question: "Why are treatments free or discounted?",
+          answer:
+            "Because the provider needs a real person to work on: students practising for a qualification, professionals learning a new service, educators and brands running demonstrations, or professionals building a portfolio. You give your time, and the treatment is free or at a reduced model price.",
         },
         {
           question: "What is a model opportunity?",
@@ -42,9 +53,9 @@ export const faqPage = {
           answer: "Yes. Pick your categories when you join, and we'll aim to send only relevant opportunities.",
         },
         {
-          question: "Do I need to look a certain way?",
+          question: "Do I need modelling experience or a certain look?",
           answer:
-            "No. If you're 18 or over, any look, skin tone or hair type is welcome. Some opportunities look for a specific hair or skin type (the provider decides that for their own opportunity), but there's no general requirement to join.",
+            "No. You don't need any modelling experience, and if you're 18 or over, any look, skin tone or hair type is welcome. Some opportunities look for a specific hair or skin type (the provider decides that for their own opportunity), but there's no general requirement to join.",
         },
         {
           question: "What if I need to cancel?",
@@ -174,7 +185,7 @@ export const faqPage = {
         {
           question: "Will I be photographed or filmed?",
           answer:
-            "Only if a specific opportunity involves it, and the provider must tell you upfront and ask for that consent separately from the session. You never need photos to join.",
+            "Only if a specific opportunity involves it. Requirements vary: some opportunities involve photos or video, many don't. The provider should tell you upfront and ask for that consent separately from treatment consent. You never need photos to join.",
         },
         {
           question: "What about previous treatments?",

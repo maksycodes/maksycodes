@@ -8,7 +8,7 @@ export const modelsPage = {
     "Join Early Access from anywhere to hear about free, discounted and other model opportunities in hair, skincare, makeup, nails, lashes and brows, aesthetics and more.",
   eyebrow: "Early access, open worldwide",
   headline: "Join Early Access.",
-  body: "Free for adults 18+. Tell us what you'd like to try, and we'll let you know about opportunities near you.",
+  body: "Free for adults 18+, with no modelling experience or particular look needed. Tell us what you'd like to try, and we'll let you know about opportunities near you.",
   // Three short reassurances replace four paragraphs of notes. The detail
   // (age checks, suitability questions, payment) lives in the FAQ.
   points: [

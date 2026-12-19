@@ -39,6 +39,15 @@ export function ChiChiDictionary() {
           </div>
         </div>
 
+        <dl className="mt-6 grid gap-4 border-t border-ink-900/15 pt-6 sm:grid-cols-2 sm:gap-6">
+          {chiChiDictionary.usageNotes.map((note) => (
+            <div key={note.label}>
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-dark">Usage note · {note.label}</dt>
+              <dd className="mt-1 text-sm text-ink-800">{note.body}</dd>
+            </div>
+          ))}
+        </dl>
+
         {/* Four equal-size 3:4 photos in a single row, every second one
             offset down ~36px on tablet/desktop; a plain 2x2 grid on
             mobile. */}

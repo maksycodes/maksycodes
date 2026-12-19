@@ -28,7 +28,17 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="mt-4 max-w-[40ch] text-base text-ink-600 sm:text-lg">{hero.explainer}</p>
+          <p className="mt-4 max-w-[44ch] text-base text-ink-600 sm:text-lg">{hero.explainer}</p>
+          <ul className="mt-5 flex flex-col gap-2" aria-label="Before you join">
+            {hero.reassurances.map((item) => (
+              <li key={item} className="inline-flex items-center gap-2 text-sm font-semibold text-ink-900 sm:text-base">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-accent">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
 
           {/* Links to the real early-access registration form, not the
               mailing list. The id is what StickyMobileJoinBar watches. */}

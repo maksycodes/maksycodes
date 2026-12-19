@@ -20,7 +20,7 @@ export const forModelsPage = {
     headingBefore: "Try something new in beauty, ",
     headingEmphasis: "for less",
     headingAfter: ".",
-    lead: "Be the model for free and discounted hair, beauty, skincare, makeup, nails and aesthetics sessions. Free to join for adults 18+.",
+    lead: "Be the treatment model for free and discounted hair, beauty, skincare, makeup, nails and aesthetics sessions. No modelling experience or particular look needed. Free to join for adults 18+.",
     secondaryLabel: "See how it works",
     secondaryHref: "#journey",
     photoAlt: "Three Chi Chis with different hair textures and skin tones, laughing together with their arms around each other",
@@ -28,7 +28,7 @@ export const forModelsPage = {
 
   why: {
     heading: "Why join LOTACHI?",
-    intro: "Joining makes you a Chi Chi: part of a community that wants to feel good for less.",
+    intro: "Joining makes you a Chi Chi: a member of the LOTACHI community who accesses beauty opportunities by becoming a treatment model for beauty professionals, educators or brands.",
     // The founder's four core benefits (audit, 19 Dec), without decorative numbering.
     items: [
       { heading: "Discover beauty opportunities for less", body: "Free or reduced model prices, set by the provider." },
@@ -45,7 +45,7 @@ export const forModelsPage = {
     headingBefore: "Every Chi Chi is ",
     headingEmphasis: "welcome",
     headingAfter: ".",
-    body: "Adults 18+ of every skin tone, hair texture, size, gender and background. No particular look needed.",
+    body: "Adults 18+ of every skin tone, hair texture, size, gender and background. You don't need to be a fashion or commercial model: no modelling experience or particular look needed.",
   },
 
   // Category tiles come from the shared taxonomy (src/content/taxonomy.ts),
@@ -121,6 +121,11 @@ export const forModelsPage = {
   // so nothing is kept here that the page doesn't show.
   faqs: [
     {
+      question: "Why are treatments free or discounted?",
+      answer:
+        "Because the provider needs a real person to work on: to train, practise a new service, run a demonstration or build a portfolio. You give your time as their treatment model, and the treatment is free or at a reduced model price.",
+    },
+    {
       question: "Do I get paid?",
       answer:
         "No. Being a Chi Chi means receiving a service, often free or discounted, not getting paid. This can vary by opportunity, so always check what's on offer.",
@@ -128,7 +133,7 @@ export const forModelsPage = {
     {
       question: "Will providers take photos or video of me?",
       answer:
-        "Only if the provider tells you upfront and you agree separately, apart from agreeing to the session itself. They should say what any photos are for and whether your face would be identifiable. You never need photos to join.",
+        "It depends on the opportunity: some involve photos or video, many don't. If they do, the provider should tell you upfront, say what they're for and whether your face would be identifiable, and ask for your agreement separately from the treatment itself. You never need photos to join.",
     },
     {
       question: "Are trainees supervised?",

@@ -49,14 +49,12 @@ export const ctas = {
 };
 
 export const nav = {
-  // Four page links plus the "For Businesses" menu (replaces "For
-  // partners", founder brief 17 Dec item 4). Pages not linked here (About,
-  // FAQ, Contact) are reachable from the footer.
+  // First-time visitor pass (19 Dec): Discover, For Models, then two menus
+  // (For Businesses, About us), then the one CTA. "About us" groups the
+  // founder story with the pages a newcomer looks for before joining.
   links: [
     { label: "Discover", href: "/#explore" },
-    { label: "How it works", href: "/how-it-works" },
     { label: "For Models", href: "/for-models" },
-    { label: "Model Care Standard", href: "/standards" },
   ],
   businessMenu: {
     label: "For Businesses",
@@ -83,6 +81,16 @@ export const nav = {
       },
     ],
   },
+  aboutMenu: {
+    label: "About us",
+    items: [
+      { label: "Our Story", body: "Why our founder started LOTACHI.", href: "/about" },
+      { label: "How It Works", body: "What happens, from joining to your treatment.", href: "/how-it-works" },
+      { label: "Model Care Standard", body: "What every pilot provider agrees to.", href: "/standards" },
+      { label: "FAQ", body: "Answers for first-timers, providers and brands.", href: "/faq" },
+      { label: "Contact", body: "Questions, feedback or a concern.", href: "/contact" },
+    ],
+  },
   // The header's one CTA.
   ctaJoin: ctas.chiChi,
 };
@@ -92,9 +100,9 @@ export const footer = {
     {
       heading: "LOTACHI",
       links: [
-        { label: "About", href: "/about" },
+        { label: "Our Story", href: "/about" },
         { label: "How It Works", href: "/how-it-works" },
-        { label: "Our Standards", href: "/standards" },
+        { label: "Model Care Standard", href: "/standards" },
         { label: "FAQ", href: "/faq" },
         { label: "Contact", href: "/contact" },
       ],

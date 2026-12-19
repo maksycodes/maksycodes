@@ -50,6 +50,12 @@ the business is in `BUSINESS_CONTEXT.md`.
   forms end to end, including Formspree delivery and the sign-up counter). Merge and production
   deploy happen only on the founder's explicit instruction.
 
+- **First-time visitor pass (19 Dec, D-33).** Homepage hero explains the marketplace and treatment
+  modelling, with "no experience or particular look needed"; a new "Why would a treatment be free or
+  discounted?" section with four photo examples (`OpportunityTypes.tsx`); the founder's Chi Chi
+  definition plus usage notes; a homepage founder strip (`FounderStrip.tsx`); and the nav regrouped
+  under For Businesses and About us menus (`Nav.tsx` now renders both menus from `global.ts`).
+
 - **Website audit (19 Dec, D-31).** The founder's 16-item audit brief is applied on the branch:
   London and Essex pilot wording, the shared taxonomy, the homepage category explorer, the provider
   form by provider type, split consent, `/brands` rebuilt, `/us` rebuilt plus `/us/providers`,

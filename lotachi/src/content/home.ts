@@ -10,9 +10,14 @@ export const hero = {
   // emphasis word per the approved concept's type system.
   headlineLines: ["Free and", "discounted", "beauty treatments."],
   headlineEmphasisIndex: 1,
+  // First-time visitor feedback (19 Dec): say what LOTACHI is and how you
+  // get the treatment before anything else, in plain words.
   explainer:
-    "Become a model for academies, qualified professionals, independent practitioners, educators and brands. Early access is open now; booking through LOTACHI is planned.",
-  note: "Free to join, 18+. Piloting in London and Essex; open worldwide, with no promise of a launch near you.",
+    "LOTACHI is a new marketplace for beauty model opportunities. You get a treatment free or discounted by being the treatment model for a beauty professional, academy, educator or brand.",
+  // Shown as a prominent row under the explainer: the two worries a
+  // first-time visitor has about the word "model".
+  reassurances: ["No modelling experience needed", "No particular look required", "Free to join, 18+"],
+  note: "Early access is open now; booking through LOTACHI is planned. Piloting in London and Essex, open worldwide, with no promise of a launch near you.",
   emailLabel: "Email address",
   emailPlaceholder: "you@example.com",
   // Canonical CTA labels live in global.ts (ctas). The hero form is the
@@ -31,6 +36,47 @@ export const hero = {
     width: 697,
     height: 1300,
   },
+};
+
+// Directly under the hero (first-time visitor feedback, 19 Dec): why a
+// treatment would be free or discounted, then four photo examples of the
+// kinds of opportunity. Consumer benefit first, business reasons second.
+// These are types of opportunity, not live listings. Photos are reused from
+// other pages (none of them appear elsewhere on the homepage).
+export const opportunityTypes = {
+  id: "why-free",
+  eyebrow: "New to treatment modelling?",
+  heading: "Why would a treatment be free or discounted?",
+  intro:
+    "Beauty professionals need real people to work on. When you're their treatment model, you give your time, and the treatment is free or at a reduced model price.",
+  items: [
+    {
+      label: "Practical training",
+      body: "Students and trainees practise what they're learning, usually with a qualified tutor supervising.",
+      photos: "Photos: sometimes",
+      image: { src: "/for-providers/hero.jpg", alt: "A gloved practitioner working on a client's brows in a bright studio", width: 1350, height: 900 },
+    },
+    {
+      label: "Professional development",
+      body: "Qualified professionals practise a new technique or service before offering it to paying clients.",
+      photos: "Photos: sometimes",
+      image: { src: "/for-providers/who-hair-barbers.jpg", alt: "A barber in an apron trimming an older client's beard", width: 900, height: 1200 },
+    },
+    {
+      label: "Demonstrations",
+      body: "Educators and brands show a technique or product, sometimes in front of a small audience of professionals.",
+      photos: "Photos: often",
+      image: { src: "/for-providers/who-educators.jpg", alt: "An educator demonstrating a makeup technique on a model in front of a seated audience", width: 900, height: 1200 },
+    },
+    {
+      label: "Portfolio and content",
+      body: "Professionals build a portfolio or make content to show their work.",
+      photos: "Photos: usually",
+      image: { src: "/for-providers/who-independent.jpg", alt: "A smiling makeup artist working with a brush", width: 900, height: 1200 },
+    },
+  ],
+  photoNote: "Photo and video needs vary by opportunity, and you're always told before you agree.",
+  status: "Examples of the opportunities LOTACHI is being built for. Nothing is bookable yet.",
 };
 
 // The homepage category explorer (founder brief, 19 Dec, item 3): all nine
@@ -65,16 +111,14 @@ export const categoryExplorer = {
   ] as { id: CategoryId; image: { src: string; alt: string; width: number; height: number } }[],
 };
 
+// A compact founder strip on the homepage (first-time visitor pass, 19 Dec:
+// make the founder story more prominent). Facts come from /about.
 export const founderHome = {
   eyebrow: "Meet our founder",
   heading: "Beauty, possibility and a little more choice.",
-  body: [
-    "Founded by Amaka Ananti, a software engineer and former makeup artist, LOTACHI grew out of her own journey with skincare.",
-    "After experiencing first-hand how hard it was to find the right opportunities, Amaka set out to build something better for both sides.",
-  ],
-  photo: { src: "/founder-amaka.jpg", alt: "Amaka Ananti, founder of LOTACHI" },
-  linkedinUrl: "https://uk.linkedin.com/in/amaka-ananti",
-  cta: { label: "Read my story", href: "/about" },
+  body: "Amaka Ananti, a software engineer and former professional makeup artist, founded LOTACHI after finding how hard it was to discover free and discounted treatment opportunities, or know what to expect from them.",
+  photo: { src: "/founder-amaka.jpg", alt: "Amaka Ananti, founder of LOTACHI", width: 420, height: 420 },
+  cta: { label: "Read our story", href: "/about" },
 };
 
 // Kept as `whereWeAre` (rather than folded into the two blocks below) only
@@ -183,7 +227,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     id: "example-nails-newly-qualified",
     categoryId: "nails",
     subcategory: "BIAB",
-    title: "Newly qualified practitioner: BIAB application on hands",
+    title: "Newly qualified practitioner: BIAB (builder gel) nails",
     location: "London",
     reason: "Newly qualified practitioner",
     performedBy: "Newly qualified nail technician",
@@ -226,7 +270,7 @@ export const exampleOpportunities: OpportunityListing[] = [
     title: "Portfolio session: lash lift and tint",
     location: "London",
     reason: "Portfolio",
-    performedBy: "Newly qualified SPMU practitioner",
+    performedBy: "Newly qualified lash and brow technician",
     supervision: "Working independently as a newly qualified practitioner; academy remains available for support",
     priceType: "Free",
     modelPrice: "Free",
@@ -270,13 +314,13 @@ export const exampleOpportunities: OpportunityListing[] = [
     title: "Portfolio session: nanobladed brows",
     location: "London",
     reason: "Portfolio",
-    performedBy: "Newly qualified SPMU practitioner",
+    performedBy: "Newly qualified permanent makeup practitioner",
     supervision: "Working independently as a newly qualified practitioner; academy remains available for support",
     priceType: "Free",
     modelPrice: "Free",
     comparablePrice: null,
     durationMinutes: 120,
-    eligibility: ["Not currently pregnant or breastfeeding", "No previous SPMU in the treatment area"],
+    eligibility: ["Not currently pregnant or breastfeeding", "No previous permanent makeup in the treatment area"],
     modelCharacteristicsSought: "Looking for a range of brow shapes and skin tones for portfolio variety",
     media: { photosOrVideoTaken: true, usage: ["Portfolio", "Social media"], faceIdentifiable: true, requiresSeparateConsent: true },
     aftercareProvided: true,
@@ -362,7 +406,7 @@ export const opportunityDiscovery = {
       whatToExpect: [
         "Session length: about 1 hour.",
         "The salon owner is on-site for the whole appointment.",
-        "What happens: nail prep, then BIAB gel applied and shaped to your preferred length.",
+        "What happens: nail prep, then builder gel (BIAB) applied and shaped to your preferred length.",
       ],
       image: {
         src: "/home/opportunity-biab.jpg",
@@ -398,7 +442,7 @@ export const opportunityDiscovery = {
       ],
       image: {
         src: "/home/opportunity-lash-lift.jpg",
-        alt: "A supervised SPMU practitioner performing a lash lift and tint",
+        alt: "A practitioner performing a lash lift and tint",
         width: 1120,
         height: 1400,
       },
@@ -454,7 +498,17 @@ export const chiChiDictionary = {
   ipa: "/ˈtʃiː tʃiː/",
   partOfSpeech: "noun",
   pluralNote: "plural Chi Chis",
-  definitions: ["A member of the LOTACHI community who models treatments for beauty professionals, educators and practitioners in training."],
+  // Founder's wording (19 Dec), written for someone who has never heard of
+  // treatment modelling.
+  definitions: [
+    "A member of the LOTACHI community who accesses beauty opportunities by becoming a treatment model for beauty professionals, educators or brands.",
+  ],
+  // Dictionary-style usage notes: the two things a first-time visitor
+  // assumes about the word "model".
+  usageNotes: [
+    { label: "Not a fashion model", body: "No modelling experience or particular look needed. A treatment model is the person who receives the treatment." },
+    { label: "Photos vary", body: "Some opportunities involve photos or video, many don't. You're told before you agree, and media consent is separate from treatment consent." },
+  ],
   quote: "Ask a Chi Chi. She'll know who's doing the treatment, and who's checking it.",
   cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
   // Four equal-size 3:4 portraits, diverse in age and look, every second

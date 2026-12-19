@@ -97,7 +97,7 @@ export const treatmentCategories: TreatmentCategory[] = [
   {
     id: "lashes_brows",
     label: "Lashes and brows",
-    summary: "Lash lifts, extensions, tints and brow shaping, often with a patch test first.",
+    summary: "Lash lifts, extensions, tints and brow shaping, often with a patch test first (a small test for any reaction).",
     typicalProviders: "Lash and brow academies and technicians",
     subcategories: [
       { id: "lash_lift_tint", label: "Lash lift and tint" },
@@ -108,7 +108,7 @@ export const treatmentCategories: TreatmentCategory[] = [
   {
     id: "aesthetics",
     label: "Aesthetics",
-    summary: "Advanced skin treatments with a consultation first. Suitability is always the practitioner's decision.",
+    summary: "Non-surgical skin treatments, such as microneedling, with a consultation first. Suitability is always the practitioner's decision.",
     typicalProviders: "Aesthetics training providers, clinics and qualified practitioners",
     subcategories: [
       { id: "microneedling", label: "Microneedling" },

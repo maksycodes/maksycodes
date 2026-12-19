@@ -4,7 +4,7 @@ export const howItWorksPage = {
   metaDescription: "How LOTACHI connects model opportunities with the right people.",
   eyebrow: "How It Works",
   heading: "From finding a session to aftercare.",
-  intro: "What's live today, and what's still being built.",
+  intro: "You join, we match you with a beauty professional who needs a treatment model, and you get the treatment free or discounted. Here's what's live today, and what's still being built.",
 
   // The page's status key: a compact three-way legend (not a fourth
   // "intended experience" card: that's the page's overarching narrative,

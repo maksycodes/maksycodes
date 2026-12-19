@@ -14,28 +14,32 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [shrunk, setShrunk] = useState(false);
   const [activeHash, setActiveHash] = useState<string | null>(null);
-  const [businessOpen, setBusinessOpen] = useState(false);
-  const businessRef = useRef<HTMLDivElement>(null);
+  // Which desktop menu ("For Businesses" or "About us") is open, if any.
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const menusRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const businessActive = nav.businessMenu.items.some((item) => pathname?.startsWith(item.href));
+  const menus = [
+    { id: "business-menu", ...nav.businessMenu },
+    { id: "about-menu", ...nav.aboutMenu },
+  ];
 
-  // The "For Businesses" disclosure closes on route change, Escape and a
-  // click outside it.
+  // Menus close on route change, Escape and a click outside them.
   useEffect(() => {
-    setBusinessOpen(false);
+    setOpenMenu(null);
     setOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!businessOpen) return;
+    if (!openMenu) return;
     function handleKey(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setBusinessOpen(false);
-        businessRef.current?.querySelector("button")?.focus();
+        const id = openMenu;
+        setOpenMenu(null);
+        menusRef.current?.querySelector<HTMLButtonElement>(`button[aria-controls="${id}"]`)?.focus();
       }
     }
     function handleClick(event: MouseEvent) {
-      if (!businessRef.current?.contains(event.target as Node)) setBusinessOpen(false);
+      if (!menusRef.current?.contains(event.target as Node)) setOpenMenu(null);
     }
     document.addEventListener("keydown", handleKey);
     document.addEventListener("mousedown", handleClick);
@@ -43,7 +47,7 @@ export function Nav() {
       document.removeEventListener("keydown", handleKey);
       document.removeEventListener("mousedown", handleClick);
     };
-  }, [businessOpen]);
+  }, [openMenu]);
 
   // A shadow that appears once the page has actually scrolled: a small,
   // continuous cue distinguishing "at the top" from "scrolled", rather
@@ -124,57 +128,65 @@ export function Nav() {
             </Link>
           ))}
 
-          <div ref={businessRef} className="relative flex">
-            <button
-              type="button"
-              aria-expanded={businessOpen}
-              aria-controls="business-menu"
-              onClick={() => setBusinessOpen((v) => !v)}
-              className={`inline-flex items-center gap-1 whitespace-nowrap border-b-2 pb-0.5 text-sm font-medium transition-colors ${
-                businessActive ? "border-ink-900 text-ink-900" : "border-transparent text-ink-700 hover:text-ink-900"
-              }`}
-            >
-              {nav.businessMenu.label}
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 12 12"
-                fill="none"
-                aria-hidden="true"
-                className={`transition-transform ${businessOpen ? "rotate-180" : ""}`}
-              >
-                <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-            </button>
-            {businessOpen && (
-              <div
-                id="business-menu"
-                className="absolute right-0 top-full z-50 mt-4 w-[22rem] border-t-2 border-accent bg-paper p-2 ring-1 ring-ink-100"
-              >
-                <ul>
-                  {nav.businessMenu.items.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        onClick={() => {
-                          setBusinessOpen(false);
-                          trackEvent("nav_click", { label: item.label, group: nav.businessMenu.label });
-                        }}
-                        className="group flex items-start justify-between gap-4 rounded-[2px] p-3 hover:bg-paper-muted focus-visible:bg-paper-muted"
-                      >
-                        <span>
-                          <span className="block font-serif text-lg font-medium text-ink-900">{item.label}</span>
-                          <span className="mt-0.5 block text-sm text-ink-600">{item.body}</span>
-                        </span>
-                        <span aria-hidden="true" className="mt-1 text-accent transition-transform group-hover:translate-x-1">
-                          →
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+          <div ref={menusRef} className="flex items-center gap-6">
+            {menus.map((menu) => {
+              const isOpen = openMenu === menu.id;
+              const isActive = menu.items.some((item) => pathname?.startsWith(item.href));
+              return (
+                <div key={menu.id} className="relative flex">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={menu.id}
+                    onClick={() => setOpenMenu(isOpen ? null : menu.id)}
+                    className={`inline-flex items-center gap-1 whitespace-nowrap border-b-2 pb-0.5 text-sm font-medium transition-colors ${
+                      isActive ? "border-ink-900 text-ink-900" : "border-transparent text-ink-700 hover:text-ink-900"
+                    }`}
+                  >
+                    {menu.label}
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden="true"
+                      className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+                    >
+                      <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                    </svg>
+                  </button>
+                  {isOpen && (
+                    <div
+                      id={menu.id}
+                      className="absolute right-0 top-full z-50 mt-4 w-[22rem] border-t-2 border-accent bg-paper p-2 ring-1 ring-ink-100"
+                    >
+                      <ul>
+                        {menu.items.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={() => {
+                                setOpenMenu(null);
+                                trackEvent("nav_click", { label: item.label, group: menu.label });
+                              }}
+                              className="group flex items-start justify-between gap-4 rounded-[2px] p-3 hover:bg-paper-muted focus-visible:bg-paper-muted"
+                            >
+                              <span>
+                                <span className="block font-serif text-lg font-medium text-ink-900">{item.label}</span>
+                                <span className="mt-0.5 block text-sm text-ink-600">{item.body}</span>
+                              </span>
+                              <span aria-hidden="true" className="mt-1 text-accent transition-transform group-hover:translate-x-1">
+                                →
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </nav>
 
@@ -227,23 +239,21 @@ export function Nav() {
                 </Link>
               ))}
             </nav>
-            <div className="border-t border-ink-700 pt-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blush">{nav.businessMenu.label}</p>
-              <ul className="mt-3 flex flex-col gap-1">
-                {nav.businessMenu.items.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className="block py-2 text-paper hover:text-blush"
-                    >
-                      <span className="block font-serif text-xl font-medium">{item.label}</span>
-                      <span className="block text-sm text-ink-200">{item.body}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {menus.map((menu) => (
+              <div key={menu.id} className="border-t border-ink-700 pt-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blush">{menu.label}</p>
+                <ul className="mt-3 flex flex-col gap-1">
+                  {menu.items.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} onClick={() => setOpen(false)} className="block py-2 text-paper hover:text-blush">
+                        <span className="block font-serif text-xl font-medium">{item.label}</span>
+                        <span className="block text-sm text-ink-200">{item.body}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
             <div className="flex flex-col gap-3 border-t border-ink-700 pt-6">
               <LinkButton
                 href={nav.ctaJoin.href}

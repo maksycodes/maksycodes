@@ -374,6 +374,30 @@ fee, and how the Terms, Provider Terms and any pilot agreement move to a company
 founder's request (19 Dec) the Terms and Provider Terms now name the operator too, with the same
 future-company wording.
 
+**D-33 · First-time visitor pass (19 Dec 2026).** Feedback from a prospective user new to treatment
+modelling: the site assumed too much industry knowledge. The founder asked for the site to be written
+for first-timers, on the preview branch only. Applied:
+- **Homepage hero:** LOTACHI is "a new marketplace for beauty model opportunities"; you get a
+  treatment free or discounted by being the treatment model for a beauty professional, academy,
+  educator or brand. A prominent row says "No modelling experience needed", "No particular look
+  required" and "Free to join, 18+". Early-access, pilot and planned-booking wording is unchanged.
+- **Directly under the hero:** "Why would a treatment be free or discounted?", with four photo
+  examples: practical training, professional development, demonstrations, portfolio and content.
+  Each says how often photos are involved; the section says these are examples, not bookable.
+  Photos are reused from provider pages, so none appears twice on the homepage.
+- **Chi Chi definition:** the founder's wording, verbatim: "A member of the LOTACHI community who
+  accesses beauty opportunities by becoming a treatment model for beauty professionals, educators or
+  brands." Two dictionary-style usage notes: not a fashion model, and photos vary (media consent is
+  separate from treatment consent, D-10).
+- **Navigation:** Discover · For Models · For Businesses ▾ · About us ▾ · Join Early Access. About us
+  holds Our Story, How It Works, Model Care Standard, FAQ and Contact. A compact founder strip on the
+  homepage links to Our Story.
+- **Plain language:** FAQ, `/for-models`, `/how-it-works`, `/models` and category summaries now
+  explain "treatment model", why it's free or discounted, and patch tests; SPMU and BIAB are spelled
+  out or replaced.
+- This **updates D-05**: consumer copy may now say "treatment model", always explained, alongside
+  "Chi Chi".
+
 **D-17 · Legal pages stay marked as placeholders** until a UK solicitor reviews them.
 
 **D-18 · GA4 runs only with consent.** Consent Mode v2 defaults to denied. A cookie banner exists. The
