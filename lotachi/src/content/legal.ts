@@ -159,6 +159,7 @@ export const termsOfUse = {
   intro:
     "These terms apply to your use of lotachi.com. Three distinct parties appear throughout this document: LOTACHI (the platform operator), Models (people using the site to discover or express interest in model opportunities), and Providers (independent training academies, colleges, clinics, salons, educators and practitioners who are not employees, agents or representatives of LOTACHI).",
   summary: [
+    "LOTACHI is operated by Chukwuamaka Opeoluwa Nkem Ananti, trading as LOTACHI. Contact: hello@lotachi.com.",
     "LOTACHI is an early-access website: no bookings or payments yet.",
     "Sending a form doesn't create a contract, booking, membership or partnership.",
     "LOTACHI is for adults 18+, by self-declaration today.",
@@ -166,6 +167,12 @@ export const termsOfUse = {
     "Treatments are the provider's responsibility, not LOTACHI's.",
   ],
   sections: [
+    {
+      heading: "Who we are",
+      body: "LOTACHI and the website at lotachi.com are operated by Chukwuamaka Opeoluwa Nkem Ananti, trading as LOTACHI (\"LOTACHI\", \"we\", \"us\"). You can contact us at hello@lotachi.com. LOTACHI may in future be run by a limited company. If that happens, the company will take over LOTACHI's side of these terms, and we'll update this page with its name, registration number and registered address, and let you know, before the change takes effect.",
+      // Founder confirmed the operator on 19 Dec 2026 (DECISIONS D-32).
+      flag: "Solicitor: confirm whether a postal address must be given, and how these terms should transfer to a company on incorporation (D-16).",
+    },
     {
       heading: "What LOTACHI currently does",
       body: "Today, LOTACHI operates a public informational website with a model early-access/waitlist form, a provider network/pilot form, and a general contact form, using Formspree to receive submissions. LOTACHI currently facilitates discovery, enquiries and early-access matching. It does not itself perform any treatment, training session or service.",
@@ -234,6 +241,7 @@ export const providerTerms = {
   intro:
     "These terms apply to independent training providers, academies, colleges, clinics, salons, educators and practitioners taking part in the LOTACHI Founding Provider Pilot, and will extend to providers listing live opportunities once that functionality exists. Providers are independent businesses or individuals, not employees, agents or representatives of LOTACHI.",
   summary: [
+    "These terms are with Chukwuamaka Opeoluwa Nkem Ananti, trading as LOTACHI. Contact: hello@lotachi.com.",
     "You're responsible for the accuracy of what you tell us and, later, what you list.",
     "You confirm your qualifications and insurance, and show evidence if we reasonably ask.",
     "Consultation, suitability, consent, supervision, the treatment and aftercare are your responsibility.",
@@ -242,6 +250,12 @@ export const providerTerms = {
     "We may suspend or remove a provider who breaches these terms or creates a safety risk.",
   ],
   sections: [
+    {
+      heading: "Who we are",
+      body: "These terms are between you and Chukwuamaka Opeoluwa Nkem Ananti, trading as LOTACHI (\"LOTACHI\", \"we\", \"us\"), who operates LOTACHI and the website at lotachi.com. You can contact us at hello@lotachi.com. LOTACHI may in future be run by a limited company. If that happens, the company will take over LOTACHI's side of these terms, and we'll tell you its name, registration number and registered address before the change takes effect.",
+      // Founder confirmed the operator on 19 Dec 2026 (DECISIONS D-32).
+      flag: "Solicitor: confirm how these terms, and any separate written pilot agreement, should move to a company on incorporation (D-16): notice, consent or novation. Confirm whether a postal address must be given.",
+    },
     {
       heading: "Accuracy of your information and listings",
       body: "You're responsible for the accuracy of everything you tell LOTACHI about your organisation, and (once listings exist) for each opportunity you publish, including who will perform the service and why a model is required for it.",

@@ -104,7 +104,8 @@ The legal text is written for England and Wales. US pages take expressions of in
 1. ~~**Data controller identity.**~~ **Answered 19 Dec (D-32):** Chukwuamaka Opeoluwa Nkem
    Ananti, trading as LOTACHI; privacy contact hello@lotachi.com. The Privacy Policy now names the
    controller and covers a future move to a limited company. Still open: whether a postal address
-   must be published, and naming the operator in the Terms and Provider Terms.
+   must be published, and how the Terms, Provider Terms and pilot agreements transfer to a company.
+   The Terms and Provider Terms now also name the operator (founder's request, 19 Dec).
 2. ICO registration (data protection fee).
 3. Retention periods per data category.
 4. Is any manual matching (sharing a Chi Chi's details with a provider) happening yet?

@@ -370,7 +370,9 @@ updated and people told before it takes effect). D-16 still stands: incorporate 
 payments or provider contracts, and add no placeholder company details until then. Earlier notes
 call the founder's sole-trader name "Osari"; for the controller identity, use the founder's
 wording above. **Open for the solicitor:** whether a postal address must be published, the ICO
-fee, and the Terms and Provider Terms, which still name only "LOTACHI" as the contracting party.
+fee, and how the Terms, Provider Terms and any pilot agreement move to a company. At the
+founder's request (19 Dec) the Terms and Provider Terms now name the operator too, with the same
+future-company wording.
 
 **D-17 · Legal pages stay marked as placeholders** until a UK solicitor reviews them.
 
