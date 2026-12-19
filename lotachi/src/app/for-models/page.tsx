@@ -175,7 +175,8 @@ export default function ForModelsPage() {
                   {ctas.concern.label}
                 </LinkButton>
               </div>
-              <p className="mt-6 max-w-[48ch] text-sm text-ink-300">{care.medical}</p>
+              <p className="mt-6 max-w-[48ch] text-sm text-paper">{care.yourPart}</p>
+              <p className="mt-2 max-w-[48ch] text-sm text-ink-300">{care.medical}</p>
             </div>
             <div className="border-b border-ink-700 lg:self-start">
               <Expandable tone="dark" summary={care.disclosure.summary}>

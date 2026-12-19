@@ -82,7 +82,10 @@ three steps, closing.
    supervision and whether the supervisor is in the room, full price, photo or video use with
    separate consent, cancellation and aftercare) and "Who's responsible for what" (the provider's
    clinical duties and LOTACHI's marketplace duties side by side). It also has the medical-help
-   line (999 / NHS 111) and the buttons "Read the standard" and "Raise a concern".
+   line (999 / NHS 111) and the buttons "Read the standard" and "Raise a concern". Above the
+  medical line: "Before any treatment, tell the provider about recent treatments, medicines or skin
+  conditions, even if they don't ask." The FAQ answer "What if I have had previous treatments?" says
+  the same. LOTACHI never asks for treatment history, so no health data is collected.
 7. **Four key FAQs** plus "See all questions".
 8. **Closing:** "Join the movement. Become a Chi Chi." This now goes to the real registration form, not the mailing
    list.

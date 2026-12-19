@@ -62,7 +62,7 @@ export const faqPage = {
     },
     {
       question: "What if I have had previous treatments?",
-      answer: "We don't ask detailed treatment history at sign-up, only when a specific opportunity needs it.",
+      answer: "Tell the provider at your consultation about any treatments you've had recently, and any medicines or skin conditions, even if they don't ask. They decide whether it's safe to go ahead. LOTACHI doesn't ask for your treatment history.",
     },
     {
       question: "Who do I pay for an opportunity?",
