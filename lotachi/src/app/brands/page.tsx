@@ -46,9 +46,8 @@ export default function BrandsPage() {
               const tone = dark ? "bg-ink-900 text-paper" : index === 3 ? "bg-blush-light text-ink-900" : "bg-paper-muted text-ink-900";
               return (
                 <li key={area.heading} className={`flex flex-col p-6 sm:p-8 ${tone}`}>
-                  <div className="flex items-center gap-3">
+                  <div>
                     <StatusTag status={area.status} className={dark ? "!bg-blush !text-ink-900" : ""} />
-                    <span className={`text-xs ${dark ? "text-paper/75" : "text-ink-500"}`}>{area.statusNote}</span>
                   </div>
                   <h3 className="mt-4 font-serif text-2xl font-medium leading-tight tracking-tight">{area.heading}</h3>
                   <p className={`mt-2 ${dark ? "text-paper/85" : "text-ink-600"}`}>{area.body}</p>

@@ -12,7 +12,7 @@ export const hero = {
   headlineEmphasisIndex: 1,
   explainer:
     "Become a model for academies, qualified professionals, independent practitioners, educators and brands. Early access is open now; booking through LOTACHI is planned.",
-  note: "Free to join, 18+. Piloting in and around London and Essex. Registration open worldwide; joining doesn't guarantee a launch near you.",
+  note: "Free to join, 18+. Piloting in London and Essex; open worldwide, with no promise of a launch near you.",
   emailLabel: "Email address",
   emailPlaceholder: "you@example.com",
   // Canonical CTA labels live in global.ts (ctas). The hero form is the
@@ -24,10 +24,12 @@ export const hero = {
   ctaModel: { label: ctas.chiChi.label, href: ctas.chiChi.href },
   ctaProvider: { label: ctas.londonPilot.label, href: ctas.londonPilot.href },
   photo: {
-    src: "/home/hero-editorial.jpg",
+    // Cropped (19 Dec) from the old composite, which had the inset portrait
+    // and a "London pilot" badge baked into the pixels. One photograph only.
+    src: "/home/hero-portrait.jpg",
     alt: "Close-up portrait of a woman with deep brown skin and natural coily hair in soft light",
-    width: 949,
-    height: 1400,
+    width: 697,
+    height: 1300,
   },
 };
 

@@ -81,7 +81,6 @@ export default function UsPage() {
                 heading: usPage.consumer.heading,
                 body: usPage.consumer.body,
                 cta: usPage.consumer.cta,
-                note: usPage.consumer.note,
               },
               {
                 tone: "cherry",
@@ -89,7 +88,6 @@ export default function UsPage() {
                 heading: usPage.business.heading,
                 body: usPage.business.body,
                 cta: usPage.business.cta,
-                note: usPage.business.note,
               },
             ]}
           />

@@ -13,12 +13,11 @@ export const brandsPage = {
   intro:
     "From professional education and product demonstrations to consumer discovery and engagement, LOTACHI is building new ways for beauty brands to connect with the people who matter.",
   // Honest status, shown directly under the hero.
-  statusNote: "Early stage. No brand partnerships are in place yet, and the areas below are marked by how far along they are.",
+  statusNote: "Early stage: no brand partnerships are in place yet. Each area is tagged by how far along it is.",
   areasHeading: "Four ways to work together",
   areas: [
     {
       status: "pilot" as const,
-      statusNote: "Pilot conversations open",
       heading: "Professional education and model recruitment",
       body: "Models for the moments your education depends on.",
       points: [
@@ -30,7 +29,6 @@ export const brandsPage = {
     },
     {
       status: "planned" as const,
-      statusNote: "Planned",
       heading: "Practitioner networks",
       body: "Supporting the professionals who use and recommend your products.",
       points: [
@@ -41,7 +39,6 @@ export const brandsPage = {
     },
     {
       status: "exploring" as const,
-      statusNote: "Exploring",
       heading: "Sponsored beauty experiences",
       body: "Ways for people to discover your products through real treatments.",
       points: [
@@ -52,7 +49,6 @@ export const brandsPage = {
     },
     {
       status: "exploring" as const,
-      statusNote: "Exploring, future",
       heading: "LOTACHI Audiences",
       body: "Permission-based, privacy-conscious campaigns, if and when the community is ready for them.",
       points: [

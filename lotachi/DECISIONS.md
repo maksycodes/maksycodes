@@ -305,6 +305,30 @@ FAQ, the Model Care Standard and expandables. This is on the preview branch only
 4. The registration forms are stepped on the client side (3/3/2 steps) with the same questions
    and payload. This is not Request B (HANDOVER §5).
 
+**D-31 · Website audit and refinement (19 Dec 2026).** The founder's full website audit brief
+(16 items). Founder **directions** in the brief, now applied on the preview branch:
+1. **Pilot area: in and around London and Essex** (previously "London"). Early access stays open
+   worldwide, with no promised launch elsewhere. `isLikelyPilotArea` now includes Essex postcodes
+   (CM, CO, SS) and a Chelmsford radius.
+2. Keep the headline "Free and discounted beauty treatments." **Flag:** Business Plan §7.5 prefers
+   "model opportunities" over "free treatments"; the founder's instruction wins on the site.
+3. One hero photograph (the overlapping inset is gone; this closes Part C #17).
+4. One nine-category treatment taxonomy for every page and form
+   (`docs/data-architecture/treatment-taxonomy.md`).
+5. `/brands` headline "Connect with the people who shape beauty." with four areas, each tagged
+   Pilot, Planned or Exploring. Audiences is future, permission-based and aggregated only.
+6. Model-coordinator copy on `/for-providers`, verbatim.
+7. `/us` headline "A new way to find beauty models in the US.", and a new `/us/providers`.
+8. Consent split on every form: required privacy acknowledgement, a service-emails notice and an
+   unticked optional news box (`docs/data-architecture/consent-and-forms.md`). **No** wording for
+   sponsored or advertising use.
+
+**Proposals in the same pass, awaiting the founder's review** (wording and layout, not
+commitments): the FAQ's six groups; the Model Care Standard concerns section and emergency
+guidance; the legal-page "In short" summaries (also for the solicitor); trimmed provider pricing
+copy. The full report is `docs/website-audit-2026-12.md`; the governance questions are in
+`docs/legal-data-governance-audit-2026-12.md` §9–§10.
+
 ### Commercial
 
 **D-12 · Providers pay a successful-fill fee only.** *Qualified by D-27 E (17 Dec): the fee
@@ -436,7 +460,7 @@ brief). See P-06 for the conflict that creates.
 15. ~~Storage for Request B.~~ **Decided (D-27 H):** a unified backend. The proposal awaits review.
 16. Provider-type wording: the founder asked "Which of these would a hairdresser pick? It's not very
     clear." Request B proposes adding "Independent professional". Not yet done.
-17. **Homepage hero inset photo.** On 15 Dec the founder wrote "REMOVE the small picture on the hero
+17. ~~**Homepage hero inset photo.**~~ **Closed by D-31 (19 Dec): removed.** On 15 Dec the founder wrote "REMOVE the small picture on the hero
     pic". It was removed, then restored about ten minutes later (commit `829a0fa`, "cropped exactly
     from the source brand-design PDF") without a new instruction in the log. It is still live
     (`Hero.tsx`, `home.ts` `insetPhoto`). Ask the founder whether it should go.

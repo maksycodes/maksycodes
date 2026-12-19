@@ -47,16 +47,15 @@ export const forProvidersPage = {
   coordinator: {
     heading: "Already have a model coordinator or an established model pool?",
     body: "LOTACHI complements your existing recruitment process, helping you reach additional models when you need them.",
-    note: "It's extra reach, not a replacement for your team, your model pool, your WhatsApp groups or your booking system.",
   },
   // Founder wording (D-29), replacing D-28's "Performance-based" figure.
   // £0 is scoped to the founding-provider pilot. No fee structure (fixed,
   // commission or hybrid) or rate is committed to: never publish one here.
   pricing: {
     heading: "Find the models you need. Without another subscription.",
-    body: "During the founding-provider pilot there are no setup or subscription fees. Any recruitment fee is agreed with you in writing before recruitment begins, and is linked to successful recruitment.",
+    body: "Any recruitment fee is agreed with you in writing before recruitment begins, and is linked to successful recruitment. Any treatment fee a model pays goes straight to you.",
     constraints:
-      "During the pilot, any model treatment fee is paid directly to you. Pilot places are limited. Pricing after the pilot hasn't been set, and any fee arrangement has to fit the rules on referral fees and commissions that apply to your work.",
+      "Pilot places are limited. Pricing after the pilot hasn't been set, and any fee has to fit the rules on referral fees and commissions that apply to your work.",
     figures: [
       { value: "£0", caption: "Setup or subscription fees during the pilot" },
       { value: "In writing", caption: "Any recruitment fee, agreed before recruitment begins" },
@@ -70,7 +69,6 @@ export const forProvidersPage = {
   whoItsFor: {
     eyebrow: "Who it's for",
     heading: "Whatever your craft, find your next model.",
-    note: "You don't need to own a salon, academy or company. Self-employed and independent professionals are just as welcome.",
     tiles: [
       {
         label: "Academies, colleges & beauty schools",

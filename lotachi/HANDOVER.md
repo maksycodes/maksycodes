@@ -1,6 +1,6 @@
 # LOTACHI — Handover
 
-Last updated: 2026-12-18. This file covers where the work stands, what's broken and what comes next.
+Last updated: 2026-12-19. This file covers where the work stands, what's broken and what comes next.
 Read `CLAUDE.md` first. Decisions are in `DECISIONS.md`, design rules are in `DESIGN_SYSTEM.md` and
 the business is in `BUSINESS_CONTEXT.md`.
 
@@ -49,6 +49,16 @@ the business is in `BUSINESS_CONTEXT.md`.
 - **Before PR #28 can merge:** the founder wants the **full registration journey tested** (sign-up
   forms end to end, including Formspree delivery and the sign-up counter). Merge and production
   deploy happen only on the founder's explicit instruction.
+
+- **Website audit (19 Dec, D-31).** The founder's 16-item audit brief is applied on the branch:
+  London and Essex pilot wording, the shared taxonomy, the homepage category explorer, the provider
+  form by provider type, split consent, `/brands` rebuilt, `/us` rebuilt plus `/us/providers`,
+  contact routing, FAQ groups, the Model Care Standard concerns section, legal-page layout and a
+  `robots` noindex guard for preview deployments.
+  - Report: `docs/website-audit-2026-12.md`. Governance: `docs/legal-data-governance-audit-2026-12.md`.
+    Field mapping: `docs/data-architecture/consent-and-forms.md` and `treatment-taxonomy.md`.
+  - **Testing gotcha:** `.env.local` may hold a real Vercel Blob token. Any local test that submits
+    the model form must stub `formspree.io` **and** `/api/signup-count`.
 
 ### What PR #28 contains (summary)
 
@@ -149,6 +159,10 @@ the business is in `BUSINESS_CONTEXT.md`.
       | `for-providers/who-independent.jpg` | 8031807 | Canon 5D Mark II, May 2021 |
       | `for-providers/who-educators.jpg` | 35983895 | Sony ILCE-7M3, Jan 2025 |
       | `brands/hero.jpg` (19 Dec, founder's choice, replacing a more colourful photo; `photoPosition="55% center"` keeps both faces in the phone crop) | 7446917 | Canon EOS 5D Mark III, Mar 2021 |
+      | `home/category-permanent-makeup.jpg` (19 Dec, square crop) | 8826403 | Nikon D850 |
+      | `home/category-other-wellness.jpg` (19 Dec, square crop) | 3852192 | No camera data on Pexels (2020 upload): treat as unverified |
+      | `home/category-makeup.jpg` (19 Dec) | crop of `for-models/opportunity-makeup.jpg` | as that photo |
+      | `home/hero-portrait.jpg` (19 Dec) | crop of the old hero composite, source not documented | unverified |
 
       Camera data is evidence of a real photograph, not proof. `chichi-portrait-1/2/4` predate this
       record and their source isn't documented; treat them as unverified.
@@ -260,12 +274,14 @@ open questions (`DECISIONS.md` D-30, a proposal).
    **Not yet verified:** a real test submission reaching Formspree on the preview (the sandbox can't
    reach the preview). The founder should send one.
    - ~~`/brands/hero.jpg` appeared twice.~~ **FIXED** (D-28 item 8).
-3. **Hero inset photo conflict.** The founder asked for "the small picture on the hero pic" to be
-   removed (15 Dec). It was restored ten minutes later and is still live. It also breaks the
-   no-shadow rule. Ask the founder (`DECISIONS.md` Part C #17).
+3. ~~**Hero inset photo conflict.**~~ **FIXED (19 Dec, D-31).** The inset and an old "London pilot"
+   badge were baked into the pixels of `home/hero-editorial.jpg`, so removing the code wasn't
+   enough. The hero is now `home/hero-portrait.jpg`, a crop of the same portrait that excludes both
+   (697×1300). It's a little soft on large retina screens; a higher-resolution original would help
+   if the founder has one.
 4. **Model Care Standard claim. FIXED on the branch (17 Dec):** "A written standard every pilot
    provider agrees to." / "Our own expectations, still evolving. Not an accreditation."
-5. **`sitemap.ts` omits `/us`.** `public/robots.txt` exists and is fine.
+5. ~~**`sitemap.ts` omits `/us`.**~~ **FIXED (19 Dec).** `public/robots.txt` exists and is fine.
 6. **`home.ts` has 8 TODOs:** a nanoblading reference photo, and placeholder "What happens" lines on
    the illustrative example cards.
 7. **Design drift**, listed in `DESIGN_SYSTEM.md` §2 and §4:
@@ -469,6 +485,10 @@ Full lists are in `docs/legal-readiness-checklists.md`. These need a UK solicito
 
 ## 7. Suggested next steps (in order)
 
+**19 Dec:** the website audit (D-31) is on the preview for review. The founder decisions it needs
+are listed in `docs/website-audit-2026-12.md` §7; the governance questions are in
+`docs/legal-data-governance-audit-2026-12.md` §9–§10.
+
 **18 Dec:** the editorial simplification (D-30) awaits the founder's review; see
 `docs/editorial-simplification-2026-12.md` §8 for the questions.
 
@@ -480,9 +500,8 @@ Phase 1 build.
    - proposal v2: the ERDs (§3), schema (§4 and `docs/data-architecture/phase1-schema.sql`), access
      model (§7), environments (§8), migration (§9), phases (§10) and the decisions list (§11)
    - the escalation wording on `/standards`, also for the solicitor
-   - the hero inset (bug 3)
 2. **Founder test:** send one brand enquiry on the preview and confirm it arrives in Formspree.
-3. **Small safe fixes:** add `/us` to the sitemap; correct the `audience-chi-chis.jpg` dimensions;
+3. **Small safe fixes:** ~~add `/us` to the sitemap~~ (done 19 Dec, with `/us/providers`); correct the `audience-chi-chis.jpg` dimensions;
    add the missing names to `.env.example`.
 4. **Test the full registration journey** on the preview (Chi Chi, provider and brand forms, through
    to Formspree and the counter), then report to the founder so they can decide on merging PR #28.

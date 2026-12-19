@@ -88,7 +88,6 @@ export default function ForProvidersPage() {
                 {forProvidersPage.coordinator.heading}
               </h2>
               <p className="mt-4 max-w-md text-lg text-ink-900">{forProvidersPage.coordinator.body}</p>
-              <p className="mt-3 max-w-md text-ink-600">{forProvidersPage.coordinator.note}</p>
             </div>
           </div>
         </Section>
@@ -137,7 +136,6 @@ export default function ForProvidersPage() {
           <h2 className="mt-3 max-w-2xl font-serif text-4xl font-medium leading-[1.05] tracking-tight text-ink-900 sm:text-5xl">
             {forProvidersPage.whoItsFor.heading}
           </h2>
-          <p className="mt-4 max-w-xl text-ink-600">{forProvidersPage.whoItsFor.note}</p>
           <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10">
             {forProvidersPage.whoItsFor.tiles.map((tile) => (
               <div key={tile.label} className="border-t-2 border-ink-900 pt-3">

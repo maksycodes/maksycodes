@@ -5,6 +5,8 @@ import { siteConfig, footer } from "@/content/global";
 import { modelsPage } from "@/content/models";
 import { submitToFormspree } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
+import { categoryIdsFromLabels, TAXONOMY_VERSION } from "@/content/taxonomy";
+import { CONSENT_VERSION } from "@/lib/consentVersion";
 import { Honeypot, CheckboxGroup } from "./forms/fields";
 import { ShareButton } from "./ShareButton";
 
@@ -68,7 +70,16 @@ export function EmailCaptureForm({
         source,
         email,
         ...(withCity && city ? { city } : {}),
-        ...(chosenCategories.length ? { categories: chosenCategories.join(", ") } : {}),
+        ...(chosenCategories.length
+          ? {
+              categories: chosenCategories.join(", "),
+              category_ids: categoryIdsFromLabels(chosenCategories),
+              taxonomy_version: TAXONOMY_VERSION,
+            }
+          : {}),
+        // Asking for updates is itself the opt-in: this form's only purpose.
+        marketing_opt_in: true,
+        consent_version: CONSENT_VERSION,
         _gotcha: gotcha,
         ...getUtmParams(),
       });
