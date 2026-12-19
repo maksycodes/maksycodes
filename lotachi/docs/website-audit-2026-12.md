@@ -152,7 +152,8 @@ is the safe direction).
 
 ## 5. Outstanding legal and operational considerations
 
-See `docs/legal-data-governance-audit-2026-12.md`. In short: data controller identity, ICO
+See `docs/legal-data-governance-audit-2026-12.md`. In short: a postal address for the controller
+(solicitor), ICO
 registration, retention periods, processor DPAs and transfers, the GA4 wording mismatch between
 the Privacy and Cookie policies, opt-out vs deletion wording, describing manual matching before
 any sharing happens, and commission/referral-fee rules.
@@ -182,7 +183,8 @@ plan: unchanged from proposal §8–§9, plus the mappings in the two data-archi
 
 ## 7. Founder decisions needed
 
-1. **Data controller identity** (sole trader or company), and ICO registration.
+1. ~~Data controller identity~~ **answered (D-32)** and now in the Privacy Policy. Still open: ICO
+   registration, and whether the Terms and Provider Terms should name the operator too.
 2. Approve or adjust the D-31 proposals: FAQ groups, the Standard's concerns section, legal "In
    short" summaries (also for the solicitor), trimmed provider pricing copy.
 3. Whether to cut more copy to reach the 20–30% target (§2).

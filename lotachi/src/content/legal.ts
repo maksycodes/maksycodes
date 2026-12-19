@@ -42,6 +42,7 @@ export const privacyPolicy = {
   intro:
     "This policy explains what personal data LOTACHI collects through this website today, why, and what choices you have. LOTACHI is an early-stage two-sided marketplace connecting prospective models with independent training providers, academies, salons, clinics, educators and practitioners. LOTACHI does not itself provide any treatment or training service.",
   summary: [
+    "LOTACHI is operated by Chukwuamaka Opeoluwa Nkem Ananti, trading as LOTACHI, who is the data controller. Contact: hello@lotachi.com.",
     "We collect what you type into our forms, plus basic technical data our hosting provider logs.",
     "We don't ask for medical or treatment history, photos or video.",
     "Google Analytics only runs if it's switched on and you accept analytics cookies.",
@@ -52,8 +53,14 @@ export const privacyPolicy = {
   sections: [
     {
       heading: "Who we are",
-      body: "LOTACHI operates the website at lotachi.com and is the controller of the personal data described in this policy. You can contact us at hello@lotachi.com.",
-      flag: "Add LOTACHI's registered company name, company number and registered address here once incorporated, and confirm whether ICO registration (data protection fee) is required before launch.",
+      body: "LOTACHI and the website at lotachi.com are operated by Chukwuamaka Opeoluwa Nkem Ananti, trading as LOTACHI (\"LOTACHI\", \"we\", \"us\"), who is the controller of the personal data described in this policy. For any privacy question or request, contact hello@lotachi.com.",
+      // Founder confirmed the controller identity on 19 Dec 2026 (DECISIONS D-32).
+      flag: "Confirm with a solicitor whether a postal address must also be published for the controller, and whether the ICO data protection fee is payable now. When LOTACHI incorporates (D-16), replace this section with the company's name, number and registered address.",
+    },
+    {
+      heading: "If LOTACHI becomes a limited company",
+      body: "LOTACHI may in future be run by a limited company. If that happens, the company will become the controller of the personal data described in this policy, and the data will pass to it so it can carry on providing the same services, for the same purposes. Before that change takes effect, we'll update this policy with the company's name, registration number and registered address, and let you know. Your rights won't change.",
+      flag: "Solicitor: confirm how the transfer to a company should be handled (notice, lawful basis, any need to re-confirm marketing consent) and that this wording doesn't promise more than LOTACHI will do.",
     },
     {
       heading: "The personal data we collect today",

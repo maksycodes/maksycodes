@@ -467,6 +467,8 @@ submissions are stored". The founder must choose between:
 
 Full lists are in `docs/legal-readiness-checklists.md`. These need a UK solicitor and the founder.
 
+- **Controller (D-32, 19 Dec):** the founder, trading as LOTACHI, is the data controller; the
+  Privacy Policy names them and covers a later move to a company.
 - **Company:** incorporate LOTACHI LTD (separate from the founder's sole-trader name). Still to do:
   a Companies House name check, trademark clearance, ICO registration and LOTACHI's own insurance.
 - **Bookings and payments:**

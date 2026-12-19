@@ -362,6 +362,16 @@ sessions.*
 bookings, payments or provider contracts.** Decided, **not yet done**. Don't add placeholder company
 details anywhere.
 
+**D-32 · Data controller confirmed (19 Dec 2026).** The founder confirmed: LOTACHI is currently
+operated by Chukwuamaka Opeoluwa Nkem Ananti, **trading as LOTACHI**, who is the current data
+controller. The privacy contact is hello@lotachi.com. The Privacy Policy now says so, and has a
+section on a future move to a limited company (the company would become controller; the policy is
+updated and people told before it takes effect). D-16 still stands: incorporate before bookings,
+payments or provider contracts, and add no placeholder company details until then. Earlier notes
+call the founder's sole-trader name "Osari"; for the controller identity, use the founder's
+wording above. **Open for the solicitor:** whether a postal address must be published, the ICO
+fee, and the Terms and Provider Terms, which still name only "LOTACHI" as the contracting party.
+
 **D-17 · Legal pages stay marked as placeholders** until a UK solicitor reviews them.
 
 **D-18 · GA4 runs only with consent.** Consent Mode v2 defaults to denied. A cookie banner exists. The

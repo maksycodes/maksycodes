@@ -101,9 +101,10 @@ The legal text is written for England and Wales. US pages take expressions of in
 
 ## 9. Questions for the founder
 
-1. **Data controller identity.** Who is the controller: you as a sole trader, or a company? The
-   Privacy Policy says "LOTACHI" with no legal entity. (Previously raised as D-16.) This is the
-   most important open item.
+1. ~~**Data controller identity.**~~ **Answered 19 Dec (D-32):** Chukwuamaka Opeoluwa Nkem
+   Ananti, trading as LOTACHI; privacy contact hello@lotachi.com. The Privacy Policy now names the
+   controller and covers a future move to a limited company. Still open: whether a postal address
+   must be published, and naming the operator in the Terms and Provider Terms.
 2. ICO registration (data protection fee).
 3. Retention periods per data category.
 4. Is any manual matching (sharing a Chi Chi's details with a provider) happening yet?

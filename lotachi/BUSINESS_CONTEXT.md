@@ -273,6 +273,8 @@ certified or enforced guarantee. The page itself says "A standard that grows wit
   consent needs solicitor-reviewed wording, a DPIA and ICO registration first.
 
 **[Open — needs a UK solicitor]** The full lists are in `docs/legal-readiness-checklists.md`:
+- **Data controller today (D-32, 19 Dec):** the founder, Chukwuamaka Opeoluwa Nkem Ananti, trading
+  as LOTACHI. Privacy contact: hello@lotachi.com.
 - Incorporating **LOTACHI LTD**, separate from Osari (the founder's sole-trader trading name), before
   bookings. Decided in principle but not yet done. Still to do: a Companies House name check,
   trademark clearance, then incorporation. Don't add placeholder company details before that. Entity details, company number, registered address
