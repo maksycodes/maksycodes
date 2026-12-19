@@ -17,7 +17,7 @@ export const hero = {
   // Shown as a prominent row under the explainer: the two worries a
   // first-time visitor has about the word "model".
   reassurances: ["No modelling experience needed", "No particular look required", "Free to join, 18+"],
-  note: "Early access is open now; booking through LOTACHI is planned. Piloting in London and Essex, open worldwide, with no promise of a launch near you.",
+  note: "Early access is open now; the marketplace is in development. Piloting in London and Essex, open worldwide, with no promise of a launch near you.",
   emailLabel: "Email address",
   emailPlaceholder: "you@example.com",
   // Canonical CTA labels live in global.ts (ctas). The hero form is the
