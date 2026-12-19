@@ -47,7 +47,7 @@ export function buildStakeholderPayload(value: StakeholderValue) {
 // Registered by: whoever filled in the form, who may not be the person who
 // can actually approve a partnership. Reused as-is by both the provider and
 // brand partnership forms so the question and the "who else is involved"
-// fallback read identically everywhere they appear — see
+// fallback read identically everywhere they appear: see
 // src/content/stakeholder.ts for the shared copy, and ProviderForm.tsx /
 // BrandForm.tsx for how `value`/`onChange` are wired into each form's own
 // state and Formspree payload.
@@ -107,7 +107,7 @@ export function StakeholderFields({
       />
 
       {showAdditionalContactSection && (
-        <div className="flex flex-col gap-3 rounded-xl border border-ink-100 bg-paper-muted p-4">
+        <div className="flex flex-col gap-3 rounded-[2px] border border-rule bg-paper-muted p-4">
           <div>
             <p className="text-sm font-medium text-ink-900">{stakeholderFields.additionalContactHeading}</p>
             <p className="mt-1 text-sm text-ink-600">{stakeholderFields.additionalContactIntro}</p>
@@ -151,6 +151,7 @@ export function StakeholderFields({
                   onChange={(e) => onChange({ ...value, additionalContactEmail: e.target.value })}
                 />
               </Field>
+              <p className="text-xs text-ink-600 sm:col-span-2">{stakeholderFields.additionalContactPrivacyNote}</p>
             </div>
           )}
 

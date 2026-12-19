@@ -1,7 +1,9 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/content/global";
+import { TAXONOMY_VERSION, categoryIdsFromLabels, otherCategoryLabel, treatmentCategories } from "@/content/taxonomy";
+import { CONSENT_VERSION } from "@/lib/consentVersion";
 import { modelsPage } from "@/content/models";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
@@ -18,9 +20,18 @@ import {
   EMPTY_CITY_VALUE,
 } from "./LocationFields";
 import { Button } from "../ui/Button";
+import { useFormSteps, StepProgress, StepNav, BackLink } from "./steps";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = modelsPage;
+
+// Progressive completion: the error keys each step owns, and its title.
+const STEP_KEYS = [
+  ["firstName", "email", "country", "city"],
+  ["travel", "categories", "availability", "minimumNotice", "priceInterest"],
+  ["ageConfirmed", "privacyAck"],
+];
+const STEP_TITLES = ["About you", "What you'd like", "Confirm"];
 
 export function ModelForm() {
   const [firstName, setFirstName] = useState("");
@@ -39,13 +50,22 @@ export function ModelForm() {
   const [heardAboutUs, setHeardAboutUs] = useState("");
   const [heardAboutUsOther, setHeardAboutUsOther] = useState("");
   const [ageConfirmed, setAgeConfirmed] = useState(false);
-  const [consent, setConsent] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [privacyAck, setPrivacyAck] = useState(false);
   const [gotcha, setGotcha] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<SubmitState>("idle");
   const hasStarted = useRef(false);
   const hasCapturedLocation = useRef(false);
+  const steps = useFormSteps(STEP_KEYS);
+
+  // Arriving from the homepage category explorer (/models?interest=<id>)
+  // preselects that category. Read once on mount; the visitor can untick it.
+  useEffect(() => {
+    const interest = new URLSearchParams(window.location.search).get("interest");
+    const match = treatmentCategories.find((c) => c.id === interest);
+    if (match) setCategories((current) => (current.includes(match.label) ? current : [...current, match.label]));
+  }, []);
 
   function markStarted() {
     if (hasStarted.current) return;
@@ -65,7 +85,7 @@ export function ModelForm() {
 
   function handleCityChange(next: CityFieldValue) {
     setCityValue(next);
-    // Only records that a location was entered — never the value itself,
+    // Only records that a location was entered, never the value itself,
     // which isn't needed for analytics and shouldn't be collected purely
     // to track form progress.
     if (!hasCapturedLocation.current && next.city.trim()) {
@@ -81,9 +101,7 @@ export function ModelForm() {
     setCityValue(EMPTY_CITY_VALUE);
   }
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-
+  function validate() {
     const nextErrors: Record<string, string> = {};
     if (!firstName.trim()) nextErrors.firstName = "Please enter your first name.";
     if (!email.trim()) nextErrors.email = "Please enter your email address.";
@@ -96,11 +114,28 @@ export function ModelForm() {
     if (!minimumNotice) nextErrors.minimumNotice = form.minimumNoticeRequiredError;
     if (!priceInterest) nextErrors.priceInterest = form.priceInterestRequiredError;
     if (!ageConfirmed) nextErrors.ageConfirmed = "Please confirm you're 18 or over to join.";
-    if (!consent) nextErrors.consent = "Please confirm you'd like to hear from us.";
     if (!privacyAck) nextErrors.privacyAck = "Please confirm you've read the Privacy Policy.";
+    return nextErrors;
+  }
+
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    const nextErrors = validate();
+
+    // Before the last step, submitting means "Continue": check this step only.
+    if (!steps.isLast) {
+      const stepErrors = steps.errorsForStep(nextErrors);
+      setErrors(stepErrors ?? {});
+      if (!stepErrors) steps.goTo(steps.step + 1);
+      return;
+    }
 
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    if (Object.keys(nextErrors).length > 0) {
+      const first = steps.firstStepWithError(nextErrors);
+      if (first && first !== steps.step) steps.goTo(first);
+      return;
+    }
 
     setState("submitting");
     try {
@@ -129,6 +164,8 @@ export function ModelForm() {
         })),
         travel_distance: travel,
         categories,
+        category_ids: categoryIdsFromLabels(categories),
+        taxonomy_version: TAXONOMY_VERSION,
         categories_other: categoriesOther,
         availability,
         minimum_notice: minimumNotice,
@@ -136,14 +173,18 @@ export function ModelForm() {
         heard_about_us: heardAboutUs,
         heard_about_us_other: heardAboutUsOther,
         age_confirmed: ageConfirmed,
-        consent,
+        // Replaces the old single `consent` field (see
+        // docs/data-architecture/consent-and-forms.md for the mapping).
         privacy_acknowledged: privacyAck,
+        service_emails_notice_shown: true,
+        marketing_opt_in: marketingOptIn,
+        consent_version: CONSENT_VERSION,
         _gotcha: gotcha,
         ...getUtmParams(),
       });
       trackEvent("model_signup_completed");
       setState("success");
-      // Best-effort — the sign-up itself already succeeded above, so a
+      // Best-effort: the sign-up itself already succeeded above, so a
       // failure here shouldn't affect the visitor's experience.
       fetch("/api/signup-count", { method: "POST" }).catch(() => {});
     } catch {
@@ -172,7 +213,9 @@ export function ModelForm() {
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
       <Honeypot id="_gotcha-model" value={gotcha} onChange={setGotcha} />
 
-      <FormSection step={1} title="About you" description="Just enough to add you to the waitlist and get in touch.">
+      <StepProgress step={steps.step} total={steps.total} title={STEP_TITLES[steps.step - 1]} topRef={steps.topRef} />
+
+      <FormSection step={1} title="About you" hidden={steps.step !== 1}>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="First name" htmlFor="model-first-name" required error={errors.firstName}>
             <TextInput
@@ -197,17 +240,6 @@ export function ModelForm() {
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Mobile (helps with short-notice opportunities)" htmlFor="model-mobile" optional>
-            <TextInput
-              id="model-mobile"
-              name="mobile"
-              type="tel"
-              autoComplete="tel"
-              placeholder="e.g. +44 7700 900000"
-              value={mobile}
-              onChange={(e) => setMobile(e.target.value)}
-            />
-          </Field>
           <Field label="Country" htmlFor="model-country" required error={errors.country}>
             <CountryCombobox
               id="model-country"
@@ -217,10 +249,7 @@ export function ModelForm() {
               placeholder={form.countryPlaceholder}
             />
           </Field>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Town or city — where you live" htmlFor="model-city" required error={errors.city}>
+          <Field label="Town or city, where you live" htmlFor="model-city" required error={errors.city}>
             <CityField
               id="model-city"
               countryCode={country?.code ?? ""}
@@ -232,41 +261,63 @@ export function ModelForm() {
               error={errors.city}
             />
           </Field>
-          <Field label="Postcode / ZIP code" htmlFor="model-postcode" optional>
-            <TextInput
-              id="model-postcode"
-              name="postcode"
-              autoComplete="postal-code"
-              value={postcode}
-              onChange={(e) => setPostcode(e.target.value)}
-            />
-          </Field>
         </div>
 
-        <Field
-          label="Preferred appointment areas — where you'd attend an opportunity"
-          htmlFor="model-preferred-locations"
-          optional
-        >
-          <MultiCityField
-            id="model-preferred-locations"
-            countryCode={country?.code ?? ""}
-            values={preferredLocations}
-            onChange={setPreferredLocations}
-            notListedLabel={form.preferredLocationsNotListedLabel}
-            manualPlaceholder={form.preferredLocationsManualPlaceholder}
-            searchPlaceholder={form.preferredLocationsSearchPlaceholder}
-            searchAgainLabel={form.preferredLocationsSearchAgainLabel}
-            addLabel={form.preferredLocationsAddLabel}
-            removeLabel={form.preferredLocationsRemoveLabel}
-          />
-        </Field>
+        {/* Optional extras, folded away so the first step stays short. */}
+        <details className="group border-t border-ink-100 pt-4">
+          <summary className="cursor-pointer list-none text-sm font-medium text-ink-900">
+            <span className="text-accent group-open:hidden">+ </span>
+            <span className="hidden text-accent group-open:inline">− </span>
+            Add a mobile number, postcode or preferred areas (optional)
+          </summary>
+          <div className="mt-5 flex flex-col gap-5">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field label="Mobile (helps with short-notice opportunities)" htmlFor="model-mobile" optional>
+                <TextInput
+                  id="model-mobile"
+                  name="mobile"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="e.g. +44 7700 900000"
+                  value={mobile}
+                  onChange={(e) => setMobile(e.target.value)}
+                />
+              </Field>
+              <Field label="Postcode / ZIP code" htmlFor="model-postcode" optional>
+                <TextInput
+                  id="model-postcode"
+                  name="postcode"
+                  autoComplete="postal-code"
+                  value={postcode}
+                  onChange={(e) => setPostcode(e.target.value)}
+                />
+              </Field>
+            </div>
+            <Field label="Preferred areas, where you'd attend an opportunity" htmlFor="model-preferred-locations" optional>
+              <MultiCityField
+                id="model-preferred-locations"
+                countryCode={country?.code ?? ""}
+                values={preferredLocations}
+                onChange={setPreferredLocations}
+                notListedLabel={form.preferredLocationsNotListedLabel}
+                manualPlaceholder={form.preferredLocationsManualPlaceholder}
+                searchPlaceholder={form.preferredLocationsSearchPlaceholder}
+                searchAgainLabel={form.preferredLocationsSearchAgainLabel}
+                addLabel={form.preferredLocationsAddLabel}
+                removeLabel={form.preferredLocationsRemoveLabel}
+              />
+            </Field>
+          </div>
+        </details>
+
+        <StepNav step={1} onBack={() => steps.goTo(steps.step - 1)} />
       </FormSection>
 
       <FormSection
         step={2}
-        title="What you're looking for"
-        description="Helps us match you to opportunities that actually suit you. You can update this later."
+        title="What you'd like"
+        description="Helps us match you to opportunities that suit you."
+        hidden={steps.step !== 2}
       >
         <RadioGroup
           legend="How far are you willing to travel?"
@@ -282,6 +333,7 @@ export function ModelForm() {
           legend="Categories interested in"
           name="categories"
           options={form.categoryOptions}
+          otherOption={otherCategoryLabel}
           values={categories}
           onChange={handleCategoriesChange}
           required
@@ -329,12 +381,15 @@ export function ModelForm() {
           otherValue={heardAboutUsOther}
           onOtherChange={setHeardAboutUsOther}
         />
+
+        <StepNav step={2} onBack={() => steps.goTo(1)} />
       </FormSection>
 
       <FormSection
         step={3}
-        title="Confirm & consent"
-        description="Treatment suitability, consent, supervision and clinical decisions always stay with the provider, not LOTACHI, and any photo/video consent is always asked separately from treatment consent."
+        title="Confirm"
+        description="Suitability, consent and supervision always stay with the provider. Photo or video consent is always asked separately."
+        hidden={steps.step !== 3}
       >
         <div className="flex flex-col gap-3">
           <Checkbox id="model-age" checked={ageConfirmed} onChange={setAgeConfirmed} required>
@@ -346,27 +401,24 @@ export function ModelForm() {
             </p>
           )}
 
-          <Checkbox id="model-consent" checked={consent} onChange={setConsent} required>
-            {form.consentLabel}
-          </Checkbox>
-          {errors.consent && (
-            <p role="alert" className="-mt-2 text-sm text-red-700">
-              {errors.consent}
-            </p>
-          )}
-
           <Checkbox id="model-privacy" checked={privacyAck} onChange={setPrivacyAck} required>
-            I&apos;ve read and accept the{" "}
+            I&apos;ve read the{" "}
             <Link href="/privacy" className="text-accent underline underline-offset-2">
               Privacy Policy
             </Link>
-            .
+            , which explains how LOTACHI uses my details.
           </Checkbox>
           {errors.privacyAck && (
             <p role="alert" className="-mt-2 text-sm text-red-700">
               {errors.privacyAck}
             </p>
           )}
+
+          <p className="border-l-2 border-rule pl-3 text-sm text-ink-600">{form.serviceEmailsNotice}</p>
+
+          <Checkbox id="model-marketing" checked={marketingOptIn} onChange={setMarketingOptIn}>
+            {form.marketingLabel}
+          </Checkbox>
         </div>
 
         {state === "error" && (
@@ -375,9 +427,12 @@ export function ModelForm() {
           </FormNotice>
         )}
 
-        <Button type="submit" variant="accent" disabled={state === "submitting"} className="mt-3 sm:self-start">
-          {state === "submitting" ? "Sending…" : form.submitLabel}
-        </Button>
+        <div className="mt-3 flex flex-wrap items-center gap-4">
+          <Button type="submit" variant="accent" disabled={state === "submitting"}>
+            {state === "submitting" ? "Sending…" : form.submitLabel}
+          </Button>
+          <BackLink onBack={() => steps.goTo(2)} />
+        </div>
       </FormSection>
     </form>
   );

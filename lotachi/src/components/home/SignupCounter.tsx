@@ -15,7 +15,7 @@ export function SignupCounter() {
         if (!cancelled && typeof data.count === "number") setCount(data.count);
       })
       .catch(() => {
-        // Count couldn't load — the counter stays hidden rather than showing an error or zero.
+        // Count couldn't load: the counter stays hidden rather than showing an error or zero.
       });
 
     return () => {

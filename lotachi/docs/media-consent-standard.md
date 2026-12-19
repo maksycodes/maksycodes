@@ -103,3 +103,58 @@ Every opportunity listing must disclose, before a model applies or books:
   biometric or health-adjacent data under UK GDPR — confirm whether Article 9
   applies to any specific use case (e.g. clinical/treatment-area imagery)
   before implementation.
+
+## Structured disclosure fields for future listings (added 19 Dec 2026)
+
+**Why:** consumer feedback on the preview showed that a bare frequency tag ("Photos: sometimes")
+means nothing until you've read an explanation. The homepage now explains photos and video *before*
+the opportunity examples, and each example says what any photos are usually *for*
+(`src/content/home.ts`, `opportunityTypes.mediaPanel` and each item's `media` line). Real listings
+should carry the same information as structured data, not free text, so it can be shown the same
+way on every listing and checked before a listing goes live.
+
+### Fields every listing must carry
+
+One `MediaDisclosure` per opportunity, with one `MediaUse` entry per purpose. Each use is consented
+to (or declined) on its own.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `involvesMedia` | `"none" \| "photos" \| "video" \| "photos_and_video"` | Whether anything is captured at all. `"none"` must be shown as clearly as the others. |
+| `uses[]` | list | One entry per purpose below. Empty only when `involvesMedia` is `"none"`. |
+| `uses[].purpose` | `"consultation" \| "treatment_record" \| "assessment" \| "teaching" \| "portfolio" \| "provider_website" \| "organic_social" \| "paid_advertising" \| "brand_content"` | What it's for. Never inferred or defaulted. |
+| `uses[].visibility` | `"provider_only" \| "assessor_or_tutor" \| "training_cohort" \| "live_audience" \| "public_online" \| "paid_promotion"` | Who will see it. `public_online` and `paid_promotion` are never the default. |
+| `uses[].participation` | `"required" \| "optional"` | Whether the opportunity can go ahead without this use. If any use is `required`, the listing must say so before the model applies, so they can decline the opportunity rather than the photos. |
+| `uses[].identifiable` | `"face_visible" \| "not_identifiable" \| "model_chooses"` | Whether the model could be recognised. |
+| `uses[].retention` | text, plus an optional end date | How long it's kept (for example "until the course ends", "the provider's record-keeping period"). |
+| `uses[].heldBy` | text | Who holds it (the provider, an awarding body, a brand). LOTACHI does not hold treatment images. |
+| `withdrawal` | text | How to withdraw a use, and what withdrawal can and can't undo (see "erasure" above). |
+| `liveAudience` | boolean | For demonstrations: whether people will watch in person, even if nothing is recorded. Being watched isn't media consent, but a model needs to know. |
+| `separateConsent` | always `true` when `involvesMedia` isn't `"none"` | Enforces the core rule. Never a field a provider can switch off. |
+
+### How listings should show it
+
+- Show a short "Photos and video" line on the listing card, written from `uses[].purpose` and
+  `visibility` (for example "Private treatment records, seen by the provider only. Optional."), and
+  the full table on the listing itself.
+- If `involvesMedia` is `"none"`, say "No photos or video" plainly.
+- Never show a use as public unless the provider has selected `public_online`, `paid_promotion`,
+  `organic_social`, `provider_website` or `brand_content` for that use.
+- Never present agreeing to the treatment, applying, booking or attending as agreeing to any use.
+- At consent capture (once bookings exist), list each use as its own choice, unticked, with the
+  `required` ones explained rather than pre-ticked.
+
+### Relationship to the current type
+
+`src/types/opportunity.ts` `MediaConsent` (`photosOrVideoTaken`, `usage[]`, `faceIdentifiable`,
+`requiresSeparateConsent`) is the illustrative shape the example cards use today. `MediaDisclosure`
+above supersedes it once real listings exist: `usage[]` becomes `uses[]` with per-use visibility,
+participation and identifiability. No code depends on the change yet, so it can be made when the
+listing backend is built (after founder approval of the data architecture, D-28).
+
+### Open questions for the founder and solicitor
+
+- Whether any opportunity type may make a use `required` (for example portfolio sessions), or
+  whether every use must stay optional during the pilot.
+- Retention defaults to suggest to providers for each purpose.
+- Whether treatment-area images used for records count as health data (Article 9), as noted above.

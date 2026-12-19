@@ -15,11 +15,20 @@ function footerLinkEvent(href: string): "model_cta_clicked" | "provider_cta_clic
   return null;
 }
 
-export function Footer() {
+export function Footer({
+  // False only on the homepage: its own closing band just above the
+  // footer already asks for an email address ("Join free"), so repeating
+  // a second email form here read as a confusing double ask with no
+  // visual break between them. Every other page has no other email
+  // capture, so the footer's newsletter signup is the only one and stays.
+  showNewsletter = true,
+}: {
+  showNewsletter?: boolean;
+}) {
   return (
     <footer className="border-t border-ink-100 bg-ink-900 text-paper">
-      <Container className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="sm:col-span-2 lg:col-span-2">
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:gap-12 sm:py-14 lg:grid-cols-5">
+        <div className="col-span-2 lg:col-span-2">
           <Image
             src="/brand/lotachi-horizontal-white.png"
             alt={siteConfig.name}
@@ -28,10 +37,14 @@ export function Footer() {
             className="h-8 w-auto"
           />
           <p className="mt-2 text-sm text-ink-300">{siteConfig.descriptor}</p>
-          <p className="mt-4 max-w-xs text-sm text-ink-300">{footer.emailCapture.body}</p>
-          <div className="mt-4">
-            <EmailCaptureForm />
-          </div>
+          {showNewsletter && (
+            <>
+              <p className="mt-4 max-w-xs text-sm text-ink-300">{footer.emailCapture.body}</p>
+              <div className="mt-4">
+                <EmailCaptureForm />
+              </div>
+            </>
+          )}
           <SocialLinks className="mt-6" />
         </div>
 

@@ -3,12 +3,15 @@
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/content/global";
+import { CONSENT_VERSION } from "@/lib/consentVersion";
+import { TAXONOMY_VERSION, categoryIdsFromLabels, otherCategoryLabel } from "@/content/taxonomy";
 import { brandsPage } from "@/content/brands";
 import { locationFieldsCopy } from "@/content/locationFieldsCopy";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
 import { Field, TextInput, Textarea, Select, CheckboxGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
 import { Button } from "../ui/Button";
+import { useFormSteps, StepProgress, StepNav, BackLink } from "./steps";
 import {
   LocationRowsField,
   LocationRow,
@@ -22,6 +25,10 @@ import { StakeholderFields, StakeholderValue, EMPTY_STAKEHOLDER_VALUE, validateS
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = brandsPage;
+
+// Progressive completion: two steps. Error keys each step owns:
+const STEP_KEYS = [["organisation", "organisationType", "name", "email", "role", "decisionAuthority", "countriesServed"], ["trainingLocations", "privacyAck"]];
+const STEP_TITLES = ["About your organisation", "Your training and interests"];
 
 export function BrandForm() {
   const [organisation, setOrganisation] = useState("");
@@ -43,9 +50,12 @@ export function BrandForm() {
   const [currentArrangements, setCurrentArrangements] = useState("");
   const [challenges, setChallenges] = useState("");
   const [pilotInterest, setPilotInterest] = useState(false);
+  const [privacyAck, setPrivacyAck] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [gotcha, setGotcha] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<SubmitState>("idle");
+  const steps = useFormSteps(STEP_KEYS);
   const hasStarted = useRef(false);
 
   function markStarted() {
@@ -54,9 +64,7 @@ export function BrandForm() {
     trackEvent("brand_enquiry_started");
   }
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-
+  function validate() {
     const nextErrors: Record<string, string> = {};
     if (!organisation.trim()) nextErrors.organisation = form.organisationRequiredError;
     if (!organisationType) nextErrors.organisationType = form.organisationTypeRequiredError;
@@ -65,8 +73,9 @@ export function BrandForm() {
     else if (!EMAIL_PATTERN.test(email)) nextErrors.email = "Please enter a valid email address.";
     if (countriesServed.length === 0) nextErrors.countriesServed = form.countriesServedRequiredError;
     Object.assign(nextErrors, validateStakeholder(stakeholder));
+    if (!privacyAck) nextErrors.privacyAck = form.privacyAckRequiredError;
 
-    // Training/event locations are optional discovery, not required — but a
+    // Training/event locations are optional discovery, not required, but a
     // half-filled row (a country with no city, or vice versa) still isn't a
     // usable location, so that's still reported rather than silently sent.
     const nextTrainingLocationErrors = validateLocationRows(
@@ -78,11 +87,30 @@ export function BrandForm() {
       },
       false,
     );
-    setTrainingLocationErrors(nextTrainingLocationErrors);
-    if (Object.keys(nextTrainingLocationErrors).length > 0) return;
+    return { nextErrors, nextTrainingLocationErrors };
+  }
 
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    const { nextErrors, nextTrainingLocationErrors } = validate();
+    const hasLocationErrors = Object.keys(nextTrainingLocationErrors).length > 0;
+    const all = hasLocationErrors ? { ...nextErrors, trainingLocations: "invalid" } : nextErrors;
+
+    // Before the last step, submitting means "Continue": check this step only.
+    if (!steps.isLast) {
+      const stepErrors = steps.errorsForStep(all);
+      setErrors(stepErrors ?? {});
+      if (!stepErrors) steps.goTo(steps.step + 1);
+      return;
+    }
+
+    setTrainingLocationErrors(nextTrainingLocationErrors);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    if (hasLocationErrors || Object.keys(nextErrors).length > 0) {
+      const first = steps.firstStepWithError(all);
+      if (first && first !== steps.step) steps.goTo(first);
+      return;
+    }
 
     setState("submitting");
     try {
@@ -108,14 +136,20 @@ export function BrandForm() {
           city_selection_method: row.city.selectionMethod || null,
         })),
         categories,
+        category_ids: categoryIdsFromLabels(categories),
+        taxonomy_version: TAXONOMY_VERSION,
         categories_other: categoriesOther,
-        education_types: educationTypes,
+        education_types: organisationType === form.consumerBrandOption ? [] : educationTypes,
         education_types_other: educationTypesOther,
         partnership_interests: partnershipInterests,
         partnership_interests_other: partnershipInterestsOther,
         current_arrangements: currentArrangements,
         challenges,
         pilot_interest: pilotInterest,
+        privacy_acknowledged: privacyAck,
+        service_emails_notice_shown: true,
+        marketing_opt_in: marketingOptIn,
+        consent_version: CONSENT_VERSION,
         _gotcha: gotcha,
         ...getUtmParams(),
       });
@@ -129,7 +163,7 @@ export function BrandForm() {
   if (state === "success") {
     // No single coordinate to check (countries served is a list, and
     // training locations are optional), so the pilot-area signal here is
-    // simply "is GB one of the markets they named" — simpler than, but
+    // simply "is GB one of the markets they named", simpler than, but
     // consistent with, the bounded heuristic the other forms use.
     const inPilotArea = countriesServed.some((c) => c.code === "GB");
     return (
@@ -144,7 +178,9 @@ export function BrandForm() {
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
       <Honeypot id="_gotcha-brand" value={gotcha} onChange={setGotcha} />
 
-      <FormSection step={1} title="About your organisation" description="Just enough to understand who you are and get in touch.">
+      <StepProgress step={steps.step} total={steps.total} title={STEP_TITLES[steps.step - 1]} topRef={steps.topRef} />
+
+      <FormSection step={1} title="About your organisation" hidden={steps.step !== 1}>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Organisation name" htmlFor="brand-organisation" required error={errors.organisation}>
             <TextInput
@@ -227,12 +263,15 @@ export function BrandForm() {
             placeholder={form.countriesServedPlaceholder}
           />
         </Field>
+
+        <StepNav step={1} onBack={() => steps.goTo(1)} />
       </FormSection>
 
       <FormSection
         step={2}
         title="Tell us more"
-        description="Optional, and helps us understand your model recruitment needs. You can update this later."
+        description="Optional, and helps us understand your model recruitment needs."
+        hidden={steps.step !== 2}
       >
         <LocationRowsField
           idPrefix="brand-training-location"
@@ -257,12 +296,14 @@ export function BrandForm() {
           legend="Product, treatment or equipment categories"
           name="categories"
           options={form.categoryOptions}
+          otherOption={otherCategoryLabel}
           values={categories}
           onChange={setCategories}
           otherValue={categoriesOther}
           onOtherChange={setCategoriesOther}
         />
 
+        {organisationType !== form.consumerBrandOption && (
         <CheckboxGroup
           legend="Types of practitioner education you deliver"
           name="educationTypes"
@@ -272,9 +313,10 @@ export function BrandForm() {
           otherValue={educationTypesOther}
           onOtherChange={setEducationTypesOther}
         />
+        )}
 
         <CheckboxGroup
-          legend="What are you interested in exploring with LOTACHI?"
+          legend={form.partnershipInterestsLegend}
           name="partnershipInterests"
           options={form.partnershipInterestOptions}
           values={partnershipInterests}
@@ -298,10 +340,28 @@ export function BrandForm() {
         </Field>
       </FormSection>
 
-      <FormSection step={3} title="Confirm & consent">
-        <Checkbox id="brand-pilot-interest" checked={pilotInterest} onChange={setPilotInterest}>
-          {form.pilotInterestLabel}
-        </Checkbox>
+      <FormSection step={3} title="Confirm" hidden={steps.step !== 2}>
+        <div className="flex flex-col gap-3">
+          <Checkbox id="brand-pilot-interest" checked={pilotInterest} onChange={setPilotInterest}>
+            {form.pilotInterestLabel}
+          </Checkbox>
+          <Checkbox id="brand-privacy" checked={privacyAck} onChange={setPrivacyAck} required>
+            I&apos;ve read the{" "}
+            <Link href="/privacy" className="text-accent underline underline-offset-2">
+              Privacy Policy
+            </Link>
+            , which explains how LOTACHI uses these details.
+          </Checkbox>
+          {errors.privacyAck && (
+            <p role="alert" className="-mt-2 text-sm text-red-700">
+              {errors.privacyAck}
+            </p>
+          )}
+          <p className="border-l-2 border-rule pl-3 text-sm text-ink-600">{form.serviceEmailsNotice}</p>
+          <Checkbox id="brand-marketing" checked={marketingOptIn} onChange={setMarketingOptIn}>
+            {form.marketingLabel}
+          </Checkbox>
+        </div>
 
         {state === "error" && (
           <FormNotice tone="error">
@@ -309,16 +369,12 @@ export function BrandForm() {
           </FormNotice>
         )}
 
-        <Button type="submit" variant="accent" disabled={state === "submitting"} className="mt-3 sm:self-start">
-          {state === "submitting" ? "Sending…" : form.submitLabel}
-        </Button>
-        <p className="text-xs text-ink-400">
-          By submitting, you agree to LOTACHI contacting you about this enquiry. See our{" "}
-          <Link href="/privacy" className="underline underline-offset-2">
-            Privacy Policy
-          </Link>
-          .
-        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-4">
+          <Button type="submit" variant="accent" disabled={state === "submitting"}>
+            {state === "submitting" ? "Sending…" : form.submitLabel}
+          </Button>
+          <BackLink onBack={() => steps.goTo(1)} />
+        </div>
       </FormSection>
     </form>
   );

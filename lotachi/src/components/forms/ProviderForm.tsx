@@ -3,12 +3,15 @@
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/content/global";
+import { CONSENT_VERSION } from "@/lib/consentVersion";
+import { TAXONOMY_VERSION, categoryIdsFromLabels, otherCategoryLabel } from "@/content/taxonomy";
 import { providersPage } from "@/content/providers";
 import { locationFieldsCopy } from "@/content/locationFieldsCopy";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
 import { getUtmParams, trackEvent } from "@/lib/analytics";
 import { Field, TextInput, Textarea, Select, CheckboxGroup, RadioGroup, Checkbox, FormNotice, FormSuccess, Honeypot, FormSection } from "./fields";
 import { Button } from "../ui/Button";
+import { useFormSteps, StepProgress, StepNav, BackLink } from "./steps";
 import { LocationRowsField, LocationRow, EMPTY_LOCATION_ROW, rowIsComplete, validateLocationRows } from "./LocationFields";
 import {
   StakeholderFields,
@@ -18,11 +21,39 @@ import {
   buildStakeholderPayload,
 } from "./StakeholderFields";
 import { isLikelyPilotArea } from "@/lib/location";
+import { CURRENCY_OPTIONS, currencyLabel, defaultCurrencyForCountry } from "@/lib/currency";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { form } = providersPage;
+const pricing = form.pricingResearch;
+// Bump when the pricing-research questions change, so answers can be
+// interpreted against the wording that was shown.
+const PRICING_RESEARCH_VERSION = "2026-12-17";
+type ProviderTypeId = (typeof form.providerTypes)[number]["id"];
 
-export function ProviderForm() {
+// "london_pilot": the Founding Provider Pilot application on /providers.
+// "international_partner_interest": providers outside the UK registering
+// interest on /providers/international. Same questions and same Formspree
+// form; the programme key keeps the two apart in the data (D-29).
+export type ProviderProgramme = "london_pilot" | "international_partner_interest";
+// "us": /us/providers. Same form and programme as international interest,
+// with US terms in the provider types and a `market` tag in the data.
+export type ProviderFormVariant = "default" | "us";
+
+// Progressive completion: three steps. The optional pricing research and
+// the confirmation share the last one. Error keys each step owns:
+const STEP_KEYS = [["providerType", "name", "organisation", "email", "role", "decisionAuthority", "locations"], [], ["priceRange", "privacyAck"]];
+const STEP_TITLES = ["About you and your business", "How you recruit models", "Pricing and confirm"];
+
+export function ProviderForm({
+  programme = "london_pilot",
+  variant = "default",
+}: {
+  programme?: ProviderProgramme;
+  variant?: ProviderFormVariant;
+}) {
+  const international = programme === "international_partner_interest";
+  const us = variant === "us";
   const [name, setName] = useState("");
   const [stakeholder, setStakeholder] = useState<StakeholderValue>(EMPTY_STAKEHOLDER_VALUE);
   const [organisation, setOrganisation] = useState("");
@@ -31,7 +62,7 @@ export function ProviderForm() {
   const [website, setWebsite] = useState("");
   const [locationRows, setLocationRows] = useState<LocationRow[]>([EMPTY_LOCATION_ROW]);
   const [locationErrors, setLocationErrors] = useState<Record<number, string>>({});
-  const [providerType, setProviderType] = useState("");
+  const [providerType, setProviderType] = useState<ProviderTypeId | "">("");
   const [providerTypeOther, setProviderTypeOther] = useState("");
   const [categories, setCategories] = useState<string[]>([]);
   const [categoriesOther, setCategoriesOther] = useState("");
@@ -40,8 +71,15 @@ export function ProviderForm() {
   const [volume, setVolume] = useState("");
   const [requirementsNext30Days, setRequirementsNext30Days] = useState("");
   const [urgentHardToFillValue, setUrgentHardToFillValue] = useState("");
-  const [successfulFillFeeInterest, setSuccessfulFillFeeInterest] = useState("");
-  const [successfulFillFeeRange, setSuccessfulFillFeeRange] = useState("");
+  const [chargesModels, setChargesModels] = useState("");
+  const [priceCurrency, setPriceCurrency] = useState("");
+  const [priceCurrencyOther, setPriceCurrencyOther] = useState("");
+  const [priceFrom, setPriceFrom] = useState("");
+  const [priceTo, setPriceTo] = useState("");
+  const [feeCovers, setFeeCovers] = useState("");
+  const [feeInterest, setFeeInterest] = useState("");
+  const [feeStructure, setFeeStructure] = useState("");
+  const [premium, setPremium] = useState("");
   const [nextTrainingDates, setNextTrainingDates] = useState("");
   const [purposes, setPurposes] = useState<string[]>([]);
   const [purposesOther, setPurposesOther] = useState("");
@@ -52,12 +90,28 @@ export function ProviderForm() {
   const [sourcesOther, setSourcesOther] = useState("");
   const [currentProcess, setCurrentProcess] = useState("");
   const [challenge, setChallenge] = useState("");
+  const [coordinator, setCoordinator] = useState("");
+  const [pricingResearchInterest, setPricingResearchInterest] = useState(false);
+  const [privacyAck, setPrivacyAck] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [pilot, setPilot] = useState(false);
   const [hasAppointments, setHasAppointments] = useState(false);
   const [gotcha, setGotcha] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<SubmitState>("idle");
+  const steps = useFormSteps(STEP_KEYS);
   const hasStarted = useRef(false);
+  const typeKind = form.providerTypes.find((t) => t.id === providerType)?.kind;
+  // Individuals work for themselves: no organisation, role or "who approves
+  // partnerships" questions. Only training providers get class questions.
+  const isIndividual = typeKind === "individual" || typeKind === "training_individual";
+  const isTrainingProvider = typeKind === "training" || typeKind === "training_individual";
+  const typeLabel = (t: (typeof form.providerTypes)[number]) => (us ? t.usLabel : t.label);
+  // Preselect the currency from the first location's country until the
+  // provider picks one themselves.
+  const firstCountryCode = locationRows.find((row) => row.country)?.country?.code ?? "";
+  const effectiveCurrency = priceCurrency || defaultCurrencyForCountry(firstCountryCode);
+  const chargesModelsAnswered = chargesModels !== "" && chargesModels !== pricing.noChargeOption;
 
   function markStarted() {
     if (hasStarted.current) return;
@@ -75,39 +129,63 @@ export function ProviderForm() {
     trackEvent("short_notice_selected", { context: "provider", frequency: next });
   }
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-
+  function validate() {
     const nextErrors: Record<string, string> = {};
+    if (!providerType) nextErrors.providerType = form.providerTypeRequiredError;
     if (!name.trim()) nextErrors.name = "Please enter your name.";
-    if (!organisation.trim()) nextErrors.organisation = "Please enter your organisation.";
+    if (!isIndividual && !organisation.trim()) nextErrors.organisation = "Please enter your organisation.";
     if (!email.trim()) nextErrors.email = "Please enter your email address.";
     else if (!EMAIL_PATTERN.test(email)) nextErrors.email = "Please enter a valid email address.";
-    Object.assign(nextErrors, validateStakeholder(stakeholder));
+    if (!isIndividual) Object.assign(nextErrors, validateStakeholder(stakeholder));
+    if (!privacyAck) nextErrors.privacyAck = form.privacyAckRequiredError;
+    if (priceFrom && priceTo && Number(priceTo) < Number(priceFrom)) nextErrors.priceRange = pricing.priceRangeError;
 
     const nextLocationErrors = validateLocationRows(locationRows, {
       locationRequiredError: form.locationRequiredError,
       countryRequiredError: locationFieldsCopy.countryRequiredError,
       cityRequiredError: locationFieldsCopy.cityRequiredError,
     });
+    return { nextErrors, nextLocationErrors };
+  }
+
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    const { nextErrors, nextLocationErrors } = validate();
+    const hasLocationErrors = Object.keys(nextLocationErrors).length > 0;
+    // Location rows keep their own error state; a marker key ties them to step 1.
+    const all = hasLocationErrors ? { ...nextErrors, locations: "invalid" } : nextErrors;
+
+    // Before the last step, submitting means "Continue": check this step only.
+    if (!steps.isLast) {
+      const stepErrors = steps.errorsForStep(all);
+      setErrors(stepErrors ?? {});
+      setLocationErrors(steps.step === 1 ? nextLocationErrors : {});
+      if (!stepErrors) steps.goTo(steps.step + 1);
+      return;
+    }
+
     setLocationErrors(nextLocationErrors);
-    if (Object.keys(nextLocationErrors).length > 0) return;
+    setErrors(nextErrors);
+    if (hasLocationErrors || Object.keys(nextErrors).length > 0) {
+      const first = steps.firstStepWithError(all);
+      if (first && first !== steps.step) steps.goTo(first);
+      return;
+    }
 
     const completeRows = locationRows.filter(rowIsComplete);
-
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
 
     setState("submitting");
     try {
       await submitToFormspree(siteConfig.formspree.providerFormId, {
         user_type: "provider",
+        programme,
+        market: us ? "US" : "",
         name,
         organisation,
         email,
         phone,
         website,
-        ...buildStakeholderPayload(stakeholder),
+        ...(isIndividual ? {} : buildStakeholderPayload(stakeholder)),
         locations: completeRows.map((row) => ({
           country_code: row.country?.code ?? "",
           country_name: row.country?.name ?? "",
@@ -120,17 +198,32 @@ export function ProviderForm() {
           city_selection_method: row.city.selectionMethod || null,
         })),
         provider_type: providerType,
+        provider_type_label: form.providerTypes.find((t) => t.id === providerType)?.label ?? "",
         provider_type_other: providerTypeOther,
         categories,
+        category_ids: categoryIdsFromLabels(categories),
+        taxonomy_version: TAXONOMY_VERSION,
         categories_other: categoriesOther,
-        training_days_per_month: trainingDays,
-        trainees_per_session: traineesPerSession,
+        training_days_per_month: isTrainingProvider ? trainingDays : "",
+        trainees_per_session: isTrainingProvider ? traineesPerSession : "",
+        model_coordinator_or_pool: coordinator,
         model_volume: volume,
         model_requirements_next_30_days: requirementsNext30Days,
         urgent_hard_to_fill_value: urgentHardToFillValue,
-        successful_fill_fee_interest: successfulFillFeeInterest,
-        successful_fill_fee_range: successfulFillFeeRange,
-        next_training_dates: nextTrainingDates,
+        // Optional pricing research. The old key successful_fill_fee_interest
+        // is kept for continuity with earlier submissions; the £ range
+        // question was retired, so its key is sent empty.
+        successful_fill_fee_interest: feeInterest,
+        successful_fill_fee_range: null,
+        pricing_research_version: PRICING_RESEARCH_VERSION,
+        charges_models: chargesModels,
+        model_price_currency: chargesModelsAnswered ? (effectiveCurrency === "Other" ? priceCurrencyOther.trim().toUpperCase() : effectiveCurrency) : "",
+        model_price_from: chargesModelsAnswered && priceFrom !== "" ? Number(priceFrom) : null,
+        model_price_to: chargesModelsAnswered && priceTo !== "" ? Number(priceTo) : null,
+        model_fee_covers: chargesModelsAnswered ? feeCovers : "",
+        recruitment_fee_structure_preference: feeStructure,
+        urgent_specialist_premium: premium,
+        next_training_dates: isTrainingProvider ? nextTrainingDates : "",
         purposes,
         purposes_other: purposesOther,
         hardest_to_fill: hardestToFill,
@@ -141,6 +234,11 @@ export function ProviderForm() {
         current_process: currentProcess,
         biggest_challenge: challenge,
         pilot_interest: pilot,
+        pricing_research_interest: pricingResearchInterest,
+        privacy_acknowledged: privacyAck,
+        service_emails_notice_shown: true,
+        marketing_opt_in: marketingOptIn,
+        consent_version: CONSENT_VERSION,
         has_appointments_to_fill: hasAppointments,
         _gotcha: gotcha,
         ...getUtmParams(),
@@ -162,6 +260,9 @@ export function ProviderForm() {
         ? { latitude: firstRow.city.latitude, longitude: firstRow.city.longitude }
         : null,
     );
+    if (international) {
+      return <FormSuccess heading={form.international.successHeading} body={form.international.successBody} />;
+    }
     return (
       <FormSuccess
         heading={inPilotArea ? form.successHeadingPilotArea : form.successHeadingElsewhere}
@@ -174,7 +275,63 @@ export function ProviderForm() {
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
       <Honeypot id="_gotcha-provider" value={gotcha} onChange={setGotcha} />
 
-      <FormSection step={1} title="About you & your business" description="Just enough to add you to the network and get in touch.">
+      <StepProgress step={steps.step} total={steps.total} title={(us ? form.us.stepTitles : STEP_TITLES)[steps.step - 1]} topRef={steps.topRef} />
+
+      <FormSection step={1} title="About you & your business" hidden={steps.step !== 1}>
+        <fieldset className="flex flex-col">
+          <legend className="text-sm font-medium text-ink-900">
+            {form.providerTypeLegend}
+            <span aria-hidden="true" className="text-accent">
+              {" "}
+              *
+            </span>
+          </legend>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {form.providerTypes.map((t) => {
+              const checked = providerType === t.id;
+              return (
+                <label
+                  key={t.id}
+                  htmlFor={`provider-type-${t.id}`}
+                  className={`flex min-h-[44px] cursor-pointer flex-col justify-center rounded-[2px] border px-4 py-2.5 text-sm transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent has-[:focus-visible]:ring-offset-2 ${
+                    checked ? "border-ink-900 bg-ink-900 text-paper" : "border-[#CDBDB3] bg-paper text-ink-700 hover:border-ink-400"
+                  }`}
+                >
+                  <input
+                    id={`provider-type-${t.id}`}
+                    type="radio"
+                    name="providerType"
+                    value={t.id}
+                    checked={checked}
+                    onChange={() => {
+                      setProviderType(t.id);
+                      markStarted();
+                    }}
+                    className="sr-only"
+                  />
+                  <span className="font-medium">{typeLabel(t)}</span>
+                  {"hint" in t && <span className={`mt-0.5 text-xs ${checked ? "text-paper/80" : "text-ink-500"}`}>{t.hint}</span>}
+                </label>
+              );
+            })}
+          </div>
+          {providerType === "other" && (
+            <TextInput
+              className="mt-3"
+              name="providerTypeOther"
+              placeholder="Please tell us briefly"
+              aria-label="Provider type: please describe"
+              value={providerTypeOther}
+              onChange={(e) => setProviderTypeOther(e.target.value)}
+            />
+          )}
+          {errors.providerType && (
+            <p role="alert" className="mt-2 text-sm text-red-700">
+              {errors.providerType}
+            </p>
+          )}
+        </fieldset>
+
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Name" htmlFor="provider-name" required error={errors.name}>
             <TextInput
@@ -188,7 +345,13 @@ export function ProviderForm() {
           </Field>
         </div>
 
-        <Field label="Organisation / provider name" htmlFor="provider-org" required error={errors.organisation}>
+        <Field
+          label={isIndividual ? form.tradingNameLabel : us ? form.us.organisationLabel : form.organisationLabel}
+          htmlFor="provider-org"
+          required={!isIndividual}
+          optional={isIndividual}
+          error={errors.organisation}
+        >
           <TextInput
             id="provider-org"
             name="organisation"
@@ -240,7 +403,7 @@ export function ProviderForm() {
           onChange={setLocationRows}
           errors={locationErrors}
           heading="Operating or training location(s)"
-          intro={form.locationsIntro}
+          intro={us ? form.us.locationsIntro : form.locationsIntro}
           countryPlaceholder={locationFieldsCopy.countryPlaceholder}
           cityNotListedLabel={locationFieldsCopy.cityNotListedLabel}
           cityManualPlaceholder={locationFieldsCopy.cityManualPlaceholder}
@@ -252,66 +415,55 @@ export function ProviderForm() {
           removeLabel={locationFieldsCopy.removeLocationLabel}
         />
 
-        <Field label="Provider type" htmlFor="provider-type" optional>
-          <Select id="provider-type" name="providerType" value={providerType} onChange={(e) => setProviderType(e.target.value)}>
-            <option value="">Select…</option>
-            {form.providerTypeOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </Select>
-          {providerType === "Other" && (
-            <TextInput
-              className="mt-3"
-              name="providerTypeOther"
-              placeholder="Please specify"
-              aria-label="Provider type: please specify &quot;Other&quot;"
-              value={providerTypeOther}
-              onChange={(e) => setProviderTypeOther(e.target.value)}
-            />
-          )}
-        </Field>
+        {providerType && !isIndividual && (
+          <StakeholderFields
+            idPrefix="provider"
+            roleOptions={form.roleOptions}
+            value={stakeholder}
+            onChange={setStakeholder}
+            errors={{ role: errors.role, decisionAuthority: errors.decisionAuthority }}
+          />
+        )}
 
-        <StakeholderFields
-          idPrefix="provider"
-          roleOptions={form.roleOptions}
-          value={stakeholder}
-          onChange={setStakeholder}
-          errors={{ role: errors.role, decisionAuthority: errors.decisionAuthority }}
-        />
+        <StepNav step={1} onBack={() => steps.goTo(1)} />
       </FormSection>
 
       <FormSection
         step={2}
-        title="What you're looking for"
-        description="Helps us match you to suitable models. You can update this later."
+        title="How you recruit models"
+        description="Every question here is optional, and helps us match you to suitable models."
+        hidden={steps.step !== 2}
       >
         <CheckboxGroup
           legend="Categories"
           name="categories"
           options={form.categoryOptions}
+          otherOption={otherCategoryLabel}
           values={categories}
           onChange={handleCategoriesChange}
           otherValue={categoriesOther}
           onOtherChange={setCategoriesOther}
         />
 
-        <RadioGroup
-          legend="How many training days do you run per month?"
-          name="trainingDays"
-          options={form.trainingDaysOptions}
-          value={trainingDays}
-          onChange={setTrainingDays}
-        />
+        {isTrainingProvider && (
+          <>
+            <RadioGroup
+              legend="How many training days do you run per month?"
+              name="trainingDays"
+              options={form.trainingDaysOptions}
+              value={trainingDays}
+              onChange={setTrainingDays}
+            />
 
-        <RadioGroup
-          legend="Roughly how many trainees per session?"
-          name="traineesPerSession"
-          options={form.traineesPerSessionOptions}
-          value={traineesPerSession}
-          onChange={setTraineesPerSession}
-        />
+            <RadioGroup
+              legend="Roughly how many trainees per session?"
+              name="traineesPerSession"
+              options={form.traineesPerSessionOptions}
+              value={traineesPerSession}
+              onChange={setTraineesPerSession}
+            />
+          </>
+        )}
 
         <RadioGroup
           legend="Approximately how many models do you need per month?"
@@ -337,31 +489,17 @@ export function ProviderForm() {
           onChange={setUrgentHardToFillValue}
         />
 
-        <RadioGroup
-          legend="If LOTACHI recruited a suitable Chi Chi who attended, would you pay a successful-fill fee?"
-          name="successfulFillFeeInterest"
-          options={form.successfulFillFeeInterestOptions}
-          value={successfulFillFeeInterest}
-          onChange={setSuccessfulFillFeeInterest}
-        />
-
-        <RadioGroup
-          legend="For a verified successful attendance, which fee range would feel reasonable? (optional)"
-          name="successfulFillFeeRange"
-          options={form.successfulFillFeeRangeOptions}
-          value={successfulFillFeeRange}
-          onChange={setSuccessfulFillFeeRange}
-        />
-
-        <Field label={form.nextTrainingDatesLabel} htmlFor="provider-next-training-dates" optional>
-          <TextInput
-            id="provider-next-training-dates"
-            name="nextTrainingDates"
-            placeholder="e.g. every Tuesday, or specific dates if you have them"
-            value={nextTrainingDates}
-            onChange={(e) => setNextTrainingDates(e.target.value)}
-          />
-        </Field>
+        {isTrainingProvider && (
+          <Field label={form.nextTrainingDatesLabel} htmlFor="provider-next-training-dates" optional>
+            <TextInput
+              id="provider-next-training-dates"
+              name="nextTrainingDates"
+              placeholder="e.g. every Tuesday, or specific dates if you have them"
+              value={nextTrainingDates}
+              onChange={(e) => setNextTrainingDates(e.target.value)}
+            />
+          </Field>
+        )}
 
         <CheckboxGroup
           legend="What do you usually need models for?"
@@ -384,7 +522,7 @@ export function ProviderForm() {
         </Field>
 
         <RadioGroup
-          legend="Do you ever struggle to fill appointments?"
+          legend="Do you ever struggle to fill model opportunities?"
           name="fillDifficulty"
           options={form.fillDifficultyOptions}
           value={fillDifficulty}
@@ -409,6 +547,17 @@ export function ProviderForm() {
           onOtherChange={setSourcesOther}
         />
 
+        <div className="flex flex-col gap-2">
+          <RadioGroup
+            legend={form.coordinatorLegend}
+            name="coordinator"
+            options={form.coordinatorOptions}
+            value={coordinator}
+            onChange={setCoordinator}
+          />
+          <p className="text-sm text-ink-500">{form.coordinatorNote}</p>
+        </div>
+
         <Field label="Briefly describe how model recruitment works for you today" htmlFor="provider-current-process" optional>
           <Textarea
             id="provider-current-process"
@@ -422,16 +571,160 @@ export function ProviderForm() {
         <Field label="What is the biggest challenge you currently face when finding or managing models?" htmlFor="provider-challenge" optional>
           <TextInput id="provider-challenge" name="challenge" value={challenge} onChange={(e) => setChallenge(e.target.value)} />
         </Field>
+
+        <StepNav step={2} onBack={() => steps.goTo(1)} />
       </FormSection>
 
-      <FormSection step={3} title="Confirm & consent">
-        <div className="flex flex-col gap-3 rounded-lg bg-paper-muted p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Founding Provider Pilot</p>
+      <FormSection step={3} title={pricing.title} description={pricing.description} hidden={steps.step !== 3}>
+        {/* Collapsed by default so registration stays short; opening it
+            keeps every answer optional. */}
+        <details className="group" open={Boolean(errors.priceRange) || undefined}>
+          <summary className="cursor-pointer list-none text-sm font-medium text-accent-dark marker:content-none">
+            <span className="border-b border-accent-dark/40">{pricing.toggleLabel}</span>
+            <span aria-hidden="true" className="ml-1 inline-block transition-transform group-open:rotate-90">
+              →
+            </span>
+          </summary>
+          <div className="mt-6 flex flex-col gap-5">
+            <RadioGroup
+              legend={pricing.chargesModelsLegend}
+              name="chargesModels"
+              options={pricing.chargesModelsOptions}
+              value={chargesModels}
+              onChange={setChargesModels}
+            />
+
+            {chargesModelsAnswered && (
+              <>
+                <fieldset className="flex flex-col">
+                  <legend className="text-sm font-medium text-ink-900">{pricing.priceRangeLegend}</legend>
+                  <p className="mt-1 text-sm text-ink-500">{pricing.priceRangeHint}</p>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                    <Field label={pricing.currencyLabel} htmlFor="provider-price-currency">
+                      <Select
+                        id="provider-price-currency"
+                        name="priceCurrency"
+                        value={effectiveCurrency}
+                        onChange={(e) => setPriceCurrency(e.target.value)}
+                      >
+                        <option value="">Select…</option>
+                        {CURRENCY_OPTIONS.map((code) => (
+                          <option key={code} value={code}>
+                            {currencyLabel(code)}
+                          </option>
+                        ))}
+                        <option value="Other">Other</option>
+                      </Select>
+                      {effectiveCurrency === "Other" && (
+                        <TextInput
+                          className="mt-3"
+                          name="priceCurrencyOther"
+                          maxLength={3}
+                          placeholder="e.g. THB"
+                          aria-label={pricing.currencyOtherLabel}
+                          value={priceCurrencyOther}
+                          onChange={(e) => setPriceCurrencyOther(e.target.value)}
+                        />
+                      )}
+                    </Field>
+                    <Field label={pricing.priceFromLabel} htmlFor="provider-price-from">
+                      <TextInput
+                        id="provider-price-from"
+                        name="priceFrom"
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        step="any"
+                        value={priceFrom}
+                        onChange={(e) => setPriceFrom(e.target.value)}
+                      />
+                    </Field>
+                    <Field label={pricing.priceToLabel} htmlFor="provider-price-to" error={errors.priceRange}>
+                      <TextInput
+                        id="provider-price-to"
+                        name="priceTo"
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        step="any"
+                        value={priceTo}
+                        onChange={(e) => setPriceTo(e.target.value)}
+                      />
+                    </Field>
+                  </div>
+                </fieldset>
+
+                <RadioGroup
+                  legend={pricing.feeCoversLegend}
+                  name="feeCovers"
+                  options={pricing.feeCoversOptions}
+                  value={feeCovers}
+                  onChange={setFeeCovers}
+                />
+              </>
+            )}
+
+            <RadioGroup
+              legend={pricing.feeInterestLegend}
+              name="feeInterest"
+              options={pricing.feeInterestOptions}
+              value={feeInterest}
+              onChange={setFeeInterest}
+            />
+
+            <RadioGroup
+              legend={pricing.feeStructureLegend}
+              name="feeStructure"
+              options={pricing.feeStructureOptions}
+              value={feeStructure}
+              onChange={setFeeStructure}
+            />
+
+            <RadioGroup
+              legend={pricing.premiumLegend}
+              name="premium"
+              options={pricing.premiumOptions}
+              value={premium}
+              onChange={setPremium}
+            />
+          </div>
+        </details>
+      </FormSection>
+
+      <FormSection step={4} title="Confirm" hidden={steps.step !== 3}>
+        <div className="flex flex-col gap-3 border-t border-rule pt-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">
+            {international ? form.international.checkboxGroupLabel : "Founding Provider Pilot"}
+          </p>
           <Checkbox id="provider-pilot" checked={pilot} onChange={setPilot}>
-            {form.pilotLabel}
+            {international ? form.international.pilotLabel : form.pilotLabel}
           </Checkbox>
-          <Checkbox id="provider-has-appointments" checked={hasAppointments} onChange={setHasAppointments}>
-            {form.hasAppointmentsLabel}
+          {!international && (
+            <Checkbox id="provider-has-appointments" checked={hasAppointments} onChange={setHasAppointments}>
+              {form.hasAppointmentsLabel}
+            </Checkbox>
+          )}
+          <Checkbox id="provider-pricing-research" checked={pricingResearchInterest} onChange={setPricingResearchInterest}>
+            {form.pricingResearchInterestLabel}
+          </Checkbox>
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-rule pt-4">
+          <Checkbox id="provider-privacy" checked={privacyAck} onChange={setPrivacyAck} required>
+            I&apos;ve read the{" "}
+            <Link href="/privacy" className="text-accent underline underline-offset-2">
+              Privacy Policy
+            </Link>
+            , which explains how LOTACHI uses these details.
+          </Checkbox>
+          {errors.privacyAck && (
+            <p role="alert" className="-mt-2 text-sm text-red-700">
+              {errors.privacyAck}
+            </p>
+          )}
+          <p className="border-l-2 border-rule pl-3 text-sm text-ink-600">{form.serviceEmailsNotice}</p>
+          <Checkbox id="provider-marketing" checked={marketingOptIn} onChange={setMarketingOptIn}>
+            {form.marketingLabel}
           </Checkbox>
         </div>
 
@@ -441,16 +734,12 @@ export function ProviderForm() {
           </FormNotice>
         )}
 
-        <Button type="submit" variant="accent" disabled={state === "submitting"} className="mt-3 sm:self-start">
-          {state === "submitting" ? "Sending…" : form.submitLabel}
-        </Button>
-        <p className="text-xs text-ink-400">
-          By submitting, you agree to LOTACHI contacting you about this enquiry. See our{" "}
-          <Link href="/privacy" className="underline underline-offset-2">
-            Privacy Policy
-          </Link>
-          .
-        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-4">
+          <Button type="submit" variant="accent" disabled={state === "submitting"}>
+            {state === "submitting" ? "Sending…" : international ? form.international.submitLabel : form.submitLabel}
+          </Button>
+          <BackLink onBack={() => steps.goTo(2)} />
+        </div>
       </FormSection>
     </form>
   );

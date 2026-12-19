@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ACCEPT_ALL, REJECT_ALL, ConsentPreferences, applyConsent, getStoredConsent, saveConsent } from "@/lib/consent";
 
 // Dispatched by the footer's "Cookie settings" link so a visitor can change
-// their choice at any time after the first visit — see Footer.tsx.
+// their choice at any time after the first visit; see Footer.tsx.
 export const OPEN_COOKIE_SETTINGS_EVENT = "lotachi:open-cookie-settings";
 
 export function CookieConsent() {
@@ -30,18 +30,18 @@ export function CookieConsent() {
 
     if (stored) {
       // Consent Mode defaults to denied on every fresh page load (see
-      // layout.tsx) — a returning visitor's earlier choice has to be
+      // layout.tsx): a returning visitor's earlier choice has to be
       // re-applied each time, it isn't remembered by Google itself.
       applyConsent(stored);
       setAnalyticsPref(stored.analytics);
       setMarketingPref(stored.marketing);
     } else {
       // A first-time visitor sees no banner for a brief moment rather than
-      // having it paint instantly on top of the page — a fixed bottom
+      // having it paint instantly on top of the page: a fixed bottom
       // banner otherwise geometrically covers whatever content sits in its
       // footprint the instant the page loads, before anyone's had a chance
       // to look at it. Nothing non-essential loads regardless of this delay
-      // (see GA4Loader), so this doesn't weaken consent — it just avoids
+      // (see GA4Loader), so this doesn't weaken consent: it just avoids
       // the banner obscuring a real link/button on first paint.
       timer = setTimeout(() => setVisible(true), 600);
     }
@@ -73,22 +73,23 @@ export function CookieConsent() {
 
   if (!ready || !visible) return null;
 
-  // Always start as a small corner trigger rather than the full banner —
+  // Always start as a small corner trigger rather than the full banner:
   // on a phone, a full-width banner covers a large share of the screen the
   // instant it appears. Expands to the identical full banner on tap.
   const minimized = !expanded;
 
   if (minimized) {
-    // Icon-only and no wider than the 44px touch-target floor — a text
+    // Icon-only and no wider than the 44px touch-target floor: a text
     // pill ("Cookies") is wide enough to still clip a long link on some
     // narrow-viewport pages; this stays clear of everything by being as
-    // narrow as it can legitimately be.
+    // narrow as it can legitimately be. While the homepage's mobile join bar
+    // shows (html[data-sticky-bar=on]), it moves up to sit above the bar.
     return (
       <button
         type="button"
         onClick={() => setExpanded(true)}
         aria-label="Cookie choices: tap to accept, reject or manage"
-        className="fixed bottom-3 right-3 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-ink-200 bg-white shadow-lg transition-colors hover:border-ink-400 motion-safe:animate-rise-in sm:bottom-4 sm:right-4"
+        className="fixed bottom-3 right-3 z-50 flex h-11 w-11 [html[data-sticky-bar=on]_&]:bottom-[5.25rem] items-center justify-center rounded-full border border-ink-200 bg-white shadow-lg transition-colors hover:border-ink-400 motion-safe:animate-rise-in sm:bottom-4 sm:right-4"
       >
         <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
       </button>

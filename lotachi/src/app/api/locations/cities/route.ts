@@ -5,7 +5,7 @@ import { countries } from "@/content/countries";
 // Server-only: `all-the-cities` (MIT, derived from GeoNames' public gazetteer)
 // decodes a ~135k-row dataset into memory once per warm server instance. It's
 // never imported by a client component, so none of that data reaches the
-// browser bundle — only the small, filtered JSON response for one request.
+// browser bundle: only the small, filtered JSON response for one request.
 type City = {
   cityId: number;
   name: string;
@@ -43,8 +43,25 @@ function normalise(value: string): string {
 // Most GeoNames admin1 codes are plain alphabetic abbreviations worth
 // surfacing (US states, UK home nations, Canadian provinces); many others are
 // just numeric region IDs that would read as noise in a suggestion list, so
-// those are left out of the display label rather than shown as-is.
-function regionLabel(adminCode: string): string | null {
+// those are left out of the display label rather than shown as-is. The
+// common ones are spelled out in full ("Georgia", not "GA"), so a stored
+// region is readable on its own.
+const US_STATES: Record<string, string> = {
+  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado",
+  CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia",
+  HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky",
+  LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota",
+  MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire",
+  NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota",
+  OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island",
+  SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont",
+  VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
+};
+const UK_NATIONS: Record<string, string> = { ENG: "England", SCT: "Scotland", WLS: "Wales", NIR: "Northern Ireland" };
+
+function regionLabel(countryCode: string, adminCode: string): string | null {
+  if (countryCode === "US" && US_STATES[adminCode]) return US_STATES[adminCode];
+  if (countryCode === "GB" && UK_NATIONS[adminCode]) return UK_NATIONS[adminCode];
   return /^[A-Za-z]/.test(adminCode) ? adminCode : null;
 }
 
@@ -81,11 +98,14 @@ export async function GET(request: NextRequest) {
     .slice(0, RESULT_LIMIT);
 
   const results = matches.map((city) => {
-    const region = regionLabel(city.adminCode);
+    const region = regionLabel(city.country, city.adminCode);
     return {
       id: String(city.cityId),
       name: city.name,
       region,
+      // The raw GeoNames admin1 code, kept so a stored record can be
+      // matched back to the gazetteer later.
+      regionCode: city.adminCode || null,
       countryCode: city.country,
       countryName,
       sublabel: region ? `${region}, ${countryName}` : countryName,

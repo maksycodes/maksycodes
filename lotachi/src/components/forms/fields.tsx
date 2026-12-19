@@ -1,32 +1,41 @@
 import { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 
 const inputClasses =
-  "w-full rounded-lg border border-ink-200 bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+  "w-full rounded-[2px] border border-[#CDBDB3] bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 // Groups a form's fields into a labelled, numbered section so a long form
 // reads as a handful of digestible steps rather than one undifferentiated
-// wall of choices — see ModelForm.tsx and ProviderForm.tsx.
+// wall of choices: see ModelForm.tsx and ProviderForm.tsx.
 export function FormSection({
   step,
   title,
   description,
   children,
+  hidden,
+  stepped = hidden !== undefined,
 }: {
   step: number;
   title: string;
   description?: string;
   children: ReactNode;
+  // Set by a stepped form (see steps.tsx) on every section but the current
+  // one. The fields stay mounted, so nothing typed is lost between steps.
+  hidden?: boolean;
+  stepped?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-5 border-t border-ink-100 pt-6 first:border-t-0 first:pt-0">
+    <div
+      hidden={hidden}
+      // "hidden" as a class too: Tailwind's "flex" would otherwise override the attribute.
+      className={`${hidden ? "hidden" : "flex"} flex-col gap-5 ${stepped ? "" : "border-t border-ink-100 pt-6 first:border-t-0 first:pt-0"}`}
+    >
+      {/* In a stepped form the progress line above already names the step. */}
       <div>
-        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-400">
-          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink-900 text-[10px] text-paper">
-            {step}
-          </span>
-          {title}
+        <p className={`flex items-baseline gap-2 ${stepped ? "sr-only" : ""}`}>
+          <span className="font-serif text-base italic text-accent">{String(step).padStart(2, "0")}</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-ink-400">{title}</span>
         </p>
-        {description && <p className="mt-2 text-sm text-ink-500">{description}</p>}
+        {description && <p className={`${stepped ? "" : "mt-2 "}text-sm text-ink-500`}>{description}</p>}
       </div>
       <div className="flex flex-col gap-5">{children}</div>
     </div>
@@ -97,6 +106,7 @@ export function CheckboxGroup({
   required,
   otherValue,
   onOtherChange,
+  otherOption = "Other",
 }: {
   legend: string;
   name: string;
@@ -107,10 +117,13 @@ export function CheckboxGroup({
   error?: string;
   required?: boolean;
   // When one of `options` is exactly "Other", pass these to reveal a
-  // free-text field for it once selected — otherwise "Other" is collected
+  // free-text field for it once selected, otherwise "Other" is collected
   // with no way to say what it means.
   otherValue?: string;
   onOtherChange?: (value: string) => void;
+  // The option that reveals the free-text field, when it isn't "Other"
+  // (e.g. the taxonomy's "Other beauty and wellness").
+  otherOption?: string;
 }) {
   function toggle(option: string) {
     if (values.includes(option)) {
@@ -120,7 +133,7 @@ export function CheckboxGroup({
     }
   }
 
-  const showOther = onOtherChange && values.includes("Other");
+  const showOther = onOtherChange && values.includes(otherOption);
 
   return (
     <fieldset className="flex flex-col">
@@ -134,7 +147,7 @@ export function CheckboxGroup({
         )}
       </legend>
       {hint && <p className="mt-1 text-sm text-ink-500">{hint}</p>}
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div className="mt-3 flex flex-wrap gap-2.5">
         {options.map((option) => {
           const id = `${name}-${option.replace(/\s+/g, "-").toLowerCase()}`;
           const checked = values.includes(option);
@@ -142,10 +155,10 @@ export function CheckboxGroup({
             <label
               key={option}
               htmlFor={id}
-              className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-full border px-4 py-2 text-sm transition-all duration-150 motion-safe:active:scale-95 ${
+              className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border px-4 py-2 text-sm transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent has-[:focus-visible]:ring-offset-2 ${
                 checked
                   ? "border-ink-900 bg-ink-900 text-paper"
-                  : "border-ink-200 text-ink-700 hover:border-ink-400"
+                  : "border-[#CDBDB3] bg-paper text-ink-700 hover:border-ink-400"
               }`}
             >
               <input
@@ -167,7 +180,7 @@ export function CheckboxGroup({
           className="mt-3"
           name={`${name}Other`}
           placeholder="Please specify"
-          aria-label={`${legend}: please specify "Other"`}
+          aria-label={`${legend}: please specify "${otherOption}"`}
           value={otherValue ?? ""}
           onChange={(e) => onOtherChange(e.target.value)}
         />
@@ -192,6 +205,7 @@ export function RadioGroup({
   required,
   otherValue,
   onOtherChange,
+  otherOption = "Other",
 }: {
   legend: string;
   name: string;
@@ -202,12 +216,15 @@ export function RadioGroup({
   error?: string;
   required?: boolean;
   // When one of `options` is exactly "Other", pass these to reveal a
-  // free-text field for it once selected — otherwise "Other" is collected
+  // free-text field for it once selected, otherwise "Other" is collected
   // with no way to say what it means.
   otherValue?: string;
   onOtherChange?: (value: string) => void;
+  // The option that reveals the free-text field, when it isn't "Other"
+  // (e.g. the taxonomy's "Other beauty and wellness").
+  otherOption?: string;
 }) {
-  const showOther = onOtherChange && value === "Other";
+  const showOther = onOtherChange && value === otherOption;
 
   return (
     <fieldset className="flex flex-col">
@@ -221,7 +238,7 @@ export function RadioGroup({
         )}
       </legend>
       {hint && <p className="mt-1 text-sm text-ink-500">{hint}</p>}
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div className="mt-3 flex flex-wrap gap-2.5">
         {options.map((option) => {
           const id = `${name}-${option.replace(/\s+/g, "-").toLowerCase()}`;
           const checked = value === option;
@@ -229,10 +246,10 @@ export function RadioGroup({
             <label
               key={option}
               htmlFor={id}
-              className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-full border px-4 py-2 text-sm transition-all duration-150 motion-safe:active:scale-95 ${
+              className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border px-4 py-2 text-sm transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent has-[:focus-visible]:ring-offset-2 ${
                 checked
                   ? "border-ink-900 bg-ink-900 text-paper"
-                  : "border-ink-200 text-ink-700 hover:border-ink-400"
+                  : "border-[#CDBDB3] bg-paper text-ink-700 hover:border-ink-400"
               }`}
             >
               <input
@@ -254,7 +271,7 @@ export function RadioGroup({
           className="mt-3"
           name={`${name}Other`}
           placeholder="Please specify"
-          aria-label={`${legend}: please specify "Other"`}
+          aria-label={`${legend}: please specify "${otherOption}"`}
           value={otherValue ?? ""}
           onChange={(e) => onOtherChange(e.target.value)}
         />
@@ -301,8 +318,8 @@ export function Checkbox({
 // Formspree's honeypot convention: a field named "_gotcha" that's invisible
 // to real visitors (off-screen, unfocusable, hidden from assistive tech) but
 // still present in the DOM for simple bots to fill in. If Formspree receives
-// a non-empty value for it, the submission is silently discarded server-side
-// — the field's value must be included in the payload passed to
+// a non-empty value for it, the submission is silently discarded server-side;
+// the field's value must be included in the payload passed to
 // submitToFormspree() for this to work, since our forms build a plain JSON
 // object rather than relying on native form-encoded submission.
 export function Honeypot({
@@ -314,7 +331,7 @@ export function Honeypot({
   onChange: (value: string) => void;
   // Unique per form instance so multiple forms rendered on the same page
   // (e.g. a page form plus the footer's email-capture form) never produce
-  // duplicate DOM ids. The field NAME stays "_gotcha" on every instance —
+  // duplicate DOM ids. The field NAME stays "_gotcha" on every instance:
   // that's the part Formspree actually checks.
   id?: string;
 }) {
@@ -338,8 +355,8 @@ export function FormNotice({ tone, children }: { tone: "success" | "error"; chil
   return (
     <p
       role="status"
-      className={`rounded-lg px-4 py-3 text-sm ${
-        tone === "success" ? "bg-paper-muted text-ink-900 border border-ink-200" : "bg-red-50 text-red-800"
+      className={`border-l-2 px-4 py-3 text-sm ${
+        tone === "success" ? "border-ink-900 bg-paper-muted text-ink-900" : "border-red-800 bg-red-50 text-red-800"
       }`}
     >
       {children}
@@ -353,10 +370,9 @@ export function FormSuccess({ heading, body }: { heading: string; body: string }
       role="status"
       className="flex min-h-[20rem] flex-col items-center justify-center gap-4 py-10 text-center sm:min-h-[24rem]"
     >
-      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent-dark">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-7 w-7">
-          <circle cx="12" cy="12" r="10.5" stroke="currentColor" strokeWidth="1.25" />
-          <path d="M7.5 12.3 10.5 15.3 16.5 8.7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center text-accent-dark">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-10 w-10">
+          <path d="M5 12.5 9.5 17 19 6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" strokeLinejoin="miter" />
         </svg>
       </span>
       <div className="max-w-xs">

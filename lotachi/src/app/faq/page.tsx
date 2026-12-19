@@ -1,11 +1,13 @@
+import { ctas } from "@/content/global";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { faqPage } from "@/content/faq";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { Section } from "@/components/ui/Section";
-import { Badge } from "@/components/ui/Badge";
-import { FAQAccordion } from "@/components/ui/FAQAccordion";
+import { Section, Eyebrow } from "@/components/ui/Section";
+import { GroupedFAQ } from "@/components/ui/GroupedFAQ";
+import { ClosingBand } from "@/components/ui/ClosingBand";
 
 export const metadata: Metadata = pageMetadata("/faq", faqPage.metaTitle, faqPage.metaDescription);
 
@@ -14,25 +16,36 @@ export default function FAQPage() {
     <>
       <Nav />
       <main id="main-content">
-        <Section ariaLabel="Frequently asked questions" watermark>
-          <Badge tone="accent">{faqPage.eyebrow}</Badge>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">{faqPage.heading}</h1>
+        <Section ariaLabel="Frequently asked questions" containerClassName="pt-10 sm:pt-14">
+          <Eyebrow>{faqPage.eyebrow}</Eyebrow>
+          <h1 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
+            {faqPage.heading}
+          </h1>
 
-          <div className="mt-14 grid gap-14 lg:grid-cols-2">
-            <div>
-              <h2 className="text-xl font-semibold text-ink-900">{faqPage.modelsHeading}</h2>
-              <div className="mt-6">
-                <FAQAccordion items={faqPage.models} />
-              </div>
-            </div>
-            <div>
-              <h2 className="text-xl font-semibold text-ink-900">{faqPage.providersHeading}</h2>
-              <div className="mt-6">
-                <FAQAccordion items={faqPage.providers} />
-              </div>
-            </div>
+          <p className="mt-3 text-ink-600">
+            Can&rsquo;t find an answer?{" "}
+            <Link href="/contact" className="font-medium text-accent underline underline-offset-4">
+              Ask us on the Contact page
+            </Link>
+            .
+          </p>
+
+          <div className="mt-10">
+            <GroupedFAQ groups={faqPage.groups} contentsLabel={faqPage.contentsLabel} />
           </div>
         </Section>
+
+        <ClosingBand
+          heading={"Join the movement. Become a Chi\u00a0Chi."}
+          body="Free to register, 18+, wherever you are."
+          cta={ctas.chiChiCommunity}
+          photo={{
+            src: "/home/audience-chi-chis.jpg",
+            alt: "A Chi Chi smiling in a salon chair, hair clipped up for a styling session",
+            width: 1600,
+            height: 1200,
+          }}
+        />
       </main>
       <Footer />
     </>

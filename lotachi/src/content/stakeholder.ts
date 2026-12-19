@@ -1,5 +1,5 @@
 // Shared copy for the "who's registering, and who else should be involved"
-// block reused by both the provider and brand partnership forms — see
+// block reused by both the provider and brand partnership forms; see
 // StakeholderFields.tsx. Kept separate from either page's own content file
 // so the two forms show identical wording rather than two copies that can
 // drift apart.
@@ -23,4 +23,8 @@ export const stakeholderFields = {
   additionalContactNameLabel: "Their name",
   additionalContactRoleLabel: "Their role",
   additionalContactEmailLabel: "Their professional email",
+  // Privacy information for the person whose details are shared. Flagged
+  // for solicitor review in docs/legal-data-governance-audit-2026-12.md.
+  additionalContactPrivacyNote:
+    "Only share a colleague's work contact if they'd expect to hear from us. We'll use it once, to introduce LOTACHI, tell them how we got it, and they can ask us to delete it at any time.",
 };

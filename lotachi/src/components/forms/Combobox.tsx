@@ -9,7 +9,7 @@ export type ComboboxOption = {
 };
 
 const inputClasses =
-  "w-full rounded-lg border border-ink-200 bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:bg-paper-muted disabled:text-ink-400";
+  "w-full rounded-[2px] border border-[#CDBDB3] bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:bg-paper-muted disabled:text-ink-400";
 
 // A single accessible combobox implementation (WAI-ARIA combobox pattern)
 // shared by the Country and City fields on every registration form. It owns
@@ -92,7 +92,7 @@ export function Combobox({
 
   function handleBlur() {
     // Delay so a click on an option (mousedown fires first) registers before
-    // the listbox unmounts — otherwise the blur would close it first.
+    // the listbox unmounts, otherwise the blur would close it first.
     blurTimeout.current = setTimeout(() => closeList({ revert: true }), 120);
   }
 
@@ -150,7 +150,7 @@ export function Combobox({
         <ul
           id={listboxId}
           role="listbox"
-          className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded-lg border border-ink-200 bg-white py-1 shadow-lg"
+          className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded-[2px] border border-ink-300 bg-white py-1"
         >
           {loading && <li className="px-4 py-2 text-sm text-ink-400">Searching…</li>}
           {!loading && options.length === 0 && (
@@ -172,8 +172,11 @@ export function Combobox({
                   highlighted === index ? "bg-paper-muted text-ink-900" : "text-ink-700"
                 }`}
               >
+                {/* The comma is real text, not spacing, so the option reads
+                    "Atlanta, Georgia, United States" to screen readers and
+                    when copied, not "AtlantaGeorgia, United States". */}
                 <span>{option.label}</span>
-                {option.sublabel && <span className="ml-2 text-ink-400">{option.sublabel}</span>}
+                {option.sublabel && <span className="text-ink-400">, {option.sublabel}</span>}
               </li>
             ))}
           {manualOptionLabel && (

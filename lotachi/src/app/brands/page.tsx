@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { pageMetadata } from "@/lib/seo";
 import { brandsPage } from "@/content/brands";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { Section } from "@/components/ui/Section";
-import { Badge } from "@/components/ui/Badge";
-import { LinkButton } from "@/components/ui/Button";
+import { Section, Eyebrow } from "@/components/ui/Section";
+import { PageHero } from "@/components/ui/PageHero";
+import { StatusTag } from "@/components/ui/StatusTag";
+import { BrandForm } from "@/components/forms/BrandForm";
 
 export const metadata: Metadata = pageMetadata("/brands", brandsPage.metaTitle, brandsPage.metaDescription);
 
@@ -15,61 +15,85 @@ export default function BrandsPage() {
     <>
       <Nav />
       <main id="main-content">
-        <Section ariaLabel="For brands" watermark>
-          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-            <div>
-              <Badge tone="accent">{brandsPage.eyebrow}</Badge>
-              <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
-                {brandsPage.heading}
-              </h1>
-              <p className="mt-5 text-ink-600">{brandsPage.intro}</p>
+        <PageHero
+          eyebrow={brandsPage.eyebrow}
+          heading={brandsPage.heading}
+          lead={brandsPage.intro}
+          ctaLabel={brandsPage.pilot.cta.label}
+          ctaHref={brandsPage.pilot.cta.href}
+          secondaryLabel="See the four areas"
+          secondaryHref="#partnership-areas"
+          photo={{
+            src: "/brands/hero.jpg",
+            alt: "A makeup artist shaping a client's brows in a studio",
+            width: 1600,
+            height: 1140,
+          }}
+          photoPosition="55% center"
+        />
+
+        <Section id="partnership-areas" ariaLabel={brandsPage.areasHeading} spacing="compact" className="scroll-mt-20">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+            <h2 className="font-serif text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">{brandsPage.areasHeading}</h2>
+            <p className="max-w-[46ch] text-sm text-ink-600">{brandsPage.statusNote}</p>
+          </div>
+          {/* Colour-blocked by status: the area open for conversations now
+              is dark, planned and exploratory areas are paper, and the
+              future Audiences idea sits on blush with its privacy terms. */}
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
+            {brandsPage.areas.map((area, index) => {
+              const dark = index === 0;
+              const tone = dark ? "bg-ink-900 text-paper" : index === 3 ? "bg-blush-light text-ink-900" : "bg-paper-muted text-ink-900";
+              return (
+                <li key={area.heading} className={`flex flex-col p-6 sm:p-8 ${tone}`}>
+                  <div>
+                    <StatusTag status={area.status} className={dark ? "!bg-blush !text-ink-900" : ""} />
+                  </div>
+                  <h3 className="mt-4 font-serif text-2xl font-medium leading-tight tracking-tight">{area.heading}</h3>
+                  <p className={`mt-2 ${dark ? "text-paper/85" : "text-ink-600"}`}>{area.body}</p>
+                  <ul className={`mt-4 flex flex-col gap-2 border-t pt-4 text-sm ${dark ? "border-paper/20" : "border-ink-900/10"}`}>
+                    {area.points.map((point) => (
+                      <li key={point} className="grid grid-cols-[1rem_1fr]">
+                        <span aria-hidden="true" className={dark ? "text-blush" : "text-accent"}>
+                          –
+                        </span>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  {area.note && <p className="mt-4 text-xs font-medium text-ink-600">{area.note}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+
+        {/* The partnership enquiry form, restored on the founder's
+            instruction (17 Dec). Every "Discuss a partnership" link and
+            /providers' "Explore a partnership" point here. It replaces the
+            old closing band, which repeated the CTA and the hero photo. */}
+        <Section ariaLabel={brandsPage.formHeading} spacing="compact">
+          <div id="brand-form" className="grid scroll-mt-24 gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+              <Eyebrow>For brands</Eyebrow>
+              <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
+                {brandsPage.formHeading}
+              </h2>
+              <p className="mt-4 max-w-[40ch] text-ink-600">{brandsPage.formIntro}</p>
+              <p className="mt-4 max-w-[40ch] border-l-2 border-accent pl-3 text-sm text-ink-600">{brandsPage.pilot.body}</p>
             </div>
-
-            <div className="overflow-hidden rounded-3xl">
-              <Image
-                src="/brands/hero.jpg"
-                alt="A makeup artist demonstrating a lip-color application on a model during a product workshop"
-                width={1600}
-                height={1140}
-                priority
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="h-[280px] w-full object-cover sm:h-[360px] md:h-[420px]"
-              />
+            <div className="border-t-2 border-ink-900 bg-white p-6 sm:p-8 lg:col-span-8 lg:self-start">
+              <BrandForm />
             </div>
           </div>
-
-          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {brandsPage.sections.map((section) => (
-              <div key={section.heading} className="rounded-2xl border border-ink-100 bg-white p-6 shadow-sm">
-                <h2 className="font-semibold text-ink-900">{section.heading}</h2>
-                <p className="mt-2 text-sm text-ink-600">{section.body}</p>
-              </div>
-            ))}
-          </div>
         </Section>
 
-        <Section ariaLabel="Built around your operations" className="border-t border-ink-100">
-          <div className="max-w-2xl">
-            <h2 className="text-xl font-semibold text-ink-900">{brandsPage.builtAround.heading}</h2>
-            <p className="mt-3 text-ink-600">{brandsPage.builtAround.body}</p>
-          </div>
-        </Section>
-
-        <Section ariaLabel="Explore a pilot partnership" className="border-t border-ink-100 bg-ink-900 text-paper">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-semibold tracking-tight">{brandsPage.pilot.heading}</h2>
-            <p className="mt-3 text-ink-200">{brandsPage.pilot.body}</p>
-            <LinkButton href={brandsPage.pilot.cta.href} variant="inverse" className="mt-6">
-              {brandsPage.pilot.cta.label}
-            </LinkButton>
-          </div>
-        </Section>
-
-        <Section ariaLabel="What LOTACHI does not do" className="border-t border-ink-100">
+        <Section ariaLabel="What LOTACHI does not do" spacing="compact" className="border-t border-ink-100">
           <p className="max-w-2xl text-sm text-ink-500">{brandsPage.disclaimer}</p>
         </Section>
       </main>
-      <Footer />
+      {/* One sign-up action per page (D-20): the enquiry form is it. */}
+      <Footer showNewsletter={false} />
     </>
   );
 }

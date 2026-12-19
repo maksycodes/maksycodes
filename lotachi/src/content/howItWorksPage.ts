@@ -1,175 +1,140 @@
+
 export const howItWorksPage = {
   metaTitle: "How It Works",
   metaDescription: "How LOTACHI connects model opportunities with the right people.",
   eyebrow: "How It Works",
-  heading: "From discovery to aftercare.",
-  intro:
-    "From finding an opportunity to leaving with clear aftercare, openly and without guesswork. Below: what's true today, and what we're building toward.",
+  heading: "From finding a session to aftercare.",
+  intro: "You join, we match you with a beauty professional who needs a treatment model, and you get the treatment free or discounted. Here's what's live today, and what's still being built.",
 
   // The page's status key: a compact three-way legend (not a fourth
-  // "intended experience" card — that's the page's overarching narrative,
-  // carried by this heading/intro instead). Reused in the stage list below.
+  // "intended experience" card: that's the page's overarching narrative,
+  // carried by this heading/intro instead). Reused by each stage below.
   statusLegend: {
-    heading: "Built around you. Evolving with you.",
-    intro: "We're building LOTACHI in stages. Here's what's available now, and what's next.",
-    disclosure: "Early access is open worldwide. Our initial pilot is operating in and around London. The marketplace is not yet live.",
+    disclosure: "Model registration is open worldwide. In our London and Essex pilot, we match models with providers by hand. The LOTACHI marketplace is in development, not live.",
   },
 
-  // Keep these short: the per-stage detail below carries the nuance
-  // (manual/case-by-case, provider-led suitability, direct payment, etc).
   stageLegend: [
-    { stage: "available", label: "Available now", body: "Ready for you to access today." },
-    { stage: "pilot", label: "Pilot", body: "Being tested with our founding community." },
-    { stage: "future", label: "Planned", body: "Part of the experience we're working towards." },
+    { status: "now" as const, body: "Available today." },
+    { status: "pilot" as const, body: "Being tested by hand with our founding community in London and Essex." },
+    { status: "planned" as const, body: "Not built yet." },
   ],
 
+  // Every stage gets exactly one accurate status: none of the five is
+  // genuinely live yet, so none uses "now" (that status exists for the
+  // legend above and for other pages, not for a stage here).
   stages: [
     {
       number: "01",
       id: "discover",
-      title: "Discover",
-      tagline: "Find opportunities that match you.",
-      intendedExperience:
-        "Browse opportunities filtered to your category, location, availability and preferences — free and discounted treatments, training, demonstrations and portfolio work included.",
-      todayHeading: "How this works today",
-      todayBody:
-        "You tell us your category, location, availability and preferences; providers tell us what they need. During the pilot we match the two manually, not yet automated.",
-      plannedNote: "",
+      name: "Discover",
+      status: "pilot" as const,
+      sentence: "Tell us what you're interested in, where you are and when you're free.",
+      todayLabel: "During the pilot:",
+      todayBody: "We match you to providers by hand; it isn't automated yet.",
     },
     {
       number: "02",
       id: "connect",
-      title: "Connect",
-      tagline: "See if you're a potential match, and know who decides.",
-      intendedExperience:
-        "You'll be told clearly what's being asked for a potential match. Where clinical judgement applies, the provider — never LOTACHI, never from appearance or photos — confirms suitability directly.",
-      todayHeading: "How this works today",
-      todayBody:
-        "LOTACHI surfaces potentially suitable people from what you and the provider told us — manual and case-by-case during the pilot. The provider always confirms suitability directly; that decision is never LOTACHI's.",
-      plannedNote: "",
+      name: "Connect",
+      status: "pilot" as const,
+      sentence: "See what a provider is asking for, and whether you might be a fit.",
+      todayLabel: "During the pilot:",
+      todayBody: "The provider always confirms suitability directly, never LOTACHI and never from photos.",
     },
     {
       number: "03",
       id: "book",
-      title: "Book",
-      tagline: "Confirm the appointment, and know exactly who you pay.",
-      intendedExperience:
-        "Once matched, pricing is confirmed upfront. Any cost goes straight to the provider — LOTACHI never takes payment for treatments.",
-      todayHeading: "How this works today",
-      todayBody:
-        "In-platform booking is planned for later. For now, LOTACHI introduces you and the provider, who confirms directly with you, and payment goes straight to them.",
-      plannedNote: "Planned: structured booking and confirmation inside LOTACHI itself.",
+      name: "Book",
+      status: "pilot" as const,
+      sentence: "The price is confirmed upfront, and any cost goes straight to the provider.",
+      todayLabel: "During the pilot:",
+      todayBody: "We introduce you and the provider confirms. Booking on LOTACHI is planned.",
     },
     {
       number: "04",
-      id: "experience",
-      title: "Experience",
-      tagline: "Attend with clear expectations, and consent kept separate.",
-      intendedExperience:
-        "Attend knowing who's responsible and what to expect. Photo or video consent is always asked separately from treatment consent, never combined.",
-      todayHeading: "How this works today",
-      todayBody: "The provider delivers and supervises the session, then confirms your attendance to LOTACHI.",
-      plannedNote: "",
+      id: "attend",
+      name: "Attend",
+      status: "pilot" as const,
+      sentence: "Go knowing who's treating you, who's supervising, and what to expect.",
+      todayLabel: "During the pilot:",
+      todayBody: "Photo or video consent is always asked separately from treatment consent.",
     },
     {
       number: "05",
-      id: "stay-connected",
-      title: "Stay connected",
-      tagline: "Know what happens after you leave, and what's coming.",
-      intendedExperience:
-        "Leave with clear aftercare, a way to reach your provider if a concern comes up, and a record of what you booked.",
-      todayHeading: "How this works today",
-      todayBody:
-        "Planned, not live today: providers will attach their own written aftercare and contact details to each completed booking — their responsibility, never LOTACHI's.",
-      plannedNote: "Planned: aftercare on every booking, plus reminders, favourite providers and reviews — see what's next below.",
+      id: "aftercare",
+      name: "Aftercare",
+      status: "planned" as const,
+      sentence: "Leave with written aftercare and a way to reach your provider if something comes up.",
+      todayLabel: "Not built yet:",
+      todayBody: "Until then, ask your provider for aftercare directly.",
     },
   ],
 
-  note: "Where clinical judgement is involved, LOTACHI calls people 'potentially suitable' or 'potentially eligible' — the final decision always sits with the provider, never from appearance.",
+  note: "Where clinical judgement applies, the final decision always sits with the provider.",
 
   whatsNext: {
-    eyebrow: "Looking ahead",
-    heading: "What's next for LOTACHI",
-    intro: "Capabilities we're planning, not features you can use yet — what we build next depends on what the pilot teaches us.",
+    label: "What's next",
+    intro: "None of this is live yet. The pilot decides what comes first.",
     items: [
-      {
-        icon: "bell",
-        title: "Personalised opportunity alerts",
-        body: "Hear about matching opportunities as soon as they come up.",
-      },
-      {
-        icon: "pin",
-        title: "Location-based discovery",
-        body: "Find opportunities near you, wherever you are.",
-      },
-      {
-        icon: "bookmark",
-        title: "Treatment wishlists",
-        body: "Save treatments you're interested in for later.",
-      },
-      {
-        icon: "clock",
-        title: "Last-minute opportunities",
-        body: "Get a heads-up on short-notice slots.",
-      },
-      {
-        icon: "heart",
-        title: "Favourite providers",
-        body: "Keep track of providers you've had a good experience with.",
-      },
-      {
-        icon: "list",
-        title: "Centralised booking management",
-        body: "See everything you've booked, past and upcoming, in one place.",
-      },
-      {
-        icon: "calendar",
-        title: "Appointment reminders",
-        body: "A reminder so you don't miss a session.",
-      },
-      {
-        icon: "clipboard",
-        title: "Aftercare, attached to every booking",
-        body: "Clear aftercare and a way to reach your provider, attached to every booking.",
-      },
-      {
-        icon: "star",
-        title: "Reviews and feedback",
-        body: "Share honest feedback, and read what others found before you book.",
-      },
+      { heading: "Opportunity alerts", body: "A message when an opportunity matches what you want." },
+      { heading: "Near you", body: "Opportunities sorted by how far they are from you." },
+      { heading: "Last-minute slots", body: "First word on short-notice spaces providers need to fill." },
+      { heading: "Booking in one place", body: "See and manage all your sessions in one place." },
+      { heading: "Reminders", body: "A nudge before each session, with the details you need." },
+      { heading: "Reviews", body: "Feedback from other Chi Chis before you say yes." },
     ],
   },
 
-  forModels: {
-    heading: "For Chi Chis",
-    opportunityTypesHeading: "Opportunities may include",
-    opportunityTypes: [
-      "Free services",
-      "Discounted services",
-      "Last-minute opportunities",
-      "Training sessions",
-      "Demonstrations",
-      "Portfolio opportunities",
-    ],
-    caveatsHeading: "Worth knowing",
-    caveats: [
-      "Availability varies by location, category and provider.",
-      "Provider eligibility requirements still apply.",
-      "LOTACHI does not make clinical suitability decisions; that remains with the provider.",
-    ],
-  },
-  forProviders: {
-    heading: "For providers",
-    audiencesHeading: "Being designed for",
-    audiences: [
-      "Training academies",
-      "Colleges",
-      "Salons",
-      "Clinics",
-      "Educators",
-      "Newly qualified professionals",
-      "Practitioners building portfolios",
-      "Organisations running practical training",
+};
+
+// Moved from the homepage (19 Dec, concise homepage brief): the four kinds
+// of opportunity, and what photos and video are for. The homepage keeps a
+// two-sentence answer and links here (#opportunity-types). Never implies
+// photos are automatically public, or that agreeing to a treatment is
+// agreeing to photos.
+export const opportunityTypes = {
+  id: "opportunity-types",
+  eyebrow: "Kinds of opportunity",
+  heading: "Why would a treatment be free or discounted?",
+  intro:
+    "Beauty professionals need real people to work on. When you're their treatment model, you give your time, and the treatment is free or at a reduced model price. Opportunities usually fall into four kinds.",
+  mediaPanel: {
+    id: "photos-and-video",
+    heading: "About photos and video",
+    body: "Some opportunities involve photos or video. They might be for a private consultation, treatment records, an assessment, teaching, a portfolio or public content. Many opportunities don't involve any.",
+    points: [
+      "Before you agree, the provider should tell you what any photos are for, who will see them and whether they're optional.",
+      "Agreeing to a treatment never means agreeing to photos. That's always a separate choice.",
     ],
   },
+  // Each card says what photos or video are usually for in that kind of
+  // opportunity, if there are any at all.
+  mediaLabel: "Photos and video",
+  items: [
+    {
+      label: "Practical training",
+      body: "Students and trainees practise what they're learning, usually with a qualified tutor supervising.",
+      media: "If any are taken, usually for training records or an assessment by the tutor.",
+      image: { src: "/for-providers/hero.jpg", alt: "A gloved practitioner working on a client's brows in a bright studio" },
+    },
+    {
+      label: "Professional development",
+      body: "Qualified professionals practise a new technique or service before offering it to paying clients.",
+      media: "If any are taken, often private before-and-after records for the professional.",
+      image: { src: "/for-providers/who-hair-barbers.jpg", alt: "A barber in an apron trimming an older client's beard" },
+    },
+    {
+      label: "Demonstrations",
+      body: "Educators and brands show a technique or product, sometimes in front of a small audience of professionals.",
+      media: "The audience watches live. Any filming, for teaching or promotion, should be explained and agreed separately.",
+      image: { src: "/for-providers/who-educators.jpg", alt: "An educator demonstrating a makeup technique on a model in front of a seated audience" },
+    },
+    {
+      label: "Portfolio and content",
+      body: "Professionals build a portfolio or make content to show their work.",
+      media: "Photos are usually the point, and may be shared publicly, but only with your separate agreement.",
+      image: { src: "/for-providers/who-independent.jpg", alt: "A smiling makeup artist working with a brush" },
+    },
+  ],
+  status: "Examples of the opportunities LOTACHI is being built for. Nothing is bookable yet.",
 };

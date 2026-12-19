@@ -1,40 +1,82 @@
-// /us — a US-facing landing page. Early-stage and honest about it: LOTACHI's
-// pilot is in and around London; this page is a discovery/interest-gathering
-// step for the US, not a claim that a US launch is scheduled. Uses American
-// terminology (cosmetology school, esthetician, student salon, med spa)
-// since this page's whole job is to read as native to a US visitor, unlike
-// the rest of the site which stays UK-rooted in its working vocabulary.
+import { ctas } from "./global";
+
+// /us and /us/providers: the US-facing pages (founder brief, 19 Dec, item 8).
+// American spelling and US terms throughout. Honest status: LOTACHI is
+// exploring the US. There is no confirmed US pilot city, launch date,
+// pricing or operating model, and any US launch needs regulatory review
+// first. Registering is an expression of interest, nothing more.
 
 export const usPage = {
-  metaTitle: "LOTACHI in the United States",
+  metaTitle: "LOTACHI in the US: A New Way to Find Beauty Models",
   metaDescription:
-    "LOTACHI is exploring a US expansion alongside its London pilot. Early access for US Chi Chis, cosmetology schools, student salons and med spas is open now.",
+    "LOTACHI is exploring the US. Cosmetology and esthetics schools, student salons, med spas, licensed professionals and educators can register interest. No US launch date yet.",
   eyebrow: "United States",
-  heading: "Bringing LOTACHI to the US starts with a conversation.",
+  heading: "A new way to find beauty models in the US.",
   intro:
-    "LOTACHI's first pilot is in and around London. We're now exploring whether — and where — that same idea fits the US: people finding free or discounted hair, beauty and aesthetics treatments, and the cosmetology schools, student salons and med spas that need reliable people to practice on. Nothing is live here yet, and early access is open from anywhere in the US today.",
+    "LOTACHI connects people who want free and discounted beauty treatments with the schools and professionals who need models. Our first pilot is in the UK. We're exploring the US, and registering now helps us decide whether and where to start.",
+  primaryCta: { label: "Register as a US provider", href: "/us/providers" },
+  secondaryCta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
+  globalLink: { lead: "Not in the US?", label: "Go to the main site", href: "/" },
+  photo: {
+    src: "/for-providers/who-educators.jpg",
+    alt: "An educator giving a makeup demonstration to an audience",
+    width: 900,
+    height: 1200,
+  },
+
+  status: {
+    heading: "Where things stand",
+    rows: [
+      { status: "now" as const, text: "Anyone in the US can register as a LOTACHI model or register provider interest." },
+      { status: "exploring" as const, text: "Whether LOTACHI works in the US, and where it could start." },
+      { status: "planned" as const, text: "A US pilot, only if the interest is there. No city, date, pricing or operations are confirmed." },
+    ],
+    note: "Registering is an expression of interest, not a commitment from you or from us. Any US launch would first need a regulatory review, including the rules that apply in each state.",
+  },
+
+  who: {
+    heading: "Who we'd like to hear from",
+    items: [
+      "Cosmetology schools and esthetics schools",
+      "Student salons",
+      "Licensed estheticians and cosmetologists",
+      "Independent hairstylists and barbers",
+      "Independent beauty professionals",
+      "Med spas and clinics",
+      "Educators and trainers",
+      "Beauty brands and manufacturers",
+    ],
+    brandsLink: { lead: "A brand or manufacturer?", label: "See brand partnerships", href: "/brands" },
+  },
 
   consumer: {
-    heading: "Looking for free or discounted treatments?",
-    body: "Early access is already open to Chi Chis anywhere in the US. Tell us your state, city and ZIP code, what you're interested in, and how you'd like to be contacted — we'll use it to understand US demand and reach out as opportunities take shape near you.",
-    cta: { label: "Join early access", href: "/models" },
+    heading: "Want free or discounted beauty treatments?",
+    body: "Register as a LOTACHI model from anywhere in the US. It's free, 18+, and the more people register in an area, the more it helps us prioritise it, alongside provider availability and operational readiness.",
+    cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
   },
-
   business: {
-    heading: "Cosmetology schools, student salons and med spas",
-    body: "If you run practical training, assessments or portfolio work — a cosmetology school, an esthetics program, a student salon, or a med spa working with newly licensed estheticians and injectors — we'd like to understand how you recruit models today, and what gets in the way.",
-    cta: { label: "Register your interest", href: "/providers" },
-  },
-
-  discovery: {
-    eyebrow: "Where this stands",
-    heading: "A discovery phase, not a launch date",
-    body: [
-      "We're running a small discovery effort with American cosmetology schools and training providers alongside the London pilot — comparing recruitment problems, willingness to pay, and consumer demand, before committing to US operations.",
-      "That means: no US pilot city or launch date yet, no US-specific pricing confirmed, and no promise of when (or whether) a dedicated US rollout follows. What we do have is a working early-access form, open to the whole US today, which feeds directly into that decision.",
-    ],
+    heading: "Need models for training, services or your portfolio?",
+    body: "Tell us how you find models today. It takes a few minutes.",
+    cta: { label: "Register as a US provider", href: "/us/providers" },
   },
 
   disclaimer:
-    "LOTACHI does not deliver treatments, prescribe medicines or assess clinical suitability. Registering your interest doesn't commit you to anything, and doesn't yet unlock a localized US form — today's form uses the same country/city fields as the rest of the site.",
+    "LOTACHI doesn't deliver treatments, prescribe medicines or assess clinical suitability. Providers remain responsible for licensing, consent, supervision and compliance with the rules where they work.",
+};
+
+export const usProvidersPage = {
+  metaTitle: "US Provider Interest: Register to Find Beauty Models",
+  metaDescription:
+    "US cosmetology and esthetics schools, student salons, med spas, licensed professionals and educators: register interest in LOTACHI. No US launch date, pricing or pilot city yet.",
+  eyebrow: "US provider interest",
+  headline: "Tell us how you find models today.",
+  body: "For cosmetology and esthetics schools, student salons, med spas, licensed estheticians and cosmetologists, independent stylists, barbers and educators. You don't need to own a school, salon or company.",
+  status: [
+    { label: "Now", text: "Register interest from anywhere in the US." },
+    { label: "Exploring", text: "Whether and where LOTACHI could start in the US." },
+    { label: "Not yet", text: "No US pilot city, launch date, pricing or operations." },
+  ],
+  formHeading: "About you and your business",
+  formNote: "Registering interest doesn't commit you to anything, and there's nothing to pay.",
+  backLink: { label: "LOTACHI in the US", href: "/us" },
 };

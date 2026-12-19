@@ -1,5 +1,7 @@
-// Shared types describing what a real LOTACHI opportunity listing — and a
-// completed booking's aftercare — are designed to hold once the platform is
+import type { CategoryId } from "@/content/taxonomy";
+
+// Shared types describing what a real LOTACHI opportunity listing, and a
+// completed booking's aftercare, are designed to hold once the platform is
 // live. Nothing on the current site reads live data against these types;
 // the example opportunity cards on the homepage are static content shaped
 // to match them, so the UI already demonstrates the transparency a real
@@ -8,7 +10,7 @@
 //
 // Core principle this schema exists to enforce: "Know what you're agreeing
 // to before you book." Treatment consent and media/content consent are
-// always modelled as separate fields — never combined into one flag.
+// always modelled as separate fields, never combined into one flag.
 
 export type ModelReason =
   | "Training"
@@ -37,7 +39,7 @@ export type MediaUsage =
 export type MediaConsent = {
   photosOrVideoTaken: boolean;
   // Empty when photosOrVideoTaken is false. Only the uses a provider has
-  // actually said apply to this opportunity — never inferred or assumed.
+  // actually said apply to this opportunity, never inferred or assumed.
   usage: MediaUsage[];
   faceIdentifiable: boolean;
   // True whenever photosOrVideoTaken is true: media consent must always be
@@ -47,7 +49,7 @@ export type MediaConsent = {
 
 // Attached to a completed booking once the platform supports bookings.
 // providerInstructions must come from the provider who delivered the
-// session — LOTACHI does not author or auto-generate aftercare content on
+// session: LOTACHI does not author or auto-generate aftercare content on
 // a provider's behalf, generic or otherwise.
 export type BookingAftercare = {
   providerInstructions: string | null;
@@ -60,19 +62,17 @@ export type BookingAftercare = {
 
 export type OpportunityListing = {
   id: string;
-  // One of LOTACHI's five launch categories: Hair, Beauty, Aesthetics,
-  // Nails, SPMU.
-  category: string;
-  // Optional treatment type within that category (e.g. "Chemical peel",
-  // "Facial", "Laser/IPL"). Skin-related treatments sit under Beauty or
-  // Aesthetics as a subcategory for now — this field is what would let
-  // Skin become its own top-level category later if volume justifies it,
-  // without a data migration.
+  // A parent category from the shared treatment taxonomy
+  // (src/content/taxonomy.ts). Display labels come from there.
+  categoryId: CategoryId;
+  // Optional treatment type within that category (e.g. "Chemical peel").
+  // Free text for illustrative examples; real listings would use a
+  // subcategory id from the taxonomy.
   subcategory?: string;
   title: string;
   location: string;
 
-  // Why the model is required — shown up front, not inferred.
+  // Why the model is required: shown up front, not inferred.
   reason: ModelReason;
 
   // Who performs the service and how they're supervised. Free text because
@@ -92,7 +92,7 @@ export type OpportunityListing = {
 
   // Optional: characteristics a provider is specifically seeking or
   // equipped to work with (e.g. a hair type, skin type or Fitzpatrick
-  // range). Never used by LOTACHI to infer suitability on its own —
+  // range). Never used by LOTACHI to infer suitability on its own:
   // suitability is always confirmed by the provider directly.
   modelCharacteristicsSought: string | null;
 
