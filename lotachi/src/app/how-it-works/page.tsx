@@ -71,10 +71,11 @@ export default function HowItWorksPage() {
           </div>
           <p className="mt-3 max-w-2xl text-ink-600">{howItWorksPage.whatsNext.intro}</p>
 
-          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t-2 border-ink-900 pt-5">
+          <ul className="mt-6 grid gap-x-10 border-t-2 border-ink-900 sm:grid-cols-2 lg:grid-cols-3">
             {howItWorksPage.whatsNext.items.map((item) => (
-              <li key={item.heading} className="font-serif text-[1.375rem] font-medium text-ink-900">
-                {item.heading}
+              <li key={item.heading} className="border-b border-rule py-5">
+                <h3 className="font-serif text-xl font-medium text-ink-900">{item.heading}</h3>
+                <p className="mt-1 text-pretty text-sm text-ink-600">{item.body}</p>
               </li>
             ))}
           </ul>

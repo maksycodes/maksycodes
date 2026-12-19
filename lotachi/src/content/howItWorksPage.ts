@@ -76,12 +76,12 @@ export const howItWorksPage = {
     label: "What's next",
     intro: "None of this is live yet. The pilot decides what comes first.",
     items: [
-      { heading: "Opportunity alerts", body: "Hear about matches as they come up." },
-      { heading: "Near you", body: "Find what's close, wherever you are." },
-      { heading: "Last-minute slots", body: "A heads-up on short-notice opportunities." },
-      { heading: "Booking in one place", body: "Everything you've booked, together." },
-      { heading: "Reminders", body: "So you don't miss a session." },
-      { heading: "Reviews", body: "Honest feedback before you book." },
+      { heading: "Opportunity alerts", body: "A message when an opportunity matches what you want." },
+      { heading: "Near you", body: "Opportunities sorted by how far they are from you." },
+      { heading: "Last-minute slots", body: "First word on short-notice spaces providers need to fill." },
+      { heading: "Booking in one place", body: "See and manage all your sessions in one place." },
+      { heading: "Reminders", body: "A nudge before each session, with the details you need." },
+      { heading: "Reviews", body: "Feedback from other Chi Chis before you say yes." },
     ],
   },
 
