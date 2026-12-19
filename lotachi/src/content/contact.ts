@@ -4,7 +4,20 @@ export const contactPage = {
   eyebrow: "Contact",
   heading: "Say hello",
   body: "Use the form, or email us directly: provider enquiries go to a dedicated inbox.",
-  reasonOptions: ["General enquiry", "Model enquiry", "Provider enquiry", "Partnership enquiry", "Feedback"],
+  reasonOptions: [
+    "General enquiry",
+    "Model enquiry",
+    "Provider enquiry",
+    "Partnership enquiry",
+    "Concern about a provider or session",
+    "Feedback",
+  ],
+  // Links can arrive with ?reason=concern or ?reason=feedback and land on
+  // the form (#contact-form) with that option already chosen.
+  reasonFromLink: {
+    concern: "Concern about a provider or session",
+    feedback: "Feedback",
+  } as Record<string, string>,
   form: {
     submitLabel: "Send message",
     successHeading: "Thanks for getting in touch.",

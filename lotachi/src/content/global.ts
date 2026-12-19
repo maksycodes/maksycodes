@@ -45,7 +45,7 @@ export const ctas = {
     note: "Providers outside the UK. No pilot place, pricing or dates yet.",
   },
   brand: { label: "Discuss a brand partnership", href: "/brands#brand-form" },
-  concern: { label: "Raise a concern", href: "/contact#feedback" },
+  concern: { label: "Raise a concern", href: "/contact?reason=concern#contact-form" },
 };
 
 export const nav = {
@@ -101,7 +101,7 @@ export const footer = {
         { label: "Become a Founding Provider", href: "/providers" },
         { label: "Register international interest", href: "/providers/international" },
         { label: "Brand partnerships", href: "/brands" },
-        { label: "Help shape LOTACHI", href: "/contact#feedback" },
+        { label: "Help shape LOTACHI", href: "/contact?reason=feedback#contact-form" },
       ],
     },
     {

@@ -90,7 +90,7 @@ export const standardsPage = {
     ],
     clinicalNote:
       "LOTACHI doesn't investigate clinical negligence or guarantee clinical outcomes. If you're hurt or unwell after a treatment, get medical help first (999 in an emergency, or NHS 111 in the UK) and tell the provider. Clinical complaints can also go to the provider's professional or regulatory body. We'd still like to hear from you.",
-    cta: { label: "Raise a concern", href: "/contact#feedback" },
+    cta: { label: "Raise a concern", href: "/contact?reason=concern#contact-form" },
   },
   // Founder-approved replacement for "Still a draft, and we'll say so" (D-29).
   // The legal limits (not legally reviewed, not an accreditation, no outcome

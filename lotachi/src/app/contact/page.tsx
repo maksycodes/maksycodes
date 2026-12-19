@@ -54,7 +54,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="border-t-2 border-ink-900 bg-white p-6 sm:p-8">
+            <div id="contact-form" className="scroll-mt-24 border-t-2 border-ink-900 bg-white p-6 sm:p-8">
               <ContactForm />
             </div>
           </div>

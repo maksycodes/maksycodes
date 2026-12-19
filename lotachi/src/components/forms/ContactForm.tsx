@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { siteConfig } from "@/content/global";
 import { contactPage } from "@/content/contact";
 import { submitToFormspree, SubmitState } from "@/lib/formspree";
@@ -19,6 +19,14 @@ export function ContactForm() {
   const [gotcha, setGotcha] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<SubmitState>("idle");
+
+  // Preselect the reason when a link asks for one (e.g. "Raise a concern").
+  // Read from window rather than useSearchParams so the page stays static.
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get("reason");
+    const preset = key ? contactPage.reasonFromLink[key] : undefined;
+    if (preset) setReason(preset);
+  }, []);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
