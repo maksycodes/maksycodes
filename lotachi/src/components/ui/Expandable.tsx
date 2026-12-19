@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { closeOtherDetails } from "@/lib/accordion";
+import { handleSummaryClick } from "@/lib/accordion";
 
 // A single expandable section (native <details>): the place for detail
 // that used to sit open on the page as paragraphs. Same plus/rotate
@@ -26,10 +26,10 @@ export function Expandable({
     <details
       open={defaultOpen}
       data-accordion={group}
-      onToggle={group ? (e) => closeOtherDetails(e.currentTarget, group) : undefined}
       className={`group border-t py-4 ${dark ? "border-ink-700" : "border-ink-200"}`}
     >
       <summary
+        onClick={handleSummaryClick}
         className={`flex cursor-pointer list-none items-center justify-between gap-4 font-medium ${
           dark ? "text-paper" : "text-ink-900"
         }`}
