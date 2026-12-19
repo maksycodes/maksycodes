@@ -123,7 +123,7 @@ export default function AboutPage() {
 
         {/* Discovering another way */}
         <Section spacing="compact" ariaLabel={aboutPage.discovering.heading} className="border-t border-ink-100">
-          <div className="max-w-2xl">
+          <div className="mx-auto max-w-2xl">
             <h2 className="font-serif text-2xl font-medium italic text-ink-900 sm:text-3xl">
               {aboutPage.discovering.heading}
             </h2>
@@ -137,7 +137,7 @@ export default function AboutPage() {
 
         {/* Turning experience into purpose */}
         <Section spacing="compact" ariaLabel={aboutPage.purpose.heading} className="border-t border-ink-100 bg-paper-muted">
-          <div className="max-w-2xl">
+          <div className="mx-auto max-w-2xl">
             <h2 className="font-serif text-2xl font-medium italic text-ink-900 sm:text-3xl">{aboutPage.purpose.heading}</h2>
             <div className="mt-5 flex flex-col gap-4 text-ink-600">
               {aboutPage.purpose.body.map((paragraph) => (
@@ -152,7 +152,7 @@ export default function AboutPage() {
 
         {/* More than discounted beauty */}
         <Section spacing="compact" ariaLabel={aboutPage.moreThan.heading} className="border-t border-ink-100">
-          <div className="max-w-2xl">
+          <div className="mx-auto max-w-2xl">
             <h2 className="font-serif text-2xl font-medium italic text-ink-900 sm:text-3xl">{aboutPage.moreThan.heading}</h2>
             <div className="mt-5 flex flex-col gap-4 text-ink-600">
               {aboutPage.moreThan.body.map((paragraph) => (
