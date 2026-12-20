@@ -388,7 +388,7 @@ export function ModelForm() {
       <FormSection
         step={3}
         title="Confirm"
-        description="Suitability, consent and supervision always stay with the provider. Photo or video consent is always asked separately."
+        description="Suitability, consent and supervision always stay with the provider. Under our Model Care Standard, providers ask for promotional photo or video consent separately from treatment consent."
         hidden={steps.step !== 3}
       >
         <div className="flex flex-col gap-3">

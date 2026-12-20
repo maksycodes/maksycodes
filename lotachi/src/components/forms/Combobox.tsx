@@ -136,6 +136,8 @@ export function Combobox({
         aria-autocomplete="list"
         aria-activedescendant={activeId}
         aria-invalid={Boolean(error)}
+        // Matches the error id the wrapping Field renders for this input.
+        aria-describedby={error ? `${id}-error` : undefined}
         autoComplete={autoComplete ?? "off"}
         className={inputClasses}
         placeholder={placeholder}

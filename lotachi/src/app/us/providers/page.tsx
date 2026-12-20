@@ -22,7 +22,7 @@ export default function UsProvidersPage() {
         <Section ariaLabel="Register US provider interest" spacing="compact">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
             <div className="lg:sticky lg:top-24 lg:self-start">
-              <Link href={page.backLink.href} className="text-sm font-medium text-accent underline underline-offset-2">
+              <Link href={page.backLink.href} className="inline-flex min-h-[44px] items-center text-sm font-medium text-accent underline underline-offset-2">
                 <span aria-hidden="true">← </span>
                 {page.backLink.label}
               </Link>

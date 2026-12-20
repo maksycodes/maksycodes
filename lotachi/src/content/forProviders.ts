@@ -10,28 +10,30 @@ export const forProvidersPage = {
   cta: { label: ctas.londonPilot.label, href: "/providers#provider-form" },
   secondaryCta: { label: "How the pilot works", href: "/how-it-works" },
   pilotBenefits: {
-    heading: "What the pilot does for you",
-    note: "During the London and Essex pilot, matching is done by hand.",
+    // Business outcomes the pilot is testing (founder brief, 20 Dec). These
+    // are aims, not demonstrated results, and the note says so.
+    heading: "What the pilot aims to do for you",
+    note: "Aims we're testing by hand in London and Essex, not yet proven.",
     photo: {
       src: "/home/opportunity-independent-hairdresser.jpg",
       alt: "A hairdresser cutting a client's hair in a plant-filled studio",
     },
     items: [
       {
-        heading: "Help with the hard ones",
-        body: "Specialist and short-notice requirements, reaching people beyond your own posts and groups.",
+        heading: "Less time sourcing models",
+        body: "Tell us who you need for training, demos or portfolio work, and we search.",
       },
       {
-        heading: "Describe who you need",
-        body: "Hair type, skin type or other traits. We look for people likely to fit; the final say is always yours.",
+        heading: "Help with last-minute cancellations",
+        body: "We'll try to find a suitable replacement when a model drops out.",
       },
       {
-        heading: "Cover a cancellation",
-        body: "We'll try to find someone suitable when a model drops out close to a session.",
+        heading: "A wider pool of models",
+        body: "Beyond your own posts and groups, including specific hair or skin types.",
       },
       {
-        heading: "Keep your own system",
-        body: "Bookings, consultations and payments stay in the tools you already use.",
+        heading: "Works with what you use",
+        body: "Your booking system, WhatsApp groups and model pool stay as they are.",
       },
     ],
   },
@@ -40,22 +42,24 @@ export const forProvidersPage = {
   marketStat: {
     value: "129",
     heading: "model spaces. One college. Eight days.",
-    body: "Model opportunities are scattered across social media and private groups. LOTACHI brings them together.",
+    body: "Model calls are scattered across social media and private groups. LOTACHI brings them together.",
     sourceNote: "17 to 24 November 2026. Not LOTACHI listings, bookings or confirmed unfilled spaces.",
   },
   // Founder wording (19 Dec, item 6), verbatim in `body`.
   coordinator: {
-    heading: "Already have a model coordinator or an established model pool?",
+    heading: "Already have a model coordinator or model pool?",
     body: "LOTACHI complements your existing recruitment process, helping you reach additional models when you need them.",
   },
   // Founder wording (D-29), replacing D-28's "Performance-based" figure.
   // £0 is scoped to the founding-provider pilot. No fee structure (fixed,
   // commission or hybrid) or rate is committed to: never publish one here.
   pricing: {
-    heading: "Find the models you need. Without another subscription.",
-    body: "Any recruitment fee is agreed with you in writing before recruitment begins, and is linked to successful recruitment. Any treatment fee a model pays goes straight to you.",
+    // Pilot-scoped (founder brief, 20 Dec): no pricing model is promised for
+    // future services, and treatment payments go directly to the provider.
+    heading: "Find the models you need. No subscription during the pilot.",
+    body: "During the pilot, any recruitment fee is linked to successful recruitment, and models pay any treatment price directly to you.",
     constraints:
-      "Pilot places are limited. Pricing after the pilot hasn't been set, and any fee has to fit the rules on referral fees and commissions that apply to your work.",
+      "Pilot places are limited. Pricing after the pilot isn't set and may vary by service, within the referral and commission rules for your work and location.",
     figures: [
       { value: "£0", caption: "Setup or subscription fees during the pilot" },
       { value: "In writing", caption: "Any recruitment fee, agreed before recruitment begins" },
@@ -72,15 +76,15 @@ export const forProvidersPage = {
     tiles: [
       {
         label: "Academies, colleges & beauty schools",
-        caption: "Practical training, assessments and demonstrations.",
+        caption: "Training, assessments and demonstrations.",
         photo: {
           src: "/for-providers/who-academies.jpg",
           alt: "A trainee practising lash extensions on a training head",
         },
       },
       {
-        label: "Salons, clinics & med spas",
-        caption: "Staff development, new services and specialist treatments.",
+        label: "Salons, clinics & spas",
+        caption: "Staff training, new services and specialist treatments.",
         photo: {
           src: "/home/opportunity-chemical-peel.jpg",
           alt: "A skin treatment being applied in a clinic",
@@ -88,7 +92,7 @@ export const forProvidersPage = {
       },
       {
         label: "Hairdressers & barbers",
-        caption: "Independent or salon-based: colour, cutting and portfolio work.",
+        caption: "Independent or salon-based: colour, cuts and portfolios.",
         photo: {
           src: "/for-providers/who-hair-barbers.jpg",
           alt: "A barber shaping a client's haircut",
@@ -96,7 +100,7 @@ export const forProvidersPage = {
       },
       {
         label: "Therapists, estheticians & aesthetics practitioners",
-        caption: "Facials, skin and aesthetic treatments, and professional development.",
+        caption: "Facials, skin and aesthetic treatments.",
         photo: {
           src: "/home/category-aesthetics.jpg",
           alt: "A calming facial treatment in a treatment room",
@@ -104,15 +108,15 @@ export const forProvidersPage = {
       },
       {
         label: "Makeup, nail, lash & brow artists",
-        caption: "Self-employed or salon-based: new techniques and portfolio work.",
+        caption: "Self-employed or salon-based: new techniques and portfolios.",
         photo: {
           src: "/for-providers/who-independent.jpg",
           alt: "A makeup artist smiling at work",
         },
       },
       {
-        label: "Educators & trainers",
-        caption: "Masterclasses, workshops and practical demonstrations.",
+        label: "Educators, trainers & manufacturers",
+        caption: "Masterclasses, workshops and product demonstrations.",
         photo: {
           src: "/for-providers/who-educators.jpg",
           alt: "An educator giving a makeup demonstration to an audience",

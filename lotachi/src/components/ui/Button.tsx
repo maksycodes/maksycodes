@@ -2,8 +2,9 @@ import Link from "next/link";
 import { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 
 // Square corners (2px), no shadows or gradients: per the design system.
+// Semibold labels (20 Dec) so action buttons read as stronger than nav links.
 const base =
-  "inline-flex min-h-[44px] items-center justify-center rounded-[2px] px-6 py-3 text-sm font-medium transition-all duration-200 ease-out focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 motion-safe:active:scale-[0.97] disabled:hover:translate-y-0";
+  "inline-flex min-h-[44px] items-center justify-center rounded-[2px] px-6 py-3 text-sm font-semibold transition-all duration-200 ease-out focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 motion-safe:active:scale-[0.97] disabled:hover:translate-y-0";
 
 // Berry is the single action colour (design system: "Components":
 // Join free / Join free · on cherry). "accent" is kept as an alias of

@@ -5,60 +5,49 @@ import { categoryLabels } from "./taxonomy";
 // partnership exists yet, and LOTACHI Audiences is a future, privacy-first
 // idea, not a platform. Recruitment fees and brand pricing are never shown.
 export const brandsPage = {
-  metaTitle: "Brand Partnerships: Education, Practitioner Networks and Beauty Experiences",
+  metaTitle: "Brand Partnerships for Beauty Manufacturers and Educators",
   metaDescription:
     "How LOTACHI is building to work with beauty brands, manufacturers and distributors: models for professional education, practitioner networks, sponsored experiences and, later, privacy-first audiences.",
   eyebrow: "Brand partnerships",
   heading: "Connect with the people who shape beauty.",
+  // Positioning (founder brief, 20 Dec): not an influencer agency. The value
+  // is the connection between consumers, professionals, educators and
+  // manufacturers, through real treatments and real education.
   intro:
-    "From professional education and product demonstrations to consumer discovery and engagement, LOTACHI is building new ways for beauty brands to connect with the people who matter.",
+    "LOTACHI connects consumers, beauty professionals, educators and manufacturers through real treatments and real professional education. Not an influencer agency.",
   // Honest status, shown directly under the hero.
-  statusNote: "Early stage: no brand partnerships are in place yet. Each area is tagged by how far along it is.",
+  statusNote: "Early stage: no brand partnerships are in place yet. Each area shows how far along it is.",
   areasHeading: "Four ways to work together",
+  // The four partnership models, each with one short illustrative example.
+  // Examples are hypothetical: no brand, campaign or result is implied.
+  exampleLabel: "For example",
   areas: [
     {
       status: "pilot" as const,
-      heading: "Professional education and model recruitment",
-      body: "Models for the moments your education depends on.",
-      points: [
-        "Product training and certification",
-        "Workshops and masterclasses",
-        "Demonstrations and launches",
-        "Specialist model requirements",
-      ],
+      heading: "Education and training model recruitment",
+      body: "Models for product training, certification, workshops and launches, including specialist requirements.",
+      example: "A haircare brand needs models with different curl patterns for a colour education day.",
     },
     {
       status: "planned" as const,
       heading: "Practitioner networks",
-      body: "Supporting the professionals who use and recommend your products.",
-      points: [
-        "Helping practitioners you've trained find models",
-        "Support for professionals using your products",
-        "Partnerships with education networks",
-      ],
+      body: "Help professionals you've trained, or who use your products, find models.",
+      example: "A skincare manufacturer helps practitioners from its peel course find models for their first sessions.",
     },
     {
       status: "exploring" as const,
-      heading: "Sponsored beauty experiences",
-      body: "Ways for people to discover your products through real treatments.",
-      points: [
-        "Product discovery and sampling",
-        "Sponsored treatments",
-        "Branded experiences and campaigns",
-      ],
+      heading: "Sponsored opportunities and brand experiences",
+      body: "People discover your products through real treatments by professionals, not influencer posts.",
+      example: "A cosmetics brand sponsors discounted makeup sessions using its new range.",
     },
     {
       status: "exploring" as const,
       heading: "LOTACHI Audiences",
-      body: "Permission-based, privacy-conscious campaigns, if and when the community is ready for them.",
-      points: [
-        "Campaigns and sponsored placements shown to people who've opted in",
-        "Aggregated reporting only: never individual records",
-        "No clinical or health information used for advertising",
-      ],
+      body: "Permission-based campaigns for members who've opted in, if and when the community is ready. Aggregated reporting only; no health information used for advertising.",
+      example: "An aesthetics brand invites opted-in members in one city to a skincare education evening.",
       note: "Not built. Anyone would be asked separately, and could say no.",
     },
-  ],
+  ] as { status: "pilot" | "planned" | "exploring"; heading: string; body: string; example: string; note?: string }[],
   pilot: {
     heading: "Explore a pilot partnership",
     body: "Our pilot is in and around London and Essex. We're happy to talk to brands anywhere, without promising a service in your market.",

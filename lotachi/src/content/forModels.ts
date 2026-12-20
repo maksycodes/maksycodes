@@ -11,16 +11,17 @@ import { ctas } from "./global";
 // - Category tiles are examples, not live listings, and come from the shared
 //   taxonomy.
 export const forModelsPage = {
-  metaTitle: "Become a LOTACHI Model: Free and Discounted Beauty Treatments",
+  // The layout adds ": LOTACHI", so the title doesn't repeat the brand.
+  metaTitle: "For Models: Free and Discounted Beauty Treatments",
   metaDescription:
-    "Free to register for adults 18+, with no modelling experience needed. Be the treatment model for free and discounted hair, skincare, makeup, nails, lashes, brows, aesthetics and massage sessions with academies, educators and qualified professionals.",
+    "Be the treatment model for free and discounted hair, skincare, makeup, nails and aesthetics sessions. No modelling experience needed. Free to register, 18+.",
 
   hero: {
     eyebrow: "For models",
     headingBefore: "Try something new in beauty, ",
     headingEmphasis: "for less",
     headingAfter: ".",
-    lead: "Be the treatment model for free and discounted hair, beauty, skincare, makeup, nails and aesthetics sessions. No modelling experience or particular look needed. Free to register for adults 18+.",
+    lead: "Be the treatment model for free and discounted hair, skincare, makeup, nails and aesthetics sessions. No experience, particular look or following needed. Free to register, 18+.",
     secondaryLabel: "See how it works",
     secondaryHref: "#journey",
     photoAlt: "Three Chi Chis with different hair textures and skin tones, laughing together with their arms around each other",
@@ -28,16 +29,14 @@ export const forModelsPage = {
 
   why: {
     heading: "Why join LOTACHI?",
-    intro: "Joining makes you a Chi Chi: a member of the LOTACHI community who accesses beauty opportunities by becoming a treatment model for beauty professionals, educators or brands.",
+    // Follows the founder's Chi Chi definition (20 Dec), in short form.
+    intro: "As a Chi Chi, you get free or discounted treatments by taking part in professional training, demonstrations, portfolio sessions or new service development.",
     // The founder's four core benefits (audit, 19 Dec), without decorative numbering.
     items: [
-      { heading: "Discover beauty opportunities for less", body: "Free or reduced model prices, set by the provider." },
-      { heading: "Know what to expect before agreeing", body: "Price, practitioner and supervision, shared upfront." },
-      { heading: "Choose opportunities that interest you", body: "Pick your categories. You never have to accept." },
-      {
-        heading: "Support professionals as they grow",
-        body: "Help students and qualified professionals develop their skills, services and portfolios.",
-      },
+      { heading: "Beauty for less", body: "Free or reduced model prices." },
+      { heading: "Know before you agree", body: "Price, practitioner, supervision and photo use, upfront." },
+      { heading: "Your choice, always", body: "You never have to accept." },
+      { heading: "Help professionals grow", body: "Support their training, services and portfolios." },
     ],
   },
 
@@ -45,7 +44,7 @@ export const forModelsPage = {
     headingBefore: "Every Chi Chi is ",
     headingEmphasis: "welcome",
     headingAfter: ".",
-    body: "Adults 18+ of every skin tone, hair texture, size, gender and background. You don't need to be a fashion or commercial model: no modelling experience or particular look needed.",
+    body: "Adults 18+ of every skin tone, hair texture, size, gender and background. Treatment modelling, not fashion modelling.",
   },
 
   // Category tiles come from the shared taxonomy (src/content/taxonomy.ts),
@@ -59,13 +58,12 @@ export const forModelsPage = {
   journey: {
     heading: "How it works.",
     steps: [
-      { status: "now" as const, heading: "Register as a model", body: "Free, from anywhere. It doesn't book a treatment." },
+      { status: "now" as const, heading: "Register as a model", body: "Free, from anywhere. It books nothing yet." },
       { status: "pilot" as const, heading: "We match you by hand", body: "In and around London and Essex." },
-      { status: "pilot" as const, heading: "See the details, then decide", body: "Price, practitioner and supervision first." },
       {
         status: "pilot" as const,
         heading: "Attend",
-        body: "If there's a price, you pay the provider, not LOTACHI. A pilot arrangement that may change.",
+        body: "Any price is paid to the provider, not LOTACHI, during the pilot.",
       },
       { status: "planned" as const, heading: "Browse and book on LOTACHI", body: "The marketplace is in development." },
     ],
@@ -77,14 +75,14 @@ export const forModelsPage = {
     headingBefore: "Your care, ",
     headingEmphasis: "written down",
     headingAfter: ".",
-    intro: "Every pilot provider agrees to our written standard.",
+    intro: "Every LOTACHI model deserves the same dignity, respect and standard of care, regardless of the price they pay or the purpose of the session. Pilot providers agree to it in writing.",
     disclosure: {
       summary: "What a provider should tell you before you agree",
       items: [
         "Who will treat you: a student or trainee, newly qualified or experienced.",
         "Whether they're supervised, by whom, in what role, and whether the supervisor is in the room.",
         "The full price, including add-ons.",
-        "Whether photos or video are wanted, what for, and whether your face would be shown. That consent is always separate.",
+        "Whether photos or video are wanted, what for, who will see them and whether your face would be shown. Promotional use needs your separate consent.",
         "Their cancellation terms and aftercare.",
       ],
       note: "If anything is missing, ask before you agree. You don't have to go ahead.",
@@ -133,19 +131,14 @@ export const forModelsPage = {
     {
       question: "Will providers take photos or video of me?",
       answer:
-        "It depends on the opportunity: some involve photos or video, many don't. If they do, the provider should tell you upfront, say what they're for and whether your face would be identifiable, and ask for your agreement separately from the treatment itself. You never need photos to join.",
-    },
-    {
-      question: "Are trainees supervised?",
-      answer:
-        "Supervision is the provider's responsibility. Under our Model Care Standard, they should tell you before you agree whether the person treating you is supervised, by whom and in what role. If it isn't clear, ask, and don't go ahead until you're comfortable.",
+        "It depends on the opportunity. Photos might be for private treatment records, training or assessment, teaching, a portfolio or promotion. The provider should tell you before you agree what they're for, who will see them and whether your face would be identifiable. Agreeing to a treatment never means agreeing to promotional photos or video, and you don't need photos to register.",
     },
   ],
 
   closing: {
     heading: "Join the movement. Become a Chi\u00a0Chi.",
-    body: "Register as a LOTACHI model and tell us what you'd like to try.",
-    note: "Free to register, for adults 18+, wherever you are. The more people register in an area, the more it helps us prioritise it, alongside provider availability and operational readiness.",
+    body: "Register and tell us what you'd like to try.",
+    note: "Free to register, 18+, from anywhere. Areas with more registrations become stronger candidates for launch.",
   },
 
   cta: ctas.chiChi,

@@ -204,3 +204,24 @@ export const countries: { code: string; name: string }[] = [
   { code: "ZW", name: "Zimbabwe" },
   { code: "OTHER", name: "Other / not listed" },
 ];
+
+// Common names people type that aren't the listed name (technical audit,
+// 20 Dec: "UK" matched Ukraine first, "USA" matched nothing).
+const countryAliases: Record<string, string[]> = {
+  GB: ["uk", "u.k.", "great britain", "britain", "england", "scotland", "wales", "northern ireland"],
+  US: ["usa", "u.s.", "u.s.a.", "america", "united states of america"],
+  AE: ["uae", "dubai", "abu dhabi"],
+  NL: ["holland"],
+  KR: ["korea"],
+  CZ: ["czech republic"],
+};
+
+// Country search: name contains the query, or the query starts an alias or
+// matches the ISO code. Alias and code matches are listed first.
+export function searchCountries(query: string): { code: string; name: string }[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return countries;
+  const strong = countries.filter((c) => c.code.toLowerCase() === q || (countryAliases[c.code] ?? []).some((a) => a.startsWith(q)));
+  const byName = countries.filter((c) => c.name.toLowerCase().includes(q) && !strong.includes(c));
+  return [...strong, ...byName];
+}

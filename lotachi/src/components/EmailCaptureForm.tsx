@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useId, useState } from "react";
 import { siteConfig, footer } from "@/content/global";
 import { modelsPage } from "@/content/models";
@@ -61,7 +62,7 @@ export function EmailCaptureForm({
   const [gotcha, setGotcha] = useState("");
   const [categories, setCategories] = useState<string[]>([]);
   const [step, setStep] = useState<"email" | "categories">("email");
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "server-error">("idle");
 
   async function submit(chosenCategories: string[]) {
     setStatus("submitting");
@@ -87,7 +88,8 @@ export function EmailCaptureForm({
       setStatus("success");
       window.dispatchEvent(new CustomEvent("lotachi:signup-success"));
     } catch {
-      setStatus("error");
+      // A sending failure isn't the visitor's mistake: don't blame their email.
+      setStatus("server-error");
     }
   }
 
@@ -202,6 +204,18 @@ export function EmailCaptureForm({
           Please enter a valid email address.
         </p>
       )}
+      {status === "server-error" && (
+        <p role="alert" className={variant === "dark" ? "text-sm text-red-300" : "text-sm text-red-700"}>
+          Something went wrong sending your email. Please try again in a moment.
+        </p>
+      )}
+      <p className={variant === "dark" ? "text-xs text-paper/70" : "text-xs text-ink-500"}>
+        {footer.emailCapture.privacyNote.before}
+        <Link href={footer.emailCapture.privacyNote.href} className="underline underline-offset-2">
+          {footer.emailCapture.privacyNote.linkLabel}
+        </Link>
+        {footer.emailCapture.privacyNote.after}
+      </p>
     </form>
   );
 }

@@ -10,7 +10,7 @@ export const siteConfig = {
   // copy; not used as a competing second headline in the hero.
   descriptor: "A global beauty opportunity platform, piloting in London and Essex. Model registration open worldwide.",
   description:
-    "Free and discounted hair, beauty, skincare, makeup, nails and aesthetics model opportunities with academies, educators and qualified professionals, piloting in and around London and Essex. Free to register as a LOTACHI model for adults 18+, with no photos needed. Registration is open worldwide; the marketplace is in development.",
+    "Free and discounted beauty treatments for everyday people who become treatment models. Piloting in London and Essex; register free from anywhere, 18+.",
   emails: {
     general: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@lotachi.com",
     providers: process.env.NEXT_PUBLIC_PROVIDER_EMAIL || "providers@lotachi.com",
@@ -141,6 +141,9 @@ export const footer = {
     body: "Get occasional updates as LOTACHI develops. No spam.",
     placeholder: "Your email address",
     submitLabel: "Subscribe",
+    // Shown under every "Get updates" form (legal audit, 20 Dec): it had no
+    // privacy link or unsubscribe line.
+    privacyNote: { before: "Unsubscribe any time. See our ", linkLabel: "Privacy Policy", href: "/privacy", after: "." },
     // Founder decision B (17 Dec): 1,000 sign-ups is an indicative demand
     // signal, not a launch promise.
     successMessage: "Thanks, you're subscribed. Every sign-up near you helps show there's demand: around 1,000 in an area is a strong signal for us. Share LOTACHI with friends nearby.",

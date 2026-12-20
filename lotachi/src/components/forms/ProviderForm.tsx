@@ -243,7 +243,7 @@ export function ProviderForm({
         _gotcha: gotcha,
         ...getUtmParams(),
       });
-      trackEvent("provider_signup_completed", { has_appointments_to_fill: hasAppointments });
+      trackEvent("provider_signup_completed", { has_appointments_to_fill: hasAppointments, programme, market: us ? "US" : "" });
       setState("success");
     } catch {
       setState("error");
@@ -722,7 +722,7 @@ export function ProviderForm({
               {errors.privacyAck}
             </p>
           )}
-          <p className="border-l-2 border-rule pl-3 text-sm text-ink-600">{form.serviceEmailsNotice}</p>
+          <p className="border-l-2 border-rule pl-3 text-sm text-ink-600">{international ? form.international.serviceEmailsNotice : form.serviceEmailsNotice}</p>
           <Checkbox id="provider-marketing" checked={marketingOptIn} onChange={setMarketingOptIn}>
             {form.marketingLabel}
           </Checkbox>

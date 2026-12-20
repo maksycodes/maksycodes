@@ -33,6 +33,8 @@ export function ChiChiDictionary() {
               </span>
               <span>{chiChiDictionary.definition}</span>
             </p>
+            {/* Dictionary-style usage note: not fashion or commercial modelling. */}
+            <p className="mt-3 max-w-[52ch] pl-6 text-sm italic text-ink-600">{chiChiDictionary.usageNote}</p>
             <LinkButton href={chiChiDictionary.cta.href} variant="primary" className="mt-6">
               {chiChiDictionary.cta.label}
             </LinkButton>

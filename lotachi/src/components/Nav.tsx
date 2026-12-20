@@ -109,6 +109,7 @@ export function Nav() {
             alt={siteConfig.name}
             width={1350}
             height={320}
+            sizes="160px"
             priority
             className={`w-auto transition-[height] duration-300 ${shrunk ? "h-6 sm:h-7" : "h-8 sm:h-9"}`}
           />

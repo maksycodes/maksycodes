@@ -1,6 +1,6 @@
 export const aboutPage = {
   metaTitle: "Our Story",
-  metaDescription: "Why Amaka Ananti founded LOTACHI, in her own words.",
+  metaDescription: "Why Amaka Ananti, a software engineer and former makeup artist, founded LOTACHI to make beauty model opportunities easier to find, in her own words.",
   eyebrow: "Our story",
   headingBefore: "Beauty should be more ",
   headingEmphasis: "accessible.",

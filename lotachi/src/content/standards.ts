@@ -3,12 +3,12 @@
 // numbering). Commitment wording is the founder-approved text: don't edit
 // it casually.
 export const standardsPage = {
-  metaTitle: "Our Standards: The LOTACHI Model Care Standard",
+  metaTitle: "The Model Care Standard",
   metaDescription: "What LOTACHI expects from every provider recruiting through the platform.",
   eyebrow: "Our standards",
   heading: "The LOTACHI Model Care Standard",
   intro:
-    "What we ask of every provider, written down. Not a certification, and still evolving.",
+    "Our written policy for every provider who recruits models through LOTACHI. Not a certification, and still evolving.",
   // Founder audit (19 Dec, item 10): the standard covers student-led and
   // qualified opportunities alike.
   scope:
@@ -66,7 +66,9 @@ export const standardsPage = {
       commitments: [
         {
           heading: "Fair, respectful treatment",
-          body: "Chi Chis give up their time to help someone train. They're treated with the same respect as a paying client.",
+          // Founder's principle (20 Dec), verbatim: it covers every model,
+          // not only people supporting student training.
+          body: "Every LOTACHI model deserves the same dignity, respect and standard of care, regardless of the price they pay or the purpose of the session.",
         },
       ],
     },

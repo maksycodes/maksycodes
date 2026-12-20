@@ -46,7 +46,6 @@ export default function HowItWorksPage() {
               </div>
             ))}
           </div>
-          <p className="mt-5 text-sm text-ink-400">{howItWorksPage.statusLegend.disclosure}</p>
         </Section>
 
         <Section ariaLabel="The five stages" spacing="compact" className="border-t border-ink-100">

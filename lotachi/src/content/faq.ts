@@ -129,7 +129,7 @@ export const faqPage = {
         {
           question: "Is LOTACHI only for people in London?",
           answer:
-            "No. Our pilot is in and around London and Essex, where we expect the first matches. Registration is open worldwide, and the more people register in an area, the more it helps us prioritise it, alongside provider availability and operational readiness. It isn't a promise of a launch near you.",
+            "No. Our pilot is in and around London and Essex, where we expect the first matches. Registration is open worldwide, and areas with more registrations become stronger candidates for launch, alongside provider availability and operational readiness. It isn't a promise of a launch near you.",
         },
         {
           question: "Is LOTACHI launching in the US?",

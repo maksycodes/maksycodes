@@ -1,6 +1,6 @@
 # LOTACHI — Decision log
 
-Last updated: 2026-12-17. The log is split into three parts. Keep them apart.
+Last updated: 2026-12-20. The log is split into three parts. Keep them apart.
 
 - **Part A: Confirmed decisions.** The founder stated these, or they shipped on the founder's
   explicit instruction. Follow them. Change one only if the founder asks.
@@ -506,6 +506,57 @@ and deploy the changes"), PR #28 (`editorial-art-direction`, everything from D-0
 merged into `main` (`0ed0cab`) and deployed to lotachi.com. This was before the full registration
 journey test the founder had asked for (D-24), so that test is now owed on production
 (`HANDOVER.md` §7). The previous production deployment (`de7c884`) is the rollback point.
+
+**D-37 · Final refinement (20 Dec 2026).** The founder's final refinement brief (14 sections),
+on the preview branch `final-refinement` only. Founder **directions** in the brief, applied:
+- **Homepage hero:** LOTACHI "is building a marketplace where everyday people become treatment
+  models for students, qualified professionals, independent practitioners, educators and brands";
+  reassurances "No modelling experience · No particular look or following · Free to register, 18+";
+  the badge reads "Model registration open worldwide". Directly under the CTA, the founder's global
+  demand line, verbatim: "Starting in London and Essex. Register from anywhere in the world and
+  help shape where we launch next." The closing bands say, positively, that areas with more
+  registrations become stronger launch candidates, alongside provider availability and operational
+  readiness.
+- **Chi Chi definition:** the founder's suggested wording, verbatim after "A Chi Chi is" (replaces
+  D-33's): "A member of the LOTACHI community who is interested in receiving free or discounted
+  beauty treatments by taking part in professional training, demonstrations, portfolio sessions or
+  new service development." Plus a usage note: not a fashion or commercial model; not every
+  opportunity involves public photos or content.
+- **Photos and video (refines D-34):** the `/how-it-works` panel now lists five purposes (consultation
+  and treatment records; training and assessment records; educational demonstrations; professional
+  portfolios; social media, advertising and promotion) before the opportunity examples. Frequency
+  words ("many don't", "usually", "often") were removed from photo copy. Wording now says agreeing
+  to a treatment never means agreeing to **promotional** photos or video, because private treatment
+  records can be part of a treatment.
+- **Model Care Standard principle**, verbatim on the homepage, `/for-models` and `/standards` (it
+  replaces the "help someone train" commitment, so the standard covers every model): "Every LOTACHI
+  model deserves the same dignity, respect and standard of care, regardless of the price they pay or
+  the purpose of the session."
+- **Aftercare (updates D-07):** aftercare is the provider's responsibility now, so the
+  `/how-it-works` Aftercare stage is **Pilot**, not Planned. Only keeping aftercare notes in LOTACHI
+  is planned.
+- **Providers:** outcomes framed as pilot aims, "not yet proven" (less time sourcing, last-minute
+  cancellations, a wider pool, works with booking systems, WhatsApp groups and model pools). Pricing
+  is pilot-scoped: any recruitment fee is agreed in writing before recruitment begins and linked to
+  successful recruitment during the pilot; pricing after the pilot isn't set and may vary by service.
+  The heading "Without another subscription" became "No subscription during the pilot", so no
+  future pricing model is implied. "Manufacturers" joins the educators tile; "med spas" stays on `/us`.
+- **Brands:** the four models are named as in the brief, each with one illustrative example (haircare,
+  skincare, cosmetics, aesthetics), and the intro says LOTACHI is not an influencer agency.
+- **US route:** linked from the homepage business band ("In the US?"), as well as the nav and footer.
+- **Technical fixes:** the static `public/robots.txt` that overrode `robots.ts` (and its preview
+  noindex guard) is removed. The signup counter no longer resets to 1 on a read failure. Form errors
+  are tied to their fields. Country search accepts "UK", "USA" and similar. Oversized source photo
+  resized (no crop). Buttons use semibold labels.
+- **Consent fixes (factual):** the "Get updates" forms now show "Unsubscribe any time" and a Privacy
+  Policy link; the international and US provider forms no longer say they'll email "about the pilot";
+  the `/about` TikTok video loads only when the visitor presses play, so nothing reaches TikTok before.
+- **Copy reduction** (visible words at 1440): `/for-models` 413 → 362, `/for-providers` 386 → 366,
+  `/how-it-works` 660 → 580, `/brands` 414 → 411 (it gained four examples). The homepage gained the
+  required demand line and usage note, so it's roughly flat. Details: `docs/final-refinement-2026-12.md`.
+- **Proposals in the same pass, awaiting review:** `docs/proposals/progressive-profiling-and-demand-dashboard.md`
+  (what to collect at registration and later, consent and privacy review, and an internal demand
+  dashboard). Nothing was collected, built or changed in the data layer.
 
 ---
 
