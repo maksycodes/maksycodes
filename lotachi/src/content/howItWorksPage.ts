@@ -25,7 +25,7 @@ export const howItWorksPage = {
       status: "pilot" as const,
       sentence: "Tell us what interests you, where you are and when you're free.",
       todayLabel: "During the pilot:",
-      todayBody: "We match you with providers by hand.",
+      todayBody: "We'll match you with providers by hand. Matching hasn't started yet.",
     },
     {
       number: "02",

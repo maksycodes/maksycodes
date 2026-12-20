@@ -507,7 +507,7 @@ export const closingCta = {
   statusLabel: "Where LOTACHI is today",
   status: [
     { label: "Now", body: "Model registration, open worldwide" },
-    { label: "Pilot", body: "Matching by hand in London and Essex" },
+    { label: "Pilot", body: "Matching by hand in London and Essex, not started yet" },
     { label: "In development", body: "The LOTACHI marketplace" },
   ],
   mailingListLead: "Not ready yet? Get occasional updates by email",

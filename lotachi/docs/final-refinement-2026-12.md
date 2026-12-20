@@ -40,7 +40,7 @@ The method was:
 | # | Issue | Status |
 |---|---|---|
 | C1 | `public/robots.txt` conflicted with `src/app/robots.ts`. In dev, `/robots.txt` returned a 500. Elsewhere the static file wins, so the noindex guard for preview deployments was lost. | **Fixed:** static file removed. Production now serves `Allow: /`, `Disallow: /api/` and the sitemap. |
-| C2 | Consumer copy says "we match models with providers by hand" (homepage, `/how-it-works`, `/models`, FAQ). The Privacy Policy says details aren't shared with providers. | **Founder, then solicitor.** Is any matching or sharing happening yet? The Privacy Policy must cover it before any details are shared. |
+| C2 | Consumer copy says "we match models with providers by hand" (homepage, `/how-it-works`, `/models`, FAQ). The Privacy Policy says details aren't shared with providers. | **Answered 20 Dec: not yet.** The copy now says "we'll match … once matching starts", consistent with the Privacy Policy. The solicitor must review the Privacy Policy before any details are shared. |
 | C3 | The model form's notice treats opportunity emails as part of registration (legitimate interests). The Privacy Policy treats the same emails as consent. | **Solicitor:** choose one lawful basis. |
 | C4 | The signup counter overwrote the real count with 1 if a read failed. Anyone can also call it to inflate the number. | **Fixed:** the count is only reset when the file genuinely doesn't exist. Rate limiting is recommended (R10). |
 | C5 | The `/about` TikTok video loaded from TikTok before any consent, and no policy mentions it. | **Fixed:** the video loads only when the visitor presses "Play the video", which notes that TikTok may set cookies. |
@@ -212,7 +212,7 @@ Screenshots: homepage at 390 and 1440, `/how-it-works` at 1440, `/for-providers`
    - the four brand examples
    - "Educators, trainers & manufacturers"
    - the reworded photo consent line (promotional photos need separate consent; private treatment records can be part of a treatment)
-2. **Matching (C2).** Is any matching or sharing of model details with providers happening yet? Until the Privacy Policy covers it, should the "we match by hand" copy be made future or conditional?
+2. ~~**Matching (C2).**~~ Answered: not yet. The copy is now future-tense.
 3. **Solicitor brief.**
    - Points to brief: C3, C7, R1–R7, R12 and the proposal's §1.5.
    - Should I prepare the factual Privacy Policy and Cookie Policy corrections (GA4 status, the TikTok click-to-load, the field list) as a marked draft for the solicitor?

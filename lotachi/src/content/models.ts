@@ -15,7 +15,7 @@ export const modelsPage = {
   // (founder brief, 19 Dec), so each point names which one it's about.
   points: [
     "Registering makes you part of LOTACHI's treatment model community. It doesn't book a treatment or guarantee an opportunity.",
-    "In our London and Essex pilot, we match registered models with providers by hand. Elsewhere, areas with more registrations become stronger candidates for launch, alongside provider availability and operational readiness.",
+    "In our London and Essex pilot, we'll match registered models with providers by hand once matching starts. Elsewhere, areas with more registrations become stronger candidates for launch, alongside provider availability and operational readiness.",
     "The LOTACHI marketplace, where you'll be able to browse and book, is in development.",
     "No photos or suitability questions at sign-up. During the pilot, if a session has a price, you pay the provider, not LOTACHI.",
   ],
@@ -65,7 +65,7 @@ export const modelsPage = {
     // working marketplace.
     successHeadingPilotArea: "You're registered as a LOTACHI model.",
     successBodyPilotArea:
-      "Welcome to the community. In London and Essex we match models with providers by hand, so we'll email you if a relevant opportunity comes up near you. Registering doesn't book a treatment or guarantee an opportunity.",
+      "Welcome to the community. In London and Essex we'll match models with providers by hand, so we'll email you if a relevant opportunity comes up near you. Registering doesn't book a treatment or guarantee an opportunity.",
     successHeadingElsewhere: "You're registered as a LOTACHI model.",
     successBodyElsewhere:
       "Welcome to the community, and thank you for registering from outside our London and Essex pilot. Areas with more registrations become stronger candidates for launch, alongside provider availability and operational readiness. If you opted in, we'll let you know when LOTACHI expands to your area.",

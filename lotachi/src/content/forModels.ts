@@ -59,7 +59,7 @@ export const forModelsPage = {
     heading: "How it works.",
     steps: [
       { status: "now" as const, heading: "Register as a model", body: "Free, from anywhere. It books nothing yet." },
-      { status: "pilot" as const, heading: "We match you by hand", body: "In and around London and Essex." },
+      { status: "pilot" as const, heading: "We'll match you by hand", body: "In and around London and Essex, once matching starts." },
       {
         status: "pilot" as const,
         heading: "Attend",

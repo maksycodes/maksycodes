@@ -554,6 +554,10 @@ on the preview branch `final-refinement` only. Founder **directions** in the bri
 - **Copy reduction** (visible words at 1440): `/for-models` 413 → 362, `/for-providers` 386 → 366,
   `/how-it-works` 660 → 580, `/brands` 414 → 411 (it gained four examples). The homepage gained the
   required demand line and usage note, so it's roughly flat. Details: `docs/final-refinement-2026-12.md`.
+- **Matching hasn't started (founder, 20 Dec: "No not yet").** No model's details have been shared
+  with providers. Copy that said "we match by hand" now says "we'll match … once matching starts"
+  (`/models`, `/for-models`, `/how-it-works`, the homepage status list and the FAQ), matching the
+  Privacy Policy. Update this copy, and have the Privacy Policy reviewed, before matching begins.
 - **Proposals in the same pass, awaiting review:** `docs/proposals/progressive-profiling-and-demand-dashboard.md`
   (what to collect at registration and later, consent and privacy review, and an internal demand
   dashboard). Nothing was collected, built or changed in the data layer.
