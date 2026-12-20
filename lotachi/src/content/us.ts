@@ -3,8 +3,9 @@ import { ctas } from "./global";
 // /us and /us/providers: the US-facing pages (founder brief, 19 Dec, item 8).
 // American spelling and US terms throughout. Honest status: LOTACHI is
 // exploring the US. There is no confirmed US pilot city, launch date,
-// pricing or operating model, and any US launch needs regulatory review
-// first. Registering is an expression of interest, nothing more.
+// pricing or operating model. Don't say the UK pilot comes first: where
+// LOTACHI launches depends on who signs up (founder, 20 Dec, D-38).
+// Registering is an expression of interest, nothing more.
 
 export const usPage = {
   metaTitle: "In the US: A New Way to Find Beauty Models",
@@ -13,7 +14,7 @@ export const usPage = {
   eyebrow: "United States",
   heading: "A new way to find beauty models in the US.",
   intro:
-    "LOTACHI connects people who want free and discounted beauty treatments with the schools and professionals who need models. Our first pilot is in the UK. We're exploring the US, and registering now helps us decide whether and where to start.",
+    "LOTACHI connects people who want free and discounted beauty treatments with the schools and professionals who need models. We're exploring the US, and registering now helps us decide whether and where to start.",
   primaryCta: { label: "Register as a US provider", href: "/us/providers" },
   secondaryCta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
   globalLink: { lead: "Not in the US?", label: "Go to the main site", href: "/" },

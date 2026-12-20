@@ -564,6 +564,12 @@ PR #28 deployment (`0ed0cab`). Founder **directions** in the brief, applied:
   (what to collect at registration and later, consent and privacy review, and an internal demand
   dashboard). Nothing was collected, built or changed in the data layer.
 
+**D-38 · No "UK first" on the US page (20 Dec 2026).** The founder: "Remove the line about the London
+pilot happening first. If I get a US pilot agreed I will launch there so it's very much dependent on
+who signs up first." The `/us` intro no longer says "Our first pilot is in the UK." Don't present the
+UK pilot as coming before any US launch: where LOTACHI launches depends on who signs up. The US page
+still confirms no city, date, pricing or operations.
+
 ---
 
 ## Part B — Proposals, hypotheses and superseded ideas (not decided)
