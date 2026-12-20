@@ -51,16 +51,10 @@ export default function BrandsPage() {
                   </div>
                   <h3 className="mt-4 font-serif text-2xl font-medium leading-tight tracking-tight">{area.heading}</h3>
                   <p className={`mt-2 ${dark ? "text-paper/85" : "text-ink-600"}`}>{area.body}</p>
-                  <ul className={`mt-4 flex flex-col gap-2 border-t pt-4 text-sm ${dark ? "border-paper/20" : "border-ink-900/10"}`}>
-                    {area.points.map((point) => (
-                      <li key={point} className="grid grid-cols-[1rem_1fr]">
-                        <span aria-hidden="true" className={dark ? "text-blush" : "text-accent"}>
-                          –
-                        </span>
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className={`mt-4 border-t pt-4 text-sm ${dark ? "border-paper/20 text-paper/85" : "border-ink-900/10 text-ink-700"}`}>
+                    <span className={`font-semibold ${dark ? "text-blush" : "text-ink-900"}`}>{brandsPage.exampleLabel}: </span>
+                    {area.example}
+                  </p>
                   {area.note && <p className="mt-4 text-xs font-medium text-ink-600">{area.note}</p>}
                 </li>
               );

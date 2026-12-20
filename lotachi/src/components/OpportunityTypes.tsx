@@ -3,7 +3,7 @@ import { opportunityTypes } from "@/content/howItWorksPage";
 import { Container } from "./ui/Container";
 
 // On /how-it-works (moved from the homepage, 19 Dec): the four kinds of
-// opportunity, each with what photos or video are usually for, under an
+// opportunity, each with what photos or video would be for, under an
 // explanation of photos and video. The homepage links to #opportunity-types;
 // the photo explanation has its own anchor, #photos-and-video.
 export function OpportunityTypes() {
@@ -30,8 +30,15 @@ export function OpportunityTypes() {
             </svg>
             {opportunityTypes.mediaPanel.heading}
           </h3>
-          <p className="mt-2 text-sm text-ink-700">{opportunityTypes.mediaPanel.body}</p>
-          <ul className="mt-3 flex flex-col gap-1.5 text-sm text-ink-700">
+          <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+            {opportunityTypes.mediaPanel.purposes.map((purpose) => (
+              <div key={purpose.term}>
+                <dt className="font-semibold text-ink-900">{purpose.term}</dt>
+                <dd className="text-ink-600">{purpose.body}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="mt-4 flex flex-col gap-1.5 border-t border-ink-900/10 pt-3 text-sm text-ink-700">
             {opportunityTypes.mediaPanel.points.map((point) => (
               <li key={point} className="flex gap-2">
                 <span aria-hidden="true" className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent" />

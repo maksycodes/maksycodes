@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { head, put } from "@vercel/blob";
+import { BlobNotFoundError, head, put } from "@vercel/blob";
 
 // Powers the homepage's live Chi Chi counter from a small JSON blob in
 // Vercel Blob storage, instead of Formspree's Submissions API (which needs
@@ -52,8 +52,11 @@ export async function POST() {
     let current = 0;
     try {
       current = await readCount();
-    } catch {
-      current = 0; // first-ever increment, blob doesn't exist yet
+    } catch (error) {
+      // Start from 0 only when the blob genuinely doesn't exist yet. Any
+      // other read failure must not overwrite the real count with 1
+      // (technical audit, 20 Dec).
+      if (!(error instanceof BlobNotFoundError)) throw error;
     }
     const next = current + 1;
     await writeCount(next);

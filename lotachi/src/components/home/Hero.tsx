@@ -50,7 +50,10 @@ export function Hero() {
               <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <p className="mt-4 max-w-[46ch] border-t border-ink-900/10 pt-3 text-sm text-ink-500">{hero.note}</p>
+          <div className="mt-4 max-w-[46ch] border-t border-ink-900/10 pt-3">
+            <p className="text-sm font-semibold text-ink-900">{hero.demand}</p>
+            <p className="mt-1 text-sm text-ink-500">{hero.note}</p>
+          </div>
         </div>
 
         <div className="relative overflow-hidden rounded-sm motion-safe:animate-rise-in [animation-delay:120ms]">

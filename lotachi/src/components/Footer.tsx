@@ -34,6 +34,7 @@ export function Footer({
             alt={siteConfig.name}
             width={1350}
             height={320}
+            sizes="160px"
             className="h-8 w-auto"
           />
           <p className="mt-2 text-sm text-ink-300">{siteConfig.descriptor}</p>

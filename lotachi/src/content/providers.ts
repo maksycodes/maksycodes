@@ -170,6 +170,8 @@ export const providersPage = {
       checkboxGroupLabel: "International interest",
       pilotLabel: "I'd be interested in early conversations about LOTACHI in my market.",
       submitLabel: ctas.international.label,
+      // Not "about the pilot": these providers aren't in the London and Essex pilot.
+      serviceEmailsNotice: "We'll use your details to reply to you and about LOTACHI in your market. We won't add you to anything else unless you tick below.",
       successHeading: "Thanks for registering your interest.",
       successBody:
         "Your details help us understand where providers need models. LOTACHI isn't operating outside our London and Essex pilot yet, so there's nothing to book or pay for. We'll be in touch if we explore your market.",

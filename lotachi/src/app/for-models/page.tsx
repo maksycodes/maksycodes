@@ -145,7 +145,7 @@ export default function ForModelsPage() {
         <Section id="journey" ariaLabel="How it works" spacing="compact" className="scroll-mt-20 bg-paper-muted">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 className={`${serifHeading} text-ink-900`}>{page.journey.heading}</h2>
-            <Link href={page.journey.link.href} className="group text-sm font-medium text-ink-900">
+            <Link href={page.journey.link.href} className="group inline-flex min-h-[44px] items-center text-sm font-medium text-ink-900">
               {page.journey.link.label}
               <span aria-hidden="true" className="ml-1.5 inline-block text-accent transition-transform group-hover:translate-x-1">
                 →
@@ -219,7 +219,7 @@ export default function ForModelsPage() {
           <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-12">
             <div>
               <h2 className={`${serifHeading} text-ink-900`}>{page.faqHeading}</h2>
-              <Link href="/faq" className="group mt-4 inline-flex items-center text-sm font-medium text-ink-900">
+              <Link href="/faq" className="group mt-2 inline-flex min-h-[44px] items-center text-sm font-medium text-ink-900">
                 See all questions
                 <span aria-hidden="true" className="ml-1.5 text-accent transition-transform group-hover:translate-x-1">
                   →

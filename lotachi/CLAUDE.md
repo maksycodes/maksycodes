@@ -33,12 +33,13 @@ This is the pre-launch marketing and early-access site for LOTACHI.
 
 ## Working rules
 
-- **Branch.** Active work happens on `editorial-art-direction`, which is open as PR #28 against `main`. Push there unless the user names another branch.
-- **Never merge or deploy to production** unless the user explicitly says so in that message. Push to the branch; Vercel builds a preview automatically.
-- **Preview URL:** https://lotachi-git-editorial-art-direction-maksycodes-projects.vercel.app
+- **Branch.** PR #28 (`editorial-art-direction`) was merged into `main` and deployed on 19 Dec 2026, and no PR is open. Start new work on a branch from `main` (or the branch the user names) and push there.
+- **Never merge or deploy to production** unless the user explicitly says so in that message. Pushing to `main` deploys production, so never push to `main` directly. Push to the branch; Vercel builds a preview automatically.
+- **Preview URL:** per branch, `https://lotachi-git-<branch>-maksycodes-projects.vercel.app` (for example `lotachi-git-editorial-art-direction-...`).
+- **Production:** lotachi.com, served from `main`. To roll back, promote the previous production deployment in the Vercel dashboard (`HANDOVER.md` §1 names it).
 - **Finish every task** by pushing and summarising for review: what changed, how it was verified and anything you could not verify.
 - **GitHub.** The GitHub MCP server is retired here. Use `gh api` REST only; `gh pr`, `gh issue` and GraphQL are refused.
-  - PR: `gh api repos/maksycodes/maksycodes/pulls/28`
+  - PRs: `gh api "repos/maksycodes/maksycodes/pulls?state=open"`, then `.../pulls/<n>`
   - CI: `gh api repos/maksycodes/maksycodes/commits/<sha>/check-runs`
 - **Secrets.** Never print secret values from `.env.local`, Vercel env vars or source code. List env var *names* only.
   - An old hardcoded reset token is in git history. Its endpoint has been removed everywhere (see HANDOVER §4, bug 1). Never copy its value anywhere.
@@ -72,6 +73,8 @@ These are summarised here; the rationale is in `DECISIONS.md`.
   npx tsc --noEmit
   npm run lint
   npm run build            # a "Failed to find font override values for Bodoni Moda" warning is expected and harmless
+                           # it sometimes fails in next/font ("Cannot read properties of null (reading '1')"):
+                           # a Google Fonts download flake, so run it again before suspecting the code
   ```
 - **All copy lives in `src/content/*.ts`**, one file per page. Change copy there, not in components.
 

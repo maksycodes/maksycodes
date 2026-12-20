@@ -1,6 +1,6 @@
 # LOTACHI — Handover
 
-Last updated: 2026-12-19. This file covers where the work stands, what's broken and what comes next.
+Last updated: 2026-12-20. This file covers where the work stands, what's broken and what comes next.
 Read `CLAUDE.md` first. Decisions are in `DECISIONS.md`, design rules are in `DESIGN_SYSTEM.md` and
 the business is in `BUSINESS_CONTEXT.md`.
 
@@ -23,14 +23,21 @@ the business is in `BUSINESS_CONTEXT.md`.
 
 ## 1. Where things stand
 
-- **Live production** is `main`, at `de7c884`. That's the reset-endpoint security hotfix (approved by
-  the founder on 17 Dec, "Only the security fix"). It sits on top of PR #27, which added `/us`.
-  lotachi.com serves it.
-- **All current work** is on branch `editorial-art-direction`, which is **PR #28** → `main`.
-  - The PR is open, unmerged and mergeable. It merges cleanly with the hotfix.
-  - On 17 Dec the branch was about 51 commits ahead of `main` and 1 behind (the hotfix, whose change
-    the branch already has as `304e5d8`).
-  - CI ("Vercel Preview Comments") was green on the last code commit, `dc7e1a1` (favicon).
+- **Live production** is `main`, at `0ed0cab`: **PR #28 (`editorial-art-direction`) was merged and
+  deployed on 19 Dec 2026** on the founder's explicit instruction ("Merge and deploy the changes").
+  - Vercel production deployment `dpl_EWQYpvh9Lvqw8qLU63Rg7EHhVtXq`, serving lotachi.com and
+    www.lotachi.com. Checked after deploy: the concise homepage, "Become a LOTACHI Model" sitewide,
+    no robots noindex meta (production is indexable).
+  - **Rollback:** the previous production deployment is `dpl_BVFDrFvUaRzJjjTkgvaoNkimipkQ`
+    (`de7c884`, the reset-endpoint security hotfix). Promote it in the Vercel dashboard if needed.
+  - **Not yet verified on production:** the live registration journey (a real model sign-up reaching
+    Formspree and the counter going up), and the `X-Robots-Tag` header on lotachi.com itself (the
+    sandbox can't reach lotachi.com; the unique deployment URL sends `noindex`, as Vercel does for
+    deployment URLs).
+  - No pull request is open. All earlier PRs are merged except #26 (a rebrand preview), which was
+    closed unmerged on purpose.
+- **New work** goes on a branch from `main` (see `CLAUDE.md`, Working rules), reviewed on that
+  branch's Vercel preview, and reaches production only when the founder says so.
 - **Strategy review (17 Dec).** The gap analysis against Business Plan v3.2 is in
   `docs/strategy-gap-analysis-2026-12.md`. The founder decided conflicts A–H the same day
   (`DECISIONS.md` D-27).
@@ -45,10 +52,20 @@ the business is in `BUSINESS_CONTEXT.md`.
     - **Awaiting review before the Phase 1 build.** No database exists yet. Build nothing, run no
       import and make no production change until the founder approves.
   - **Not started:** the remaining P1 items.
-- **Preview:** https://lotachi-git-editorial-art-direction-maksycodes-projects.vercel.app
-- **Before PR #28 can merge:** the founder wants the **full registration journey tested** (sign-up
-  forms end to end, including Formspree delivery and the sign-up counter). Merge and production
-  deploy happen only on the founder's explicit instruction.
+- **Previews** are per branch: `https://lotachi-git-<branch>-maksycodes-projects.vercel.app`.
+- **Still owed from before the merge:** the founder had asked for the **full registration journey to
+  be tested** before PR #28 merged. It was merged on instruction before that test ran on a live
+  deployment, so do it now on production (see §7). Merges and production deploys happen only on the
+  founder's explicit instruction.
+
+- **Final refinement (20 Dec, D-37), on branch `final-refinement`, NOT merged.** Preview:
+  `https://lotachi-git-final-refinement-maksycodes-projects.vercel.app`. Hero demand line, the
+  founder's Chi Chi definition, five photo and video purposes on `/how-it-works`, the Model Care
+  Standard principle, pilot-scoped provider outcomes and pricing, four brand models with examples,
+  a US link on the homepage, consent and technical fixes (static `robots.txt` removed, counter
+  hardened, TikTok click-to-load, error linking). Review report with the prioritised issues, test
+  results and founder decisions: `docs/final-refinement-2026-12.md`. Proposal:
+  `docs/proposals/progressive-profiling-and-demand-dashboard.md`.
 
 - **Concise homepage (19 Dec, D-35).** Homepage cut to hero, why-free, explore (chips plus three
   examples), Chi Chi, trust band, businesses band and closing band: about 42% shorter on mobile.
@@ -79,7 +96,7 @@ the business is in `BUSINESS_CONTEXT.md`.
   - **Testing gotcha:** `.env.local` may hold a real Vercel Blob token. Any local test that submits
     the model form must stub `formspree.io` **and** `/api/signup-count`.
 
-### What PR #28 contains (summary)
+### What PR #28 contained (summary; merged and live since 19 Dec)
 
 1. **Editorial Art Direction** rebuild of the homepage (approved 14 Dec), with the 12 refinements
    listed in `DECISIONS.md` D-02. Includes a paper-grain overlay, restrained motion, the category
@@ -325,7 +342,7 @@ open questions (`DECISIONS.md` D-30, a proposal).
     - Update them, or leave them and rely on the five handover files.
 13. ~~**`/standards` placeholder.**~~ **FIXED (D-28 item 7).** The escalation process the founder
     specified replaces the TODO (`src/content/standards.ts`, `fallsShort`). The founder and a solicitor
-    should still review the exact wording before PR #28 goes live.
+    should still review the exact wording (it went live with PR #28 on 19 Dec).
 
 **Copy that conflicts with Business Plan v3.2 or the 17 Dec directions** (found in the strategy
 review; each fix awaits approval):
@@ -506,6 +523,22 @@ Full lists are in `docs/legal-readiness-checklists.md`. These need a UK solicito
 
 ## 7. Suggested next steps (in order)
 
+**20 Dec: final refinement on `final-refinement` (D-37), awaiting the founder's review.** Its
+decisions list is `docs/final-refinement-2026-12.md` §7. Most urgent: whether any matching or sharing
+with providers is happening yet (the Privacy Policy says it isn't), the solicitor brief, and the
+production registration test below. Don't merge without the founder's explicit instruction.
+
+**19 Dec, late: PR #28 is merged and live.** First:
+- **Test the registration journey on lotachi.com:** one real model registration (and, if the
+  founder agrees, a provider and a brand enquiry), confirm each arrives in Formspree and the sign-up
+  counter rises. Report the result to the founder.
+- **Founder to do (outside the repo):** update the Formspree autoresponse emails to the "Become a
+  LOTACHI Model" wording (D-34).
+- **Open question:** the hero photo crop on phones (220px tall, D-35). The founder asked why it was
+  cropped; options offered were restoring 280px on phones, a purpose-made wider crop, and restoring
+  620px on desktop. No decision yet.
+- **Solicitor:** legal pages still say "waitlist" and "early access" (D-34), plus the D-32 items.
+
 **19 Dec:** the website audit (D-31) is on the preview for review. The founder decisions it needs
 are listed in `docs/website-audit-2026-12.md` §7; the governance questions are in
 `docs/legal-data-governance-audit-2026-12.md` §9–§10.
@@ -524,8 +557,8 @@ Phase 1 build.
 2. **Founder test:** send one brand enquiry on the preview and confirm it arrives in Formspree.
 3. **Small safe fixes:** ~~add `/us` to the sitemap~~ (done 19 Dec, with `/us/providers`); correct the `audience-chi-chis.jpg` dimensions;
    add the missing names to `.env.example`.
-4. **Test the full registration journey** on the preview (Chi Chi, provider and brand forms, through
-   to Formspree and the counter), then report to the founder so they can decide on merging PR #28.
+4. ~~**Test the full registration journey on the preview, then decide on merging PR #28.**~~ PR #28
+   was merged on 19 Dec; the journey test now happens on production (top of this section).
 5. **Remaining P1 items**, with the founder approving the wording item by item:
    - meta descriptions and the FAQ "What is LOTACHI?" answer (the hero and share text are done)
    - "Works with what you already use" on `/for-providers`
@@ -543,6 +576,7 @@ Phase 1 build.
 
 **Every strategy change must keep to:** no new commercial commitments, no prices, projections or
 launch dates, no visual redesign (D-26), and no production deploy without explicit approval.
+Explicit approval covers the change it was given for; ask again for the next one.
 
 ---
 

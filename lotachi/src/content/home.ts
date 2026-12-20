@@ -10,18 +10,20 @@ import { ctas } from "./global";
 import type { CategoryId } from "./taxonomy";
 
 export const hero = {
-  badge: "Model registration open · London & Essex pilot",
+  badge: "Model registration open worldwide",
   // The middle line ("discounted") is rendered in italic as the one
   // emphasis word per the approved concept's type system.
   headlineLines: ["Free and", "discounted", "beauty treatments."],
   headlineEmphasisIndex: 1,
   // Say what LOTACHI is and how you get the treatment, in plain words.
   explainer:
-    "LOTACHI is a new marketplace for beauty model opportunities. Get treatments free or discounted by being the treatment model for a professional, academy, educator or brand.",
+    "LOTACHI is building a marketplace where everyday people become treatment models for students, qualified professionals, independent practitioners, educators and brands.",
   // The worries a first-time visitor has about the word "model".
-  reassurances: ["No modelling experience needed", "Any look", "Free to register, 18+"],
+  reassurances: ["No modelling experience", "No particular look or following", "Free to register, 18+"],
+  // Global demand message (founder's wording, 20 Dec), directly under the CTA.
+  demand: "Starting in London and Essex. Register from anywhere in the world and help shape where we launch next.",
   // Pre-launch status: must stay on the first screen.
-  note: "The marketplace is in development. Register from anywhere now; we're piloting in London and Essex. Registering doesn't book a treatment or guarantee an opportunity.",
+  note: "The marketplace is still in development. Registering doesn't book a treatment or guarantee an opportunity.",
   secondary: { label: "How it works", href: "/how-it-works" },
   ctaModel: { label: ctas.chiChi.label, href: ctas.chiChi.href },
   photo: {
@@ -41,12 +43,13 @@ export const whyFree = {
   id: "why-free",
   heading: "Why free or discounted?",
   body: [
-    "Beauty professionals need real people to practise on, be assessed on, demonstrate on or build a portfolio with.",
-    "You give your time, and the treatment is free or at a reduced model price.",
+    "Professionals need real people to train on, demonstrate on or build a portfolio with.",
+    "You give your time; the treatment is free or at a reduced model price.",
   ],
+  // No claim about how often photos are needed (founder brief, 20 Dec).
   photoNote:
-    "Some opportunities involve photos or video, many don't. Agreeing to a treatment never means agreeing to photos: that's always a separate choice.",
-  link: { label: "Kinds of opportunity, and how photos work", href: "/how-it-works#opportunity-types" },
+    "If photos or video are involved, you'll be told why before you agree. Yes to a treatment is never yes to promotional photos.",
+  link: { label: "How opportunities and photos work", href: "/how-it-works#opportunity-types" },
 };
 
 // Treatment categories plus illustrative examples, in one section. Nothing
@@ -54,7 +57,7 @@ export const whyFree = {
 // it. Nothing here implies a live opportunity: the panel always says so.
 export const categoryExplorer = {
   heading: "What would you like to try?",
-  intro: "Tap a treatment to see what it usually involves.",
+  intro: "Tap a treatment to see what's involved.",
   offeredByLabel: "Usually offered by",
   // Shown for every category: the transparency every listing is designed to give.
   promise: "Before you agree, you'll see the price, who's treating you and who's supervising.",
@@ -437,9 +440,12 @@ export const chiChiDictionary = {
   ipa: "/ˈtʃiː tʃiː/",
   partOfSpeech: "noun",
   pluralNote: "plural Chi Chis",
-  // Founder's wording (19 Dec), verbatim.
+  // The founder's suggested wording (20 Dec), verbatim after "A Chi Chi is". Replaces the 19 Dec definition.
   definition:
-    "A member of the LOTACHI community who accesses beauty opportunities by becoming a treatment model for beauty professionals, educators or brands.",
+    "A member of the LOTACHI community who is interested in receiving free or discounted beauty treatments by taking part in professional training, demonstrations, portfolio sessions or new service development.",
+  // Usage note: treatment modelling is not fashion or commercial modelling.
+  usageNote:
+    "Not a fashion or commercial model: no experience needed, and not every opportunity involves public photos or content.",
   // The dictionary has just defined "Chi Chi", so it can use the community CTA.
   cta: { label: ctas.chiChiCommunity.label, href: ctas.chiChiCommunity.href },
   // Four 3:4 portraits, diverse in age and look.
@@ -456,7 +462,7 @@ export const chiChiDictionary = {
 // standard on /standards.
 export const founderHome = {
   heading: "Meet our founder",
-  body: "Amaka Ananti, a software engineer and former professional makeup artist, founded LOTACHI after finding how hard it was to discover treatment opportunities, or know what to expect from them.",
+  body: "Amaka Ananti, a software engineer and former professional makeup artist, founded LOTACHI after struggling to find treatment opportunities or know what to expect from them.",
   photo: { src: "/founder-amaka.jpg", alt: "Amaka Ananti, founder of LOTACHI", width: 420, height: 420 },
   cta: { label: "Read our story", href: "/about" },
 };
@@ -465,7 +471,7 @@ export const modelCareStrip = {
   // Pilot-scoped on purpose: no providers are live yet (founder decision,
   // 17 Dec: an existing, evolving written policy, not an accreditation).
   heading: "The Model Care Standard",
-  body: "A written standard every pilot provider agrees to. Our own expectations, still evolving. Not an accreditation.",
+  body: "Every LOTACHI model deserves the same dignity, respect and standard of care, regardless of the price they pay or the purpose of the session. Our written policy, not an accreditation.",
   cta: { label: "Read the standard", href: "/standards" },
 };
 
@@ -473,18 +479,19 @@ export const modelCareStrip = {
 // two separate colour-blocked panels.
 export const businessPathways = {
   heading: "For businesses",
-  intro: "Need models for your sessions, or building a brand? Two ways in.",
+  // Makes the US route discoverable from the homepage (founder brief, 20 Dec).
+  usLink: { lead: "In the US?", label: "LOTACHI in the US", href: "/us" },
   providers: {
     label: "Providers",
     heading: "Your next model starts here.",
-    body: "For independent professionals, salons, clinics, academies and educators. No setup or subscription fees during the pilot.",
+    body: "Independent professionals, salons, clinics, academies and educators. No salon or company needed; no setup or subscription fees during the pilot.",
     cta: { label: ctas.londonPilot.label, href: ctas.londonPilot.href },
     secondary: { label: "Outside the UK? Register interest", href: ctas.international.href },
   },
   brands: {
     label: "Brands",
     heading: "Connect with the people who shape beauty.",
-    body: "Models for professional education, practitioner networks and sponsored experiences. Early stage: no partnerships in place yet.",
+    body: "Models for education, practitioner networks and sponsored experiences. Early stage: no partnerships yet.",
     cta: { label: ctas.brand.label, href: ctas.brand.href },
     secondary: { label: "How brand partnerships work", href: "/brands" },
   },
@@ -495,12 +502,12 @@ export const businessPathways = {
 // lighter ask behind a disclosure.
 export const closingCta = {
   heading: "Join the movement. Become a Chi\u00a0Chi.",
-  body: "Register free from anywhere, 18+. The more people register in an area, the more it helps us prioritise it, alongside provider availability and operational readiness.",
+  body: "Register free from anywhere, 18+. Areas with more registrations become stronger candidates for launch, alongside provider availability and operational readiness.",
   cta: { label: ctas.chiChiCommunity.label, href: ctas.chiChiCommunity.href },
   statusLabel: "Where LOTACHI is today",
   status: [
     { label: "Now", body: "Model registration, open worldwide" },
-    { label: "Pilot", body: "Matching by hand in London and Essex" },
+    { label: "Pilot", body: "Matching by hand in London and Essex, not started yet" },
     { label: "In development", body: "The LOTACHI marketplace" },
   ],
   mailingListLead: "Not ready yet? Get occasional updates by email",

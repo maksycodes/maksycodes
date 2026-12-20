@@ -1,4 +1,4 @@
-import { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import { cloneElement, InputHTMLAttributes, isValidElement, ReactElement, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 
 const inputClasses =
   "w-full rounded-[2px] border border-[#CDBDB3] bg-paper px-4 py-2.5 text-ink-900 placeholder:text-ink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
@@ -69,14 +69,26 @@ export function Field({
         )}
         {optional && <span className="font-normal text-ink-400"> (optional)</span>}
       </label>
-      {children}
+      {withErrorLink(children, error ? `${htmlFor}-error` : undefined)}
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p id={`${htmlFor}-error`} role="alert" className="text-sm text-red-700">
           {error}
         </p>
       )}
     </div>
   );
+}
+
+// Ties an error message to its field (technical audit, 20 Dec): the input
+// gets aria-invalid and aria-describedby. Only plain inputs and the wrappers
+// below, which pass props straight through to the DOM element.
+function withErrorLink(children: ReactNode, errorId: string | undefined) {
+  if (!errorId || !isValidElement(children)) return children;
+  const child = children as ReactElement<Record<string, unknown>>;
+  const passesProps = typeof child.type === "string" || child.type === TextInput || child.type === Textarea || child.type === Select;
+  if (!passesProps) return children;
+  const describedBy = [child.props["aria-describedby"], errorId].filter(Boolean).join(" ");
+  return cloneElement(child, { "aria-invalid": true, "aria-describedby": describedBy });
 }
 
 export function TextInput({ className = "", ...props }: InputHTMLAttributes<HTMLInputElement>) {

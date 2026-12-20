@@ -39,7 +39,13 @@ export function BusinessPathways() {
           <h2 id="business-heading" className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
             {businessPathways.heading}
           </h2>
-          <p className="text-sm text-paper/75">{businessPathways.intro}</p>
+          <p className="text-sm text-paper/75">
+            {businessPathways.usLink.lead}{" "}
+            <Link href={businessPathways.usLink.href} className="inline-flex min-h-[44px] items-center font-semibold text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
+              {businessPathways.usLink.label}
+              <span aria-hidden="true" className="ml-1">→</span>
+            </Link>
+          </p>
         </div>
         <div className="mt-6 grid gap-7 sm:mt-8 md:grid-cols-2 md:gap-0 md:divide-x md:divide-paper/20">
           <div className="md:pr-10">

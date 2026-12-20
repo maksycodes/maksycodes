@@ -7,7 +7,7 @@ import { ctas } from "./global";
 // first. Registering is an expression of interest, nothing more.
 
 export const usPage = {
-  metaTitle: "LOTACHI in the US: A New Way to Find Beauty Models",
+  metaTitle: "In the US: A New Way to Find Beauty Models",
   metaDescription:
     "LOTACHI is exploring the US. Cosmetology and esthetics schools, student salons, med spas, licensed professionals and educators can register interest. No US launch date yet.",
   eyebrow: "United States",
@@ -31,7 +31,7 @@ export const usPage = {
       { status: "exploring" as const, text: "Whether LOTACHI works in the US, and where it could start." },
       { status: "planned" as const, text: "A US pilot, only if the interest is there. No city, date, pricing or operations are confirmed." },
     ],
-    note: "Registering is an expression of interest, not a commitment from you or from us. Any US launch would first need a regulatory review, including the rules that apply in each state.",
+    note: "Registering is an expression of interest, not a commitment from you or from us.",
   },
 
   who: {
@@ -51,7 +51,7 @@ export const usPage = {
 
   consumer: {
     heading: "Want free or discounted beauty treatments?",
-    body: "Register as a LOTACHI model from anywhere in the US. It's free, 18+, and the more people register in an area, the more it helps us prioritise it, alongside provider availability and operational readiness.",
+    body: "Register as a LOTACHI model from anywhere in the US. It's free, 18+, and areas with more registrations become stronger candidates for launch, alongside provider availability and operational readiness.",
     cta: { label: ctas.chiChi.label, href: ctas.chiChi.href },
   },
   business: {

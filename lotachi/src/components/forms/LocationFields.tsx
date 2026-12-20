@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Combobox, ComboboxOption } from "./Combobox";
 import { Field } from "./fields";
-import { countries } from "@/content/countries";
+import { countries, searchCountries } from "@/content/countries";
 
 export type CountryValue = { code: string; name: string } | null;
 
@@ -61,7 +61,7 @@ export function CountryCombobox({
       setOptions(toCountryOptions(countries).slice(0, 12));
       return;
     }
-    setOptions(toCountryOptions(countries.filter((c) => c.name.toLowerCase().includes(q))).slice(0, 20));
+    setOptions(toCountryOptions(searchCountries(q)).slice(0, 20));
   }
 
   return (
@@ -423,7 +423,7 @@ export function MultiCountryField({
       setOptions(toCountryOptions(countries).slice(0, 12));
       return;
     }
-    setOptions(toCountryOptions(countries.filter((c) => c.name.toLowerCase().includes(q))).slice(0, 20));
+    setOptions(toCountryOptions(searchCountries(q)).slice(0, 20));
   }
 
   function handleSelect(option: ComboboxOption | null) {
@@ -637,7 +637,7 @@ export function LocationRowsField({
       )}
 
       {rows.length < maxRows && (
-        <button type="button" onClick={addRow} className="self-start text-sm font-medium text-accent underline underline-offset-2">
+        <button type="button" onClick={addRow} className="inline-flex min-h-[44px] items-center self-start text-sm font-medium text-accent underline underline-offset-2">
           {addLabel}
         </button>
       )}

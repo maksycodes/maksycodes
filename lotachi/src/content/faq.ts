@@ -51,7 +51,7 @@ export const faqPage = {
         {
           question: "What happens when I register?",
           answer:
-            "You become part of LOTACHI's treatment model community and tell us what you'd like to try. In London and Essex, we match registered models with providers by hand; elsewhere, your registration shows us where interest is growing. Registering doesn't book a treatment, guarantee an opportunity or give you access to a live marketplace. If you opt in, we'll also send updates on the marketplace and tell you when LOTACHI expands to your area.",
+            "You become part of LOTACHI's treatment model community and tell us what you'd like to try. In London and Essex, we'll match registered models with providers by hand once matching starts; elsewhere, your registration shows us where interest is growing. Registering doesn't book a treatment, guarantee an opportunity or give you access to a live marketplace. If you opt in, we'll also send updates on the marketplace and tell you when LOTACHI expands to your area.",
         },
         {
           question: "Can I choose what I'm interested in?",
@@ -129,7 +129,7 @@ export const faqPage = {
         {
           question: "Is LOTACHI only for people in London?",
           answer:
-            "No. Our pilot is in and around London and Essex, where we expect the first matches. Registration is open worldwide, and the more people register in an area, the more it helps us prioritise it, alongside provider availability and operational readiness. It isn't a promise of a launch near you.",
+            "No. Our pilot is in and around London and Essex, where we expect the first matches. Registration is open worldwide, and areas with more registrations become stronger candidates for launch, alongside provider availability and operational readiness. It isn't a promise of a launch near you.",
         },
         {
           question: "Is LOTACHI launching in the US?",
@@ -209,7 +209,7 @@ export const faqPage = {
         },
         {
           question: "What will providers see about me?",
-          answer: "Only what's relevant to an opportunity you've shown interest in. We don't share your details with providers you haven't engaged with.",
+          answer: "Nothing yet: we haven't shared any model's details with providers. Once matching starts, providers will see only what's relevant to an opportunity you've shown interest in, and nothing goes to providers you haven't engaged with.",
         },
         {
           question: "How will you contact me?",
