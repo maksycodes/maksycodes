@@ -33,7 +33,7 @@ This is the pre-launch marketing and early-access site for LOTACHI.
 
 ## Working rules
 
-- **Branch.** PR #28 (`editorial-art-direction`) was merged into `main` and deployed on 19 Dec 2026, and no PR is open. Start new work on a branch from `main` (or the branch the user names) and push there.
+- **Branch.** PR #29 (`final-refinement`) was merged into `main` and deployed on 20 Dec 2026, and no PR is open. Start new work on a branch from `main` (or the branch the user names) and push there.
 - **Never merge or deploy to production** unless the user explicitly says so in that message. Pushing to `main` deploys production, so never push to `main` directly. Push to the branch; Vercel builds a preview automatically.
 - **Preview URL:** per branch, `https://lotachi-git-<branch>-maksycodes-projects.vercel.app` (for example `lotachi-git-editorial-art-direction-...`).
 - **Production:** lotachi.com, served from `main`. To roll back, promote the previous production deployment in the Vercel dashboard (`HANDOVER.md` §1 names it).

@@ -508,7 +508,9 @@ journey test the founder had asked for (D-24), so that test is now owed on produ
 (`HANDOVER.md` §7). The previous production deployment (`de7c884`) is the rollback point.
 
 **D-37 · Final refinement (20 Dec 2026).** The founder's final refinement brief (14 sections),
-on the preview branch `final-refinement` only. Founder **directions** in the brief, applied:
+built on the preview branch `final-refinement`, then merged as PR #29 (`4e7aeb5`) and deployed to
+lotachi.com on 20 Dec on the founder's instruction ("Merge and deploy"). The rollback point is the
+PR #28 deployment (`0ed0cab`). Founder **directions** in the brief, applied:
 - **Homepage hero:** LOTACHI "is building a marketplace where everyday people become treatment
   models for students, qualified professionals, independent practitioners, educators and brands";
   reassurances "No modelling experience · No particular look or following · Free to register, 18+";
