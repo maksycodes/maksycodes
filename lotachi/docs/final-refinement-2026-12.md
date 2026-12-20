@@ -1,8 +1,8 @@
 # Final refinement review (20 Dec 2026)
 
 The founder's final refinement brief (14 sections). The work is on the preview branch
-`final-refinement`, which is cut from `main` plus the handover docs update. **Nothing is merged or
-deployed.** Decision log entry: `DECISIONS.md` D-37.
+`final-refinement`, which is cut from `main` plus the handover docs update. **Update, 20 Dec: merged
+as PR #29 (`4e7aeb5`) and deployed to lotachi.com on the founder's instruction.** Decision log entry: `DECISIONS.md` D-37.
 
 The method was:
 - Read the decision log against the brief, so completed work wasn't repeated.
@@ -221,9 +221,8 @@ Screenshots: homepage at 390 and 1440, `/how-it-works` at 1440, `/for-providers`
 6. **Word-count targets.** Accept the current lengths, or cut further? Candidates: the provider tile captions, the 129-spaces stat, one more For Models FAQ.
 7. **Progressive profiling and dashboard.** The nine decisions at the end of the proposal.
 8. **Production.**
-   - The registration journey test (C8).
-   - Then whether to merge `final-refinement` to `main` and deploy.
-   - Neither happens without your explicit instruction.
+   - The registration journey test (C8): still owed on production.
+   - ~~Whether to merge `final-refinement` to `main` and deploy.~~ Done on 20 Dec (PR #29).
 9. **Still open from 19 Dec:**
    - the hero photo crop
    - the Formspree autoresponse wording

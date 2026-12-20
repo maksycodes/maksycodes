@@ -23,13 +23,16 @@ the business is in `BUSINESS_CONTEXT.md`.
 
 ## 1. Where things stand
 
-- **Live production** is `main`, at `0ed0cab`: **PR #28 (`editorial-art-direction`) was merged and
-  deployed on 19 Dec 2026** on the founder's explicit instruction ("Merge and deploy the changes").
-  - Vercel production deployment `dpl_EWQYpvh9Lvqw8qLU63Rg7EHhVtXq`, serving lotachi.com and
-    www.lotachi.com. Checked after deploy: the concise homepage, "Become a LOTACHI Model" sitewide,
-    no robots noindex meta (production is indexable).
-  - **Rollback:** the previous production deployment is `dpl_BVFDrFvUaRzJjjTkgvaoNkimipkQ`
-    (`de7c884`, the reset-endpoint security hotfix). Promote it in the Vercel dashboard if needed.
+- **Live production** is `main`, at `4e7aeb5`: **PR #29 (`final-refinement`, D-37) was merged and
+  deployed on 20 Dec 2026** on the founder's explicit instruction ("Merge and deploy").
+  - Vercel production deployment `dpl_6czacXEzJwggKUtjZw4HFREd4mU6`, READY. Checked on the deployment
+    after deploy: `/robots.txt` serves the production rules (Allow `/`, Disallow `/api/`, sitemap),
+    and `/us` no longer has the regulatory-review sentence.
+  - **Rollback:** the previous production deployment is `dpl_EWQYpvh9Lvqw8qLU63Rg7EHhVtXq`
+    (`0ed0cab`, PR #28). Promote it in the Vercel dashboard if needed. The one before that is
+    `dpl_BVFDrFvUaRzJjjTkgvaoNkimipkQ` (`de7c884`).
+  - PR #28 (`editorial-art-direction`) was merged and deployed on 19 Dec 2026 ("Merge and deploy the
+    changes").
   - **Not yet verified on production:** the live registration journey (a real model sign-up reaching
     Formspree and the counter going up), and the `X-Robots-Tag` header on lotachi.com itself (the
     sandbox can't reach lotachi.com; the unique deployment URL sends `noindex`, as Vercel does for
@@ -58,8 +61,7 @@ the business is in `BUSINESS_CONTEXT.md`.
   deployment, so do it now on production (see §7). Merges and production deploys happen only on the
   founder's explicit instruction.
 
-- **Final refinement (20 Dec, D-37), on branch `final-refinement`, NOT merged.** Preview:
-  `https://lotachi-git-final-refinement-maksycodes-projects.vercel.app`. Hero demand line, the
+- **Final refinement (20 Dec, D-37): merged (PR #29) and live since 20 Dec.** Hero demand line, the
   founder's Chi Chi definition, five photo and video purposes on `/how-it-works`, the Model Care
   Standard principle, pilot-scoped provider outcomes and pricing, four brand models with examples,
   a US link on the homepage, consent and technical fixes (static `robots.txt` removed, counter
@@ -523,10 +525,12 @@ Full lists are in `docs/legal-readiness-checklists.md`. These need a UK solicito
 
 ## 7. Suggested next steps (in order)
 
-**20 Dec: final refinement on `final-refinement` (D-37), awaiting the founder's review.** Its
-decisions list is `docs/final-refinement-2026-12.md` §7. Most urgent: whether any matching or sharing
-with providers is happening yet (the Privacy Policy says it isn't), the solicitor brief, and the
-production registration test below. Don't merge without the founder's explicit instruction.
+**20 Dec: final refinement (D-37) is merged (PR #29) and live.** Its open decisions are
+`docs/final-refinement-2026-12.md` §7. Matching hasn't started (founder, 20 Dec), so the "we'll match
+… once matching starts" copy stands; update it and have the Privacy Policy reviewed before matching
+begins. Most urgent: the production registration test below (still owed, now covering both PR #28
+and PR #29), then the solicitor brief. Merges and deploys happen only on the founder's explicit
+instruction.
 
 **19 Dec, late: PR #28 is merged and live.** First:
 - **Test the registration journey on lotachi.com:** one real model registration (and, if the
