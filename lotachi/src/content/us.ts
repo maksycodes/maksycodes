@@ -31,7 +31,7 @@ export const usPage = {
       { status: "exploring" as const, text: "Whether LOTACHI works in the US, and where it could start." },
       { status: "planned" as const, text: "A US pilot, only if the interest is there. No city, date, pricing or operations are confirmed." },
     ],
-    note: "Registering is an expression of interest, not a commitment from you or from us. Any US launch would first need a regulatory review, including the rules that apply in each state.",
+    note: "Registering is an expression of interest, not a commitment from you or from us.",
   },
 
   who: {

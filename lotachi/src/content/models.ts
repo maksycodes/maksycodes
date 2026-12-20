@@ -15,7 +15,6 @@ export const modelsPage = {
   // (founder brief, 19 Dec), so each point names which one it's about.
   points: [
     "Registering makes you part of LOTACHI's treatment model community. It doesn't book a treatment or guarantee an opportunity.",
-    "In our London and Essex pilot, we'll match registered models with providers by hand once matching starts. Elsewhere, areas with more registrations become stronger candidates for launch, alongside provider availability and operational readiness.",
     "The LOTACHI marketplace, where you'll be able to browse and book, is in development.",
     "No photos or suitability questions at sign-up. During the pilot, if a session has a price, you pay the provider, not LOTACHI.",
   ],
