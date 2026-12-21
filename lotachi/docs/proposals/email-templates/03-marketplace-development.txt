@@ -1,0 +1,42 @@
+LOTACHI | {{sent_date}}
+
+MARKETPLACE DEVELOPMENT
+
+HOW THE MARKETPLACE IS COMING ALONG.
+
+Hello{{#if first_name}} {{first_name}}{{/if}},
+
+The LOTACHI marketplace, where you'll be able to browse and book, is in development.
+
+[Founder writes what has changed since the last update, in two or three short paragraphs. Describe planned features as planned, never as working.]
+
+WHAT WE'RE WORKING ON
+01  [First item, with its honest status]
+02  [Second item]
+03  [Third item]
+
+WHERE LOTACHI IS TODAY
+Now: Model registration, open worldwide
+Pilot: Matching by hand in London and Essex, not started yet
+In development: The LOTACHI marketplace
+
+Registering doesn't book a treatment or guarantee an opportunity.
+
+How it works:
+https://lotachi.com/how-it-works?utm_source=email&utm_medium=email&utm_campaign={{campaign_key}}
+
+With thanks,
+Amaka Ananti
+Founder, LOTACHI
+
+----
+{{reason_line}}
+Unsubscribe: {{unsubscribe_url}}
+Manage preferences: {{preferences_url}}
+
+Model registration is open worldwide. We're piloting in and around London and Essex, and the LOTACHI marketplace is in development, not live.
+
+LOTACHI is operated by Chukwuamaka Opeoluwa Nkem Ananti.
+hello@lotachi.com
+Privacy Policy: https://lotachi.com/privacy?utm_source=email&utm_medium=email&utm_campaign={{campaign_key}}
+[Postal address to be confirmed]

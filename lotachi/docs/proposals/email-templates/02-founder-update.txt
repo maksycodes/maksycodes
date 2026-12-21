@@ -1,0 +1,37 @@
+LOTACHI | {{sent_date}}
+
+A NOTE FROM OUR FOUNDER
+
+[Update headline, one short sentence]
+
+Hello{{#if first_name}} {{first_name}}{{/if}},
+
+[Founder writes the update here. Three or four short paragraphs. No figures, dates, places, providers or brands that aren't confirmed.]
+
+[Optional: one thing readers can do, for example share LOTACHI with friends nearby.]
+
+With thanks,
+Amaka Ananti
+Founder, LOTACHI
+
+WHERE LOTACHI IS TODAY
+Now: Model registration, open worldwide
+Pilot: Matching by hand in London and Essex, not started yet
+In development: The LOTACHI marketplace
+
+Amaka Ananti, a software engineer and former professional makeup artist, founded LOTACHI after struggling to find treatment opportunities or know what to expect from them.
+
+Read our story:
+https://lotachi.com/about?utm_source=email&utm_medium=email&utm_campaign={{campaign_key}}
+
+----
+{{reason_line}}
+Unsubscribe: {{unsubscribe_url}}
+Manage preferences: {{preferences_url}}
+
+Model registration is open worldwide. We're piloting in and around London and Essex, and the LOTACHI marketplace is in development, not live.
+
+LOTACHI is operated by Chukwuamaka Opeoluwa Nkem Ananti.
+hello@lotachi.com
+Privacy Policy: https://lotachi.com/privacy?utm_source=email&utm_medium=email&utm_campaign={{campaign_key}}
+[Postal address to be confirmed]

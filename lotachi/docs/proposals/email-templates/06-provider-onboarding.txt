@@ -1,0 +1,45 @@
+LOTACHI | For providers
+
+{{#if in_pilot_area}}THANKS, WE'VE RECEIVED YOUR DETAILS.
+
+Hello{{#if first_name}} {{first_name}}{{/if}},
+
+We may contact you about early pilot opportunities as the platform develops.
+
+ABOUT THE PILOT
+01  There are no setup or subscription fees during the pilot.
+02  Any recruitment fee is agreed with you in writing before recruitment begins.
+03  During the pilot, any model treatment fee is paid directly to you.
+04  Your booking system, WhatsApp groups and model pool stay as they are.
+
+Pilot places are limited.{{else if is_international}}THANKS FOR REGISTERING YOUR INTEREST.
+
+Hello{{#if first_name}} {{first_name}}{{/if}},
+
+Your details help us understand where providers need models. LOTACHI isn't operating outside our London and Essex pilot yet, so there's nothing to book or pay for. We'll be in touch if we explore your market.{{else}}THANKS FOR YOUR INTEREST FROM OUTSIDE OUR PILOT AREA.
+
+Hello{{#if first_name}} {{first_name}}{{/if}},
+
+Your details help us plan where LOTACHI expands next. We'll be in touch as relevant opportunities develop.{{/if}}
+
+WHAT HAPPENS NEXT
+[Founder confirms the next step, for example a short call about how you recruit models today.]
+
+THE MODEL CARE STANDARD
+Every LOTACHI model deserves the same dignity, respect and standard of care, regardless of the price they pay or the purpose of the session. Our written policy, not an accreditation.
+
+Read the standard:
+https://lotachi.com/standards?utm_source=email&utm_medium=email&utm_campaign={{campaign_key}}
+
+Questions? Email providers@lotachi.com.
+
+With thanks,
+Amaka Ananti
+Founder, LOTACHI
+
+----
+You're receiving this because you registered with LOTACHI on {{registration_date}}.
+Manage your email preferences: {{preferences_url}}
+Questions? Email hello@lotachi.com.
+Privacy Policy: https://lotachi.com/privacy?utm_source=email&utm_medium=email&utm_campaign={{campaign_key}}
+LOTACHI, lotachi.com

@@ -1,0 +1,40 @@
+*** EXAMPLE LAYOUT. PLACEHOLDER VALUES. NOT A LIVE OPPORTUNITY. ***
+
+LOTACHI | Opportunity alert
+
+{{opportunity_title}}
+
+Hello{{#if first_name}} {{first_name}}{{/if}},
+
+This matches what you told us: {{match_summary}}.
+
+WHERE: {{opportunity_area}}
+WHEN: {{opportunity_when}} (about {{duration}})
+TOTAL PRICE: {{total_price}}
+  During the pilot, if a session has a price, you pay the provider, not LOTACHI.
+WHO PERFORMS IT: {{performed_by}}
+SUPERVISION: {{supervision}}
+PURPOSE: {{purpose}}
+PHOTOS OR VIDEO: {{media_summary}}
+  Photo or video consent is asked separately.
+CANCELLATION: {{cancellation_policy}}
+
+BEFORE YOU DECIDE
+Whether a treatment is suitable for you is always the provider's decision, made with you at consultation.
+Telling us you're interested doesn't book a treatment or guarantee a place.
+
+I'm interested: {{response_url}}
+
+Not quite right? Update what you'd like to hear about: {{preferences_url}}
+
+----
+{{reason_line}}
+Unsubscribe: {{unsubscribe_url}}
+Manage preferences: {{preferences_url}}
+
+Model registration is open worldwide. We're piloting in and around London and Essex, and the LOTACHI marketplace is in development, not live.
+
+LOTACHI is operated by Chukwuamaka Opeoluwa Nkem Ananti.
+hello@lotachi.com
+Privacy Policy: https://lotachi.com/privacy?utm_source=email&utm_medium=email&utm_campaign={{campaign_key}}
+[Postal address to be confirmed]

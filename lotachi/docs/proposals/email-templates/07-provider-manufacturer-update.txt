@@ -1,0 +1,41 @@
+LOTACHI | {{sent_date}}
+
+FOR PROVIDERS AND BRANDS
+
+[Update headline, one short sentence]
+
+Hello{{#if first_name}} {{first_name}}{{/if}},
+
+[Founder writes the shared update here: what has changed in the pilot and in LOTACHI's plans for professionals.]
+
+{{#if is_provider}}FOR PROVIDERS
+[Provider update. No fee amounts, rates or new commercial terms.]
+WHERE THE PILOT STANDS
+- The Founding Provider Pilot runs in and around London and Essex only.
+- No pilot places, pricing or launch dates outside the UK.
+How the pilot works: https://lotachi.com/how-it-works?utm_source=email&utm_medium=email&utm_campaign={{campaign_key}}{{/if}}
+
+{{#if is_brand}}FOR BRANDS AND MANUFACTURERS
+Early stage: no partnerships yet.
+[Brand update. Never name or imply a prospective brand, manufacturer or distributor.]
+How brand partnerships work: https://lotachi.com/brands?utm_source=email&utm_medium=email&utm_campaign={{campaign_key}}{{/if}}
+
+HELP SHAPE LOTACHI
+[Optional: one question for providers and brands, for example how you recruit models today.]
+https://lotachi.com/contact?reason=feedback&utm_source=email&utm_medium=email&utm_campaign={{campaign_key}}#contact-form
+
+With thanks,
+Amaka Ananti
+Founder, LOTACHI
+
+----
+{{reason_line}}
+Unsubscribe: {{unsubscribe_url}}
+Manage preferences: {{preferences_url}}
+
+Model registration is open worldwide. We're piloting in and around London and Essex, and the LOTACHI marketplace is in development, not live.
+
+LOTACHI is operated by Chukwuamaka Opeoluwa Nkem Ananti.
+hello@lotachi.com
+Privacy Policy: https://lotachi.com/privacy?utm_source=email&utm_medium=email&utm_campaign={{campaign_key}}
+[Postal address to be confirmed]
