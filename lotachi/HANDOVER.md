@@ -1,6 +1,6 @@
 # LOTACHI — Handover
 
-Last updated: 2026-12-20. This file covers where the work stands, what's broken and what comes next.
+Last updated: 2026-12-21. This file covers where the work stands, what's broken and what comes next.
 Read `CLAUDE.md` first. Decisions are in `DECISIONS.md`, design rules are in `DESIGN_SYSTEM.md` and
 the business is in `BUSINESS_CONTEXT.md`.
 
@@ -23,9 +23,12 @@ the business is in `BUSINESS_CONTEXT.md`.
 
 ## 1. Where things stand
 
-- **Live production** is `main`, at `4e7aeb5`: **PR #29 (`final-refinement`, D-37) was merged and
-  deployed on 20 Dec 2026** on the founder's explicit instruction ("Merge and deploy").
-  - Vercel production deployment `dpl_6czacXEzJwggKUtjZw4HFREd4mU6`, READY. Checked on the deployment
+- **Live production** is `main`, at `522b8b4`: PR #31 (the `/us` "UK first" line removed, D-38),
+  deployed 20 Dec as `dpl_UU3Adp5GEd9NMMQWfoFKZXAFS9Bw`. To undo just that change, promote
+  `dpl_8GHTcjB6MZGDVSofF6YqG8YPdaT3` (`f47a0d7`, PR #30, docs only). **PR #29 (`final-refinement`,
+  D-37) was merged and deployed on 20 Dec 2026** on the founder's explicit instruction ("Merge and
+  deploy").
+  - Vercel deployment for PR #29: `dpl_6czacXEzJwggKUtjZw4HFREd4mU6`, READY. Checked on the deployment
     after deploy: `/robots.txt` serves the production rules (Allow `/`, Disallow `/api/`, sitemap),
     and `/us` no longer has the regulatory-review sentence.
   - **Rollback:** the previous production deployment is `dpl_EWQYpvh9Lvqw8qLU63Rg7EHhVtXq`
@@ -524,6 +527,19 @@ Full lists are in `docs/legal-readiness-checklists.md`. These need a UK solicito
 ---
 
 ## 7. Suggested next steps (in order)
+
+**21 Dec: Formspree is at 75% of its 50-a-month free limit.** The founder asked for a move to a
+PostgreSQL database plus email campaigns. The proposals, awaiting approval, **nothing built or
+bought**, are:
+- `docs/registration-platform-proposal-v3.md`
+- `docs/communications-proposal.md`
+- `docs/data-architecture/v3-schema-extensions.sql` and `v3-smoke-test.sql` (passes locally,
+  synthetic data only)
+- `docs/proposals/email-templates/`
+
+The cost estimates were given to the founder privately and are not in the repo. **First decision:**
+a short paid Formspree bridge (proposal v3 §0). Don't create infrastructure, change production or
+import data without approval.
 
 **20 Dec: final refinement (D-37) is merged (PR #29) and live.** Its open decisions are
 `docs/final-refinement-2026-12.md` §7. Matching hasn't started (founder, 20 Dec), so the "we'll match

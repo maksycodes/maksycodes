@@ -1,6 +1,6 @@
 # LOTACHI — Decision log
 
-Last updated: 2026-12-20. The log is split into three parts. Keep them apart.
+Last updated: 2026-12-21. The log is split into three parts. Keep them apart.
 
 - **Part A: Confirmed decisions.** The founder stated these, or they shipped on the founder's
   explicit instruction. Follow them. Change one only if the founder asks.
@@ -594,6 +594,8 @@ still confirms no city, date, pricing or operations.
 | P-16 | **"Where LOTACHI is heading" five-pillar roadmap block** (on `/about` or `/how-it-works`), with status tags and no dates | Proposed (P1, item 4). Implements D-26 point 7. How visible Audiences should be is open (Part C #22). |
 | P-17 | **Prioritised plan P0–P3** in `docs/strategy-gap-analysis-2026-12.md` | Awaiting the founder's approval. Nothing is implemented. |
 | P-18 | Business plan v3.3: bring §1 and §5 in line with the broader vision | Proposed (P3). Founder's document. |
+| P-19 | **Registration platform v3**: Supabase Postgres (London), server-side intake with an outbox, a Formspree mirror and then cut-over, and a private ops dashboard (`docs/registration-platform-proposal-v3.md`) | Founder's brief, 21 Dec. **Awaiting approval.** No infrastructure, production change or data migration without explicit approval |
+| P-20 | **Email communications**: Resend on `mail.` and `news.` subdomains, purpose-specific permissions with nothing inferred, approval-gated campaigns, market statuses that create drafts only, and proposed templates (`docs/communications-proposal.md`) | Founder's brief, 21 Dec. **Awaiting approval.** No live email, subscription or DNS change without approval |
 | ✗ | Egg-shell blue palette | **Superseded** by D-02. Don't revive it. |
 | ✗ | Espresso/cream/terracotta palette (PRODUCT.md) | **Superseded** by D-02 |
 

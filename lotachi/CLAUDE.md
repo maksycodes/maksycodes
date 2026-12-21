@@ -13,7 +13,9 @@ Read this first in every session. Then read, in order:
 6. `docs/data-architecture-proposal.md` (v2) and `docs/data-architecture/phase1-schema.sql`: before
    any storage, form-backend or profile work. The direction is approved in principle (`DECISIONS.md`
    D-28), but the v2 detail is **awaiting review**. Don't build the backend, run an import or touch
-   production until the founder approves.
+   production until the founder approves. v3 (21 Dec) extends it:
+   `docs/registration-platform-proposal-v3.md` and `docs/communications-proposal.md`, both
+   **awaiting approval**.
 
 Older background documents also exist: `PRODUCT.md`, `README.md`, `docs/legal-readiness-checklists.md` and `docs/media-consent-standard.md`. They are useful, but parts are **out of date**. For example, README still describes the Inter font, "no photography" and no cookie banner, and PRODUCT.md describes the old espresso/terracotta palette. Where they conflict with the five files above, the five files win.
 
