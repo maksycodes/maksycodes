@@ -6,6 +6,8 @@ import { UtmCapture } from "@/components/UtmCapture";
 import { GA4Loader } from "@/components/GA4Loader";
 import { CookieConsent } from "@/components/CookieConsent";
 import { ViewTransitions } from "@/components/ViewTransitions";
+import { JsonLd } from "@/components/JsonLd";
+import { siteStructuredData } from "@/lib/structuredData";
 
 // Body/UI typeface, per the approved editorial concept's design system.
 // Kept in the same CSS variable as before so every existing font-sans
@@ -78,6 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <JsonLd data={siteStructuredData} />
         <UtmCapture />
         <ViewTransitions />
 

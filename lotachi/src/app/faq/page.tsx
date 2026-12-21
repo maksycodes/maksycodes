@@ -8,12 +8,15 @@ import { Footer } from "@/components/Footer";
 import { Section, Eyebrow } from "@/components/ui/Section";
 import { GroupedFAQ } from "@/components/ui/GroupedFAQ";
 import { ClosingBand } from "@/components/ui/ClosingBand";
+import { JsonLd } from "@/components/JsonLd";
+import { faqStructuredData } from "@/lib/structuredData";
 
 export const metadata: Metadata = pageMetadata("/faq", faqPage.metaTitle, faqPage.metaDescription);
 
 export default function FAQPage() {
   return (
     <>
+      <JsonLd data={faqStructuredData(faqPage.groups)} />
       <Nav />
       <main id="main-content">
         <Section ariaLabel="Frequently asked questions" containerClassName="pt-10 sm:pt-14">
